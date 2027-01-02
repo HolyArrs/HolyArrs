@@ -189,9 +189,10 @@ export function searchBody(r: Pick<ReportView, 'title_kind' | 'season' | 'item_i
 	return out;
 }
 
-/** An episode as the sheet's picker shows it: "E03 · The Mill". */
+/** An episode as the sheet's picker shows it: "E03 · The Mill", or the name alone when it has no number. */
 export function episodeWord(e: { episode: number; name?: string }): string {
 	const n = `E${String(e.episode).padStart(2, '0')}`;
+	if (e.episode <= 0) return e.name || t('shows.page.noLongerListed');
 	return e.name ? `${n} · ${e.name}` : n;
 }
 

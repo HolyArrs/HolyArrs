@@ -143,7 +143,7 @@ type pnSub struct {
 }
 
 func (p *podnapisi) Search(ctx context.Context, q Query) ([]Candidate, error) {
-	if q.Title == "" {
+	if q.Title == "" || q.Kind == "episode" && q.Episode < 0 { // below 0: an episode with no number
 		return nil, nil
 	}
 	v := url.Values{}

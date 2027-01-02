@@ -685,7 +685,7 @@ func (s *Service) SetEpisode(ctx context.Context, itemID int64, keep bool, by do
 	}
 	var name string
 	_ = s.Store.Read().QueryRowContext(ctx, "SELECT name FROM titles WHERE id = ?", it.TitleID).Scan(&name)
-	label := fmt.Sprintf("S%02dE%02d", library.Deref(it.Numbers.Season), library.Deref(it.Numbers.Episode))
+	label := mediafiles.EpisodeCode(library.Deref(it.Numbers.Season), library.Deref(it.Numbers.Episode))
 	word := map[bool]string{true: "on", false: "off"}[keep]
 	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventSeasonChanged, TitleID: &it.TitleID,
 		Summary: fmt.Sprintf("%s %s: Keep up to date %s", name, label, word), Data: map[string]any{"item_id": it.ID, "keep_up_to_date": keep},
@@ -729,7 +729,7 @@ func (s *Service) SetEpisodeInVersion(ctx context.Context, itemID, versionID int
 	var name string
 	_ = s.Store.Read().QueryRowContext(ctx, "SELECT name FROM titles WHERE id = ?", it.TitleID).Scan(&name)
 	// The episode line of SetEpisode, with the Version beside the episode and what the Slot now does.
-	label := fmt.Sprintf("S%02dE%02d (%s)", library.Deref(it.Numbers.Season), library.Deref(it.Numbers.Episode), v.Label)
+	label := fmt.Sprintf("%s (%s)", mediafiles.EpisodeCode(library.Deref(it.Numbers.Season), library.Deref(it.Numbers.Episode)), v.Label)
 	word := map[bool]string{true: "on", false: "off"}[mediafiles.SlotKept(sl, it.KeepUpToDate, v.KeepUpToDate)]
 	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventSeasonChanged, TitleID: &it.TitleID,
 		Summary: fmt.Sprintf("%s %s: Keep up to date %s", name, label, word), Data: map[string]any{"item_id": it.ID, "version_id": v.ID, "keep_up_to_date": keep},

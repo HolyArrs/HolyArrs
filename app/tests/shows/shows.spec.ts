@@ -104,6 +104,34 @@ test('seasons and episodes turn on and off; each episode says its state and why'
 	await expect.poll(() => episodeKept(own, 'S02E01')).toBe(true);
 });
 
+test('an episode its source no longer lists, its number given to another one, shows no number', async () => {
+	const episodes = /\/api\/v1\/titles\/\d+\/episodes\?season=1/;
+	const showPage = own.url();
+	await own.route(episodes, async (route) => {
+		const res = await route.fetch();
+		const body = (await res.json()) as { episodes: Record<string, unknown>[] };
+		const [first] = body.episodes;
+		await route.fulfill({ response: res, json: { ...body, episodes: [first, { ...first, id: 987654, episode: 0, dropped: true, name: 'The Second Half' }] } });
+	});
+	for (const width of [1280, 320]) {
+		await own.setViewportSize({ width, height: 900 });
+		await own.reload();
+		const s1 = await openSeasonNamed(own, 'Season 1');
+		const row = s1.locator('.epr').filter({ hasText: 'The Second Half' });
+		await expect(row).toContainText('no longer listed');
+		await expect(row.locator('.epr-n')).toHaveCount(0);
+		await expect(row).not.toContainText('Finale');
+		await expect(row.getByRole('button', { name: 'Keep episode The Second Half up to date' })).toBeVisible();
+		await noSidewaysScroll(own);
+		await row.getByRole('button', { name: 'The Second Half', exact: true }).click();
+		await expect(own.getByRole('dialog', { name: 'Season 1 · no longer listed' })).toBeVisible();
+		await own.keyboard.press('Escape');
+	}
+	await own.unroute(episodes);
+	await own.setViewportSize({ width: 1280, height: 720 });
+	await own.goto(showPage);
+});
+
 test('shows sit in the Library next to movies, with kinds and state filters', async () => {
 	await own.goto('/library');
 	await libraryKind(own, /^Shows/);

@@ -56,7 +56,7 @@ type PluginFile struct {
 type EpisodeView struct {
 	ID       int64      `json:"id"`
 	Season   int        `json:"season"`
-	Episode  int        `json:"episode"`
+	Episode  int        `json:"episode"` // 0 when it has none (Numbers.Unnumbered)
 	Absolute *int       `json:"absolute,omitempty"`
 	Name     string     `json:"name,omitempty"`
 	AirDate  *time.Time `json:"air_date,omitempty"`
@@ -85,7 +85,7 @@ func EpisodeViewOf(it mediafiles.Item) EpisodeView {
 	if it.Numbers.Season != nil {
 		v.Season = *it.Numbers.Season
 	}
-	if it.Numbers.Episode != nil {
+	if it.Numbers.Episode != nil && !it.Numbers.Unnumbered() {
 		v.Episode = *it.Numbers.Episode
 	}
 	if it.Name != nil {
@@ -107,7 +107,7 @@ func (v *EpisodeView) byOrder(it mediafiles.Item) {
 	n := it.Numbers
 	switch {
 	case v.Season == 0:
-	case n.AltSeason == nil || n.AltEpisode == nil || *n.AltSeason <= 0:
+	case n.Unnumbered() || n.AltSeason == nil || n.AltEpisode == nil || *n.AltSeason <= 0:
 		v.OutsideOrder = true
 	case *n.AltSeason != v.Season || *n.AltEpisode != v.Episode:
 		s, e := v.Season, v.Episode

@@ -131,7 +131,7 @@ func EpisodeLabel(ctx context.Context, db database.Querier, slotID int64) string
 	var se, ep sql.NullInt64
 	_ = db.QueryRowContext(ctx, `SELECT json_extract(i.numbers, '$.season'), json_extract(i.numbers, '$.episode') FROM items i
 		JOIN slots s ON s.item_id = i.id WHERE s.id = ?`, slotID).Scan(&se, &ep)
-	return fmt.Sprintf("S%02dE%02d", se.Int64, ep.Int64)
+	return mediafiles.EpisodeCode(int(se.Int64), int(ep.Int64))
 }
 
 // ValidOrder reports whether o is an episode order HolyArrs follows.

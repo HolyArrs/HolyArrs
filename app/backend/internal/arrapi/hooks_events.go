@@ -332,7 +332,7 @@ func episodesOfItems(ctx context.Context, db database.Lister, seriesID int64, it
 		if it.Numbers.Season != nil {
 			ep.SeasonNumber = *it.Numbers.Season
 		}
-		if it.Numbers.Episode != nil {
+		if it.Numbers.Episode != nil && !it.Numbers.Unnumbered() {
 			ep.EpisodeNumber = *it.Numbers.Episode
 		}
 		if it.Name != nil {

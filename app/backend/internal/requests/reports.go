@@ -4,7 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"fmt"
 	"log"
 	"slices"
 	"strconv"
@@ -467,6 +466,9 @@ func (s *Service) ReportViews(ctx context.Context, where string, args ...any) ([
 			_ = db.QueryRowContext(ctx, reportViewsSQL4, *r.VersionID).Scan(&v.Version)
 		}
 		v.Where = reportWhere(v, versions[r.TitleID] > 1)
+		if v.Episode != nil && *v.Episode < 0 {
+			v.Episode = nil // it has no number (Numbers.Unnumbered)
+		}
 		out = append(out, v)
 	}
 	return out, nil
@@ -479,7 +481,7 @@ func reportWhere(v ReportView, manyVersions bool) string {
 	var w string
 	switch {
 	case v.Season != nil && v.Episode != nil:
-		w = fmt.Sprintf("S%02dE%02d", *v.Season, *v.Episode)
+		w = mediafiles.EpisodeCode(*v.Season, *v.Episode)
 	case v.Season != nil:
 		w = "Season " + strconv.Itoa(*v.Season)
 	case v.AlbumName != "" && v.Track != nil:

@@ -2346,6 +2346,7 @@
             "type": "boolean"
           },
           "episode": {
+            "description": "0 when the episode has no number: the details source no longer lists it and gave its number to another one.",
             "type": "integer"
           },
           "id": {

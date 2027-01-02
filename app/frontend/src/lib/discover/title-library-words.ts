@@ -108,6 +108,15 @@ export function titleFacts(o: TitleView, set?: PickRulesView) {
 	return out;
 }
 
+/** What a button calls an episode: its number, or its name when it has none. */
+export const episodeCalled = (e: Pick<SheetEpisode, 'episode' | 'name'>): string => (e.episode > 0 ? String(e.episode) : (e.name ?? t('shows.page.noLongerListed')));
+
+/** An episode's row title: its name, else its number. */
+export const episodeTitle = (e: Pick<SheetEpisode, 'episode' | 'name'>): string => e.name ?? (e.episode > 0 ? t('discover.titleLibrary.episodeN', { episode: e.episode }) : t('shows.page.noLongerListed'));
+
+/** An episode's row title with its number in front, for screen readers. */
+export const episodeSpoken = (e: Pick<SheetEpisode, 'episode' | 'name'>): string => (e.episode > 0 ? t('discover.titleLibrary.episodeNamed', { episode: e.episode, name: e.name ?? '' }) : episodeTitle(e));
+
 /** The season's finale: its highest episode number, leaving out dropped episodes and ones outside the chosen order; 0 for specials or a one-episode season. */
 export function finaleEpisode(season: number, eps: Pick<SheetEpisode, 'episode' | 'dropped' | 'outside_order'>[]): number {
 	const nums = eps.filter((x) => !x.dropped && !x.outside_order).map((x) => x.episode);

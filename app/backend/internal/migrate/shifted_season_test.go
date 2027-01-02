@@ -8,10 +8,12 @@ import (
 	"maps"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
@@ -355,6 +357,61 @@ func TestSwitchSourceThereAndBackLosesNoFile(t *testing.T) {
 	}
 	if n := l.count(t, "SELECT count(*) FROM items WHERE kind = 'episode' AND dropped_at IS NOT NULL"); n != 0 {
 		t.Errorf("%d episodes still flagged as gone", n)
+	}
+}
+
+// The second part of a double episode that is one there keeps its own file, and
+// its number goes to another episode. It is listed last, with no number, and a
+// rename keeps its file's name and only moves it with its folder.
+// Its number is back when the show goes back.
+func TestSwitchSourceEpisodeWithoutANumber(t *testing.T) {
+	l := officeLab(t, nil, []string{"tmdb", "tvdb"}, 7, 8)
+	l.move(t, Choices{})
+	id, _ := l.showID(t)
+	ctx := context.Background()
+	views := func() []shows.EpisodeView {
+		t.Helper()
+		four := 4
+		eps, err := mediafiles.ShowEpisodes(ctx, l.st.Read(), id, &four)
+		if err != nil {
+			t.Fatal(err)
+		}
+		out := []shows.EpisodeView{}
+		for _, it := range eps {
+			out = append(out, shows.EpisodeViewOf(it))
+		}
+		return out
+	}
+	l.follow(t, "tmdb")
+	got := views()
+	if first := got[0]; first.Name != "Fun Run" || first.Episode != 1 {
+		t.Errorf("first listed: episode %d %q", first.Episode, first.Name)
+	}
+	if last := got[len(got)-1]; last.Name != "Money (2)" || last.Episode != 0 || !last.Dropped {
+		t.Errorf("last listed: episode %d %q, dropped %v", last.Episode, last.Name, last.Dropped)
+	}
+	var slot int64
+	if err := l.st.Read().QueryRow("SELECT s.id FROM slots s JOIN items i ON i.id = s.item_id WHERE i.title_id = ? AND i.name = 'Money (2)'", id).Scan(&slot); err != nil {
+		t.Fatal(err)
+	}
+	if got := library.EpisodeLabel(ctx, l.st.Read(), slot); got != "S04" {
+		t.Errorf("called %s", got)
+	}
+	const second = "Cunk.on.Earth.S04E08.1080p.WEB.mkv"
+	plan, err := library.PlanRename(ctx, l.st.Read(), []int64{id})
+	if err != nil || len(plan) != 2 {
+		t.Fatalf("rename plan %+v %v", plan, err)
+	}
+	for _, st := range plan {
+		if kept := filepath.Base(st.To) == second; !strings.HasPrefix(st.To, "Cunk on Earth/Season 4/") || kept != (filepath.Base(st.From) == second) {
+			t.Errorf("rename %s to %q, skipped for %q", st.From, st.To, st.Skip)
+		}
+	}
+	l.follow(t, "tvdb")
+	for _, v := range views() {
+		if v.Name == "Money (2)" && v.Episode != 8 {
+			t.Errorf("back on tvdb: episode %d", v.Episode)
+		}
 	}
 }
 

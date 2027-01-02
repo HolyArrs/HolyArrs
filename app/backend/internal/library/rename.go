@@ -11,6 +11,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
@@ -603,7 +604,13 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 				if path.Dir(f.RelativePath) == v.FolderName {
 					season = importer.ExistingSeasonFolder(filepath.Join(lf.Path, filepath.FromSlash(v.FolderName)), ef.Season, season)
 				}
-				to = path.Join(folder, season, mediafiles.EpisodeFile(sns, ef))
+				name := mediafiles.EpisodeFile(sns, ef)
+				if slices.ContainsFunc(eps, func(e importer.Episode) bool { return e.Ref.Episode < 0 }) {
+					// An episode with no number (Numbers.Unnumbered): its file
+					// keeps its name and only follows its folder.
+					name = path.Base(f.RelativePath)
+				}
+				to = path.Join(folder, season, name)
 			}
 			if t.Kind == "artist" {
 				// A track file: artist folder, album folder, disc folder,

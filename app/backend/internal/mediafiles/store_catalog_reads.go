@@ -518,14 +518,16 @@ func ItemOfTitle(ctx context.Context, q database.Querier, itemID, titleID int64)
 }
 
 // ShowEpisodes lists every episode of a show (dropped ones too) by season
-// and episode; season limits it to one season when not nil.
+// and episode, those with no number (Unnumbered) last in their season; season
+// limits it to one season when not nil.
 func ShowEpisodes(ctx context.Context, q database.Lister, titleID int64, season *int) ([]Item, error) {
 	where, args := "title_id = ? AND kind = 'episode'", []any{titleID}
 	if season != nil {
 		where += " AND json_extract(numbers, '$.season') = ?"
 		args = append(args, *season)
 	}
-	return database.Select[Item](ctx, q, "items", where+" ORDER BY json_extract(numbers, '$.season'), json_extract(numbers, '$.episode')", args...)
+	return database.Select[Item](ctx, q, "items", where+` ORDER BY json_extract(numbers, '$.season'),
+		json_extract(numbers, '$.episode') < 0, json_extract(numbers, '$.episode')`, args...)
 }
 
 // ShowEpisodesByOrder lists a show's episodes by its chosen episode order:
@@ -538,6 +540,7 @@ func ShowEpisodesByOrder(ctx context.Context, q database.Lister, titleID int64, 
 		args = append(args, *season)
 	}
 	return database.Select[Item](ctx, q, "items", where+` ORDER BY COALESCE(json_extract(numbers, '$.alt_season'), json_extract(numbers, '$.season')),
+		COALESCE(json_extract(numbers, '$.alt_episode'), json_extract(numbers, '$.episode')) < 0,
 		COALESCE(json_extract(numbers, '$.alt_episode'), json_extract(numbers, '$.episode'))`, args...)
 }
 

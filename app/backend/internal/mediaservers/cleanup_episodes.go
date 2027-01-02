@@ -245,7 +245,7 @@ func (c *Cleanup) runEpisodes(ctx context.Context, by domain.Actor, rules []Clea
 				mk.MarkedAt, mk.LeavesAt = old.MarkedAt, stillLeaves(old.MarkedAt, old.LeavesAt, r.GraceDays)
 			} else {
 				res.Marked++
-				newNames = append(newNames, fmt.Sprintf("%s S%02dE%02d", m.Name, m.Season, m.Episode))
+				newNames = append(newNames, m.Name+" "+mediafiles.EpisodeCode(m.Season, m.Episode))
 			}
 			if err := putEpisodeMark(tx, mk); err != nil {
 				return err

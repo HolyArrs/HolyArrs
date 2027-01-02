@@ -12,7 +12,7 @@ import (
 // labelLine names an episode line: S01E02, or for a track Track 02 or
 // Disc 2 track 03.
 func labelLine(e *EpisodeLine, kind string) {
-	e.Label = fmt.Sprintf("S%02dE%02d", e.Season, e.Episode)
+	e.Label = mediafiles.EpisodeCode(e.Season, e.Episode)
 	if kind == "track" {
 		e.Track = true
 		e.Label = fmt.Sprintf("Track %02d", e.Episode)
@@ -54,7 +54,7 @@ func Covers(eps []EpisodeLine) string {
 	}
 	run := true
 	for i := 1; i < len(eps); i++ {
-		run = run && eps[i].Season == eps[0].Season && eps[i].Episode == eps[i-1].Episode+1
+		run = run && eps[i-1].Episode >= 0 && eps[i].Season == eps[0].Season && eps[i].Episode == eps[i-1].Episode+1
 	}
 	if run {
 		return fmt.Sprintf("%s-E%02d, %d episodes", eps[0].Label, eps[len(eps)-1].Episode, len(eps))

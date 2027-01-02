@@ -300,8 +300,7 @@ func idList(ids []int64) (string, []any) {
 
 // pageLabel names an episode as the show page numbers it ("S17E01").
 func pageLabel(it mediafiles.Item, byOrder bool) string {
-	season, episode := it.PageNumbers(byOrder)
-	return fmt.Sprintf("S%02dE%02d", season, episode)
+	return mediafiles.EpisodeCode(it.PageNumbers(byOrder))
 }
 
 // pageEpisodeLabel is pageLabel for a Slot's episode.

@@ -102,7 +102,7 @@ func (s *Service) TickEpisode(ctx context.Context, itemID int64, keep bool, by d
 	if err != nil {
 		return it, err
 	}
-	label := fmt.Sprintf("S%02dE%02d", library.Deref(it.Numbers.Season), library.Deref(it.Numbers.Episode))
+	label := mediafiles.EpisodeCode(library.Deref(it.Numbers.Season), library.Deref(it.Numbers.Episode))
 	word := map[bool]string{true: "on", false: "off"}[keep]
 	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventSeasonChanged, TitleID: &it.TitleID,
 		Summary: fmt.Sprintf("%s %s: Keep up to date %s", t.Name, label, word), Data: map[string]any{"item_id": it.ID, "keep_up_to_date": keep},

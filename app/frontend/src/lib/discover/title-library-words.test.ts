@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { airWords, dayWords, finaleEpisode, epTone, emptySearchKey, getAllMissingShown, nothingQueuedKey, searchQueued, showOffHint, showOwnedWords } from './title-library-words.ts';
+import { airWords, dayWords, episodeCalled, episodeSpoken, episodeTitle, finaleEpisode, epTone, emptySearchKey, getAllMissingShown, nothingQueuedKey, searchQueued, showOffHint, showOwnedWords } from './title-library-words.ts';
 import type { ShowInfo } from '#lib/core/types.ts';
 
 describe('dayWords', () => {
@@ -143,6 +143,19 @@ describe('emptySearchKey', () => {
 		expect(emptySearchKey({ job_ids: [] }, show([]))).toBe('shows.page.nothingToSearch');
 		expect(emptySearchKey({ job_ids: [] }, show([se(false, 0, 0), se(true, 10)]))).toBe('shows.page.nothingToSearch');
 		expect(emptySearchKey({ job_ids: [] }, { ...show([se(false, 0)]), keep_up_to_date: false })).toBe('discover.titleLibrary.turnShowOnHint');
+	});
+});
+
+describe('an episode in its row', () => {
+	it('goes by its number and name', () => {
+		const e = { episode: 7, name: 'Money' };
+		expect([episodeCalled(e), episodeTitle(e), episodeSpoken(e)]).toEqual(['7', 'Money', 'Episode 7: Money']);
+		expect(episodeTitle({ episode: 7 })).toBe('Episode 7');
+	});
+	it('goes by its name alone when it has no number', () => {
+		const e = { episode: 0, name: 'Money (2)' };
+		expect([episodeCalled(e), episodeTitle(e), episodeSpoken(e)]).toEqual(['Money (2)', 'Money (2)', 'Money (2)']);
+		expect([episodeCalled({ episode: 0 }), episodeTitle({ episode: 0 })]).toEqual(['no longer listed', 'no longer listed']);
 	});
 });
 

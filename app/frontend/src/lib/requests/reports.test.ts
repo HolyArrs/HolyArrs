@@ -82,6 +82,8 @@ describe('reported problems', () => {
 	it('words episodes and knows which have a file', () => {
 		expect(episodeWord({ episode: 3, name: 'The Mill' })).toBe('E03 · The Mill');
 		expect(episodeWord({ episode: 12 })).toBe('E12');
+		expect(episodeWord({ episode: 0, name: 'Money (2)' })).toBe('Money (2)');
+		expect(episodeWord({ episode: 0 })).toBe('no longer listed');
 		expect(hasFile({ slots: [{ state: 'missing', file: null }] })).toBe(false);
 		expect(hasFile({ slots: [{ state: 'missing', file: null }, { state: 'in_library' }] })).toBe(true);
 		expect(hasFile({ slots: [{ file: { ID: 1 } }] })).toBe(true);

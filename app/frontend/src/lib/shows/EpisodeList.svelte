@@ -52,7 +52,7 @@
 			</div>
 			<div class="body">
 				<div class="top">
-					<h3 class="name"><span class="sr-only">{t('shows.list.episodeNumber', { number: r.number })} </span>{r.name}</h3>
+					<h3 class="name">{#if r.number}<span class="sr-only">{t('shows.list.episodeNumber', { number: r.number })} </span>{/if}{r.name}</h3>
 					{#if action}<span class="end">{@render action(i)}</span>{/if}
 				</div>
 				<p class="meta">{[runtimeWords(r.runtime), r.when].filter(Boolean).join(' · ')}{#if r.points}<span class="pts-meta" title={r.pointsLabel}><span class="sr-only">{t('shows.list.points')}: </span>{r.points}</span>{/if}{#if status}{' '}{@render status(i)}{/if}</p>

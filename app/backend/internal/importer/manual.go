@@ -420,6 +420,8 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		return refuse("a track takes a music file, not a video")
 	case item.Kind != "track" && !videoExt[ext]:
 		return refuse("a music file goes to a track, not to a movie or an episode")
+	case item.Numbers.Unnumbered():
+		return refuse("the details source no longer lists this episode, so it has no number to name the file by")
 	case sl.State == mediafiles.SlotDownloading || sl.State == mediafiles.SlotImporting || sl.State == mediafiles.SlotChosen:
 		return refuse("a download is on its way for this; wait for it or remove it first")
 	case sl.FileID != nil && !it.Replace:

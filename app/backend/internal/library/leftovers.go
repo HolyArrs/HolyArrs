@@ -129,7 +129,7 @@ func guessByName(file string, eps []mediafiles.Item, shows ...string) *LeftoverG
 	var found *LeftoverGuess
 	var fits [][]string
 	for _, e := range eps {
-		if e.Name == nil || e.Numbers.Season == nil || e.Numbers.Episode == nil || *e.Numbers.Season == 0 {
+		if e.Name == nil || e.Numbers.Season == nil || e.Numbers.Episode == nil || e.Numbers.Unnumbered() || *e.Numbers.Season == 0 {
 			continue
 		}
 		n := words(*e.Name)

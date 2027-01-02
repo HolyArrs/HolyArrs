@@ -620,7 +620,7 @@ func MissingList(ctx context.Context, db *sql.DB, mf MissingFilter, limit, offse
 	if err := db.QueryRowContext(ctx, "SELECT count(*)"+from, args...).Scan(&total); err != nil {
 		return nil, 0, err
 	}
-	rows, err := db.QueryContext(ctx, `SELECT s.file_id, i.id, t.id, t.name, i.kind, json_extract(i.numbers, '$.season'), json_extract(i.numbers, '$.episode'),
+	rows, err := db.QueryContext(ctx, `SELECT s.file_id, i.id, t.id, t.name, i.kind, json_extract(i.numbers, '$.season'), max(json_extract(i.numbers, '$.episode'), 0),
 		s.language, s.forced, s.hearing_impaired, s.state, s.tries, s.next_try_at`+from+
 		` ORDER BY t.sort_name, json_extract(i.numbers, '$.season'), json_extract(i.numbers, '$.episode'), s.language LIMIT ? OFFSET ?`, append(args, limit, offset)...)
 	if err != nil {

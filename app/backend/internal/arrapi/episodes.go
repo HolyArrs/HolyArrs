@@ -72,7 +72,7 @@ func (h *handler) episodesOf(ctx context.Context, f library.EpisodeFilter) ([]ep
 		if it.Numbers.Season != nil {
 			e.SeasonNumber = *it.Numbers.Season
 		}
-		if it.Numbers.Episode != nil {
+		if it.Numbers.Episode != nil && !it.Numbers.Unnumbered() {
 			e.EpisodeNumber = *it.Numbers.Episode
 		}
 		if it.Name != nil {
