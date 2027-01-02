@@ -85,7 +85,7 @@ func (s *Service) letGo(ctx context.Context, files []mediafiles.File, held map[i
 	defer unlock()
 	return s.Store.Write(ctx, func(tx *sql.Tx) error {
 		for _, id := range free {
-			if err := mediafiles.UnlinkFileTx(ctx, tx, id, mediafiles.ReasonNumberedOtherwise, s.now(), by); err != nil {
+			if err := mediafiles.UnlinkWrongFileTx(ctx, tx, id, mediafiles.ReasonNumberedOtherwise, s.now(), by); err != nil {
 				return err
 			}
 		}

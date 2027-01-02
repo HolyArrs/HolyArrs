@@ -60,22 +60,18 @@ func homeFirstArrivals(ctx context.Context, db *sql.DB, where string, args []any
 // the arrival, so it is not new on Just arrived and keeps its place in the
 // row however old the copy gets. It says whether any row moved.
 func homeRedateBetterCopies(ctx context.Context, db *sql.DB, rows []homeArrivalRow) (moved bool, err error) {
-	var titles, items []int64
-	seenTitle, seenItem := map[int64]bool{}, map[int64]bool{}
+	var items []int64
+	seen := map[int64]bool{}
 	for _, r := range rows {
-		if !seenTitle[r.TitleID] {
-			seenTitle[r.TitleID] = true
-			titles = append(titles, r.TitleID)
-		}
-		if !seenItem[r.ItemID] {
-			seenItem[r.ItemID] = true
+		if !seen[r.ItemID] {
+			seen[r.ItemID] = true
 			items = append(items, r.ItemID)
 		}
 	}
 	if len(items) == 0 {
 		return false, nil
 	}
-	first, err := mediafiles.FirstArrivals(ctx, db, titles, items)
+	first, err := mediafiles.FirstArrivals(ctx, db, items)
 	if err != nil {
 		return false, err
 	}

@@ -200,7 +200,14 @@ func TestChangeArtistMatch(t *testing.T) {
 		}
 		return out
 	}
-	had := paths()
+	came := func() (at string) {
+		t.Helper()
+		if err := s.Read().QueryRow("SELECT min(first_file_at) FROM slots").Scan(&at); err != nil {
+			t.Fatal(err)
+		}
+		return at
+	}
+	had, first := paths(), came()
 	if err := svc.ChangeMatch(ctx, id, "mbid:"+labArtist, domain.System); err != nil {
 		t.Fatal(err)
 	}
@@ -223,6 +230,9 @@ func TestChangeArtistMatch(t *testing.T) {
 	var linked int
 	if err := s.Read().QueryRow(`SELECT count(*) FROM slots s JOIN items i ON i.id = s.item_id WHERE i.title_id = ? AND s.file_id IS NOT NULL`, id).Scan(&linked); err != nil || linked != 5 {
 		t.Fatalf("tracks with a file %d %v, want 5 (three of Old Days, two of Middle)", linked, err)
+	}
+	if got := came(); got != first {
+		t.Errorf("first arrival %q, want %q as before the change", got, first)
 	}
 	for _, p := range strings.Split(had, "|") {
 		if !strings.Contains(paths(), p) {

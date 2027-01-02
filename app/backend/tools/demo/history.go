@@ -128,6 +128,29 @@ func (w *world) historyTimes(ctx context.Context) error {
 			return err
 		}
 	}
+	// The file times moved, so each Slot's first arrival moves with them, as
+	// migration 0307 fills it.
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec(firstFilesAgain)
+		return err
+	}); err != nil {
+		return err
+	}
 	w.say("   %d activity spans and the added titles moved into the last five weeks", len(w.stamps))
 	return nil
 }
+
+// firstFilesAgain is migration 0307's fill of slots.first_file_at: the
+// earliest of a Slot's own main file and the older main copies that name it.
+const firstFilesAgain = `UPDATE slots SET first_file_at = held.at
+FROM (
+    SELECT slot_id, min(at) AS at FROM (
+        SELECT s.id AS slot_id, f.added_at AS at FROM slots s JOIN files f ON f.id = s.file_id
+        WHERE f.role = 'main'
+        UNION ALL
+        SELECT s.id, f.added_at
+        FROM files f, json_each(CASE WHEN json_valid(f.slot_ids) THEN f.slot_ids ELSE '[]' END) j JOIN slots s ON s.id = j.value
+        WHERE f.role = 'main' AND f.state != 'present' AND s.version_id = f.version_id AND f.updated_at >= s.created_at
+    ) GROUP BY slot_id
+) AS held
+WHERE slots.id = held.slot_id`

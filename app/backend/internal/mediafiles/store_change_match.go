@@ -59,6 +59,8 @@ func OtherTitleWithID(ctx context.Context, q database.Querier, kind string, titl
 // matched to: Releases held or refused for it, the source's ids of its
 // episodes and what an older app numbered them, its seasons' names and its collection. Files and choices stay.
 // A Slot whose finished download waits for a person's decision keeps it.
+// A Slot with no File loses its first arrival (FirstArrivals): no File of
+// the old match is left to vouch for it.
 func ForgetMatchTx(ctx context.Context, tx *sql.Tx, titleID int64, now time.Time, by database.Actor) error {
 	at, who := database.FormatTime(now), actorJSON(by)
 	for _, q := range []struct {
@@ -70,6 +72,7 @@ func ForgetMatchTx(ctx context.Context, tx *sql.Tx, titleID int64, now time.Time
 			state = CASE WHEN state NOT IN ('held', 'failed', 'rejected', 'needs_a_decision') THEN state
 				WHEN file_id IS NOT NULL THEN 'better_wanted' ELSE 'wanted' END, updated_at = ?, updated_by = ?
 			WHERE id IN (` + titleSlotsSQL + `) AND NOT (state = 'needs_a_decision' AND active_download_id IS NOT NULL)`, []any{at, who, titleID}},
+		{"UPDATE slots SET first_file_at = NULL WHERE file_id IS NULL AND id IN (" + titleSlotsSQL + ")", []any{titleID}},
 		{"UPDATE items SET source_ids = '{}', numbers = json_remove(numbers, '$.alias'), last_searched_at = NULL, runtime = CASE kind WHEN 'movie' THEN NULL ELSE runtime END WHERE title_id = ?", []any{titleID}},
 		{"UPDATE parts SET name = CASE number WHEN 0 THEN 'Specials' ELSE 'Season ' || number END, other_names = '[]' WHERE title_id = ? AND kind = 'season' AND number IS NOT NULL", []any{titleID}},
 		// Files left out because of how the other show is numbered are tried again.
@@ -87,7 +90,9 @@ func ForgetMatchTx(ctx context.Context, tx *sql.Tx, titleID int64, now time.Time
 
 // FreeFilesTx turns the Title's linked main Files that pick chooses back
 // into found notes with no reason, to be placed again by name and tags, and
-// returns them. Nothing on disk changes.
+// returns them. Nothing on disk changes. A File freed here may not fit the
+// new match's numbering, and the Slot's earlier copies were numbered the same
+// old way, so the Slot keeps no first arrival (FirstArrivals).
 func FreeFilesTx(ctx context.Context, tx *sql.Tx, titleID int64, pick func(File) bool, now time.Time, by database.Actor) ([]File, error) {
 	fs, err := database.Select[File](ctx, tx, "files", `role = 'main' AND origin != 'found' AND state IN ('present', 'missing')
 		AND version_id IN (SELECT id FROM versions WHERE title_id = ?)`, titleID)
@@ -98,6 +103,9 @@ func FreeFilesTx(ctx context.Context, tx *sql.Tx, titleID int64, pick func(File)
 	for _, f := range fs {
 		if !pick(f) {
 			continue
+		}
+		if _, err := tx.ExecContext(ctx, "UPDATE slots SET first_file_at = NULL WHERE file_id = ?", f.ID); err != nil {
+			return nil, err
 		}
 		if err := unlinkFileTx(ctx, tx, f.ID, "the match was changed", "", now, by); err != nil {
 			return nil, err
