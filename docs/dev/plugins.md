@@ -528,7 +528,9 @@ You declare your pages with `PUT /api/v1/plugin-hooks/pages` on every start:
 
 ### Who is looking
 
-With `requests.users.read` (also covered by `requests.read`), every page file HolyArrs asks you for says who opened the page: `{"path": "index.html", "viewer": {"id": 7, "owner": false}}`. The id is the one `GET /api/v1/plugin-hooks/users` gives. It comes from that person's sign-in, not from the page, so trust it over anything the page sends. `owner` says who the person is: it is also true on the requests-only address, where HolyArrs gives the owner only a member's rights, so don't unlock admin actions on it there. Older HolyArrs sends no `viewer`.
+Every page file HolyArrs asks you for says whether the person who opened the page is the owner: `{"path": "index.html", "viewer": {"owner": false}}`. No permission is needed for that. With `requests.users.read` (also covered by `requests.read`), `viewer` also has their `id`, the one `GET /api/v1/plugin-hooks/users` gives: `{"id": 7, "owner": false}`.
+
+It comes from that person's sign-in, not from the page, so trust it over anything the page sends. `owner` says who the person is, not what they may do: it is also true for the owner on the requests-only address, where HolyArrs gives them only a member's rights, and the ask doesn't say which address they use. To keep an action to the owner, check on every file ask that changes something and refuse it unless `viewer.owner` is true. Hiding a button is not enough, because anyone who may open the page can ask for its files. Count a missing `viewer` as not the owner. HolyArrs before 1.5.0 sends `viewer` only with that permission, and before 1.4.26 not at all.
 
 ### An action on a title
 
