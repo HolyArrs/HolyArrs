@@ -11,6 +11,10 @@ func TestEpisodeName1599(t *testing.T) {
 		{"The Office (US) - S07E13 - Ultimatum [WEBDL-1080p]", "Ultimatum"},
 		{"Show.S01E02.PROPER.720p.HDTV.x264-GRP", ""},
 		{"Show.S01E01E02.Pilot.720p.HDTV.x264-GRP", ""},
+		{"Show.S00E03.Behind.the.Valley.1080p.WEB-DL-GRP", "Behind the Valley"},
+		{"Show.S04E00.Christmas.Special.1080p.WEB-DL-GRP", "Christmas Special"},
+		{"Show.S00E01E02.Pilot.720p.HDTV.x264-GRP", ""},
+		{"[Grp] Show - OVA 02 [1080p]", ""},
 	} {
 		r := Parse(c.in, Hints{})
 		if r.Show == nil {
