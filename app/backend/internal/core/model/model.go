@@ -186,6 +186,7 @@ type Downloader struct {
 	CategoryMovies string    `db:"category_movies"`
 	CategoryShows  string    `db:"category_shows"`
 	CategoryMusic  string    `db:"category_music"`
+	CategoryBooks  string    `db:"category_books"`
 	Priority       int       `db:"priority"`
 	PathMap        []PathMap `db:"path_map,json"`
 	AfterImport    string    `db:"after_import"` // leave, remove, recategorize
@@ -214,6 +215,7 @@ type Downloader struct {
 	CategoryAfterImportMovies string `db:"category_after_import_movies"`
 	CategoryAfterImportShows  string `db:"category_after_import_shows"`
 	CategoryAfterImportMusic  string `db:"category_after_import_music"`
+	CategoryAfterImportBooks  string `db:"category_after_import_books"`
 	// CategoryAfterReplace: a torrent moves to this category once every
 	// Library file it gave was replaced by an upgrade (qBittorrent only).
 	CategoryAfterReplace string `db:"category_after_replace"`
@@ -230,7 +232,7 @@ type Downloader struct {
 	Plugin string `db:"plugin"`
 }
 
-// CategoryFor returns the category for a title kind (movie, show, artist).
+// CategoryFor returns the category for a title kind (movie, show, artist, book).
 func (d Downloader) CategoryFor(kind string) string {
 	c := ""
 	switch kind {
@@ -240,6 +242,8 @@ func (d Downloader) CategoryFor(kind string) string {
 		c = d.CategoryShows
 	case "artist":
 		c = d.CategoryMusic
+	case "book":
+		c = d.CategoryBooks
 	}
 	if c == "" {
 		return d.Category
@@ -256,7 +260,7 @@ func (d Downloader) Categories() []string {
 // OwnCategories returns the main category and every set kind category, once
 // each: the ones set on the Downloader itself.
 func (d Downloader) OwnCategories() []string {
-	return addCategories([]string{d.Category}, d.CategoryMovies, d.CategoryShows, d.CategoryMusic, d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterReplace)
+	return addCategories([]string{d.Category}, d.CategoryMovies, d.CategoryShows, d.CategoryMusic, d.CategoryBooks, d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterImportBooks, d.CategoryAfterReplace)
 }
 
 func addCategories(out []string, more ...string) []string {
@@ -382,7 +386,7 @@ const (
 // its Title from asked to approved (or turned down) to available.
 type Ask struct {
 	Meta
-	Kind         string     `db:"kind"` // movie, show, artist
+	Kind         string     `db:"kind"` // movie, show, artist, book
 	TMDBID       string     `db:"tmdb_id"`
 	Name         string     `db:"name"`
 	Year         *int       `db:"year"`
@@ -428,6 +432,8 @@ type Ask struct {
 	// LibraryFolderID is the Library folder chosen when asking (nil: the
 	// usual one); approving uses it unless the approver picks another.
 	LibraryFolderID *int64 `db:"library_folder_id"`
+	// BookFormat is the requested copy form for a book ask ("ebook" or "audiobook").
+	BookFormat string `db:"book_format"`
 }
 
 // Report states.

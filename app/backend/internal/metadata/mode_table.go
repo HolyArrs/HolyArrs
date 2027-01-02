@@ -3,6 +3,8 @@ package metadata
 import (
 	"slices"
 	"sort"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // SourceRow is one kind of detail and where it comes from in each mode. The
@@ -30,7 +32,23 @@ type SourceRow struct {
 // ServerHosts are the metadata server's addresses shown for firewalls.
 var ServerHosts = []string{"api.holyarrs.com"}
 
-// SourceTable lists every kind of detail. Charts, Apple rows, streaming
+// SourceRows lists every kind of detail this install knows: SourceTable, and
+// books while their switch is on.
+func SourceRows() []SourceRow {
+	if startup.FeatureOn(startup.Books) {
+		return append(slices.Clone(SourceTable), SourceRow{
+			ID:     BooksExtra,
+			Name:   "Book and author details and covers",
+			Server: true,
+			Own:    true,
+			Extra:  true,
+			Hosts:  []string{"openlibrary.org", "covers.openlibrary.org", "archive.org", "ia<digits>.us.archive.org", "dn<digits>.ca.archive.org"},
+		})
+	}
+	return SourceTable
+}
+
+// SourceTable lists every kind of detail but books. Charts, Apple rows, streaming
 // Top 10s, Wikipedia facts and anime maps come only from the metadata
 // server: no direct client exists for them in any mode.
 var SourceTable = []SourceRow{
@@ -85,8 +103,8 @@ func (r SourceRow) state(mode Mode, has func(string) bool, extras ...string) str
 
 // SourceStates is the table's state in mode.
 func SourceStates(mode Mode, has func(string) bool, extras ...string) []SourceState {
-	out := make([]SourceState, 0, len(SourceTable))
-	for _, r := range SourceTable {
+	out := make([]SourceState, 0, len(SourceTable)+1)
+	for _, r := range SourceRows() {
 		out = append(out, SourceState{ID: r.ID, Name: r.Name, State: r.state(mode, has, extras...), Key: r.Key})
 	}
 	return out
@@ -94,7 +112,7 @@ func SourceStates(mode Mode, has func(string) bool, extras ...string) []SourceSt
 
 // SourceOn says the row id works in mode.
 func SourceOn(id string, mode Mode, has func(string) bool, extras ...string) bool {
-	for _, r := range SourceTable {
+	for _, r := range SourceRows() {
 		if r.ID == id {
 			return r.state(mode, has, extras...) == "on"
 		}
@@ -112,8 +130,13 @@ func ModeHosts(mode Mode, has func(string) bool, extras ...string) []string {
 			seen[h] = true
 		}
 	}
-	for _, r := range SourceTable {
-		direct := r.Everywhere && (r.Key == "" || has(r.Key)) || mode == ModeOwn && r.Own || mode == ModeServer && r.ID == "trailers" || mode == ModeServer && r.ID == "tmdb"
+	for _, r := range SourceRows() {
+		// A source that has both Own (direct) and Extra (server opt-in) uses
+		// the HolyArrs server instead of its direct hosts when ticked as an extra.
+		direct := r.Everywhere && (r.Key == "" || has(r.Key)) ||
+			mode == ModeOwn && r.Own && !(r.Extra && slices.Contains(extras, r.ID)) ||
+			mode == ModeServer && r.ID == "trailers" ||
+			mode == ModeServer && r.ID == "tmdb"
 		if r.state(mode, has) != "on" || !direct {
 			continue
 		}

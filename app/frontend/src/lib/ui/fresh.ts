@@ -42,7 +42,7 @@ export function shownFresh(f: Fresh | null | undefined, where: { music?: boolean
 }
 
 export function typeWord(kind: string | undefined): string {
-	return kind === 'movie' ? t('ui.fresh.movie') : kind === 'show' ? t('ui.fresh.show') : '';
+	return kind === 'movie' ? t('ui.fresh.movie') : kind === 'show' ? t('ui.fresh.show') : kind === 'book' ? t('books.sources.book') : '';
 }
 
 // Joins type and details, skipping blanks and repeats.

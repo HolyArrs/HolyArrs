@@ -156,7 +156,7 @@ export function clock(at: string): string {
 	return new Date(at).toLocaleTimeString(appLocale('en-US'), { hour: 'numeric', minute: '2-digit' });
 }
 
-const PL: Record<string, string> = { more: 'more', 'feed check': 'feedCheck', search: 'search', folder: 'folder', artist: 'artist', movie: 'movie', show: 'show', title: 'title', time: 'time' };
+const PL: Record<string, string> = { more: 'more', 'feed check': 'feedCheck', search: 'search', folder: 'folder', artist: 'artist', book: 'book', movie: 'movie', show: 'show', title: 'title', time: 'time' };
 const plural = (n: number, one: string) => say(`downloads.hk.pl.${PL[one]}.${n === 1 ? 'one' : 'other'}`, { count: n });
 
 /** One line for what a run of Events did ("Refreshed 24 artists from MusicBrainz · 3 searches for Slow Horses"). */
@@ -174,7 +174,7 @@ export function burstLine(events: EventRecord[], titles: Map<number, Pick<TitleV
 		if (kind === 'title_refreshed') {
 			const kinds = new Set(list.map((e) => titles.get(e.TitleID ?? 0)?.kind ?? 'title'));
 			const k = kinds.size === 1 ? [...kinds][0] : 'title';
-			const word = k === 'artist' ? 'artist' : k === 'movie' ? 'movie' : k === 'show' ? 'show' : 'title';
+			const word = k === 'artist' ? 'artist' : k === 'book' ? 'book' : k === 'movie' ? 'movie' : k === 'show' ? 'show' : 'title';
 			const sources = new Set(list.map((e) => refreshSource(e.Summary)).filter(Boolean));
 			const from = sources.size === 1 ? say('downloads.hk.from', { source: [...sources][0] }) : '';
 			parts.push(ids.size === 1 && names[0] ? say('downloads.hk.refreshedOne', { name: names[0], times: list.length > 1 ? say('downloads.hk.nTimes', { n: list.length }) : '', from }) : say('downloads.hk.refreshedMany', { what: plural(ids.size, word), from }));

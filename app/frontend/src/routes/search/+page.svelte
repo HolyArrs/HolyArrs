@@ -13,7 +13,7 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { createSearchEntry, createSearchArtists, createSearchRecent, createSearchBrowse, SearchShowCard, createSearchFiltered, writeFilters, scopeTabs, searchSectionTitle as sectionTitle } from '#lib/discover/index.ts';
-	import { artistCard, inLibrary, movieCard, personCard, showCard, type Card, type LibraryAnswer } from '#lib/discover/index.ts';
+	import { artistCard, bookCard, inLibrary, movieCard, personCard, showCard, type BookSearchHit, type Card, type LibraryAnswer } from '#lib/discover/index.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
@@ -54,7 +54,7 @@
 	let error = $state('');
 	let noTMDB = $state(false);
 	let searched = $state('');
-	let groups = $state<Record<Card['type'], Card[] | null>>({ show: null, movie: null, music: null, people: null });
+	let groups = $state<Record<Card['type'], Card[] | null>>({ show: null, movie: null, music: null, book: null, people: null });
 	/** What was on screen when the current search started: kept up until the new answers arrive. */
 	let stale = $state.raw<{ groups: Record<Card['type'], Card[] | null>; lib: LibraryAnswer | null } | null>(null);
 	const browse = createSearchBrowse({ get scope() { return scope; }, get cols() { return cols; } });
@@ -84,8 +84,8 @@
 	const who = $derived(audienceOf(session.can));
 	const manage = $derived(session.can('manage_library'));
 
-	const scopeOptions = $derived(scopeTabs().filter((o) => (o.value === 'show' ? partOn('shows') : o.value === 'movie' ? partOn('movies') : o.value === 'music' ? partOn('music') : true)));
-	const labels = $derived<Record<Card['type'], string>>({ show: t('discover.search.tvShows'), movie: t('discover.search.movies'), music: t('discover.search.music'), people: t('discover.search.people') });
+	const scopeOptions = $derived(scopeTabs().filter((o) => (o.value === 'show' ? partOn('shows') : o.value === 'movie' ? partOn('movies') : o.value === 'music' ? partOn('music') : o.value === 'book' ? !session.held('books') && partOn('books') : true)));
+	const labels = $derived<Record<Card['type'], string>>({ show: t('discover.search.tvShows'), movie: t('discover.search.movies'), music: t('discover.search.music'), book: t('books.sources.books'), people: t('discover.search.people') });
 	const order = $derived(scopeOptions.map((o) => o.value).filter((v): v is Card['type'] => v !== 'all'));
 
 	let lib = $state<LibraryAnswer | null>(null);
@@ -130,7 +130,7 @@
 	const shownGroups = $derived(holding && stale ? stale.groups : groups);
 	const shownLib = $derived(holding && stale ? stale.lib : lib);
 	const libCards = $derived<Card[]>([
-		...(shownLib?.titles ?? []).map((t): Card => ({ key: `lt${t.id}`, type: t.kind === 'show' ? 'show' : t.kind === 'artist' ? 'music' : 'movie', titleId: t.id, name: t.name, year: t.year, image: t.backdrop ?? t.artwork[0], logo: t.kind === 'artist' ? undefined : t.logo, href: to(`/library/${t.id}`), owned: markOf(t), preview: t.kind !== 'artist' && extrasIdOf(t) ? { kind: t.kind === 'show' ? 'show' : 'movie', tmdb: extrasIdOf(t), year: t.year, titleId: t.id } : undefined, subtitle: libraryNote(t, [t.year, posterStatus(t, who)?.label].filter(Boolean).join(' · ')) })),
+		...(shownLib?.titles ?? []).map((t): Card => ({ key: `lt${t.id}`, type: t.kind === 'show' ? 'show' : t.kind === 'artist' ? 'music' : t.kind === 'book' ? 'book' : 'movie', titleId: t.id, name: t.name, year: t.year, image: t.backdrop ?? t.artwork[0], logo: t.kind === 'artist' || t.kind === 'book' ? undefined : t.logo, href: to(`/library/${t.id}`), owned: markOf(t), preview: t.kind !== 'artist' && t.kind !== 'book' && extrasIdOf(t) ? { kind: t.kind === 'show' ? 'show' : 'movie', tmdb: extrasIdOf(t), year: t.year, titleId: t.id } : undefined, subtitle: libraryNote(t, [t.year, posterStatus(t, who)?.label].filter(Boolean).join(' · ')) })),
 		...(shownLib?.albums ?? []).map((a): Card => ({ key: `la${a.id}`, type: 'music', name: a.name, image: a.image ? to(a.image) : undefined, href: to(`/library/${a.title_id}`), owned: inLibrary, subtitle: [a.artist, a.year].filter(Boolean).join(' · ') })),
 		...(shownLib?.people ?? []).map((p): Card => ({ key: `lp${p.name}`, type: 'people', name: p.name, href: to(`/library/${p.titles[0]?.id}`), owned: null, subtitle: p.titles.map((x) => x.name).slice(0, 2).join(', ') }))
 	]);
@@ -197,7 +197,7 @@
 		const holdMusic = !full && live.on !== false;
 		const byID = isIDTerm(q); // an id names a movie or show, never an artist or a person
 		const want = (scope === 'all' ? order : order.filter((t) => t === scope)).filter((t) => !(holdMusic && t === 'music') && !(byID && (t === 'music' || t === 'people')));
-		const next: Record<Card['type'], Card[] | null> = { show: null, movie: null, music: null, people: null };
+		const next: Record<Card['type'], Card[] | null> = { show: null, movie: null, music: null, book: null, people: null };
 		for (const t of order) next[t] = want.includes(t) ? null : [];
 		groups = next;
 		const enc = encodeURIComponent(q);
@@ -220,6 +220,7 @@
 				}, reaskSignal);
 				return shown ? shown.artists.map(artistCard) : null;
 			},
+			book: () => api.get<{ books: BookSearchHit[] }>(`/books/search?q=${enc}`).then((r) => r.books.map(bookCard)),
 			people: () => api.get<{ people: PersonSummary[] }>(`/people/search?q=${enc}`).then((r) => r.people.map(personCard))
 		};
 		let failures = 0;

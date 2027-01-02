@@ -19,6 +19,7 @@ export { default as AddMovieDialog } from './AddMovieDialog.svelte';
 export { default as AddShowDialog } from './AddShowDialog.svelte';
 export { default as SimklKeyCard } from './SimklKeyCard.svelte';
 export { default as AskArtistDialog } from './AskArtistDialog.svelte';
+export { default as AskBookDialog, type AskBook } from './AskBookDialog.svelte';
 export { default as AskMovieDialog } from './AskMovieDialog.svelte';
 export { default as AskShowDialog } from './AskShowDialog.svelte';
 export { default as QuickAsk } from './QuickAsk.svelte';

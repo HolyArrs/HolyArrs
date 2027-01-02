@@ -3,6 +3,7 @@ import { discordPort, fakeInstallToken, tmdbPort } from './ports.mjs';
 import { body, send, squash } from './http.mjs';
 import { fakeArtistVideos, fakeVideoAddress, fakeYouTube, tmdbMovies } from './movies.mjs';
 import { fakeShows, seasonsOf } from './shows.mjs';
+import { bookControls, fakeBooksServe } from './books.mjs';
 
 /** The videos the fake YouTube's player call was asked for, in order (GET /youtube/lab/calls reads them). */
 const youtubeCalls = /** @type {string[]} */ ([]);
@@ -81,10 +82,19 @@ export const metadataCalls = { registered: 0, tmdb: 0 };
 export function startTmdbFake() {
 	// The fake metadata server: registration, /readyz and TMDB reads at
 	// /v1/tmdb (answered by the fake TMDB below), like the real one.
+	// Test control: /lab/down stops answering as a server that is gone does (the connection drops), /lab/down?as=503
+	// as one that is overloaded; /lab/up brings it back. Only the metadata server goes down, not the update feed or the fake YouTube.
+	let down = '';
 	const tmdb = createServer((req, res) => {
 		const url = new URL(req.url ?? '/', 'http://x');
+		if (url.pathname === '/lab/down' || url.pathname === '/lab/up') {
+			down = url.pathname === '/lab/up' ? '' : url.searchParams.get('as') ?? 'gone';
+			return send(res, 200, { down });
+		}
+		if (url.pathname.startsWith('/lab/books/')) return bookControls(res, url);
 		// The app asks under /metadata/ (1.4.7 and later).
 		if (/^\/metadata\/(v1|readyz|healthz)/.test(url.pathname)) url.pathname = url.pathname.slice('/metadata'.length).replace(/^\/v1\/(readyz|healthz)$/, '/$1');
+		if (down && /^\/(v1\/|readyz|healthz)/.test(url.pathname)) return down === 'gone' ? req.socket.destroy() : send(res, Number(down), { error: { code: 'unavailable', retry_after_seconds: 1 } });
 		// A made-up HolyArrs release feed for the update check (no sign-in).
 		if (url.pathname === '/releases/latest') return send(res, 200, { tag_name: 'v9.9.9', html_url: 'https://github.com/HolyArrs/HolyArrs/releases/tag/v9.9.9' });
 		if (url.pathname === '/readyz' || url.pathname === '/healthz') return send(res, 200, { ok: true });
@@ -94,6 +104,8 @@ export function startTmdbFake() {
 			return send(res, 201, { schema_version: 1, token: fakeInstallToken });
 		}
 		if (url.pathname.startsWith('/youtube/')) return fakeYouTubeServe(req, res, url);
+		// Books, authors and series, and their pictures.
+		if (/^\/v1\/(books|img\/(book|book-edition|author))\//.test(url.pathname)) return fakeBooksServe(req, res, url);
 		// An artist's music videos (the hosted MusicBrainz artist, videos only).
 		const artistVids = url.pathname.match(/^\/v1\/music\/musicbrainz\/artist\/([0-9a-f-]{36})$/);
 		if (artistVids) {

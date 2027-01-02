@@ -78,6 +78,12 @@
   "my_asks": {
     "asks": [],
     "limit": {
+      "books": {
+        "left": "number",
+        "no_limit": "bool",
+        "per_week": "number",
+        "used": "number"
+      },
       "four_k": {
         "movie": "bool",
         "show": "bool"

@@ -4,12 +4,13 @@
 	import { live } from '#lib/core/live.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
-	import { daysLeftWords, soonestExpiry, type HeldFile } from './holding.ts';
+	import { daysLeftWords, heldCopies, soonestExpiry, type HeldFile } from './holding.ts';
 
 	// Under a title's files, a quiet line says when deleted or replaced copies of it wait in Recently deleted, with a way to restore them. Nothing shows when there are none.
 	let { titleId }: { titleId: number } = $props();
 
 	let files = $state<HeldFile[]>([]);
+	const copies = $derived(heldCopies(files));
 
 	async function load(id: number) {
 		try {
@@ -41,7 +42,7 @@
 	<p class="held" data-testid="title-held-copies">
 		<Icon name="trash" size={15} />
 		<span class="what">
-			{t(files.length === 1 ? 'mediafiles.held.one' : 'mediafiles.held.many', { n: files.length })}
+			{t(copies === 1 ? 'mediafiles.held.one' : 'mediafiles.held.many', { n: copies })}
 			<span class="left">· {daysLeftWords(soonestExpiry(files))}</span>
 		</span>
 		<a class="go" href={to(`/library/deleted?title=${titleId}`)} data-testid="title-held-restore">{t('mediafiles.held.review')}</a>

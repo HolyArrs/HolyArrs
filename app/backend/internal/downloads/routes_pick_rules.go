@@ -12,9 +12,14 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 )
+
+func bookRulesHidden(p mediafiles.PickRules) bool {
+	return !startup.FeatureOn(startup.Books) && (mediafiles.IsBookRules(p.Body) || mediafiles.IsBookKinds(p.Kinds))
+}
 
 // PickRulesDetail is one Pick rule with its body and what uses it.
 type PickRulesDetail struct {
@@ -110,6 +115,10 @@ func (h *Handlers) getPickRules(w http.ResponseWriter, r *http.Request) {
 		h.pickRulesError(w, r, id, err)
 		return
 	}
+	if bookRulesHidden(p) {
+		webserver.Fail(w, http.StatusNotFound, "no such Pick rules")
+		return
+	}
 	u, err := library.PickRulesUse(r.Context(), h.Store, id)
 	if err != nil {
 		webserver.Internal(w, "downloads", err)
@@ -200,12 +209,16 @@ func (h *Handlers) editPickRules(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
+	var old mediafiles.PickRules
+	if err := database.Get(r.Context(), h.Store.Read(), "pick_rules", id, &old); err != nil {
+		h.pickRulesError(w, r, id, err)
+		return
+	}
+	if bookRulesHidden(old) {
+		webserver.Fail(w, http.StatusNotFound, "no such Pick rules")
+		return
+	}
 	if named != nil {
-		var old mediafiles.PickRules
-		if err := database.Get(r.Context(), h.Store.Read(), "pick_rules", id, &old); err != nil {
-			h.pickRulesError(w, r, id, err)
-			return
-		}
 		// Only a change needs the owner. The library keeps the stored
 		// provider inside its write unless in.ReleasePolicy is set, so a
 		// racing save cannot be overridden by this early read.
@@ -242,6 +255,11 @@ func (h *Handlers) recheckGoodEnough(r *http.Request, p mediafiles.PickRules) {
 func (h *Handlers) deletePickRules(w http.ResponseWriter, r *http.Request) {
 	id, ok := h.pickRulesID(w, r)
 	if !ok {
+		return
+	}
+	var old mediafiles.PickRules
+	if err := database.Get(r.Context(), h.Store.Read(), "pick_rules", id, &old); err == nil && bookRulesHidden(old) {
+		webserver.Fail(w, http.StatusNotFound, "no such Pick rules")
 		return
 	}
 	if err := library.DeletePickRules(r.Context(), h.Store, id, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1})); err != nil {
@@ -288,6 +306,9 @@ func (h *Handlers) listPickRules(w http.ResponseWriter, r *http.Request) {
 	}
 	out := []PickRulesView{}
 	for _, p := range ps {
+		if bookRulesHidden(p) {
+			continue
+		}
 		k := p.Kinds
 		if k == nil {
 			k = []string{}

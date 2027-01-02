@@ -2,7 +2,7 @@
 import { t } from '../core/i18n/i18n.svelte.ts';
 
 
-export type PartName = 'movies' | 'shows' | 'music' | 'subtitles' | 'wishlist' | 'sources';
+export type PartName = 'movies' | 'shows' | 'music' | 'books' | 'subtitles' | 'wishlist' | 'sources';
 
 export interface PartView {
 	part: PartName;
@@ -19,13 +19,15 @@ export interface PartsAnswer {
 	// Route pattern to owning part, so a page can tell if its part is off.
 	screens: Record<string, string>;
 	safe_mode: boolean;
+	// Set only while books are switched on.
+	books?: boolean;
 	// Routes that stay open in safe mode so the user can fix things.
 	safe_screens?: string[];
 	stages?: string[];
 }
 
 // Switch order: parts that need others come later.
-export const partOrder: PartName[] = ['movies', 'shows', 'music', 'subtitles', 'wishlist', 'sources'];
+export const partOrder: PartName[] = ['movies', 'shows', 'music', 'books', 'subtitles', 'wishlist', 'sources'];
 
 // The lines read their words when used, so they follow the language.
 export const partStops: Record<PartName, string> = {
@@ -37,6 +39,9 @@ export const partStops: Record<PartName, string> = {
 	},
 	get music() {
 		return t('mediafiles.parts.stopsMusic');
+	},
+	get books() {
+		return t('mediafiles.parts.stopsBooks');
 	},
 	get subtitles() {
 		return t('mediafiles.parts.stopsSubtitles');
@@ -53,6 +58,7 @@ export const partNeeds: Record<PartName, string> = {
 	movies: '',
 	shows: '',
 	music: '',
+	books: '',
 	get subtitles() {
 		return t('mediafiles.parts.needsSubtitles');
 	},
@@ -74,13 +80,16 @@ export function offPartName(a: PartsAnswer | null, path: string): string | null 
 	const owner = screenOwner(a.screens, path);
 	if (!owner || owner === 'core' || owner === 'title') return null;
 	const on = (p: string) => { const x = a.parts.find((y) => y.part === p); return (x?.on ?? true) && !x?.hidden_for_you; };
-	if (owner === 'media') return on('movies') || on('shows') || on('music') ? null : t('mediafiles.parts.allMedia');
+	if (owner === 'media') {
+		const hasBooks = a.parts.some((x) => x.part === 'books');
+		return on('movies') || on('shows') || on('music') || (hasBooks && on('books')) ? null : t(hasBooks ? 'mediafiles.parts.allMediaWithBooks' : 'mediafiles.parts.allMedia');
+	}
 	if (on(owner)) return null;
 	return a.parts.find((x) => x.part === owner)?.name ?? owner;
 }
 
 export function needsProblem(want: Partial<Record<PartName, boolean>>): string {
-	if (!want.movies && !want.shows && !want.music) return t('mediafiles.parts.pickOne');
+	if (!want.movies && !want.shows && !want.music && !want.books) return t('mediafiles.parts.pickOne');
 	if (want.subtitles && !want.movies && !want.shows) return t('mediafiles.parts.subtitlesNeed');
 	return '';
 }

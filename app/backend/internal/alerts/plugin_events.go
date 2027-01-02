@@ -58,7 +58,7 @@ var privateData = map[string][]string{
 func (s *Sender) PluginEventPayload(ctx context.Context, e domain.Event) Payload {
 	m := Message{Event: &e, lang: s.lang(ctx)}
 	s.titleInto(ctx, e, &m)
-	p := Payload{Moment: PluginOnlyEvents[e.Kind], Kind: e.Kind, At: e.At, Movie: m.Movie, Show: m.Show, Episodes: m.Episodes, Artist: m.Artist, Tracks: m.Tracks}
+	p := Payload{Moment: PluginOnlyEvents[e.Kind], Kind: e.Kind, At: e.At, Movie: m.Movie, Show: m.Show, Episodes: m.Episodes, Artist: m.Artist, Tracks: m.Tracks, Book: m.Book}
 	if p.At.IsZero() {
 		p.At = time.Now().UTC()
 	}
@@ -69,7 +69,7 @@ func (s *Sender) PluginEventPayload(ctx context.Context, e domain.Event) Payload
 				p.Data[k] = v
 			}
 		}
-		if e.TitleID != nil && p.Movie == nil && p.Show == nil && p.Artist == nil {
+		if e.TitleID != nil && p.Movie == nil && p.Show == nil && p.Artist == nil && p.Book == nil {
 			p.Data["title_id"] = *e.TitleID
 		}
 		return p
@@ -98,6 +98,9 @@ func (s *Sender) WatchPlugins(base context.Context, tell func(event string, id i
 						log.Printf("plugin events: %s: %v", e.Kind, r)
 					}
 				}()
+				if s.isHiddenBook(ctx, e) {
+					return
+				}
 				tell(name, e.ID, s.PluginEventPayload(ctx, e))
 			})
 		}()
@@ -162,6 +165,9 @@ func (s *Sender) PluginReplay(ctx context.Context, names []string, after int64, 
 	}
 	var out []PluginReplayed
 	for _, e := range es {
+		if s.isHiddenBook(ctx, e) {
+			continue
+		}
 		name := PluginEventOf(e)
 		if name == "" {
 			continue // an import that placed nothing, say

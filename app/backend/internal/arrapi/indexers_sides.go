@@ -22,7 +22,7 @@ import (
 // entry as sent, and the app's own id when that is not the Source's: a
 // pair folded on upgrade keeps the id the second app already knows.
 
-var arrSides = []string{"sonarr", "radarr", "lidarr"}
+var arrSides = []string{"sonarr", "radarr", "lidarr", "readarr"}
 
 // sideWrite keeps two apps' writes of one site from crossing.
 var sideWrite sync.Mutex

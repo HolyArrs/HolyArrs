@@ -14,6 +14,8 @@ import type { EventRecord, TitleView } from '#lib/core/types.ts';
 import { live } from '#lib/core/live.svelte.ts';
 import { date } from '#lib/core/format.ts';
 import { emptySearchKey, showOwnedWords } from './title-library-words.ts';
+import { bookSoon } from './book-page.ts';
+import type BookVersions from './BookVersions.svelte';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { serverWords } from '#lib/core/i18n/server-words.ts';
 
@@ -90,7 +92,8 @@ export function createOwnedTitle() {
 		}
 		let busyAction = $state('');
 		const ownFiles = $derived((owned?.slots ?? []).filter((x) => x.file));
-		const ownBadges = $derived(qualityBadges(owned?.show_files ?? (ownFiles.some(fileHere) ? ownFiles.filter(fileHere) : ownFiles).map((x) => x.file)));
+		// A book's files have no picture quality.
+		const ownBadges = $derived(owned?.kind === 'book' ? [] : qualityBadges(owned?.show_files ?? (ownFiles.some(fileHere) ? ownFiles.filter(fileHere) : ownFiles).map((x) => x.file)));
 		const ownDownload = $derived((owned?.slots ?? []).find((x) => x.download?.active || x.state === 'downloading' || x.state === 'importing'));
 		const ownFailed = $derived((owned?.slots ?? []).some((x) => x.state === 'failed') || (owned?.show?.failed ?? 0) > 0);
 		// One state for the hero button and the status line: have, downloading, failed, missing.
@@ -116,6 +119,7 @@ export function createOwnedTitle() {
 			// Its file was deleted from disk; a protected copy is never looked for again.
 			const goneFiles = ownFiles.filter(fileGone);
 			if (goneFiles.length) return { kind: 'missing', label: t('mediafiles.state.missingFile'), gone: true, guarded: goneFiles.every((x) => x.file?.Protected) };
+			if (o.kind === 'book') return { kind: 'missing', label: t(bookSoon(o) ? 'books.state.soon' : 'books.state.none') };
 			// A new copy is looked for in place of a file that is gone.
 			const trying = ownFiles.find((x) => x.state === 'searching' || x.state === 'chosen');
 			// A found release that waits (a delay, an indexer's pick limit) says why.
@@ -149,13 +153,14 @@ export function createOwnedTitle() {
 		const ownTools = $derived.by((): { group: string; items: OwnTool[] }[] => {
 			const o = owned;
 			if (!o) return [];
+			const book = o.kind === 'book';
 			return [
 				{ group: t('discover.titleOwned.groupFind'), items: [
 					{ label: t('discover.titleOwned.searchNow'), icon: 'search', run: () => ownRun('search'), busy: busyAction === 'search' },
 					{ label: t('discover.titleOwned.chooseRelease'), icon: 'list', run: () => openPick(null) }
-				] },
+				] as OwnTool[] },
 				{ group: t('discover.titleOwned.groupFiles'), items: [
-					{ label: t('discover.titleOwned.renameFiles'), icon: 'copy', run: () => (renameOpen = true) },
+					{ label: t('discover.titleOwned.renameFiles'), icon: 'copy' as const, run: () => (renameOpen = true) },
 					{ label: t('discover.titleOwned.addVersion'), icon: 'plus', run: () => void addVersion() },
 					{ label: t('discover.titleOwned.settings'), icon: 'tools', run: () => setTab('settings') }
 				] },
@@ -164,17 +169,18 @@ export function createOwnedTitle() {
 					{ label: t('discover.titleOwned.refreshDetails'), icon: 'refresh', run: () => ownRun('refresh'), busy: busyAction === 'refresh' },
 					{ label: t('mediafiles.match.title'), icon: 'pencil', run: () => (matchOpen = true) },
 					{ label: t('discover.titleOwned.allHistory'), icon: 'clock', href: to(`/downloads/history?title=${o.id}`) },
-					{ label: o.kind === 'show' ? t('discover.titleOwned.deleteShow') : t('discover.titleOwned.deleteMovie'), icon: 'trash', run: () => (deleteOpen = true), danger: true }
+					{ label: t(book ? 'books.delete' : o.kind === 'show' ? 'discover.titleOwned.deleteShow' : 'discover.titleOwned.deleteMovie'), icon: 'trash', run: () => (deleteOpen = true), danger: true }
 				] }
 			];
 		});
 		// Add a Version: the form lives with the Versions on the Library tab.
 		let movieVersions: ReturnType<typeof MovieVersions> | undefined = $state();
 		let showVersions: ReturnType<typeof ShowVersions> | undefined = $state();
+		let bookVersions: ReturnType<typeof BookVersions> | undefined = $state();
 		async function addVersion() {
 			setTab('library');
 			await tick();
-			await (owned?.kind === 'show' ? showVersions : movieVersions)?.openAdd();
+			await (owned?.kind === 'show' ? showVersions : owned?.kind === 'book' ? bookVersions : movieVersions)?.openAdd();
 		}
 		// Keeps the Library record current while the page is open (downloads, imports, renames).
 		const ownedId = $derived(owned?.id ?? 0);
@@ -211,7 +217,7 @@ export function createOwnedTitle() {
 		const ownMenu = $derived<MenuItem[]>(ownTools.flatMap((g, i) => [...(i ? [{ kind: 'separator' as const }] : []), ...g.items.map((t) => ({ label: t.label, icon: t.icon, href: t.href, onselect: t.run, destructive: t.danger, disabled: t.busy, sub: t.sub }))]));
 		// Report a problem: anyone, on a title with files in the Library; members get it as their only More item.
 		let reportOpen = $state(false);
-		const mayReport = $derived(!!owned && (ownFiles.length > 0 || (owned.show?.in_library ?? 0) > 0));
+		const mayReport = $derived(!!owned && owned.kind !== 'book' && (ownFiles.length > 0 || (owned.show?.in_library ?? 0) > 0));
 		const moreMenu = $derived<MenuItem[]>([...(manage ? ownMenu : []), ...(mayReport ? [...(manage ? [{ kind: 'separator' as const }] : []), { label: t('discover.titleOwned.reportProblem'), icon: 'alert' as const, onselect: () => (reportOpen = true) }] : [])]);
 		let renameOpen = $state(false);
 		let deleteOpen = $state(false);
@@ -300,6 +306,12 @@ export function createOwnedTitle() {
 		},
 		set showVersions(v) {
 			showVersions = v;
+		},
+		get bookVersions() {
+			return bookVersions;
+		},
+		set bookVersions(v) {
+			bookVersions = v;
 		},
 		get ownedFor() {
 			return ownedFor;

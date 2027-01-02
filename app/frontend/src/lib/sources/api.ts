@@ -88,7 +88,7 @@ export function uses(s: Pick<SourceView, 'use_for' | 'only_if_empty'>): string {
 	return out.length ? out.join(' · ') : t('sources.uses.none');
 }
 
-export function emptyForm(): SourceForm {
+export function emptyForm(books = false): SourceForm {
 	return {
 		name: '',
 		format: 'torznab',
@@ -105,7 +105,7 @@ export function emptyForm(): SourceForm {
 		auto_search: true,
 		hand_search: true,
 		only_if_empty: false,
-		kinds: ['movie', 'tv', 'music'],
+		kinds: books ? ['movie', 'tv', 'music', 'book'] : ['movie', 'tv', 'music'],
 		min_seeders: 1,
 		freeleech_only: false,
 		priority: 25,

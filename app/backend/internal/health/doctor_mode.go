@@ -52,7 +52,7 @@ func metadataModeChecks(ctx context.Context, r *Report, db database.Lister) bool
 // extraNames names the extras ids as the Settings page does.
 func extraNames(ids []string) string {
 	var out []string
-	for _, row := range metadata.SourceTable {
+	for _, row := range metadata.SourceRows() {
 		if row.Extra && slices.Contains(ids, row.ID) {
 			out = append(out, row.Name)
 		}

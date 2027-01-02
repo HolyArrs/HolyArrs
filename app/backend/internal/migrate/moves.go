@@ -594,6 +594,8 @@ func (m *Mover) undoOne(ctx context.Context, x madeRow, by domain.Actor) (string
 		}
 	}
 	switch x.what {
+	case "version", "book_follow":
+		return m.undoBookItem(ctx, x)
 	case "collection":
 		return m.undoCollection(ctx, x)
 	case "downloader_maps":

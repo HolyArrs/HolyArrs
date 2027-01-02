@@ -54,6 +54,21 @@
             "name": "s"
           }
         ],
+        "author": "s",
+        "book_copies": [
+          {
+            "form": "s",
+            "path": "s",
+            "folder": "s",
+            "monitored": true,
+            "profile": "s",
+            "profile_id": 7,
+            "edition_id": "s",
+            "files": [
+              "s"
+            ]
+          }
+        ],
         "extra": {
           "s": "x"
         },
@@ -92,6 +107,19 @@
             "size": 7
           }
         ]
+      }
+    ],
+    "book_authors": [
+      {
+        "source_id": "s",
+        "name": "s",
+        "monitored": true,
+        "forms": [
+          "s"
+        ],
+        "ids": {
+          "s": "s"
+        }
       }
     ],
     "tags": [

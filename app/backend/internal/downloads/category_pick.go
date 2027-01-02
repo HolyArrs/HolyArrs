@@ -10,15 +10,17 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"golang.org/x/text/unicode/norm"
 )
 
 // fitNames are the names the old apps use for each kind, best first: what
-// Sonarr, Radarr and Lidarr fill in, then the plain words people pick.
+// Sonarr, Radarr, Lidarr and Readarr fill in, then the plain words people pick.
 var fitNames = map[string][]string{
 	"show":   {"tv", "tv-sonarr", "sonarr", "shows", "series"},
 	"movie":  {"movies", "radarr", "movie"},
 	"artist": {"music", "lidarr"},
+	"book":   {"books", "readarr", "ebooks", "audiobooks"},
 }
 
 // foldCategory is a category name for comparing: trimmed, lower case, accents dropped.
@@ -44,6 +46,9 @@ func PickCategory(kind string, have []string) string {
 // client that are kept apart by tag, disk or category must not be handed the
 // same category, or the jobs in it show on both.
 func PickFreeCategory(kind string, have, taken []string) string {
+	if kind == "book" && !startup.FeatureOn(startup.Books) {
+		return ""
+	}
 	for _, want := range fitNames[kind] {
 		for _, c := range have {
 			if foldCategory(c) == want && !hasCategory(taken, c) {

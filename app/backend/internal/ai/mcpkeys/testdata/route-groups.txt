@@ -10,6 +10,9 @@ DELETE /api/v1/auth/sessions admin
 DELETE /api/v1/auth/sessions/{sid} admin
 DELETE /api/v1/auth/setup/language/{code} admin
 DELETE /api/v1/backups/{name} admin
+DELETE /api/v1/books/authors/{id}/follow delete
+DELETE /api/v1/books/details/{id}/follow delete
+DELETE /api/v1/books/series/{id}/follow delete
 DELETE /api/v1/bridges/{id} delete
 DELETE /api/v1/downloaders/{id} delete
 DELETE /api/v1/explore/strip/counts delete
@@ -58,6 +61,7 @@ DELETE /api/v1/users/{id}/media-link/{kind} admin
 DELETE /api/v1/users/{id}/sessions/{sid} admin
 DELETE /blocklist/bulk delete
 DELETE /blocklist/{id} delete
+DELETE /book/{id} delete
 DELETE /customformat/{id} delete
 DELETE /delayprofile/{id} delete
 DELETE /episodefile/{id} delete
@@ -71,6 +75,7 @@ DELETE /qualityprofile/{id} delete
 DELETE /queue/bulk delete
 DELETE /queue/{id} delete
 DELETE /radarr/ delete
+DELETE /readarr/ delete
 DELETE /series/editor delete
 DELETE /series/{id} delete
 DELETE /sonarr/ delete
@@ -90,6 +95,7 @@ GET /api/v1/app/update admin
 GET /api/v1/app/update/install admin
 GET /api/v1/artists/lookup see
 GET /api/v1/artwork/img/{kind}/{id}/{file} see
+GET /api/v1/artwork/openlibrary/{kind}/{id} see
 GET /api/v1/artwork/tmdb/{size}/{file} see
 GET /api/v1/artwork/tvdb see
 GET /api/v1/artwork/{name} see
@@ -116,6 +122,14 @@ GET /api/v1/auth/sso/links admin
 GET /api/v1/auth/state admin
 GET /api/v1/backups admin
 GET /api/v1/backups/{name} admin
+GET /api/v1/books/authors/{id} see
+GET /api/v1/books/authors/{id}/follow see
+GET /api/v1/books/details/{id} see
+GET /api/v1/books/details/{id}/follow see
+GET /api/v1/books/lookup see
+GET /api/v1/books/search see
+GET /api/v1/books/series/{id} see
+GET /api/v1/books/series/{id}/follow see
 GET /api/v1/bridges see
 GET /api/v1/calendar see
 GET /api/v1/calendar.ics see
@@ -143,6 +157,7 @@ GET /api/v1/downloads/{id}/piece-order see
 GET /api/v1/downloads/{id}/swarm see
 GET /api/v1/downloads/{id}/usenet see
 GET /api/v1/events see
+GET /api/v1/explore/books see
 GET /api/v1/explore/browse see
 GET /api/v1/explore/browse/category see
 GET /api/v1/explore/browse/section see
@@ -355,6 +370,8 @@ GET /api/v1/titles/lookup see
 GET /api/v1/titles/owned see
 GET /api/v1/titles/{id} see
 GET /api/v1/titles/{id}/albums see
+GET /api/v1/titles/{id}/book see
+GET /api/v1/titles/{id}/book/shelves see
 GET /api/v1/titles/{id}/copies see
 GET /api/v1/titles/{id}/episode-groups see
 GET /api/v1/titles/{id}/episodes see
@@ -390,7 +407,14 @@ GET /api/v1/users/{id}/sessions admin
 GET /api/v1/watch-services see
 GET /api/v1/wiki/{kind}/{id} see
 GET /artist see
+GET /author see
+GET /author/lookup see
+GET /author/{id} see
 GET /blocklist see
+GET /book see
+GET /book/lookup see
+GET /book/{id} see
+GET /bookfile see
 GET /calendar see
 GET /command see
 GET /command/{id} see
@@ -431,6 +455,8 @@ GET /log see
 GET /login admin
 GET /mcp see
 GET /mediacover/{id}/{file} see
+GET /metadataprofile see
+GET /metadataprofile/{id} see
 GET /metrics admin
 GET /movie see
 GET /movie/lookup see
@@ -454,6 +480,7 @@ GET /queue see
 GET /queue/details see
 GET /queue/status see
 GET /radarr/ see
+GET /readarr/ see
 GET /readyz see
 GET /release see
 GET /rootfolder see
@@ -533,6 +560,7 @@ POST /api/v1/auth/two-factor/enable admin
 POST /api/v1/auth/two-factor/setup admin
 POST /api/v1/backups admin
 POST /api/v1/backups/restore admin
+POST /api/v1/books add
 POST /api/v1/bridges settings
 POST /api/v1/bridges/find settings
 POST /api/v1/bridges/test settings
@@ -760,6 +788,7 @@ POST /api/v1/users/{id}/password admin
 POST /api/v1/users/{id}/sessions/end-all admin
 POST /api/v1/users/{id}/sso/unlink admin
 POST /api/v1/users/{id}/two-factor/reset admin
+POST /book add
 POST /command control
 POST /customformat settings
 POST /delayprofile settings
@@ -777,6 +806,7 @@ POST /oauth/register admin
 POST /oauth/token admin
 POST /qualityprofile settings
 POST /radarr/ add
+POST /readarr/ add
 POST /release add
 POST /seasonpass add
 POST /series add
@@ -793,6 +823,9 @@ PUT /api/v1/auth/settings admin
 PUT /api/v1/auth/setup/account admin
 PUT /api/v1/auth/sso admin
 PUT /api/v1/backups/settings admin
+PUT /api/v1/books/authors/{id}/follow add
+PUT /api/v1/books/details/{id}/follow add
+PUT /api/v1/books/series/{id}/follow add
 PUT /api/v1/collections/{id}/keep add
 PUT /api/v1/downloaders/{id} settings
 PUT /api/v1/downloaders/{id}/items/{hash}/files control
@@ -893,6 +926,8 @@ PUT /api/v1/titles/{id}/watched add
 PUT /api/v1/users/new-people admin
 PUT /api/v1/users/{id} admin
 PUT /api/v1/users/{id}/media-link admin
+PUT /book add
+PUT /book/{id} add
 PUT /config/mediamanagement settings
 PUT /config/mediamanagement/{id} settings
 PUT /config/naming settings
@@ -912,6 +947,7 @@ PUT /qualitydefinition/update settings
 PUT /qualitydefinition/{id} settings
 PUT /qualityprofile/{id} settings
 PUT /radarr/ add
+PUT /readarr/ add
 PUT /series add
 PUT /series/editor add
 PUT /series/{id} add

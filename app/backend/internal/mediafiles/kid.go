@@ -362,6 +362,10 @@ func kidRatingSQL(max string) (string, []any) {
 		}
 		ors = append(ors, "(t.kind = ? AND upper(trim(t.rating)) IN ("+strings.Join(marks, ",")+"))")
 	}
+	if metadata.ValidRating(max) {
+		ors = append(ors, "(t.kind = 'book' AND upper(trim(t.rating)) != ?)")
+		args = append(args, metadata.BookAdultRating)
+	}
 	if len(ors) == 0 {
 		return "0", nil
 	}

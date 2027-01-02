@@ -76,8 +76,11 @@ func (h *handler) sqliteVersion(r *http.Request) string {
 
 // folderKind returns the Library folder kind of this side.
 func (h *handler) folderKind() string {
-	if h.side == "sonarr" {
+	switch h.side {
+	case "sonarr":
 		return "show"
+	case "readarr":
+		return "book"
 	}
 	return "movie"
 }

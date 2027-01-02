@@ -49,7 +49,7 @@ export async function reachSetupAccount(page: Page) {
  * as they are (Continue / Skip for now), then opens Home, or Users when family is invited (which also
  * turns on Requests). onSubtitles runs on the Subtitles step, before it is skipped.
  */
-export async function finishFirstRun(page: Page, moviesPath: string, o: { tv?: boolean; music?: boolean; invite?: boolean; onSubtitles?: () => Promise<void> } = {}) {
+export async function finishFirstRun(page: Page, moviesPath: string, o: { tv?: boolean; music?: boolean; books?: boolean; invite?: boolean; onSubtitles?: () => Promise<void> } = {}) {
 	// Media server comes first and is optional: Skip (no server linked) moves on to Parts.
 	// A caller that stepped Back may already be past it, at Parts.
 	const link = page.getByTestId('link-continue');
@@ -64,6 +64,8 @@ export async function finishFirstRun(page: Page, moviesPath: string, o: { tv?: b
 	// The tiles start as the server has the parts, so each one is set, not just toggled on.
 	await page.getByLabel('TV shows', { exact: true }).setChecked(!!o.tv);
 	await page.getByLabel('Music', { exact: true }).setChecked(!!o.music);
+	const booksTile = page.getByLabel('Books', { exact: true });
+	if (await booksTile.isVisible()) await booksTile.setChecked(!!o.books);
 	// Requests is its own tile now (Invite family left the last step).
 	await page.getByLabel('Requests', { exact: true }).setChecked(!!o.invite);
 	// The folders step reads the saved folders as it opens and rebuilds its rows when they arrive; typing before that is lost.
@@ -72,7 +74,7 @@ export async function finishFirstRun(page: Page, moviesPath: string, o: { tv?: b
 	await expect(page.getByRole('heading', { name: /^Where.s your media\?$/, level: 1 })).toBeVisible();
 	await Promise.race([loaded, page.waitForTimeout(3000)]);
 	// Each folder is saved with its own check button; Continue then moves on.
-	const saveFolder = async (kind: 'movie' | 'show' | 'music', label: string, path: string) => {
+	const saveFolder = async (kind: 'movie' | 'show' | 'music' | 'book', label: string, path: string) => {
 		mkdirSync(path, { recursive: true });
 		const box = page.getByRole('textbox', { name: `${label} folder` });
 		await box.fill(path);
@@ -82,6 +84,7 @@ export async function finishFirstRun(page: Page, moviesPath: string, o: { tv?: b
 	};
 	if (o.tv) await saveFolder('show', 'TV shows', join(dirname(moviesPath), 'tv'));
 	if (o.music) await saveFolder('music', 'Music', join(dirname(moviesPath), 'music'));
+	if (o.books && (await page.getByRole('textbox', { name: 'Books folder' }).isVisible())) await saveFolder('book', 'Books', join(dirname(moviesPath), 'books'));
 	await saveFolder('movie', 'Movies', moviesPath);
 	await page.getByRole('button', { name: 'Continue' }).click();
 	// Saving the folders restarts the parts, which can take a while on a slow or loaded machine.
@@ -109,7 +112,7 @@ export async function finishFirstRun(page: Page, moviesPath: string, o: { tv?: b
  * (finishFirstRun), so the wizard gate lets every page open afterwards. A server
  * that just started can still show "starting": reload until set-up shows.
  */
-export async function setUpFresh(page: Page, o: Owner, moviesPath: string, parts: { tv?: boolean; music?: boolean; invite?: boolean } = {}) {
+export async function setUpFresh(page: Page, o: Owner, moviesPath: string, parts: { tv?: boolean; music?: boolean; books?: boolean; invite?: boolean } = {}) {
 	await expect(async () => {
 		await page.goto('/');
 		await reachSetupAccount(page);

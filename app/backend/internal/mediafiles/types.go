@@ -11,7 +11,7 @@ import (
 type LibraryFolder struct {
 	database.Meta
 	Path              string     `db:"path"`
-	Kind              string     `db:"kind"` // movie, show, music
+	Kind              string     `db:"kind"` // movie, show, music, book
 	Label             string     `db:"label"`
 	DefaultPickRules  *int64     `db:"default_pick_rules_id"`
 	FreeSpace         int64      `db:"free_space"`
@@ -51,10 +51,10 @@ type ProcessRecipe struct {
 // Empty says whether the recipe changes nothing.
 func (r ProcessRecipe) Empty() bool { return r.DefaultAudio == "" && !r.KeepAudio }
 
-// Title is one movie, show or artist in the Library.
+// Title is one movie, show, artist or book in the Library.
 type Title struct {
 	database.Meta
-	Kind     string `db:"kind"` // movie, show, artist
+	Kind     string `db:"kind"` // movie, show, artist, book
 	Name     string `db:"name"`
 	SortName string `db:"sort_name"`
 	// CustomName is the user's own title; Name is then CustomName
@@ -72,7 +72,8 @@ type Title struct {
 	SearchWords    []string          `db:"search_words,json"`
 	SearchAdded    []string          `db:"search_added,json"`
 	SourceIDs      map[string]string `db:"source_ids,json"`
-	MetadataSource string            `db:"metadata_source"` // tmdb, tvmaze, tvdb, musicbrainz
+	MetadataSource string            `db:"metadata_source"` // tmdb, tvmaze, tvdb, musicbrainz, local, or a books source
+	BookMatchNote  string            `db:"book_match_note"` // plain notice when a book could not be matched after switching sources
 	EpisodeOrder   *string           `db:"episode_order"`
 	EpisodeGroupID *string           `db:"episode_group_id"` // the TMDB episode order followed; nil: TMDB's own
 	KeepUpToDate   bool              `db:"keep_up_to_date"`
@@ -245,12 +246,13 @@ func (n Numbers) OtherNumber() EpisodeAlias {
 	return *n.Alias
 }
 
-// Item is the smallest wanted unit. A movie is its own single Item.
+// Item is the smallest wanted unit. A movie is its own single Item, and so is
+// a book.
 type Item struct {
 	database.Meta
 	TitleID        int64      `db:"title_id"`
 	PartID         *int64     `db:"part_id"`
-	Kind           string     `db:"kind"` // movie, episode, track
+	Kind           string     `db:"kind"` // movie, episode, track, book
 	Numbers        Numbers    `db:"numbers,json"`
 	Name           *string    `db:"name"`
 	AirDate        *time.Time `db:"air_date"`
@@ -302,6 +304,12 @@ type Version struct {
 	// later: nil follows the episode and its season, "want" wants it here
 	// and "skip" leaves it out here, whatever the other Versions do.
 	NewEpisodes *string `db:"new_episodes"`
+	// BookFormat is what a book's Version holds: ebook or audiobook, empty
+	// for every other kind.
+	BookFormat string `db:"book_format"`
+	// BookEditionID is the edition picked for this Version; nil takes any
+	// edition in its format.
+	BookEditionID *int64 `db:"book_edition_id"`
 }
 
 // Slot is one Item in one Version; the core loop state lives here.

@@ -100,6 +100,8 @@ type Message struct {
 	Event *domain.Event
 	// Movie is the movie it is about, when there is one.
 	Movie *Movie
+	// Book is the book it is about, when there is one.
+	Book *Book
 	// Show and Episodes are the show and episodes it is about.
 	Show     *Show
 	Episodes []Episode
@@ -265,10 +267,11 @@ func client(a domain.Alert) *http.Client {
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 }
 
-// Send tells every enabled Alert that speaks for m.Moment. One Alert
-// failing does not stop the others; the errors are joined, recorded on the
-// Alert and written as an Event.
+// Send tells every enabled Alert for m.Moment; errors are joined and recorded.
 func (s *Sender) Send(ctx context.Context, m Message) error {
+	if s.isHiddenBookMessage(ctx, m) {
+		return nil
+	}
 	as, err := listEnabled(ctx, s.Store.Read())
 	if err != nil {
 		return err
@@ -286,8 +289,7 @@ func (s *Sender) Send(ctx context.Context, m Message) error {
 	return errors.Join(errs...)
 }
 
-// SendOne sends m through one Alert, trying again after each Backoff wait
-// while the failure is worth it, and records the result on the Alert.
+// SendOne sends m through one Alert, retrying after Backoff while retryable.
 func (s *Sender) SendOne(ctx context.Context, a domain.Alert, m Message) error {
 	op, err := outbound.Begin(ctx, alertTarget(a))
 	if err != nil {

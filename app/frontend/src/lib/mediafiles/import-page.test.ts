@@ -5,6 +5,7 @@ const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const page = read('../../routes/library/import/+page.svelte');
 const byHand = read('../../routes/library/import-files/+page.svelte');
 const library = read('../../routes/library/+page.svelte');
+const lookupSheet = read('./ImportLookupSheet.svelte');
 
 describe('Import a library while the parts are being sent', () => {
 	it('asks before the tab closes or the person moves to another page only while parts are still being handed over, and then says it may close (#712)', () => {
@@ -51,7 +52,7 @@ describe('Paths inside a sentence keep their own direction', () => {
 	it('isolates paths and folder names on both import pages', () => {
 		expect(page).toContain('path: ltr(plan.path)');
 		expect(page).toContain("next: ltr(plan.next ?? '')");
-		expect(page).toContain('folder: ltr(lookFolder.folder)');
+		expect(lookupSheet).toContain('folder: ltr(f.folder)');
 		expect(page).toContain('<bdi>{r.folder}</bdi>');
 		expect(byHand).toContain('path: ltr(scan.path)');
 		expect(byHand).toContain('name: ltr(f.name)');
@@ -131,7 +132,7 @@ describe('Paths in right-to-left sentences', () => {
 		expect(page).toContain("<Isolated text={t(importKey('foldersPart'");
 		expect(page).toContain("<Isolated text={t(importKey(plan.folders.length === 1 ? 'foldersInOne'");
 		expect(page).toContain("<Isolated text={t('library.import.stopped'");
-		expect(page).toContain("<Isolated text={t('library.import.lookUpFor'");
+		expect(lookupSheet).toContain('<Isolated text={title} />');
 		expect(byHand).toContain("<Isolated text={tr(files.length === 1 ? 'library.byHand.filesInOne'");
 		expect(byHand).toContain("<Isolated text={tr('library.byHand.lookFor'");
 		expect(read('../ui/Sheet.svelte')).toContain('<Isolated text={title} />');

@@ -64,7 +64,7 @@ func TestMigrateRoutes(t *testing.T) {
 		t.Fatalf("probe %s", b)
 	}
 	arrDo(t, "POST", base+"probe", readBody("wrong", u), 422)
-	arrDo(t, "POST", base+"probe", `{"kind":"readarr","url":"http://x"}`, 400)
+	arrDo(t, "POST", base+"probe", `{"kind":"whisparr","url":"http://x"}`, 400)
 	arrDo(t, "POST", base+"probe", `{"kind":"radarr"}`, 400)
 	arrDo(t, "POST", base+"probe", `{"kind":"radarr","path":"relative/backup.zip"}`, 400)
 	arrDo(t, "POST", base+"probe", `not json`, 400)

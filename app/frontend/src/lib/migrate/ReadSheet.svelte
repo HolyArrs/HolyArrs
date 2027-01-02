@@ -46,7 +46,7 @@ import ReadWay from './ReadWay.svelte';
 	import StepCapsule from './StepCapsule.svelte';
 	import KeyLogin from './KeyLogin.svelte';
 	import { apps, appName, browsable, placeholderFor, splitHits, usableHits, type AppKind } from './move.ts';
-	import { api, ApiError } from '#lib/core/api.ts';
+	import { api, ApiError } from '#lib/core/api.ts'; import { booksAvailable } from '#lib/mediafiles/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { reachWords } from '../downloads/index.ts';
@@ -108,7 +108,7 @@ import ReadWay from './ReadWay.svelte';
 	// Fetch key pressed and the app kept its key to itself (its sign-in is on).
 	let keyMissed = $state(false);
 	let fetching = $state(false);
-	const FETCH_KINDS = ['radarr', 'sonarr', 'lidarr', 'prowlarr', 'bazarr', 'seerr', 'overseerr'];
+	const FETCH_KINDS = ['radarr', 'sonarr', 'lidarr', 'readarr', 'prowlarr', 'bazarr', 'seerr', 'overseerr'];
 	// Fetch key found the app's sign-in on: what else it can sign in with (Plex, Seerr's Jellyfin or Emby; '' offers both).
 	let needLogin = $state<{ plex: boolean; server: string } | null>(null);
 	let form = $state<HTMLFormElement>();
@@ -140,7 +140,7 @@ import ReadWay from './ReadWay.svelte';
 	const named = $derived(detected || kind);
 	$effect(() => tellDetected?.(detected));
 	$effect(() => () => tellDetected?.(''));
-	const shown = apps.filter((a) => !hidden.includes(a.kind));
+	const shown = $derived(apps.filter((a) => !hidden.includes(a.kind) && ((a.kind !== 'readarr' && a.kind !== 'lazylibrarian') || booksAvailable())));
 	// The last typed sign-in per copy of an app (kind and address).
 	const lastRead: Record<string, { address: string; key: string; username: string; signWord: string }> = {};
 	let ctrl: AbortController | null = null;

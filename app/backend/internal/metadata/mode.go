@@ -9,6 +9,7 @@ import (
 	"sync/atomic"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // Mode says where details come from: the HolyArrs metadata server (the
@@ -38,10 +39,25 @@ const ExtrasKey = "metadata_extras"
 // ExtraIDs are the server-only sources Your own keys can tick one by one.
 var ExtraIDs = []string{"streaming", "charts", "wiki", "anime"}
 
+// BooksExtra is the tick box for book details, there while the books switch
+// is on. It is not one of ExtraIDs, so "all of them" never means it: an owner
+// who chose all of them before there were books would otherwise start sending
+// book lookups without having been asked.
+const BooksExtra = "books"
+
+// offeredExtras are the extras that can be ticked on this install.
+func offeredExtras() []string {
+	if startup.FeatureOn(startup.Books) {
+		return append(slices.Clone(ExtraIDs), BooksExtra)
+	}
+	return ExtraIDs
+}
+
 // ParseExtras reads a list of extras loosely (comma, plus or space between
-// them; "on", "true", "1", "all" or "extras" mean all of them). bad holds the
+// them; "on", "true", "1", "all" or "extras" mean all ExtraIDs). bad holds the
 // parts it does not know.
 func ParseExtras(raw string) (ids []string, bad []string) {
+	offered := offeredExtras()
 	on := map[string]bool{}
 	for _, p := range strings.FieldsFunc(strings.ToLower(raw), func(r rune) bool { return r == ',' || r == '+' || r == ' ' || r == ';' }) {
 		switch {
@@ -50,13 +66,13 @@ func ParseExtras(raw string) (ids []string, bad []string) {
 				on[id] = true
 			}
 		case p == "off" || p == "false" || p == "0" || p == "none" || p == "no":
-		case slices.Contains(ExtraIDs, p):
+		case slices.Contains(offered, p):
 			on[p] = true
 		default:
 			bad = append(bad, p)
 		}
 	}
-	for _, id := range ExtraIDs {
+	for _, id := range offered {
 		if on[id] {
 			ids = append(ids, id)
 		}
@@ -101,7 +117,7 @@ type Modes struct {
 	envSet bool
 	bad    string
 	cur    atomic.Value // Mode
-	// extras: what Your own keys also asks the server for (ExtraIDs).
+	// extras: what Your own keys also asks the server for (ExtraIDs and BooksExtra).
 	extras atomic.Value // []string
 	// OnSet runs after a mode is picked in Settings; set once at start.
 	OnSet func()
@@ -205,13 +221,20 @@ func (m *Modes) Set(v Mode) error {
 	return nil
 }
 
-// ExtraList is the extras ticked (in ExtraIDs order), whatever the mode.
+// ExtraList is the extras ticked (in the order offered on this install), whatever the mode.
 func (m *Modes) ExtraList() []string {
 	if m == nil {
 		return nil
 	}
 	v, _ := m.extras.Load().([]string)
-	return slices.Clone(v)
+	offered := offeredExtras()
+	out := make([]string, 0, len(v))
+	for _, id := range offered {
+		if slices.Contains(v, id) {
+			out = append(out, id)
+		}
+	}
+	return out
 }
 
 // ActiveExtras is the extras in force: those ticked while Your own keys is

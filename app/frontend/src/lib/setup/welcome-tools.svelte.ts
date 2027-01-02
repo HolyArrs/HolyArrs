@@ -27,7 +27,7 @@ export function createWelcomeTools(ctx: any) {
 		// Indexers an import brought from Radarr or Sonarr. When they are Prowlarr's own feeds, Prowlarr is in use: its card is
 		// ticked with the count; else they are one ticked card of their own. Either way the card says which apps brought them.
 		const n: number = ctx.sourcesStep.sources;
-		const apps = (['radarr', 'sonarr', 'lidarr'] as const).filter((k) => (ctx.bring.reads[k] ?? []).length).map((k) => ctx.appName(k));
+		const apps = (['radarr', 'sonarr', 'lidarr', 'readarr', 'lazylibrarian'] as const).filter((k) => (ctx.bring.reads[k] ?? []).length).map((k) => ctx.appName(k));
 		if (n > 0 && ctx.sourcesStep.viaProwlarr > 0) Object.assign(rows[0], { done: true, line: t('welcome.choose.nIndexers', { n }), from: apps, manage: rows[0].open, another: rows[0].open });
 		else if (n > 0 && apps.length) rows.push({ key: 'indexers', name: t('welcome.choose.indexers', { n }), icon: 'list', done: true, from: apps, open: () => undefined });
 		return rows;

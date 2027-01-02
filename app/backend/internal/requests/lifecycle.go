@@ -223,6 +223,11 @@ func (s *Service) CheckReady(ctx context.Context) (int, error) {
 		return 0, err
 	}
 	as = append(as, music...)
+	books, err := s.readyBooks(ctx)
+	if err != nil {
+		return 0, err
+	}
+	as = append(as, books...)
 	if len(as) == 0 {
 		return 0, nil
 	}
@@ -248,9 +253,12 @@ func (s *Service) CheckReady(ctx context.Context) (int, error) {
 		people, _ := s.people(ctx, a.ID)
 		s.event(ctx, &domain.Event{Kind: domain.EventAskAvailable, TitleID: a.TitleID, Summary: label(a) + " is ready for " + strings.Join(names(people), ", "),
 			Data: map[string]any{"ask_id": a.ID, "asked_by": names(people), "asked_by_ids": userIDs(people)}, GroupKey: groupKey(a.ID)})
-		if a.Kind == "artist" {
+		switch {
+		case a.Kind == "artist", a.Kind == "book" && a.BookFormat == "audiobook":
 			s.tell(ctx, a, people, alerts.MomentReady, "Ready to listen: "+label(a), label(a)+" is in the Library and ready to listen to.")
-		} else {
+		case a.Kind == "book":
+			s.tell(ctx, a, people, alerts.MomentReady, "Ready to read: "+label(a), label(a)+" is in the Library and ready to read.")
+		default:
 			s.tell(ctx, a, people, alerts.MomentReady, "Ready to watch: "+label(a), label(a)+" is in the Library and ready to watch.")
 		}
 		s.changed(ctx, a.ID)
@@ -279,6 +287,9 @@ func label(a domain.Ask) string {
 	}
 	if a.Kind == "artist" {
 		l += ", " + albumWords(a.Albums)
+	}
+	if a.Kind == "book" && a.BookFormat != "" {
+		l += " (" + bookFormatLabel(a.BookFormat) + ")"
 	}
 	return l
 }

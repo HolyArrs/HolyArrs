@@ -16,7 +16,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { formOpenings } from '#lib/ui/sheet-form.ts';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
-	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, PersonEmail, type NewPeople, type Invite, kidLabel, ratingChoices, defaults, issuerHost, type User } from '#lib/accounts/index.ts';
+	import { accessParts, choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, PersonEmail, type NewPeople, type Invite, kidLabel, ratingChoices, defaults, issuerHost, type User } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, LimitRow, PersonQualities, QualityLine } from '#lib/requests/index.ts';
 	import { PersonFolders, QualityPicker, kindAsks, limitBody } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
@@ -50,17 +50,17 @@
 
 	// Weekly ask limits, one per kind, from Request rules (absent when it is off).
 	const limitFields = $derived([
-		{ kind: 'movies', key: 'movies_per_week', label: t('settings.users.movieReq') },
-		{ kind: 'shows', key: 'shows_per_week', label: t('settings.users.showReq') },
-		{ kind: 'music', key: 'music_per_week', label: t('settings.users.musicReq') }
-	] as const);
+		{ kind: 'movies' as const, key: 'movies_per_week' as const, label: t('settings.users.movieReq') },
+		{ kind: 'shows' as const, key: 'shows_per_week' as const, label: t('settings.users.showReq') },
+		{ kind: 'music' as const, key: 'music_per_week' as const, label: t('settings.users.musicReq') },
+		...(!session.held('books') ? [{ kind: 'books' as const, key: 'books_per_week' as const, label: t('books.ask.booksReq') }] : [])
+	]);
 	let limits = $state<Record<number, LimitRow>>({});
-	// Every line of what people can ask for, and the edited person's own choice of them.
 	let qualityLines = $state<{ movie: QualityLine[]; show: QualityLine[] } | null>(null);
 	let editQualities = $state<PersonQualities>({ movie: null, show: null });
 	let editFolders = $state({ movie: 0, show: 0, music: 0 });
 	let defaultsPerWeek = $state<Partial<Record<LimitKind, number>>>({});
-	let editLimits = $state<Record<LimitKind, string>>({ movies: '', shows: '', music: '' });
+	let editLimits = $state<Partial<Record<LimitKind, string>>>({ movies: '', shows: '', music: '' });
 
 	function limitWords(l: LimitRow | undefined): string {
 		if (!l) return '';
@@ -175,7 +175,7 @@
 	function loadLimits() {
 		if (session.can('settings')) api
 			.get<AskSettings>('/settings/asks')
-			.then((s) => (defaultsPerWeek = { movies: s.movies_per_week, shows: s.shows_per_week, music: s.music_per_week }))
+			.then((s) => (defaultsPerWeek = { movies: s.movies_per_week, shows: s.shows_per_week, music: s.music_per_week, books: s.books_per_week }))
 			.catch(() => {});
 		return api
 			.get<{ limits: LimitRow[]; lines?: { movie: QualityLine[]; show: QualityLine[] } }>('/ask-limits')
@@ -293,11 +293,7 @@
 		editEmail = u.email ?? '';
 		emailError = '';
 		const l = limits[u.id];
-		editLimits = {
-			movies: l?.movies_per_week == null ? '' : String(l.movies_per_week),
-			shows: l?.shows_per_week == null ? '' : String(l.shows_per_week),
-			music: l?.music_per_week == null ? '' : String(l.music_per_week)
-		};
+		editLimits = { movies: l?.movies_per_week == null ? '' : String(l.movies_per_week), shows: l?.shows_per_week == null ? '' : String(l.shows_per_week), music: l?.music_per_week == null ? '' : String(l.music_per_week), ...(!session.held('books') ? { books: l?.books_per_week == null ? '' : String(l.books_per_week) } : {}) };
 		const q = l?.qualities;
 		editQualities = { movie: q?.movie ?? null, show: q?.show ?? null, movie_both: !!q?.movie_both, show_both: !!q?.show_both };
 		editFolders = { movie: l?.folders?.movie ?? 0, show: l?.folders?.show ?? 0, music: l?.folders?.music ?? 0 };
@@ -519,7 +515,7 @@
 {#snippet libraryAccess(hidden: string[], set: (next: string[]) => void, name: string)}
 	<fieldset class="field" aria-describedby="{name}-hint">
 		<legend class="label">{t('settings.users.libraryAccess')}</legend>
-		{#each [['movies', t('settings.users.accessMovies')], ['shows', t('settings.users.accessShows')], ['music', t('settings.users.accessMusic')]] as [part, label] (part)}
+		{#each accessParts(!session.held('books'), t) as [part, label] (part)}
 			<label class="checkline"><input type="checkbox" data-testid="{name}-{part}" checked={!hidden.includes(part)} onchange={(e) => set(e.currentTarget.checked ? hidden.filter((x) => x !== part) : [...hidden, part])} /><span>{label}</span></label>
 		{/each}
 		<span id="{name}-hint" class="hint">{t('settings.users.libraryAccessHint')}</span>

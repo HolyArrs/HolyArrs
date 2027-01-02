@@ -29,6 +29,7 @@ import (
 var (
 	ErrNoFolder        = errors.New("no movie Library folder")
 	ErrNotMovieFolder  = errors.New("that Library folder is not for movies")
+	ErrNotBookFolder   = errors.New("that Library folder is not for books")
 	ErrNeverAdd        = errors.New("this movie is on the Never-add list")
 	ErrBadGate         = errors.New("release_gate must be announced, in_cinemas or released")
 	ErrBadDelay        = errors.New("gate_delay_days must be between 0 and 365")

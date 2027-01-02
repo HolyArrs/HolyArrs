@@ -30,6 +30,8 @@ describe('move helpers', () => {
 		expect(placeholderFor('radarr')).toMatch(/:7878$/);
 		expect(placeholderFor('sonarr')).toMatch(/:8989$/);
 		expect(placeholderFor('lidarr')).toMatch(/:8686$/);
+		expect(placeholderFor('readarr')).toMatch(/:8787$/);
+		expect(placeholderFor('lazylibrarian')).toMatch(/:5299$/);
 		expect(placeholderFor('prowlarr')).toMatch(/:9696$/);
 		expect(placeholderFor('bazarr')).toMatch(/:6767$/);
 		expect(placeholderFor('overseerr')).toMatch(/:5055$/);

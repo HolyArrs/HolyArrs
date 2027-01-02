@@ -14,7 +14,7 @@
 	import { formOpenings } from '#lib/ui/sheet-form.ts';
 	import { OwnTraits } from '#lib/downloads/index.ts';
 	import { NameCheck } from '#lib/mediafiles/index.ts';
-	import { kindChoices, usedWords } from '#lib/downloads/index.ts';
+	import { allKindChoices, kindChoicesFor, usedWords } from '#lib/downloads/index.ts';
 	import type { PickRulesUse } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { api, ApiError } from '#lib/core/api.ts';
@@ -31,8 +31,9 @@
 	let loading = $state(false);
 	// One tab per media type; a rule set for every type shows on each tab.
 	let tab = $state('all');
+	const shownKinds = $derived(kindChoicesFor(!session.held('books')));
 	const shownRules = $derived((rules ?? []).filter((r) => tab === 'all' || !r.kinds.length || r.kinds.includes(tab as never)));
-	const kinds = (r: PickRulesView) => (r.kinds.length ? r.kinds.map((k) => kindChoices.find(([c]) => c === k)?.[1] ?? k).join(', ') : t('settings.pickRules.everyKind'));
+	const kinds = (r: PickRulesView) => (r.kinds.length ? r.kinds.map((k) => allKindChoices.find(([c]) => c === k)?.[1] ?? k).join(', ') : t('settings.pickRules.everyKind'));
 
 	// Remove asks first; the server refuses rules that something still uses.
 	let removing = $state<PickRulesView | null>(null);
@@ -108,7 +109,7 @@
 		{#if rules.length === 0}
 			<EmptyState icon="star" title={t('settings.pickRules.none')} text={t('settings.pickRules.noneText')} action={mayEdit ? { label: t('settings.pickRules.add'), href: to('/settings/pick-rules/new'), icon: 'plus' } : undefined} />
 		{:else}
-			<div class="tabs"><SegmentedControl fit options={[{ value: 'all' as typeof tab, label: t('settings.pickRules.allTypes') }, ...kindChoices.map(([k, word]) => ({ value: k as typeof tab, label: word }))]} bind:value={tab} label={t('settings.pickRules.types')} /></div>
+			<div class="tabs"><SegmentedControl wrap={shownKinds.length > 3} fit={shownKinds.length <= 3} options={[{ value: 'all' as typeof tab, label: t('settings.pickRules.allTypes') }, ...shownKinds.map(([k, word]) => ({ value: k as typeof tab, label: word }))]} bind:value={tab} label={t('settings.pickRules.types')} /></div>
 			<ul class="rows" data-testid="pick-rules">
 				{#each shownRules as r (r.id)}
 					<li data-testid="pick-rule">

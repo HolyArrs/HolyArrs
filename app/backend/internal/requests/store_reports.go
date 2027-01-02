@@ -1,5 +1,10 @@
 package requests
 
+import "github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+
+// ReportOfBookSQL asks whether the report with an id is about a book.
+var ReportOfBookSQL = "SELECT EXISTS (SELECT 1 FROM reports r WHERE r.id = ? AND " + mediafiles.BookTitleIDSQL("r.title_id") + ")"
+
 // Statements of reports.go. The text is the exact SQL the server runs.
 const (
 	reportSQL = `SELECT count(*) FROM slots s JOIN items i ON i.id = s.item_id
@@ -15,7 +20,7 @@ const (
 	tellReporterSQL = `SELECT u.id, u.name, coalesce(x.email, ''), coalesce(x.discord_id, ''), coalesce(x.pushover_key, '')
 		FROM users u LEFT JOIN user_ask_settings x ON x.user_id = u.id WHERE u.id = ? AND u.removed_at = ''`
 	tellReporterSQL2 = "INSERT INTO messages (created_at, user_id, kind, text, title_id, report_id) VALUES (?, ?, 'fixed', ?, ?, ?)"
-	openReportsSQL   = "SELECT count(*) FROM reports WHERE state = 'open'"
+	openReportsSQL   = "SELECT count(*) FROM reports WHERE state = 'open' AND "
 	reportViewsSQL   = "SELECT name FROM users WHERE id = ?"
 	reportViewsSQL2  = "SELECT count(*) FROM versions WHERE title_id = ?"
 	reportViewsSQL3  = "SELECT name FROM parts WHERE id = ?"

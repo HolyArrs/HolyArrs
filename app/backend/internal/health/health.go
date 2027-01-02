@@ -433,7 +433,7 @@ func mb(n int64) string { return strconv.FormatInt(n>>20, 10) + " MB" }
 // folders checks each movie Library folder: it must be there, and its disk
 // must have room.
 func (e *Engine) folders(ctx context.Context) ([]Result, error) {
-	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, e.Store.Read(), "library_folders", "stand_in = 0 ORDER BY id")
+	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, e.Store.Read(), "library_folders", "stand_in = 0 AND "+mediafiles.ShownFoldersSQL()+" ORDER BY id")
 	if err != nil {
 		return nil, err
 	}

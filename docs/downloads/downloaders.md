@@ -104,7 +104,7 @@ For qBittorrent these sit under **More options**.
 
 HolyArrs files its downloads under this category and only follows that category.
 
-Movies, shows and music can each have their own category. Leave one empty and HolyArrs takes a category your client already has that fits, such as `tv` or `radarr`.
+Movies, shows, music and books can each have their own category. Leave one empty and HolyArrs takes a category your client already has that fits, such as `tv`, `radarr` or `books`.
 
 If Sonarr, Radarr or Lidarr still use that torrent client, turn on **Show only HolyArrs items**. HolyArrs then takes none by itself: an empty one uses the main category, and you can still choose others. Categories already filled in stay when you turn it on, so check that none of them belongs to another app. SABnzbd and NZBGet do not have this switch: there, choose categories those apps do not use.
 

@@ -1,6 +1,6 @@
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import type { IconName } from '#lib/ui/Icon.svelte';
-export type SearchScope = 'all' | 'show' | 'movie' | 'music' | 'people';
+export type SearchScope = 'all' | 'show' | 'movie' | 'music' | 'book' | 'people';
 
 /** The slice of a Library title the "In your Library" row reads. */
 export type LibraryHit = {
@@ -10,7 +10,7 @@ export type LibraryHit = {
 	artist?: { albums: number; missing: number } | null;
 };
 
-const scopes: SearchScope[] = ['all', 'people', 'movie', 'show', 'music'];
+const scopes: SearchScope[] = ['all', 'people', 'movie', 'show', 'music', 'book'];
 
 /** Reads ?kind=; anything unknown is All. */
 export function readScope(v: string | null): SearchScope {
@@ -117,7 +117,8 @@ export function scopeTabs(): { value: SearchScope; label: string; icon: IconName
 		{ value: 'people', label: t('discover.search.people'), icon: 'people' },
 		{ value: 'movie', label: t('discover.search.movies'), icon: 'film' },
 		{ value: 'show', label: t('discover.search.tvShows'), icon: 'tv' },
-		{ value: 'music', label: t('discover.search.music'), icon: 'music' }
+		{ value: 'music', label: t('discover.search.music'), icon: 'music' },
+		{ value: 'book', label: t('books.sources.books'), icon: 'book' }
 	];
 }
 

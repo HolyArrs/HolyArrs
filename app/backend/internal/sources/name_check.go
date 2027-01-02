@@ -11,6 +11,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -103,9 +104,9 @@ func (h *Handlers) nameCheck(w http.ResponseWriter, r *http.Request) {
 // error is the person's mistake; a zero status with an error is the server's.
 func (s *Searcher) CheckName(ctx context.Context, in nameCheckIn) (out NameCheck, status int, err error) {
 	db := s.Store.Read()
-	where, args := "state != 'removed'", []any{}
+	where, args := "state != 'removed' AND "+mediafiles.ShownTitlesSQL("titles"), []any{}
 	if in.TitleID > 0 {
-		where, args = "id = ? AND state != 'removed'", []any{in.TitleID}
+		where, args = "id = ? AND state != 'removed' AND "+mediafiles.ShownTitlesSQL("titles"), []any{in.TitleID}
 	}
 	titles, err := database.Select[mediafiles.Title](ctx, db, "titles", where, args...)
 	if err != nil {
@@ -157,6 +158,17 @@ func (s *Searcher) CheckName(ctx context.Context, in nameCheckIn) (out NameCheck
 		var pr mediafiles.PickRules
 		if err := mediafiles.LoadPickRules(ctx, db, in.PickRulesID, &pr); err != nil {
 			return out, http.StatusNotFound, errors.New("no such Pick rules")
+		}
+		if !startup.FeatureOn(startup.Books) && (mediafiles.IsBookRules(pr.Body) || mediafiles.IsBookKinds(pr.Kinds)) {
+			return out, http.StatusNotFound, errors.New("no such Pick rules")
+		}
+		if mediafiles.IsBookRules(pr.Body) {
+			form := mediafiles.BookEbook
+			if mediafiles.IsAudiobookRules(pr.Body) {
+				form = mediafiles.BookAudiobook
+			}
+			out.Parsed = releasename.Parse(in.Name, releasename.Hints{Size: in.Size, Book: true, BookFormat: form})
+			out.Read = readOfResult(out.Parsed)
 		}
 		ref := mediafiles.TitleRef{Name: out.Parsed.Title.Value, Year: out.Parsed.Year.Value}
 		match := mediafiles.Match{Title: &ref, Conf: releasename.Sure, Detail: "judged as if it were the title it names"}
@@ -302,6 +314,16 @@ func readOfResult(p releasename.Result) *ReleaseRead {
 		Group: p.Group.Value, Proper: p.Fix > 0}
 	if m := p.Music; m != nil {
 		r.Format, r.Bitrate, r.BitDepth, r.Lossless = m.Format, m.Bitrate, m.BitDepth, m.Lossless
+	}
+	if bk := p.Book; bk != nil {
+		r.Format = bk.EbookFmt
+		if bk.WantedForm == "audiobook" || (bk.WantedForm == "" && r.Format == "") {
+			r.Format = bk.AudioFmt
+		}
+		if r.Format == "" {
+			r.Format = bk.EbookFmt
+		}
+		r.Bitrate, r.Lossless, r.Abridged, r.Production, r.DualForm = bk.Bitrate, bk.Lossless, bk.Abridged, bk.Production, len(bk.Forms) == 2
 	}
 	return r
 }

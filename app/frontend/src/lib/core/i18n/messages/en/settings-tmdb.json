@@ -39,6 +39,7 @@
 	"settings.tmdb.locked": "Set by your Docker settings",
 	"settings.tmdb.dockerValue": "HOLYARRS_METADATA_MODE is \"{value}\", which isn't full, own or off, so lookups are off.",
 	"settings.tmdb.ownNote": "With your own keys, HolyArrs asks each source directly. Music charts, new music rows, streaming Top 10s, Wikipedia facts and anime maps come only from the HolyArrs server, so they are off.",
+	"settings.tmdb.booksOwnNote": "Books use Open Library directly with no key needed (openlibrary.org and covers.openlibrary.org). Open Library covers titles, authors, covers and ISBNs, with no full book series catalog and fewer audiobook details. Tick Books above to use the HolyArrs server instead.",
 	"settings.tmdb.keysTitle": "Your keys",
 	"settings.tmdb.keysDesc": "Only the TMDB read token is needed",
 	"settings.tmdb.tvdbTitle": "TheTVDB",
@@ -84,6 +85,7 @@
 	"settings.tmdb.src.streaming": "Top 10 on streaming services",
 	"settings.tmdb.src.wiki": "Wikipedia facts and awards",
 	"settings.tmdb.src.anime": "Anime names and episode numbers",
+	"settings.tmdb.src.books": "Book and author details and covers",
 	"settings.tmdb.getKey": "Get a key",
 	"settings.tmdb.tvdbUseOwn": "Use my own TheTVDB key",
 	"settings.tmdb.testTvdbRefused": "Key refused. Use a v4 API key, not the Unique User Key. A user-supported key also needs your PIN."

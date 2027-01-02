@@ -7,6 +7,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // ErrCannotList: HolyArrs can't read this kind of Downloader's categories.
@@ -33,7 +34,11 @@ func CategoryPicks(d domain.Downloader, have []string) map[string]string {
 	if d.OwnOnly {
 		return out
 	}
+	booksOn := startup.FeatureOn(startup.Books)
 	for kind := range fitNames {
+		if kind == "book" && !booksOn {
+			continue
+		}
 		if c := PickCategory(kind, have); c != "" {
 			out[kind] = c
 		}
@@ -43,7 +48,11 @@ func CategoryPicks(d domain.Downloader, have []string) map[string]string {
 
 // kindFields are d's per-kind categories, by kind.
 func kindFields(d *domain.Downloader) map[string]*string {
-	return map[string]*string{"movie": &d.CategoryMovies, "show": &d.CategoryShows, "artist": &d.CategoryMusic}
+	out := map[string]*string{"movie": &d.CategoryMovies, "show": &d.CategoryShows, "artist": &d.CategoryMusic}
+	if startup.FeatureOn(startup.Books) {
+		out["book"] = &d.CategoryBooks
+	}
+	return out
 }
 
 // SettleCategories fits d to its client, as Sonarr does on first grab:
@@ -126,7 +135,11 @@ func (m *Manager) twinCategories(ctx context.Context, d domain.Downloader) []str
 func usedCategories(d domain.Downloader) []string {
 	var out []string
 	fallback := false
-	for _, c := range []string{d.CategoryMovies, d.CategoryShows, d.CategoryMusic} {
+	cats := []string{d.CategoryMovies, d.CategoryShows, d.CategoryMusic}
+	if startup.FeatureOn(startup.Books) {
+		cats = append(cats, d.CategoryBooks)
+	}
+	for _, c := range cats {
 		if c == "" {
 			fallback = true
 		} else if !hasCategory(out, c) {

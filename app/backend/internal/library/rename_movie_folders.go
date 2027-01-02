@@ -1,6 +1,7 @@
 package library
 
 import (
+	"log"
 	"os"
 	"path"
 	"path/filepath"
@@ -142,4 +143,33 @@ func firstVideo(d string) string {
 		return nil
 	})
 	return found
+}
+
+// isPlainDir says d is a folder itself, not a link to one.
+func isPlainDir(d string) bool {
+	fi, err := os.Lstat(d)
+	return err == nil && fi.IsDir()
+}
+
+// moveSidecars carries the rest of a movie folder (.nfo, artwork, an
+// Extras folder, notes; see movesWithMovie) from its old folder to the new
+// one after the video moved. Another video, a link, HolyArrs' own ID files
+// and anything whose name is already taken in the new folder stay.
+func moveSidecars(from, to string, keep map[string]bool) {
+	ents, err := os.ReadDir(from)
+	if err != nil {
+		return
+	}
+	for _, e := range ents {
+		if ok, _ := movesWithMovie(from, e); !ok || keep[strings.ToLower(e.Name())] || isOwnIDFile(filepath.Join(from, e.Name())) {
+			continue
+		}
+		dst := filepath.Join(to, e.Name())
+		if _, err := os.Lstat(dst); err == nil {
+			continue
+		}
+		if err := os.Rename(filepath.Join(from, e.Name()), dst); err != nil {
+			log.Printf("rename: %s stays in %s: %v", e.Name(), from, err)
+		}
+	}
 }

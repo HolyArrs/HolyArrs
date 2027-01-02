@@ -5,6 +5,7 @@
 	import { api, message } from '#lib/core/api.ts';
 	import { bytes } from '#lib/core/format.ts';
 	import { to } from '#lib/core/paths.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 	import type { LibraryFolder } from '#lib/core/types.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
@@ -12,11 +13,12 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import { partsNow } from './parts.svelte.ts';
 
-	type Kind = 'movie' | 'show' | 'music';
-	const KINDS: { kind: Kind; part: string; icon: 'film' | 'tv' | 'music' }[] = [
+	type Kind = 'movie' | 'show' | 'music' | 'book';
+	const KINDS: { kind: Kind; part: string; icon: 'film' | 'tv' | 'music' | 'book' }[] = [
 		{ kind: 'movie', part: 'movies', icon: 'film' },
 		{ kind: 'show', part: 'shows', icon: 'tv' },
-		{ kind: 'music', part: 'music', icon: 'music' }
+		{ kind: 'music', part: 'music', icon: 'music' },
+		...(session.held('books') ? [] : [{ kind: 'book' as const, part: 'books', icon: 'book' as const }])
 	];
 
 	let folders = $state<LibraryFolder[] | null>(null);
@@ -42,7 +44,7 @@
 		}
 	}
 
-	const kindWord = (k: string) => (k === 'show' ? t('mediafiles.libraryCards.shows') : k === 'music' ? t('mediafiles.libraryCards.music') : t('mediafiles.libraryCards.movies'));
+	const kindWord = (k: string) => (k === 'show' ? t('mediafiles.libraryCards.shows') : k === 'music' ? t('mediafiles.libraryCards.music') : k === 'book' ? t('mediafiles.libraryCards.books') : t('mediafiles.libraryCards.movies'));
 	const iconOf = (k: string) => KINDS.find((x) => x.kind === (k || 'movie'))?.icon ?? 'film';
 </script>
 

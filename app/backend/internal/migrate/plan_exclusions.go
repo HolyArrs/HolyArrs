@@ -11,7 +11,7 @@ func exclusionsUnread(s *Snapshot) bool {
 
 func (b *builder) exclusions(s *Snapshot) {
 	b.cover("exclusions")
-	kind := map[Kind]string{Radarr: "movie", Sonarr: "show", Lidarr: "artist"}[s.Kind]
+	kind := map[Kind]string{Radarr: "movie", Sonarr: "show", Lidarr: "artist", Readarr: "book", LazyLibrarian: "book"}[s.Kind]
 	if exclusionsUnread(s) {
 		b.not(GroupNeverAdd, b.from("exclusions", -1), "exclusions", "they could not be read through the API; read a backup to bring them")
 	}
@@ -19,7 +19,7 @@ func (b *builder) exclusions(s *Snapshot) {
 		from := b.from("exclusions", i)
 		ids := map[string]string{}
 		var key string
-		for _, src := range []string{"tmdb", "tvdb", "musicbrainz", "imdb"} {
+		for _, src := range []string{"tmdb", "tvdb", "musicbrainz", "imdb", "holyarrs", "goodreads", "openlibrary", "isbn"} {
 			if v := clip(e.IDs[src], 60); v != "" {
 				ids[src] = v
 				if key == "" {

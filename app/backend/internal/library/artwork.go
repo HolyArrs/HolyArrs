@@ -41,6 +41,10 @@ type ArtworkCache struct {
 	Allowed []string
 	// OwnMusic allows direct music artwork addresses while own keys mode is active.
 	OwnMusic func() bool
+	// OwnBooks allows direct Open Library cover addresses while own keys books mode is active.
+	OwnBooks func() bool
+	// OpenLibraryCovers is the base URL for Open Library covers (default metadata.OpenLibraryCovers).
+	OpenLibraryCovers string
 	// HTTP is the client to fetch with (tests); nil means ArtworkClient.
 	// Redirects are checked against Allowed either way.
 	HTTP *http.Client
@@ -745,6 +749,20 @@ func (c *ArtworkCache) allowedAt(url string) bool {
 	}
 	for _, p := range c.Allowed {
 		if strings.HasPrefix(url, p) || wildHost(url, p) {
+			return true
+		}
+	}
+	if c.OwnBooks != nil && c.OwnBooks() {
+		base := strings.TrimRight(c.OpenLibraryCovers, "/")
+		if base == "" {
+			base = metadata.OpenLibraryCovers
+		}
+		if strings.HasPrefix(url, base+"/b/id/") || strings.HasPrefix(url, base+"/a/id/") {
+			return true
+		}
+		// Open Library covers redirect to Internet Archive storage hosts.
+		if base == metadata.OpenLibraryCovers && (strings.HasPrefix(url, metadata.ArchiveImages+"/download/") ||
+			strings.HasPrefix(url, metadata.ArchiveImages+"/view_archive.php?") || archiveCoverHost(url)) {
 			return true
 		}
 	}

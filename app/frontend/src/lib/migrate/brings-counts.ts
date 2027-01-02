@@ -6,6 +6,7 @@ const KEYS: Record<string, string[]> = {
 	'migrate.brings.movies': ['titles'],
 	'migrate.brings.shows': ['titles'],
 	'migrate.brings.artists': ['titles'],
+	'migrate.brings.books': ['titles'],
 	'migrate.brings.folders': ['folders'],
 	'migrate.brings.quality': ['quality_profiles', 'custom_formats'],
 	'migrate.brings.rules': ['release_profiles', 'delay_profiles'],
@@ -48,7 +49,9 @@ const WORDS: Record<string, [string, string]> = {
 const TITLES: Record<string, [string, string]> = {
 	radarr: ['migrate.movie', 'migrate.movies'],
 	sonarr: ['migrate.show', 'migrate.shows'],
-	lidarr: ['migrate.artist', 'migrate.artists']
+	lidarr: ['migrate.artist', 'migrate.artists'],
+	readarr: ['migrate.book', 'migrate.books'],
+	lazylibrarian: ['migrate.book', 'migrate.books']
 };
 
 /** One counted thing: the whole phrase ("252 movies") and its parts around the number. */

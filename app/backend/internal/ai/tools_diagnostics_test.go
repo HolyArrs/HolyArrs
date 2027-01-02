@@ -405,7 +405,7 @@ func unmarked(v any, path string, out *[]string) {
 // Every text field the routes can send is either marked or on this list of
 // HolyArrs' own words. A new field fails here until someone decides which.
 func TestEveryOutsideFieldIsMarked(t *testing.T) {
-	ours := strings.Fields(`state label phase title version downloader downloader_kind protocol slot_state kind covers album
+	ours := strings.Fields(`state label phase title version downloader downloader_kind protocol slot_state kind covers album author book_format
 		episodes.label episodes.name episodes.state cleanup_wait requested_by source_name client_hint tracker_problem group live_key limits.action`)
 	var row downloads.DownloadRow
 	var item downloads.DecisionView
@@ -448,8 +448,8 @@ func TestEveryOutsideFieldIsMarked(t *testing.T) {
 }
 
 const decisionOwn = `album kind title version why episode.label episode.name episode.state pack.label pack.name pack.state
-	copy.read.audio copy.read.channels copy.read.codec copy.read.format copy.read.hdr copy.read.languages copy.read.source
-	incoming.read.audio incoming.read.channels incoming.read.codec incoming.read.format incoming.read.hdr incoming.read.languages incoming.read.source`
+	copy.read.audio copy.read.channels copy.read.codec copy.read.format copy.read.hdr copy.read.languages copy.read.production copy.read.source
+	incoming.read.audio incoming.read.channels incoming.read.codec incoming.read.format incoming.read.hdr incoming.read.languages incoming.read.production incoming.read.source`
 
 func prefixed(p string, list []string) []string {
 	out := []string{}

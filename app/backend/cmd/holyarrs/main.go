@@ -437,11 +437,8 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}
 	musicSources := ownPictures(musicDeps(hosted.Service, serverDeezer, serverDeezerAlbum, serverBio), hosted, version)
 	// Pictures come from public addresses only; a picture stand-in named
-	// by HOLYARRS_DEEZER_URL (tests) may be on this machine.
-	artworkHTTP := library.ArtworkClient()
-	if env := os.Getenv("HOLYARRS_DEEZER_URL"); env != "" && env != "off" {
-		artworkHTTP = &http.Client{Timeout: 20 * time.Second, Transport: http.DefaultTransport}
-	}
+	// by HOLYARRS_DEEZER_URL or HOLYARRS_OPENLIBRARY_URL (tests) may be on this machine.
+	artworkHTTP := artworkClient()
 	// The metadata server's picture addresses ride its pooled connection.
 	if u, err := url.Parse(hosted.Service.Base()); err == nil {
 		artworkHTTP.Transport = metadata.HostRoute{Host: u.Host, Via: hosted.Transport, Rest: artworkHTTP.Transport}
@@ -452,11 +449,12 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	sources.UserAgent = "HolyArrs/" + version
 	library.UseSubtitleNames(subtitles.Names{})
 	sr.SearchMovies = md.Search
-	lib := &library.Service{Store: s, Queue: q, Metadata: md, Live: hub, SavePath: c.SavePath, ArtistImages: pictures,
+	booksMD, olCovers, ownBooksArt := bookSource(s, hosted, version)
+	lib := &library.Service{Store: s, Queue: q, Metadata: md, Books: booksMD, Live: hub, SavePath: c.SavePath, ArtistImages: pictures,
 		OwnArt:      library.OwnMusicArt{Enabled: hosted.Modes.Direct, Artists: directMusic, Deezer: musicSources.OwnPictures},
 		ImageServer: hosted.Service.Base() + "/metadata/v1/img",
 		Artwork: &library.ArtworkCache{Dir: filepath.Join(c.ConfigDir, "artwork"), Allowed: library.PictureSources(hosted.Service.Base()),
-			HTTP: artworkHTTP, OwnMusic: hosted.Modes.Direct, Fallback: library.TMDBPassThrough(hosted.Service.Base()), Server: hosted.Service.Base()}}
+			HTTP: artworkHTTP, OwnMusic: hosted.Modes.Direct, OwnBooks: ownBooksArt, OpenLibraryCovers: olCovers, Fallback: library.TMDBPassThrough(hosted.Service.Base()), Server: hosted.Service.Base()}}
 	lib.OwnedOn = func(ctx context.Context, kind string, ids map[string]string) ([]string, error) {
 		return mediaservers.OwnedOn(ctx, s.Read(), kind, ids)
 	}
@@ -619,6 +617,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}})
 	optional(jobs.Loop{Name: "watch_folders", Label: "Watched folders", Every: importer.WatchEvery, Deadline: time.Hour, Run: im.WatchPass})
 	optional(jobs.Loop{Name: "gates", Label: "Release gates", Every: time.Minute, Run: lib.GatesPass})
+	addBookWork(ctx, q, lib, optional)
 	optional(jobs.Loop{Name: "omdb_scores", Label: "IMDb, Rotten Tomatoes and Metacritic scores", Every: library.OMDbEvery, Run: lib.OMDbPass})
 	optional(jobs.Loop{Name: "trakt_ratings", Label: "Trakt ratings", Every: library.TraktEvery, Run: lib.TraktPass})
 	au, configFile, err := startAuth(ctx, s, vault, c, unmapped != "")
@@ -693,6 +692,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	optional(jobs.Loop{Name: "media_favourites", Label: "Jellyfin and Emby favourites", Every: 15 * time.Minute, Run: media.FavouritePass}) // only while the owner keeps it on
 	defer sender.Wait()
 	requestsSvc := &requests.Service{Store: s, Library: lib, Metadata: md, Alerts: sender, Live: hub, AnimeMap: hosted.Service.AnimeMap, Unfavourite: media.Unfavourite}
+	wireBookFollows(lib, requestsSvc)
 	readyCheck.Store(requestsSvc)
 	optional(jobs.Loop{Name: "wishlist", Label: "Requests ready check", Every: 30 * time.Second, Run: func(ctx context.Context) error {
 		requestsSvc.FillAskDetailsLater() // imported asks' names, until found
@@ -749,7 +749,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		Secrets: vault, TraktBase: os.Getenv("HOLYARRS_TRAKT_URL"), MetadataUp: metadataUp(hosted), MetadataOwnTMDB: func(ctx context.Context) bool { return hosted.OwnKey || hosted.Fallback.Ready(ctx) }, MetadataModes: hosted.Modes, OwnAddresses: hosted.OwnAddresses, MetadataTest: hosted.TestKey, MetadataEnvKey: hosted.OwnKey, ServiceTop: hosted.Service.ServiceTop, TrailerPick: func(ctx context.Context, kind, id, lang string) (string, error) {
 			t, err := hosted.Service.TrailerPick(ctx, kind, id, lang)
 			return t.Key, err
-		}, AnimeMap: hosted.Service.AnimeMap, ExtraArt: metadata.ModeArt(hosted.Modes, hosted.Service.Art, own.Art), ImageBase: hosted.Service.Base() + "/metadata/v1/img", MusicControl: hosted.Service.Control, ArtistVideos: hosted.Service.ArtistVideos, PluginDetails: phooks.PluginDetails, ExtraRatings: phooks.WithPluginRatings(metadata.ModeRatings(hosted.Modes, hosted.Service.Ratings, own.Ratings)), CountryCount: hosted.Gate.SetCountryCount, WikiTitle: hosted.Service.WikiTitle, WikiPerson: hosted.Service.WikiPerson, AwardWinners: hosted.Service.AwardWinners, Alerts: sender, Asks: requestsSvc, Watchlists: plexWatch, Wetrakr: wetrakr, Search: sr, Downloads: dm, DLSync: dls, Health: he, Updates: uc, Media: media, Cleanup: cleanup, Subtitles: subs, States: reg, SafeMode: c.SafeMode, Parts: pc, ExitApp: exitApp, Mover: mover,
+		}, AnimeMap: hosted.Service.AnimeMap, ExtraArt: metadata.ModeArt(hosted.Modes, hosted.Service.Art, own.Art), ImageBase: hosted.Service.Base() + "/metadata/v1/img", OpenLibraryCovers: olCovers, MusicControl: hosted.Service.Control, ArtistVideos: hosted.Service.ArtistVideos, PluginDetails: phooks.PluginDetails, ExtraRatings: phooks.WithPluginRatings(metadata.ModeRatings(hosted.Modes, hosted.Service.Ratings, own.Ratings)), CountryCount: hosted.Gate.SetCountryCount, WikiTitle: hosted.Service.WikiTitle, WikiPerson: hosted.Service.WikiPerson, AwardWinners: hosted.Service.AwardWinners, Alerts: sender, Asks: requestsSvc, Watchlists: plexWatch, Wetrakr: wetrakr, Search: sr, Downloads: dm, DLSync: dls, Health: he, Updates: uc, Media: media, Cleanup: cleanup, Subtitles: subs, States: reg, SafeMode: c.SafeMode, Parts: pc, ExitApp: exitApp, Mover: mover,
 		Log: applogs, ConfigDir: c.ConfigDir, SavePath: c.SavePath, URLBase: c.URLBase, Deps: musicSources})
 	// "Count this install" rides on every request to the metadata server.
 	a.ApplyCountryCount(ctx)

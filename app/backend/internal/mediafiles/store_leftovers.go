@@ -21,9 +21,10 @@ type Leftover struct {
 
 // FillsListed is the SQL that says a Slot of a listed item points at a File;
 // file is the files table's name in the query. Only the Slot's own link
-// counts: the slot_ids kept on a File can name Slots another file fills.
+// counts: the slot_ids kept on a File can name Slots another file fills. A
+// part of an audiobook goes by the File of its first part.
 func FillsListed(file string) string {
-	return `EXISTS (SELECT 1 FROM slots fs JOIN items fi ON fi.id = fs.item_id WHERE fs.file_id = ` + file + `.id AND fi.dropped_at IS NULL)`
+	return `EXISTS (SELECT 1 FROM slots fs JOIN items fi ON fi.id = fs.item_id WHERE ` + OfFileSQL("fs", file) + ` AND fi.dropped_at IS NULL)`
 }
 
 // FileFillsListed says a Slot of a listed item points at the File, so it is

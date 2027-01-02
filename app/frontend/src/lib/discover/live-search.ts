@@ -4,7 +4,7 @@ import { albumHref, artistHref } from '../music/index.ts';
 import { to } from '../core/paths.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
-export type SuggestKind = 'movie' | 'show' | 'person' | 'artist' | 'album' | 'song';
+export type SuggestKind = 'movie' | 'show' | 'person' | 'artist' | 'album' | 'song' | 'book';
 
 export type SuggestRow = {
 	kind: SuggestKind;
@@ -17,6 +17,7 @@ export type SuggestRow = {
 	person_id?: string;
 	mbid?: string;
 	artist_mbid?: string;
+	book_id?: string;
 };
 
 export type SuggestAnswer = { q: string; completions: string[]; items: SuggestRow[] };
@@ -58,6 +59,9 @@ export function suggestHref(r: SuggestRow): string {
 		case 'album':
 			if (r.mbid && r.artist_mbid) return albumHref(r.mbid, r.artist_mbid);
 			return r.title_id ? to(`/library/${r.title_id}`) : musicSearch(`${r.name} ${r.sub ?? ''}`.trim());
+		case 'book':
+			if (r.title_id) return to(`/library/${r.title_id}`);
+			return r.book_id ? to(`/title/book/${encodeURIComponent(r.book_id)}`) : to(`/search?q=${encodeURIComponent(r.name)}&kind=book`);
 		default:
 			return musicSearch(`${r.name} ${r.sub ?? ''}`.trim());
 	}
@@ -70,10 +74,11 @@ export const kindWord: Record<SuggestKind, string> = {
 	get person() { return t('discover.liveSearch.person'); },
 	get artist() { return t('discover.liveSearch.artist'); },
 	get album() { return t('discover.liveSearch.album'); },
-	get song() { return t('discover.liveSearch.song'); }
+	get song() { return t('discover.liveSearch.song'); },
+	get book() { return t('discover.liveSearch.book'); }
 };
 // The server writes the type in English at the start of its sublines.
-const ENGLISH_KIND: Record<SuggestKind, string> = { movie: 'Movie', show: 'Show', person: 'Person', artist: 'Artist', album: 'Album', song: 'Song' };
+const ENGLISH_KIND: Record<SuggestKind, string> = { movie: 'Movie', show: 'Show', person: 'Person', artist: 'Artist', album: 'Album', song: 'Song', book: 'Book' };
 
 /** "Album · Artist" or "Show · 2019"; the server's movie, show and person sublines already start with the type. */
 export function subline(r: SuggestRow): string {

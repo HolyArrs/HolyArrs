@@ -11,6 +11,7 @@ import (
 	"golang.org/x/text/unicode/norm"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -58,7 +59,11 @@ func (h *Handlers) librarySearch(w http.ResponseWriter, r *http.Request) {
 	if kind == "" {
 		kind = "all"
 	}
-	if !slices.Contains([]string{"all", "movie", "show", "music", "people"}, kind) {
+	valid := []string{"all", "movie", "show", "music", "people"}
+	if startup.FeatureOn(startup.Books) {
+		valid = append(valid, "book")
+	}
+	if !slices.Contains(valid, kind) {
 		webserver.Fail(w, http.StatusBadRequest, "kind is all, movie, show, music or people")
 		return
 	}
@@ -76,7 +81,7 @@ func (h *Handlers) librarySearch(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx := r.Context()
 	if kind != "people" {
-		want := map[string]string{"movie": "movie", "show": "show", "music": "artist"}[kind]
+		want := map[string]string{"movie": "movie", "show": "show", "music": "artist", "book": "book"}[kind]
 		ts, err := SearchTitlesOfKind(ctx, h.Store, term, want)
 		if errors.Is(err, ErrTitleSearchQuery) {
 			webserver.Fail(w, http.StatusBadRequest, err.Error())

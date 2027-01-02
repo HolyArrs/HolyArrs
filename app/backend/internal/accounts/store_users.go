@@ -151,10 +151,10 @@ func listUserViews(ctx context.Context, q conn) ([]UserView, error) {
 }
 
 // userForEdit reads what an edit of a person starts from.
-func userForEdit(ctx context.Context, q conn, id int64) (role, state, perms, maxRating, country string, err error) {
-	err = q.QueryRowContext(ctx, "SELECT role, state, perms, max_rating, rating_country FROM users WHERE id = ? AND removed_at = ''", id).
-		Scan(&role, &state, &perms, &maxRating, &country)
-	return role, state, perms, maxRating, country, err
+func userForEdit(ctx context.Context, q conn, id int64) (role, state, perms, maxRating, country, hiddenRaw string, err error) {
+	err = q.QueryRowContext(ctx, "SELECT role, state, perms, max_rating, rating_country, hidden_parts FROM users WHERE id = ? AND removed_at = ''", id).
+		Scan(&role, &state, &perms, &maxRating, &country, &hiddenRaw)
+	return role, state, perms, maxRating, country, hiddenRaw, err
 }
 
 // updateUserRow sets a person's role, permissions, state and Kid limit.

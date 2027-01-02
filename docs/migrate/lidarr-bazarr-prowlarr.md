@@ -26,6 +26,20 @@ Import your music, subtitle languages, Indexers and Downloaders. The steps match
 
 Stays behind: metadata profiles, import lists for music, custom formats, release word rules and tags.
 
+## Readarr and LazyLibrarian
+
+With the held-back `books` switch on, HolyArrs can also import from Readarr (API v1 or `readarr.db` backup) and LazyLibrarian (API or `lazylibrarian.db` backup).
+
+| From Readarr or LazyLibrarian | In HolyArrs |
+| --- | --- |
+| Library folders | Library folders of kind `book`. |
+| Books and files | Titles, matched by ISBN, ASIN, Open Library or Goodreads id, with files adopted where they sit on disk. Reading two Readarr servers together (one for ebooks, one for audiobooks) merges matching books into one book with two Copies. |
+| Watched authors | Author follows, merging ebook and audiobook formats across servers. |
+| Quality profiles (Readarr) | The closest **Quality Rules** preset (`Ebook (EPUB first)` or `Audiobook (standard)`). |
+| Indexers, download clients, exclusions and notifications | Brought over paused, with book categories kept on shared Downloaders. |
+
+No file on disk is moved, renamed or deleted during the import or during Undo, and a second import adds nothing twice.
+
 ## Bazarr
 
 | From Bazarr | In HolyArrs |

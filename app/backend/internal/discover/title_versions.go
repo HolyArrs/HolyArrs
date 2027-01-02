@@ -32,11 +32,13 @@ type VersionView struct {
 	// HandsMainTo is the Version that becomes main when this one, the main
 	// one, is removed. Left out while main can't go, and in lists.
 	HandsMainTo int64 `json:"hands_main_to,omitempty"`
+	// BookFormat is what a book's Version holds: ebook or audiobook.
+	BookFormat string `json:"book_format,omitempty"`
 }
 
 func VersionViewOf(ctx context.Context, db database.Querier, v mediafiles.Version) VersionView {
 	out := VersionView{ID: v.ID, Label: v.Label, Main: v.IsMain, PickRulesID: v.PickRulesID, LibraryFolderID: v.LibraryFolderID,
-		KeepUpToDate: v.KeepUpToDate, Edition: v.Edition, AudioLanguages: v.AudioLanguages, DownloaderID: v.DownloaderID, Category: v.Category}
+		KeepUpToDate: v.KeepUpToDate, Edition: v.Edition, AudioLanguages: v.AudioLanguages, DownloaderID: v.DownloaderID, Category: v.Category, BookFormat: v.BookFormat}
 	if out.AudioLanguages == nil {
 		out.AudioLanguages = []string{}
 	}

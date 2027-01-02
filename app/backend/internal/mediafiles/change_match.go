@@ -6,6 +6,7 @@ package mediafiles
 // own choices (Pick rules, Keep up to date, tags, folders) stay.
 func (t *Title) ForgetMatch() {
 	t.SourceIDs, t.Aliases, t.SearchWords, t.SearchAdded = map[string]string{}, []string{}, []string{}, []string{}
+	t.BookMatchNote = ""
 	t.ProviderName, t.CustomName, t.OriginalName = "", nil, nil
 	t.Year, t.Overview, t.OriginalLanguage, t.EpisodeGroupID = nil, nil, nil, nil
 	t.CinemaDate, t.DigitalDate, t.PhysicalDate, t.DroppedAt, t.RefreshedAt = nil, nil, nil, nil, nil
@@ -21,7 +22,7 @@ func (t *Title) ForgetMatch() {
 // they share an id, and no id they both have differs.
 func (t Title) SameMatch(ids map[string]string) bool {
 	same := false
-	for _, k := range []string{"tmdb", "tvdb", "tvmaze", "imdb", "musicbrainz"} {
+	for _, k := range []string{"tmdb", "tvdb", "tvmaze", "imdb", "musicbrainz", BookIDKey, BookOpenLibraryKey} {
 		if a, b := t.SourceIDs[k], ids[k]; a != "" && b != "" {
 			if a != b {
 				return false

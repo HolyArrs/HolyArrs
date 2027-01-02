@@ -1,11 +1,11 @@
 // Remembers which shelf kind the Library page showed last, in the browser.
 
-export type ShelfKind = 'movie' | 'show' | 'artist';
+export type ShelfKind = 'movie' | 'show' | 'artist' | 'book';
 
 // Browser storage key for the last shelf kind.
 const KEY = 'holyarrs.library-last-kind';
 
-const all: ShelfKind[] = ['movie', 'show', 'artist'];
+const all: ShelfKind[] = ['movie', 'show', 'artist', 'book'];
 
 // Storage can be blocked, so a bad read falls back to the first allowed kind.
 export function lastLibraryKind(allowed: ShelfKind[] = all): ShelfKind {

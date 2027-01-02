@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { KEY_LINKS, MASK, keyBody, keyForm, testWords } from './mode.ts';
+import { KEY_LINKS, MASK, keyBody, keyForm, offeredExtras, testWords } from './mode.ts';
 
 describe('metadata keys form', () => {
 	it('shows saved keys as the mask and others empty', () => {
@@ -24,5 +24,10 @@ describe('metadata keys form', () => {
 	});
 	it('links every key a person types to where it is made, over https', () => {
 		for (const k of ['tmdb_token', 'tvdb_key', 'mdblist_key', 'fanart_key'] as const) expect(KEY_LINKS[k]).toMatch(/^https:\/\//);
+	});
+	it('offers only the extras the server lists', () => {
+		const sources = (...ids: string[]) => ({ sources: ids.map((id) => ({ id, name: id, state: 'off' as const })) });
+		expect(offeredExtras(sources('tmdb', 'charts', 'streaming', 'wiki', 'anime'))).toEqual(['streaming', 'charts', 'wiki', 'anime']);
+		expect(offeredExtras(sources('charts', 'streaming', 'wiki', 'anime', 'books'))).toEqual(['streaming', 'charts', 'wiki', 'anime', 'books']);
 	});
 });

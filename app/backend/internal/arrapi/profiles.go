@@ -202,7 +202,7 @@ func (h *handler) listedProfiles(ctx context.Context) ([]mediafiles.PickRules, m
 	}
 	out := ps[:0]
 	for _, p := range ps {
-		if mediafiles.IsMusicRules(p.Body) {
+		if mediafiles.IsMusicRules(p.Body) || mediafiles.IsBookRules(p.Body) {
 			continue
 		}
 		if app := importedApp(p); app != "" && app != h.side {
@@ -427,7 +427,7 @@ func (h *handler) putProfile(w http.ResponseWriter, r *http.Request) {
 func (h *handler) ownPushed(ctx context.Context, w http.ResponseWriter, id int64) (mediafiles.PickRules, pushedProfile, bool) {
 	var p mediafiles.PickRules
 	err := database.Get(ctx, h.Store.Read(), "pick_rules", id, &p)
-	if err == nil && mediafiles.IsMusicRules(p.Body) {
+	if err == nil && (mediafiles.IsMusicRules(p.Body) || mediafiles.IsBookRules(p.Body)) {
 		err = database.ErrNotFound
 	}
 	if err != nil {

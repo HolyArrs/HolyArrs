@@ -62,8 +62,8 @@ func ApplyTrash(ctx context.Context, st *database.Store, c *TrashGuides, id int6
 	if err := database.Get(ctx, st.Read(), "pick_rules", id, &p); err != nil {
 		return res, err
 	}
-	if mediafiles.IsMusicRules(p.Body) {
-		return res, &mediafiles.FieldError{Field: "body", Text: "TRaSH Guides profiles are for shows and movies, not music."}
+	if mediafiles.IsMusicRules(p.Body) || mediafiles.IsBookRules(p.Body) {
+		return res, &mediafiles.FieldError{Field: "body", Text: "TRaSH Guides profiles are for shows and movies only."}
 	}
 
 	keys := make([]string, len(plan.Traits))

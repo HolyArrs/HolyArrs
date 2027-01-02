@@ -36,3 +36,14 @@ export const issuerHost = (u: string) => {
 		return u;
 	}
 };
+
+/** Library access choices shown on user and invite forms (books only while the books switch is on). */
+export function accessParts(booksOn: boolean, tr: (k: string) => string): [string, string][] {
+	const list: [string, string][] = [
+		['movies', tr('settings.users.accessMovies')],
+		['shows', tr('settings.users.accessShows')],
+		['music', tr('settings.users.accessMusic')]
+	];
+	if (booksOn) list.push(['books', tr('settings.users.accessBooks')]);
+	return list;
+}

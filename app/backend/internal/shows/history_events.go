@@ -2,7 +2,6 @@ package shows
 
 import (
 	"database/sql"
-
 	"net/http"
 	"slices"
 	"strconv"
@@ -13,6 +12,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
@@ -275,6 +275,10 @@ func listEvents(store *database.Store, md metadata.Provider, w http.ResponseWrit
 		if ok && at.After(f.From) {
 			f.From = at
 		}
+	}
+	if err := mediafiles.HideBookEvents(r.Context(), store.Read(), &f); err != nil {
+		webserver.Internal(w, "api", err)
+		return
 	}
 	es, total, err := store.Events(r.Context(), f)
 	if err != nil {

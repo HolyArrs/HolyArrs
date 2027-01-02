@@ -7,6 +7,8 @@ export const BRINGS: Record<string, string[]> = {
 	radarr: ['migrate.brings.movies', 'migrate.brings.folders', 'migrate.brings.quality', 'migrate.brings.rules', 'migrate.brings.naming', 'migrate.brings.sources', 'migrate.brings.lists', 'migrate.brings.alerts'],
 	sonarr: ['migrate.brings.shows', 'migrate.brings.folders', 'migrate.brings.quality', 'migrate.brings.rules', 'migrate.brings.naming', 'migrate.brings.sources', 'migrate.brings.lists', 'migrate.brings.alerts'],
 	lidarr: ['migrate.brings.artists', 'migrate.brings.folders', 'migrate.brings.quality', 'migrate.brings.rules', 'migrate.brings.naming', 'migrate.brings.sources', 'migrate.brings.lists', 'migrate.brings.alerts'],
+	readarr: ['migrate.brings.books', 'migrate.brings.folders', 'migrate.brings.quality', 'migrate.brings.sources', 'migrate.brings.lists', 'migrate.brings.alerts'],
+	lazylibrarian: ['migrate.brings.books', 'migrate.brings.folders', 'migrate.brings.downloadApps'],
 	prowlarr: ['migrate.brings.indexers', 'migrate.brings.appLinks', 'migrate.brings.downloadApps', 'migrate.brings.alerts'],
 	seerr: ['migrate.brings.people', 'migrate.brings.requests', 'migrate.brings.limits', 'migrate.brings.itsArrs'],
 	overseerr: ['migrate.brings.people', 'migrate.brings.requests', 'migrate.brings.limits', 'migrate.brings.itsArrs'],
@@ -16,7 +18,7 @@ export const BRINGS: Record<string, string[]> = {
 };
 
 // The app's own page that shows its API key.
-export const KEY_PAGES: Record<string, string> = { radarr: '/settings/general', sonarr: '/settings/general', lidarr: '/settings/general', prowlarr: '/settings/general', bazarr: '/settings/general', seerr: '/settings/main', overseerr: '/settings/main', sabnzbd: '/sabnzbd/config/general/' };
+export const KEY_PAGES: Record<string, string> = { radarr: '/settings/general', sonarr: '/settings/general', lidarr: '/settings/general', readarr: '/settings/general', prowlarr: '/settings/general', bazarr: '/settings/general', seerr: '/settings/main', overseerr: '/settings/main', sabnzbd: '/sabnzbd/config/general/' };
 
 type Done = { snapshot: { id: number }; linked?: { kind: string; snapshot: { id: number; address?: string } }[]; unread?: { kind: string; address: string }[]; skipped?: { kind: string; address: string }[] };
 

@@ -123,8 +123,8 @@ export interface BoardCtx {
 	info(a: Ask): AskInfo | null;
 	/** One season's episodes (null until known); asks once. */
 	episodes(tmdb: string, season: number): EpisodeInfo[] | null;
-	readonly kind: 'all' | 'movie' | 'show' | 'artist';
-	setKind(k: 'all' | 'movie' | 'show' | 'artist'): void;
+	readonly kind: 'all' | 'movie' | 'show' | 'artist' | 'book';
+	setKind(k: 'all' | 'movie' | 'show' | 'artist' | 'book'): void;
 	/** Asked by: a person's id, 0 for everyone. */
 	readonly person: number;
 	setPerson(id: number): void;
@@ -134,11 +134,15 @@ export interface BoardCtx {
 }
 
 /** Where a title's name links: the Library page once added, else its title page or artist page. */
-export function askHref(a: Pick<Ask, 'kind' | 'tmdb_id' | 'ref' | 'title_id'>): string {
+export function askHref(a: Pick<Ask, 'kind' | 'tmdb_id' | 'ref' | 'title_id' | 'book_id'>): string {
 	if (a.title_id && a.title_id > 0) return `/library/${a.title_id}`;
 	if (a.kind === 'artist') {
 		const mbid = a.ref?.startsWith('mbid:') ? a.ref.slice(5) : '';
 		return mbid ? `/music/artist/${encodeURIComponent(mbid)}` : '';
+	}
+	if (a.kind === 'book') {
+		const id = a.book_id || (a.ref ? a.ref.replace(/^(?:holyarrs|openlibrary):/, '') : '');
+		return id ? `/title/book/${encodeURIComponent(id)}` : '';
 	}
 	if (!a.tmdb_id) return '';
 	return detailPath(a.kind === 'show' ? 'show' : 'movie', a.tmdb_id);
@@ -146,7 +150,7 @@ export function askHref(a: Pick<Ask, 'kind' | 'tmdb_id' | 'ref' | 'title_id'>): 
 
 /** An ask's kind for a small tag. */
 export function kindWord(kind: string): string {
-	return t(kind === 'show' ? 'requests.kind.show' : kind === 'artist' ? 'requests.kind.artist' : 'requests.kind.movie');
+	return t(kind === 'show' ? 'requests.kind.show' : kind === 'artist' ? 'requests.kind.artist' : kind === 'book' ? 'books.sources.book' : 'requests.kind.movie');
 }
 
 /** Keeps a focus position inside a list of n after a move (wraps). */
@@ -155,9 +159,9 @@ export function stepIndex(i: number, step: number, n: number): number {
 	return (((i + step) % n) + n) % n;
 }
 
-/** The cache key for a title's details; '' when the ask has none to fetch (music, or no TMDB id). */
+/** The cache key for a title's details; '' when the ask has none to fetch (music, book, or no TMDB id). */
 export function detailKey(a: Pick<Ask, 'kind' | 'tmdb_id'>): string {
-	if (a.kind === 'artist' || !a.tmdb_id) return '';
+	if (a.kind === 'artist' || a.kind === 'book' || !a.tmdb_id) return '';
 	return `${a.kind === 'show' ? 'show' : 'movie'}:${a.tmdb_id}`;
 }
 

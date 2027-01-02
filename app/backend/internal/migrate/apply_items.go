@@ -30,6 +30,14 @@ func (r *run) neverAdd(it Item) (string, string) {
 		on, _ = library.OnNeverAdd(r.ctx, db, n.IDs["tmdb"])
 	case "show":
 		on, _ = library.ShowOnNeverAdd(r.ctx, db, n.IDs)
+	case "book":
+		var ids []string
+		for _, k := range []string{"holyarrs", "goodreads", "openlibrary", "isbn"} {
+			if v := n.IDs[k]; v != "" {
+				ids = append(ids, v)
+			}
+		}
+		on, _ = library.BookOnNeverAdd(r.ctx, db, ids)
 	default:
 		on, _ = library.ArtistOnNeverAdd(r.ctx, db, n.IDs["musicbrainz"])
 	}
@@ -165,7 +173,7 @@ func (r *run) downloader(it Item) (string, string) {
 	// Like the old apps, HolyArrs may change the client (make a missing
 	// category, remove what it imported), as a Downloader added here may.
 	row := domain.Downloader{Name: name, Adapter: d.Adapter, Protocol: proto, URL: d.URL, Category: mainCat, Priority: d.Priority,
-		CategoryShows: d.CategoryShows, CategoryMovies: d.CategoryMovies, CategoryMusic: d.CategoryMusic, CategoriesImported: cats,
+		CategoryShows: d.CategoryShows, CategoryMovies: d.CategoryMovies, CategoryMusic: d.CategoryMusic, CategoryBooks: d.CategoryBooks, CategoriesImported: cats,
 		PathMap: maps, AfterImport: "leave", State: "disabled", Username: d.Username, ClearFinished: true, Writable: true}
 	// an address on this machine or the local network is where the old
 	// app reached it, so it may be reached there once resumed.

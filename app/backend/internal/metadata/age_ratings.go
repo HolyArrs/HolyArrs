@@ -43,8 +43,19 @@ func ValidRating(max string) bool {
 // because titles keep only the US rating.
 func ValidRatingCountry(c string) bool { return NormRating(c) == "US" }
 
-// RatingAllows says a title of kind (movie, show or artist) rated rating fits
-// under max.
+// BookAdultRating is the stored rating of an adult book (non-adult books keep "").
+const BookAdultRating = "ADULT"
+
+// BookAgeRating is the rating stored on a book Title for its adult flag.
+func BookAgeRating(adult bool) string {
+	if adult {
+		return BookAdultRating
+	}
+	return ""
+}
+
+// RatingAllows says a title of kind (movie, show, artist or book) rated rating
+// fits under max.
 func RatingAllows(max, kind, rating string) bool {
 	m := NormRating(max)
 	if m == "" {
@@ -67,6 +78,8 @@ func RatingAllows(max, kind, rating string) bool {
 		if v, ok := movieToTV[m]; ok {
 			limit = v
 		}
+	case "book":
+		return r != BookAdultRating
 	default:
 		return false
 	}

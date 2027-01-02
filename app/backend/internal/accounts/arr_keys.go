@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -17,17 +18,25 @@ import (
 // apart from HolyArrs API keys (hak_), never accepted anywhere else, and
 // masked in the log like every apikey= value.
 
-// ArrSides are the sides, in the order screens show them. The Lidarr side
-// only answers Prowlarr's indexer sync, for music Sources.
+// ArrSides are the always-on sides, in the order screens show them.
 var ArrSides = []string{"sonarr", "radarr", "lidarr"}
 
-// ErrNoArrSide says the side is not sonarr, radarr or lidarr.
+// ActiveArrSides returns the sides enabled in this build (adding readarr while
+// the books switch is on).
+func ActiveArrSides() []string {
+	if startup.FeatureOn(startup.Books) {
+		return []string{"sonarr", "radarr", "lidarr", "readarr"}
+	}
+	return ArrSides
+}
+
+// ErrNoArrSide says the side is not an enabled arr API side.
 var ErrNoArrSide = errors.New("the side is sonarr, radarr or lidarr")
 
 // ArrSide names the side a path is under ("sonarr" for /sonarr/...),
-// or "" when it is under neither.
+// or "" when it is under none.
 func ArrSide(path string) string {
-	for _, s := range ArrSides {
+	for _, s := range ActiveArrSides() {
 		if strings.HasPrefix(path, "/"+s+"/") {
 			return s
 		}

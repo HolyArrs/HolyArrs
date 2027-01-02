@@ -19,6 +19,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
@@ -419,7 +420,7 @@ func (a *Web) saveLink(ctx context.Context, w matchWant, state string, titleID i
 func (a *Web) linkedTitles(ctx context.Context, downloaderID int64, rows []DownloadRow) {
 	db := a.read()
 	rs, err := db.QueryContext(ctx, `SELECT l.hash, t.id, t.name, t.kind, t.year, l.covers FROM client_links l JOIN titles t ON t.id = l.title_id
-		WHERE l.downloader_id = ? AND l.state = 'linked'`, downloaderID)
+		WHERE l.downloader_id = ? AND l.state = 'linked' AND `+mediafiles.ShownTitlesSQL("t"), downloaderID)
 	if err != nil {
 		return
 	}

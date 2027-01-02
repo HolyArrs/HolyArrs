@@ -9,9 +9,23 @@ import { detailPath } from '#lib/metadata/index.ts';
 import type { LookupArtist } from '#lib/music/index.ts';
 import { to } from '#lib/core/paths.ts';
 import { serverWords } from '#lib/core/i18n/server-words.ts';
-import type { LookupMovie, TitleView } from '#lib/core/types.ts';
+import type { AskBrief, LookupMovie, TitleView } from '#lib/core/types.ts';
 import type { LookupShow } from '#lib/core/types.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
+
+export interface BookSearchHit {
+	id: string;
+	book_id: string;
+	title: string;
+	authors: string[];
+	year?: number;
+	cover?: string;
+	title_id?: number;
+	has_ebook?: boolean;
+	has_audiobook?: boolean;
+	owned_formats?: string[];
+	asks?: Record<string, AskBrief>;
+}
 
 export type Card = { key: string; type: Exclude<SearchScope, 'all'>; titleId?: number; name: string; year?: number; image?: string | null; /** The wide picture of a movie or show, shown before its poster. */ wide?: string | null; logo?: string | null; art?: CardArtPick; href: string; owned: CardOwned | null; preview?: { kind: 'movie' | 'show'; tmdb: string; year?: number; titleId?: number }; artist?: LookupArtist; /** A show TMDB does not know: it has no title page, so the card adds or asks for it by its own id. */ show?: LookupShow; subtitle?: string; /** A movie or show as an Explore card, for its Add or Ask. */ ec?: ExploreCard };
 
@@ -38,4 +52,19 @@ export const showCard = (s: LookupShow, i: number): Card => {
 	return { key: `s${s.source}${s.ids[s.source] ?? s.name}${i}`, type: 'show', titleId: s.title_id || undefined, name: s.name, year: s.year, subtitle: s.year ? String(s.year) : undefined, image: s.poster, wide: s.backdrop, logo: s.logo, art: pickFrom(s.card), href: s.title_id ? to(`/library/${s.title_id}`) : tmdb ? to(detailPath('show', tmdb)) : '', owned: s.title_id ? inLibrary : s.owned_on?.length ? ownedOnMark(s.owned_on[0]) : s.hidden ? hiddenMark : askMark(s.ask), preview: tmdb ? { kind: 'show', tmdb, year: s.year, titleId: s.title_id || undefined } : undefined, show: tmdb ? undefined : s, ec: tmdb ? asCard(`s${s.source}${s.ids[s.source] ?? s.name}${i}`, 'show', s.name, s.year, tmdb, s.title_id || undefined, s.ask, s.owned_on) : undefined };
 };
 export const artistCard = (a: LookupArtist): Card => ({ key: `a${a.mbid}`, type: 'music', titleId: a.title_id || undefined, name: a.name, subtitle: a.disambiguation || [a.type, a.country].filter(Boolean).join(' · ') || undefined, image: appPicture(a.image), href: artistHref(a.mbid), owned: a.title_id ? inLibrary : askMark(a.ask), artist: a });
+export const bookCard = (b: BookSearchHit): Card => {
+	const bid = b.book_id || b.id.replace(/^(?:holyarrs|openlibrary):/, '');
+	const openAsk = b.asks?.ebook ?? b.asks?.audiobook;
+	return {
+		key: `b${bid}`,
+		type: 'book',
+		titleId: b.title_id || undefined,
+		name: b.title,
+		year: b.year || undefined,
+		subtitle: [b.authors?.[0], b.year ? String(b.year) : ''].filter(Boolean).join(' · ') || undefined,
+		image: b.cover || undefined,
+		href: b.title_id ? to(`/library/${b.title_id}`) : to(`/title/book/${encodeURIComponent(bid)}`),
+		owned: b.title_id ? inLibrary : askMark(openAsk)
+	};
+};
 export const personCard = (p: PersonSummary): Card => ({ key: `p${p.id}`, type: 'people', name: p.name, subtitle: serverWords(p.department), image: p.profile, href: to(`/people/${encodeURIComponent(p.id)}`), owned: null });

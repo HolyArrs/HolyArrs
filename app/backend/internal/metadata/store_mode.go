@@ -3,10 +3,12 @@ package metadata
 import (
 	"context"
 	"database/sql"
+	"slices"
 	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // StoredMode reads the mode picked in Settings; ok is false when none was
@@ -28,13 +30,26 @@ func SaveMode(ctx context.Context, st *database.Store, m Mode, by database.Actor
 }
 
 // SaveExtras stores the extras ticked, as a comma list ("off" for none).
+// While the books switch is off, a previously saved books extra is preserved
+// in the database so editing other extras never drops the hidden setting.
 func SaveExtras(ctx context.Context, st *database.Store, ids []string, by database.Actor) error {
 	clean, _ := ParseExtras(strings.Join(ids, ","))
-	v := strings.Join(clean, ",")
-	if v == "" {
-		v = "off"
-	}
 	return st.Write(ctx, func(tx *sql.Tx) error {
+		toSave := slices.Clone(clean)
+		if !startup.FeatureOn(startup.Books) {
+			if raw, found, err := database.SettingFound(ctx, tx, ModeGroup, ExtrasKey); err == nil && found {
+				for _, p := range strings.FieldsFunc(strings.ToLower(raw), func(r rune) bool { return r == ',' || r == '+' || r == ' ' || r == ';' }) {
+					if p == BooksExtra && !slices.Contains(toSave, BooksExtra) {
+						toSave = append(toSave, BooksExtra)
+						break
+					}
+				}
+			}
+		}
+		v := strings.Join(toSave, ",")
+		if v == "" {
+			v = "off"
+		}
 		return database.PutSetting(tx, ModeGroup, ExtrasKey, v, by, time.Now())
 	})
 }

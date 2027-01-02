@@ -82,6 +82,7 @@ A missing variable or file stops the start. HolyArrs never writes these values t
 
 | Block | API address | One entry is the same as another when |
 |---|---|---|
+| `parts` | `/api/v1/parts` | part key (`movies`, `shows`, `music`, `books`, `subtitles`, `wishlist`) |
 | `library_folders` | `/api/v1/library-folders` | `path` matches |
 | `downloaders` | `/api/v1/downloaders` | `name` matches |
 | `sources` | `/api/v1/sources` | `name` matches |
@@ -94,6 +95,8 @@ A missing variable or file stops the start. HolyArrs never writes these values t
 Under `settings`, the block's name is the end of the address `/api/v1/settings/<name>`: `metadata`, `naming`, `files`, `release-gate`, `side-files`, `import-folders`, `shows`, `music`, `search`, `downloaders`, `subtitles`, `subtitles/translator`, `asks`, `title-defaults`, `default-tracks`, `plex-labels`, `watch-history`, `alerts`, `health`, `ui`, `theme`, `ai`, `old-app-api`, `hands-off`, `proxy`, `trakt-key`, `trakt-token`, `simkl-key` and `mdblist-key`. Two more have their own addresses: `backups` (`/api/v1/backups/settings`) and `sign-in` (`/api/v1/auth/settings`).
 
 To point at a folder or at Quality Rules, whose numbers differ between installs, write `{id_of_folder: /data/media/movies}` or `{id_of_pick_rules: House rules}`.
+
+With the held-back `books` switch on, the file can also enable `parts.books`, add `library_folders` of kind `book`, set `downloaders[].category_books`, add book `sources` and `pick_rules`, and configure `settings.naming` book patterns, `settings.asks.books_per_week`, and `settings.search.missing_search_books`. With `books` off, `check-config` and startup refuse any books keys.
 
 A new Quality Rules entry needs a complete `body`. Make the rules in the app, then copy `name`, `kinds` and `body` from `GET /api/v1/pick-rules`.
 

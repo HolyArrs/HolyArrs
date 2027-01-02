@@ -2,6 +2,7 @@
 
 import { isHeld } from '#lib/core/settings.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { partOff } from '#lib/mediafiles/index.ts';
 
 export interface SettingEntry {
 	label: string;
@@ -11,6 +12,8 @@ export interface SettingEntry {
 	words?: string;
 	advanced?: boolean;
 	need?: 'users' | 'owner';
+	/** Shown only while Books is turned on. */
+	booksOnly?: boolean;
 	/** Set on the hand-made entries below: the base of their message keys, so their label and words can be shown in the person's language. */
 	id?: string;
 }
@@ -292,7 +295,11 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/account', 'wetrakr-me', 'My WeTrakr watchlist', 'wetrakr watchlist requests sign in my account'),
 	e('/settings/account', 'calendar-link', 'Calendar link', 'calendar ical ics subscribe google apple thunderbird'),
 	e('/settings/account', 'sessions-me', 'My signed-in devices', 'sessions devices sign out everywhere'),
-	e('/settings/account', 'keys-me', 'My API keys', 'api key token make revoke reset my account', true)
+	e('/settings/account', 'keys-me', 'My API keys', 'api key token make revoke reset my account', true),
+	{ href: '/settings/naming', anchor: 'book-names', booksOnly: true, get label() { return t('books.naming.card'); }, words: 'book books ebook audiobook author naming rename pattern' },
+	{ href: '/settings/search', anchor: 'books-search', booksOnly: true, get label() { return t('books.search.missing'); }, words: 'book books ebook audiobook missing search nightly' },
+	{ href: '/settings/requests', anchor: 'per-week-books', booksOnly: true, get label() { return t('books.ask.booksReq'); }, words: 'book books ebook audiobook request limit quota weekly' },
+	{ href: '/settings/api', anchor: 'seerr-card', booksOnly: true, get label() { return t('books.api.readarr'); }, words: 'readarr book books api key old app' }
 ];
 
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
@@ -304,7 +311,7 @@ export function searchSettings(query: string, allowed: (href: string) => boolean
 	if (!words.length) return [];
 	const scored: { entry: SettingEntry; score: number; at: number }[] = [];
 	index.forEach((entry, at) => {
-		if (!allowed(entry.href) || isHeld(heldAnchors[entry.anchor])) return;
+		if (!allowed(entry.href) || isHeld(heldAnchors[entry.anchor]) || (entry.booksOnly && partOff('books'))) return;
 		const label = norm(entryLabel(entry));
 		const all = `${label} ${norm(entryWords(entry))} ${norm(groupOf(entry.href))}`;
 		if (!words.every((w) => all.includes(w))) return;

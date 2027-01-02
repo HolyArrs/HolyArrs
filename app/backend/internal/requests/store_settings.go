@@ -7,9 +7,9 @@ const (
 	saveSettingsSQL2 = `INSERT INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by) VALUES ('this_app', ?, ?, ?, ?, ?, ?)
 				ON CONFLICT (grp, key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at, updated_by = excluded.updated_by`
 	setPersonLimitSQL  = "SELECT count(*) FROM users WHERE id = ?"
-	setPersonLimitSQL2 = `INSERT INTO user_ask_settings (user_id, per_week, movies_per_week, shows_per_week, music_per_week) VALUES (?, NULL, ?, ?, ?)
+	setPersonLimitSQL2 = `INSERT INTO user_ask_settings (user_id, per_week, movies_per_week, shows_per_week, music_per_week, books_per_week) VALUES (?, NULL, ?, ?, ?, ?)
 			ON CONFLICT (user_id) DO UPDATE SET per_week = NULL, movies_per_week = excluded.movies_per_week,
-				shows_per_week = excluded.shows_per_week, music_per_week = excluded.music_per_week`
+				shows_per_week = excluded.shows_per_week, music_per_week = excluded.music_per_week, books_per_week = excluded.books_per_week`
 	personQualitiesSQL    = "SELECT qualities FROM user_ask_settings WHERE user_id = ?"
 	setPersonQualitiesSQL = `INSERT INTO user_ask_settings (user_id, qualities) VALUES (?, ?)
 			ON CONFLICT (user_id) DO UPDATE SET qualities = excluded.qualities`

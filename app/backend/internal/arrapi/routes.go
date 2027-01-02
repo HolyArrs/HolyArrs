@@ -32,6 +32,8 @@ const (
 	RadarrVersion = "5.0.99.0"
 	// LidarrVersion: Prowlarr wants at least 1.0.2 on the Lidarr side.
 	LidarrVersion = "2.0.99.0"
+	// ReadarrVersion: Readarr v1 compatibility side for books.
+	ReadarrVersion = "0.4.99.0"
 )
 
 // AppName is the instance name in the status answer.
@@ -39,7 +41,7 @@ const AppName = "HolyArrs"
 
 // oldAppNames are the app names each side answers in its status, because
 // Pulsarr refuses a server whose name is not the old app's.
-var oldAppNames = map[string]string{"sonarr": "Sonarr", "radarr": "Radarr", "lidarr": "Lidarr"}
+var oldAppNames = map[string]string{"sonarr": "Sonarr", "radarr": "Radarr", "lidarr": "Lidarr", "readarr": "Readarr"}
 
 // bodyMax caps a request body. A show sent back with every season and
 // picture stays far below it.
@@ -287,10 +289,10 @@ func (h *handler) serve(mux *http.ServeMux) http.Handler {
 	})
 }
 
-// apiVersion is the API path version: v1 on the Lidarr side, as Lidarr
-// has it, v3 on the others.
+// apiVersion is the API path version: v1 on the Lidarr and Readarr sides,
+// v3 on Sonarr and Radarr.
 func (h *handler) apiVersion() string {
-	if h.side == "lidarr" {
+	if h.side == "lidarr" || h.side == "readarr" {
 		return "v1"
 	}
 	return "v3"

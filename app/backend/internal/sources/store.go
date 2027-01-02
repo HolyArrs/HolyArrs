@@ -13,6 +13,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -185,7 +186,8 @@ func (f missingFilter) from() string {
 		AND (t.kind = 'movie' OR (? AND t.kind = 'show' AND t.keep_up_to_date = 1 AND s.state != 'not_out_yet' AND i.dropped_at IS NULL
 			AND (i.part_id IS NULL OR EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND (p.keep_up_to_date = 1 OR s.keep_up_to_date = 1) AND p.dropped_at IS NULL)))
 			OR (? AND t.kind = 'artist' AND t.keep_up_to_date = 1 AND s.state != 'not_out_yet' AND i.dropped_at IS NULL
-			AND EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND p.keep_up_to_date = 1 AND p.included = 1 AND p.dropped_at IS NULL)))`
+			AND EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND p.keep_up_to_date = 1 AND p.included = 1 AND p.dropped_at IS NULL))
+			OR (? AND t.kind = 'book' AND t.keep_up_to_date = 1 AND s.state != 'not_out_yet'))`
 }
 
 // limitHeld adds the Slots of the states asked for that wait only for a Source's
@@ -203,12 +205,12 @@ func (f missingFilter) limitHeld() string {
 	return " OR " + mediafiles.LimitWaitSQL + file
 }
 
-func (f missingFilter) args(shows, music bool) []any {
+func (f missingFilter) args(shows, music, books bool) []any {
 	a := []any{}
 	for _, st := range f.States {
 		a = append(a, st)
 	}
-	return append(a, f.Only, f.Only, f.TitleID, f.TitleID, f.Folder, f.Folder, shows, music)
+	return append(a, f.Only, f.Only, f.TitleID, f.TitleID, f.Folder, f.Folder, shows, music, books && startup.FeatureOn(startup.Books))
 }
 
 // askedTitle is a Title with an approved ask and how many Slots a search of it can queue.
@@ -231,7 +233,7 @@ func notHeld(held []int64) string {
 // searched (held Slots aside), oldest approval first, up to max. A Title is
 // left out while its one-title search is queued or approval's own scan is
 // still to run, and after a one-title search was queued since the approval.
-func approvedAskTitles(ctx context.Context, db *sql.DB, f missingFilter, held []int64, shows, music bool, max int) ([]askedTitle, error) {
+func approvedAskTitles(ctx context.Context, db *sql.DB, f missingFilter, held []int64, shows, music, books bool, max int) ([]askedTitle, error) {
 	from := f.from() + notHeld(held)
 	cq := `WITH c AS (SELECT a.title_id AS id, MIN(a.decided_at) AS d FROM asks a WHERE a.state = 'approved' AND a.title_id IS NOT NULL GROUP BY a.title_id),
 			w AS (SELECT dedupe_key AS k, MAX(created_at) AS m FROM jobs WHERE dedupe_key LIKE 'search_wanted:%' GROUP BY dedupe_key)
@@ -240,7 +242,7 @@ func approvedAskTitles(ctx context.Context, db *sql.DB, f missingFilter, held []
 			AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.state IN ('queued', 'running') AND (j.dedupe_key = 'search_wanted:' || c.id
 				OR (j.kind IN ('refresh_title', 'scan_title') AND json_extract(j.subject, '$.type') = 'title' AND json_extract(j.subject, '$.id') = c.id AND j.params LIKE '%search%')))
 			ORDER BY c.d, c.id LIMIT ` + strconv.Itoa(max)
-	ca := f.args(shows, music)
+	ca := f.args(shows, music, books)
 	rows, err := db.QueryContext(ctx, cq, append(append([]any{}, ca...), ca...)...)
 	if err != nil {
 		return nil, err
@@ -269,7 +271,7 @@ type packWindowSlot struct {
 func packWindowSlots(ctx context.Context, db *sql.DB, f missingFilter, shows bool, held []int64) ([]packWindowSlot, error) {
 	rows, err := db.QueryContext(ctx, `SELECT s.id, COALESCE(i.part_id, 0), s.version_id, t.id,
 		CASE WHEN s.state <> 'held' THEN s.state WHEN s.file_id IS NULL THEN 'wanted' ELSE 'better_wanted' END`+f.from()+notHeld(held)+`
-		AND t.kind = 'show' AND t.pack_window > 0 ORDER BY t.id, json_extract(i.numbers, '$.season'), json_extract(i.numbers, '$.episode'), i.id`, f.args(shows, false)...)
+		AND t.kind = 'show' AND t.pack_window > 0 ORDER BY t.id, json_extract(i.numbers, '$.season'), json_extract(i.numbers, '$.episode'), i.id`, f.args(shows, false, false)...)
 	if err != nil {
 		return nil, err
 	}
@@ -360,7 +362,7 @@ func (s missingSlot) searchedTogether(few map[int64]bool) (seasonKey, bool) {
 // Versions of an Item share the day it was searched, so they stand together and
 // the one left longest goes first: a limit that ends between them leaves out
 // the other one next time.
-func missingSlots(ctx context.Context, db *sql.DB, f missingFilter, shows, music bool, skipTitles []string, held []int64, few map[int64]bool, limit int) ([]missingSlot, error) {
+func missingSlots(ctx context.Context, db *sql.DB, f missingFilter, shows, music, books bool, skipTitles []string, held []int64, few map[int64]bool, limit int) ([]missingSlot, error) {
 	q := `SELECT s.id, t.kind, COALESCE(i.part_id, 0), s.version_id, s.state = 'held'` + f.from()
 	if len(skipTitles) > 0 {
 
@@ -369,7 +371,7 @@ func missingSlots(ctx context.Context, db *sql.DB, f missingFilter, shows, music
 	}
 	q += notHeld(held)
 	q += ` ORDER BY i.last_searched_at IS NOT NULL, i.last_searched_at, i.id, s.updated_at, s.id`
-	rows, err := db.QueryContext(ctx, q, f.args(shows, music)...)
+	rows, err := db.QueryContext(ctx, q, f.args(shows, music, books)...)
 	if err != nil {
 		return nil, err
 	}

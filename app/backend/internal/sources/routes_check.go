@@ -11,6 +11,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -48,7 +49,7 @@ func (h *Handlers) checkSources(w http.ResponseWriter, r *http.Request) {
 		q = q[:200]
 	}
 	kind := in.Kind
-	if kind != "show" && kind != "music" {
+	if kind != "show" && kind != "music" && !(kind == "book" && startup.FeatureOn(startup.Books)) {
 		kind = "movie"
 	}
 	srcs, err := database.Select[domain.Source](r.Context(), h.Store.Read(), "sources", "state != 'disabled' ORDER BY priority, name")
@@ -88,6 +89,9 @@ func (h *Handlers) checkSources(w http.ResponseWriter, r *http.Request) {
 
 // checkHandles says whether a Source takes this kind of search.
 func checkHandles(src domain.Source, kind string) bool {
+	if kind == "book" {
+		return handlesBooks(src)
+	}
 	k := map[string]string{"movie": "movie", "show": "tv", "music": "music"}[kind]
 	return len(src.Kinds) == 0 || slices.Contains(src.Kinds, k)
 }
@@ -98,14 +102,19 @@ func checkOne(ctx context.Context, h *Handlers, sec SecretReader, src domain.Sou
 	var items []Item
 	if err == nil {
 		cfg.Timeout = 20 * time.Second
-		key := map[string]string{"movie": "movie", "show": "tv", "music": "music"}[kind]
-		cats := src.Categories[key]
-		if len(cats) == 0 {
-			cats = DefaultCategories[key]
-		}
-		qq := Query{Title: q, Categories: cats, TV: kind == "show"}
-		if kind == "music" {
-			qq = Query{Music: true, Artist: q, Categories: cats}
+		var qq Query
+		if kind == "book" {
+			qq = Query{Book: true, Title: q, Categories: bookCategories(src, "")}
+		} else {
+			key := map[string]string{"movie": "movie", "show": "tv", "music": "music"}[kind]
+			cats := src.Categories[key]
+			if len(cats) == 0 {
+				cats = DefaultCategories[key]
+			}
+			qq = Query{Title: q, Categories: cats, TV: kind == "show"}
+			if kind == "music" {
+				qq = Query{Music: true, Artist: q, Categories: cats}
+			}
 		}
 		items, err = New(cfg).Search(ctx, qq)
 	}

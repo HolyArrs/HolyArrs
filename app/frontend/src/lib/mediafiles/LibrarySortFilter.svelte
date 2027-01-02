@@ -5,6 +5,7 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import { to } from '../core/paths.ts';
+	import { formFilters, type BookGroup } from './book-shelf.ts';
 	import { codecLabel } from './copies.ts';
 	import type { MovieCollection } from './collections.ts';
 	import { folderChoicesFor } from './folder-choices.ts';
@@ -18,6 +19,11 @@
 		filter: FilterState;
 		counts: ReturnType<typeof filterCounts>;
 		askers: { id: number; name: string }[];
+		/** Books: everyone who wrote one. */
+		authors?: { id: number; name: string }[];
+		/** Books: what they are grouped by, and the switch for it. */
+		bookGroup?: BookGroup | null;
+		groupBooks?: (by: BookGroup | null) => void;
 		series: MovieCollection[];
 		folders: { id: number; kind: string; label: string; path: string }[];
 		subsTitles: boolean;
@@ -40,7 +46,7 @@
 		syncUrl: () => void;
 		onclose: () => void;
 	};
-	let { kind, sort, filter, counts, askers, series, folders, subsTitles, anyoneWatched, loaded, myId, canManage, anyPart, deletedCount, groupSets = $bindable(), missingMode = $bindable('off'), phone, wide, view, sizeItems, foot, setSort, setFilter, syncUrl, onclose }: Props = $props();
+	let { kind, sort, filter, counts, askers, authors = [], bookGroup = null, groupBooks, series, folders, subsTitles, anyoneWatched, loaded, myId, canManage, anyPart, deletedCount, groupSets = $bindable(), missingMode = $bindable('off'), phone, wide, view, sizeItems, foot, setSort, setFilter, syncUrl, onclose }: Props = $props();
 	const folderChoices = $derived(folderChoicesFor(folders, kind));
 
 	// Counts stay blank until the Library has loaded, so a 0 only ever means 0.
@@ -61,6 +67,10 @@
 			{@render sfRow(sortLabel(k, kind === 'all' ? 'all' : kind), sort.key === k, () => setSort(k, sort.key === k ? (sort.dir === 'asc' ? 'desc' : 'asc') : startDir(k)), '', sort.key === k ? (sort.dir === 'asc' ? '↑' : '↓') : '')}
 		{/each}
 		<div class="sf-dir"><SegmentedControl label={t('mediafiles.sortFilter.order')} size="sm" value={sort.dir} options={[{ value: 'asc', label: t('mediafiles.sortFilter.asc') }, { value: 'desc', label: t('mediafiles.sortFilter.desc') }]} onchange={(d) => setSort(sort.key, d)} /></div>
+		{#if kind === 'book'}
+			<span class="sf-sep" aria-hidden="true"></span>
+			{#each ['series', 'author'] as const as by (by)}{@render sfRow(t(`books.group.${by}`), bookGroup === by, () => groupBooks?.(bookGroup === by ? null : by))}{/each}
+		{/if}
 		{#if kind === 'movie'}
 			<span class="sf-sep" aria-hidden="true"></span>
 			{@render sfRow(t('mediafiles.sortFilter.group'), groupSets, () => { groupSets = !groupSets; syncUrl(); })}
@@ -88,6 +98,12 @@
 		<div class="sf-chips">
 			{#each filters.filter(([f]) => (f !== 'file_missing' && f !== 'gaps') || counts.status[f] || filter.status === f) as [f, label] (f)}<span class="sf-chip t-{f}"><Chip {label} count={loaded ? counts.status[f] : undefined} selected={filter.status === f} onclick={() => setFilter({ status: f })} /></span>{/each}
 		</div>
+		{#if kind === 'book'}
+			<h3 class="sf-h">{t('books.filter.forms')}</h3>
+			<div class="sf-chips" role="group" aria-label={t('books.filter.forms')} data-testid="forms-filter">
+				{#each formFilters as f (f)}<Chip label={t(`books.form.${f}`)} icon={f === 'ebook' ? 'book' : f === 'audiobook' ? 'headphones' : undefined} count={loaded ? counts.forms[f] : undefined} selected={filter.forms === f} onclick={() => setFilter({ forms: filter.forms === f ? 'any' : f })} />{/each}
+			</div>
+		{/if}
 		<h3 class="sf-h">{t('mediafiles.select.keep')}</h3>
 		<div class="sf-chips">
 			<span class="sf-kept"><Chip label={t('mediafiles.sortFilter.kept')} icon="bellOn" count={loaded ? counts.kept.on : undefined} selected={filter.kept === 'on'} onclick={() => setFilter({ kept: filter.kept === 'on' ? 'any' : 'on' })} /></span>
@@ -132,7 +148,7 @@
 				<Chip label={t('mediafiles.watched.byAnyone')} icon="check" count={counts.watched} selected={!!filter.watched} onclick={() => setFilter({ watched: !filter.watched })} />
 			</div>
 		{/if}
-		{#if kind !== 'artist' && (counts.copies || filter.copies)}
+		{#if kind !== 'artist' && kind !== 'book' && (counts.copies || filter.copies)}
 			<h3 class="sf-h">{t('mediafiles.copies.heading')}</h3>
 			<div class="sf-chips">
 				<Chip label={t('mediafiles.copies.moreThanOne')} icon="copy" count={counts.copies} selected={!!filter.copies} onclick={() => setFilter({ copies: !filter.copies })} />
@@ -142,6 +158,13 @@
 			<h3 class="sf-h">{t('mediafiles.sort.runtime')}</h3>
 			<div class="sf-chips">
 				<Chip label={t('mediafiles.sortFilter.lengthOff')} icon="alert" count={counts.length} selected={!!filter.length} onclick={() => setFilter({ length: !filter.length })} />
+			</div>
+		{/if}
+		{#if kind === 'book' && authors.length}
+			<h3 class="sf-h">{t('mediafiles.col.author')}</h3>
+			<div class="sf-well" role="group" aria-label={t('mediafiles.col.author')} data-testid="author-filter">
+				{@render sfRow(t('books.filter.everyAuthor'), !filter.author, () => setFilter({ author: 0 }))}
+				{#each authors as a (a.id)}{@render sfRow(a.name, filter.author === a.id, () => setFilter({ author: a.id }), countHint(counts.authors.get(a.id) ?? 0))}{/each}
 			</div>
 		{/if}
 		{#if (kind === 'movie' || kind === 'all') && series.length}
