@@ -363,6 +363,11 @@ func (p *Processor) swap(ctx context.Context, t mediafiles.ProcessTarget, live, 
 		if heldID, err = mediafiles.HoldProcessedTx(tx, t.File, filepath.ToSlash(heldRel), by); err != nil {
 			return err
 		}
+		var cur mediafiles.File
+		if err := mediafiles.LoadFile(ctx, tx, f.ID, &cur); err != nil {
+			return err
+		}
+		mediafiles.KeepMarks(f.MediaInfo, cur.MediaInfo) // the plugin may have taken hours
 		if err := mediafiles.SetFileFactsTx(ctx, tx, f, now, by); err != nil {
 			return err
 		}

@@ -571,6 +571,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			for k, value := range up.facts[step.SourceFile] {
 				f.MediaInfo[k] = value
 			}
+			stampFacts(f.MediaInfo, step.TargetPath) // a copy has a time of its own
 			keepGrabFlags(ctx, tx, d.ID, f.MediaInfo)
 			mediafiles.RecordReleaseQuality(f.MediaInfo, name, p)
 			if g := p.Group.Value; g != "" {

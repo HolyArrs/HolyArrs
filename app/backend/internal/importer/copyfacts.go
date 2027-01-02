@@ -88,11 +88,16 @@ func InspectFacts(file, original string) map[string]any {
 		// Audio proof stays unchanged.
 		facts["name_languages"] = NameLanguages(file)
 	}
+	stampFacts(facts, file)
+	return facts
+}
+
+// stampFacts stores which file the facts are of, by its size and time.
+func stampFacts(facts map[string]any, file string) {
 	if fi, err := os.Stat(file); err == nil {
 		facts["inspection_size"] = fi.Size()
 		facts["inspection_modified"] = strconv.FormatInt(fi.ModTime().UnixNano(), 10)
 	}
-	return facts
 }
 
 // FactsVersion is bumped when the stored fact keys change or the reader

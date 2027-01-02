@@ -31,7 +31,7 @@ func currentOfJudged(judge string, f File, name string, v Version, t Title, rule
 	cur.Release = name
 	cur.Protocol, _ = f.MediaInfo["protocol"].(string)
 	cur.Edition = CopyCut(f.RelativePath, f.MediaInfo)
-	cur.Damaged, _ = f.MediaInfo[DamagedKey].(bool)
+	cur.Damaged = !f.Protected && f.MediaInfo[DamagedKey] == true
 	return cur
 }
 

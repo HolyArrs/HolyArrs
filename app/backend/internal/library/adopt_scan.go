@@ -423,10 +423,6 @@ func InspectedLanguages(info map[string]any) []string {
 }
 
 func (s *Service) updateFileInspection(ctx context.Context, fileID int64, info map[string]any, by domain.Actor) error {
-	raw, err := json.Marshal(info)
-	if err != nil {
-		return err
-	}
 	languages, err := json.Marshal(InspectedLanguages(info))
 	if err != nil {
 		return err
@@ -436,6 +432,11 @@ func (s *Service) updateFileInspection(ctx context.Context, fileID int64, info m
 		if err := database.Get(ctx, tx, "files", fileID, &was); errors.Is(err, database.ErrNotFound) {
 			return nil
 		} else if err != nil {
+			return err
+		}
+		mediafiles.KeepMarks(info, was.MediaInfo) // reading the file took a while
+		raw, err := json.Marshal(info)
+		if err != nil {
 			return err
 		}
 		if _, err := tx.Exec("UPDATE files SET media_info = json(?), languages = json(?), updated_at = ?, updated_by = json(?) WHERE id = ?",

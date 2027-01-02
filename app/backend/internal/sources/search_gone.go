@@ -42,6 +42,12 @@ func (s *Searcher) copyToReplace(ctx context.Context, sl mediafiles.Slot, byHand
 	return "", protected
 }
 
+// holdsDamaged says an episode that is In library still looks for a copy: the one
+// it has was reported damaged, as one file of two episodes is for both.
+func holdsDamaged(e *epSlot) bool {
+	return e.sl.State == mediafiles.SlotInLibrary && e.cur != nil && e.cur.Damaged
+}
+
 // copyGone reports whether the Slot's File is marked missing from disk, and
 // whether that copy is protected.
 func (s *Searcher) copyGone(ctx context.Context, sl mediafiles.Slot) (gone, protected bool) {

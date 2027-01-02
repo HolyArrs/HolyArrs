@@ -150,7 +150,7 @@ func (s *Searcher) settleChosenMany(ctx context.Context, slotIDs []int64, releas
 			if err != nil {
 				return err
 			}
-			if !slices.Contains(pickStates, from) {
+			if !slices.Contains(pickStates, from) && !(from == mediafiles.SlotInLibrary && mediafiles.SlotDamaged(ctx, tx, id)) {
 				return busyErr(from)
 			}
 		}
@@ -185,7 +185,7 @@ func (s *Searcher) settleHeldMany(ctx context.Context, slotIDs []int64, releaseI
 			if err != nil {
 				return err
 			}
-			if !slices.Contains(pickStates, from) {
+			if !slices.Contains(pickStates, from) && !(from == mediafiles.SlotInLibrary && mediafiles.SlotDamaged(ctx, tx, id)) {
 				return busyErr(from)
 			}
 		}

@@ -593,7 +593,7 @@ func (h *handler) failGrab(w http.ResponseWriter, r *http.Request) {
 	if who != "" {
 		reason += " by " + who
 	}
-	broken, ok := h.brokenCopy(w, r, e)
+	broken, ok := h.brokenCopy(w, r, e, rel)
 	if !ok {
 		return
 	}

@@ -4,7 +4,10 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"slices"
+	"strconv"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -15,6 +18,22 @@ import (
 // Slots knows, until another copy takes its place.
 const DamagedKey = "reported_damaged"
 
+// ReplacedKey marks, in a File's media info, that another file took its place on
+// disk: what is there now is not what the File's import brought in.
+const ReplacedKey = "replaced_on_disk"
+
+// KeepMarks gives info the two marks as the stored File has them now, for a
+// write whose info was read before.
+func KeepMarks(info, stored map[string]any) {
+	for _, k := range []string{DamagedKey, ReplacedKey} {
+		if v, ok := stored[k]; ok {
+			info[k] = v
+		} else {
+			delete(info, k)
+		}
+	}
+}
+
 // SlotDamaged says whether the copy in the Slot is on disk and reported damaged.
 func SlotDamaged(ctx context.Context, q database.Querier, slotID int64) bool {
 	var ok bool
@@ -23,11 +42,11 @@ func SlotDamaged(ctx context.Context, q database.Querier, slotID int64) bool {
 	return err == nil && ok
 }
 
-// MarkDamagedTx marks a File as damaged. One that is protected, or that no Slot
-// holds any more, is left alone and gives ErrNotFound.
+// MarkDamagedTx marks a File as damaged. One that is protected, was replaced on
+// disk, or that no Slot holds any more, is left alone and gives ErrNotFound.
 func MarkDamagedTx(ctx context.Context, tx *sql.Tx, fileID int64, now time.Time, by database.Actor) error {
 	res, err := tx.ExecContext(ctx, `UPDATE files SET media_info = json_set(COALESCE(media_info, '{}'), '$.`+DamagedKey+`', json('true')), updated_at = ?, updated_by = ?
-		WHERE id = ? AND state IN ('present', 'missing') AND protected = 0 AND EXISTS (SELECT 1 FROM slots WHERE file_id = files.id)`,
+		WHERE id = ? AND state = 'present' AND protected = 0 AND json_extract(media_info, '$.`+ReplacedKey+`') IS NULL AND EXISTS (SELECT 1 FROM slots WHERE file_id = files.id)`,
 		database.FormatTime(now), actorJSON(by), fileID)
 	if err != nil {
 		return err
@@ -52,6 +71,7 @@ const recordGap = time.Second
 // CopiesOfDownload lists the Files the download's imports placed for a title
 // that are still in place. One that came later, from another download, a scan
 // or a restore, is not among them: its row was not written during the import.
+// Nor is one whose file on disk was replaced (see asImported).
 func CopiesOfDownload(ctx context.Context, db *sql.DB, downloadID, titleID int64) ([]DownloadCopy, error) {
 	imps, err := database.Select[Import](ctx, db, "imports", "download_id = ? ORDER BY id", downloadID)
 	if err != nil {
@@ -84,7 +104,12 @@ func CopiesOfDownload(ctx context.Context, db *sql.DB, downloadID, titleID int64
 				if err := LoadFile(ctx, db, *sl.FileID, &f); err != nil {
 					return nil, err
 				}
-				if f.State != "present" && f.State != "missing" || f.CreatedAt.Before(imp.CreatedAt.Add(-recordGap)) || f.CreatedAt.After(imp.UpdatedAt) {
+				if f.State != "present" || f.CreatedAt.Before(imp.CreatedAt.Add(-recordGap)) || f.CreatedAt.After(imp.UpdatedAt) {
+					continue
+				}
+				if same, err := asImported(ctx, db, f.ID); err != nil {
+					return nil, err
+				} else if !same {
 					continue
 				}
 				out = append(out, DownloadCopy{File: f, Placed: placed, SlotIDs: []int64{sl.ID}})
@@ -92,4 +117,23 @@ func CopiesOfDownload(ctx context.Context, db *sql.DB, downloadID, titleID int64
 		}
 	}
 	return out, nil
+}
+
+// asImported says the file on disk is still the one the File's facts were read
+// from, and no rescan saw another one in its place before. Any change of its
+// size or time counts as another file, and so does a file that cannot be read
+// or has no stored time: a person's own copy must never be taken for it.
+func asImported(ctx context.Context, q database.Querier, fileID int64) (bool, error) {
+	var root, rel, modified string
+	var size int64
+	var replaced bool
+	err := q.QueryRowContext(ctx, `SELECT lf.path, f.relative_path, COALESCE(CAST(json_extract(f.media_info, '$.inspection_size') AS INTEGER), 0),
+		COALESCE(CAST(json_extract(f.media_info, '$.inspection_modified') AS TEXT), ''), json_extract(f.media_info, '$.`+ReplacedKey+`') IS NOT NULL
+		FROM files f JOIN versions v ON v.id = f.version_id JOIN library_folders lf ON lf.id = v.library_folder_id WHERE f.id = ?`, fileID).
+		Scan(&root, &rel, &size, &modified, &replaced)
+	if err != nil || replaced {
+		return false, err
+	}
+	fi, err := os.Stat(filepath.Join(root, filepath.FromSlash(rel)))
+	return err == nil && fi.Size() == size && strconv.FormatInt(fi.ModTime().UnixNano(), 10) == modified, nil
 }

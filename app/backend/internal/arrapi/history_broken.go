@@ -12,28 +12,31 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // brokenCopy finds the file a failed grab is about: the one the body names, or
 // the only one the grab was for. nil means HolyArrs cannot tell, or may not
-// replace it: a season pack without a file named, a copy replaced since, a
-// protected one or one in a look-only folder. A file named in the body that
-// cannot be replaced is answered here, before anything changes.
-func (h *handler) brokenCopy(w http.ResponseWriter, r *http.Request, e database.Event) (*mediafiles.DownloadCopy, bool) {
+// replace it: a season pack without a file named, also one grabbed for a single
+// episode, a copy replaced since, a protected one or one in a look-only folder.
+// A file named in the body that cannot be replaced is answered here, before
+// anything changes.
+func (h *handler) brokenCopy(w http.ResponseWriter, r *http.Request, e database.Event, rel domain.Release) (*mediafiles.DownloadCopy, bool) {
 	ctx, db := r.Context(), h.Store.Read()
-	var in struct {
-		EpisodeFileID int64 `json:"episodeFileId"`
-		MovieFileID   int64 `json:"movieFileId"`
-	}
-	// The old apps send no body.
-	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, bodyMax)).Decode(&in); err != nil && !errors.Is(err, io.EOF) {
-		message(w, http.StatusBadRequest, "the body is not valid JSON for this route")
-		return nil, false
-	}
-	named := in.MovieFileID
+	key := "movieFileId"
 	if h.side == "sonarr" {
-		named = in.EpisodeFileID
+		key = "episodeFileId"
+	}
+	// The old apps read no body here, so one that is no JSON object, whatever it
+	// holds, is not read either.
+	var in map[string]json.RawMessage
+	var named int64
+	if b, err := io.ReadAll(io.LimitReader(r.Body, bodyMax)); err == nil && json.Unmarshal(b, &in) == nil && in[key] != nil {
+		if err := json.Unmarshal(in[key], &named); err != nil {
+			message(w, http.StatusBadRequest, key+" must be a whole number")
+			return nil, false
+		}
 	}
 	var copies []mediafiles.DownloadCopy
 	var d domain.Download
@@ -48,16 +51,31 @@ func (h *handler) brokenCopy(w http.ResponseWriter, r *http.Request, e database.
 			return nil, false
 		}
 	}
+	// A file is known without its id when it holds all the grab was for and every
+	// episode of the release, which must not be a season pack.
+	holds := slices.Concat(d.SlotIDs, rel.MatchedSlotIDs)
+	all := slices.Clone(holds)
+	for _, c := range copies {
+		all = append(all, c.Placed...)
+	}
+	items, err := mediafiles.SlotItems(ctx, db, all)
+	if err != nil {
+		internalError(w, err)
+		return nil, false
+	}
+	pack := h.side == "sonarr" && mediafiles.IsPack(releasename.Parse(rel.Name, releasename.Hints{Show: true}))
 	at := slices.IndexFunc(copies, func(c mediafiles.DownloadCopy) bool {
 		if named != 0 {
 			return c.File.ID == named
 		}
-		return len(d.SlotIDs) > 0 && !slices.ContainsFunc(d.SlotIDs, func(id int64) bool { return !slices.Contains(c.Placed, id) })
+		return !pack && len(d.SlotIDs) > 0 && !slices.ContainsFunc(holds, func(id int64) bool {
+			return !slices.ContainsFunc(c.Placed, func(p int64) bool { return items[p] != 0 && items[p] == items[id] })
+		})
 	})
 	why := ""
 	switch {
 	case at < 0:
-		why = "This file did not come from this grab, or another copy has replaced it"
+		why = "This file did not come from this grab, was replaced since, or could not be read"
 	case copies[at].File.Protected:
 		why = "This file is protected in HolyArrs, so it is not replaced"
 	case mediafiles.SlotLookOnly(ctx, db, copies[at].SlotIDs[0]):
