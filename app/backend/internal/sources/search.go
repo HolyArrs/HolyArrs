@@ -316,9 +316,12 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	if err != nil {
 		return err
 	}
-	// An artist is searched through its albums.
+	// An artist is searched through its albums; a book through its own handler.
 	if c.ti.Kind == "artist" {
 		return s.queueAlbumFor(ctx, r, c)
+	}
+	if c.ti.Kind == "book" {
+		return s.handleBook(ctx, r, c)
 	}
 	handSearch, _ := r.Job.Params["by_hand"].(bool)
 	skipGate, _ := r.Job.Params["skip_gate"].(bool)

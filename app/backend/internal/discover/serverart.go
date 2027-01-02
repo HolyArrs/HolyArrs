@@ -6,13 +6,15 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/music"
 )
 
 // The pictures the metadata server stores for movies, shows and people
-// (title logos, banners and wide backgrounds; person photos) reach the
+// (title logos, banners and wide backgrounds; person photos; covers of books
+// and photos of their authors) reach the
 // browser through the artwork cache, like every other picture: the page
 // asks /api/v1/artwork/img/{kind}/{id}/{file}[?v=], never the server or a
 // picture site itself.
@@ -20,8 +22,10 @@ import (
 const serverArtPrefix = "/api/v1/artwork/img/"
 
 var (
-	serverArtID   = map[string]*regexp.Regexp{"title-logo": titleArtID, "title-banner": titleArtID, "title-wide": titleArtID, "person": regexp.MustCompile(`^[1-9]\d{0,9}$`)}
+	serverArtID = map[string]*regexp.Regexp{"title-logo": titleArtID, "title-banner": titleArtID, "title-wide": titleArtID, "person": regexp.MustCompile(`^[1-9]\d{0,9}$`),
+		metadata.BookCoverPicture: bookArtID, metadata.EditionCoverPicture: bookArtID, metadata.AuthorPicture: bookArtID}
 	titleArtID    = regexp.MustCompile(`^(?:movie|tv)-[1-9]\d{0,9}$`)
+	bookArtID     = regexp.MustCompile(`^[A-Za-z0-9-]{1,40}$`)
 	serverArtFile = regexp.MustCompile(`^\d{2,4}\.(?:png|webp|jpg)$`)
 )
 
@@ -75,6 +79,10 @@ func ServerArtLink(imageBase, u string) string {
 func ServerArtwork(w http.ResponseWriter, r *http.Request, imageBase string, c *library.ArtworkCache, misses *ArtworkBudget) {
 	if c == nil {
 		http.NotFound(w, r)
+		return
+	}
+	if serverArtID[r.PathValue("kind")] == bookArtID && !startup.FeatureOn(startup.Books) {
+		http.NotFound(w, r) // held back, also when it is in the cache already
 		return
 	}
 	src, ok := serverArtURL(imageBase, r.PathValue("kind"), r.PathValue("id"), r.PathValue("file"), r.URL.Query().Get("v"))

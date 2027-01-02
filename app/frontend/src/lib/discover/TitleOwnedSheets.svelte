@@ -6,19 +6,22 @@
 	import { ReleaseSheet, HeldBetterSheet, DeleteSheet, ChangeMatchSheet, RenamePreview } from '#lib/mediafiles/index.ts';
 	import { stepLabel } from '#lib/downloads/index.ts';
 
-	let { own }: { own: OwnedTitle } = $props();
+	let { own, ondeleted }: { own: OwnedTitle; ondeleted?: () => void } = $props();
+	const kind = $derived(own.owned?.kind === 'book' ? 'book' : own.owned?.kind === 'show' ? 'show' : 'movie');
 </script>
 
 {#if own.owned}
 	{@const o = own.owned}
 	{#if own.mayReport}<ReportSheet bind:open={own.reportOpen} title={o} />{/if}
 	{#if own.manage}
-		<ReleaseSheet bind:open={own.pickOpen} titleId={o.id} name={o.name} scope={own.pickScope} show={o.kind === 'show'} onchosen={() => own.loadOwned(o.id)} />
+		<ReleaseSheet bind:open={own.pickOpen} titleId={o.id} name={o.name} scope={own.pickScope} show={o.kind === 'show'} canSend={o.kind !== 'book'} onchosen={() => own.loadOwned(o.id)} />
+		{#if o.kind !== 'book'}
 		<HeldBetterSheet bind:open={own.heldOpen} name={o.name} held={own.held} {stepLabel} onchosen={() => own.loadOwned(o.id)} />
+		{/if}
 		<Sheet bind:open={own.renameOpen} title={t('discover.titleOwnedSheets.renameFiles')} description={o.name} size="md">
 			{#if own.renameOpen}<RenamePreview titleId={o.id} show={o.kind === 'show'} onDone={() => { own.renameOpen = false; void own.loadOwned(o.id, true); }} />{/if}
 		</Sheet>
-		<ChangeMatchSheet bind:open={own.matchOpen} titleId={o.id} name={o.provider_name || o.name} year={o.year} kind={o.kind === 'show' ? 'show' : 'movie'} source={o.show?.details_source} ondone={() => void own.loadOwned(o.id, true)} />
-		<DeleteSheet bind:open={own.deleteOpen} titleId={o.id} name={o.name} kind={o.kind === 'show' ? 'show' : 'movie'} ondone={() => { own.owned = null; own.ownedEvents = []; own.ownTab = 'overview'; }} />
+		<ChangeMatchSheet bind:open={own.matchOpen} titleId={o.id} name={o.provider_name || o.name} year={o.year} {kind} source={o.show?.details_source} ondone={() => void own.loadOwned(o.id, true)} />
+		<DeleteSheet bind:open={own.deleteOpen} titleId={o.id} name={o.name} {kind} ondone={() => { ondeleted?.(); own.owned = null; own.ownedEvents = []; own.ownTab = 'overview'; }} />
 	{/if}
 {/if}

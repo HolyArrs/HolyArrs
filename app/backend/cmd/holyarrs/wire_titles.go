@@ -89,7 +89,7 @@ func (a *handlers) titleReadKey(r *http.Request) string {
 		fmt.Sprintf("%t:%d:%s:%d:%t:%t:%s", signed, who.UserID, who.Role, who.KeyID, who.Has(webserver.PermManageLibrary), who.Has(webserver.PermApprove), strings.Join(who.HiddenParts, ",")),
 		kid.Max+":"+strings.Join(kid.Hidden, ","),
 		metadata.TextLanguage(r),
-		fmt.Sprintf("%t:%t:%t:%t", safeMode, a.partIsOn(parts.Movies), a.partIsOn(parts.Shows), a.partIsOn(parts.Music)),
+		fmt.Sprintf("%t:%t:%t:%t:%t", safeMode, a.partIsOn(parts.Movies), a.partIsOn(parts.Shows), a.partIsOn(parts.Music), a.partIsOn(parts.Books)),
 	)
 }
 
@@ -100,7 +100,7 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 	}
 	query := r.URL.Query().Get("q")
 	kind := strings.TrimSpace(r.URL.Query().Get("kind"))
-	if kind != "" && kind != "movie" && kind != "show" && kind != "artist" {
+	if kind != "" && kind != "movie" && kind != "show" && kind != "artist" && (kind != "book" || parts.HeldBack(parts.Of(parts.Books))) {
 		webserver.Fail(w, http.StatusBadRequest, "kind must be movie, show or artist")
 		return
 	}

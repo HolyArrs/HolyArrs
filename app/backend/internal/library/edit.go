@@ -107,8 +107,10 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 	if err := database.Get(ctx, s.Store.Read(), "titles", titleID, &cur); err != nil {
 		return res, err
 	}
-	show := cur.Kind == "show"
+	show, book := cur.Kind == "show", cur.Kind == "book"
 	switch {
+	case book && c.ReleaseGate != nil && !validBookGate(*c.ReleaseGate):
+		return res, ErrBadBookGate
 	case show && (c.ReleaseGate != nil || c.GateDelayDays != nil):
 		return res, ErrMovieOnly
 	case c.CustomName != nil && !show && cur.Kind != "movie":
@@ -160,6 +162,7 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 	now := s.now()
 	var t mediafiles.Title
 	var opened, closed []int64
+	var moves []bookSlotGate
 	needMove, moveNow := false, false
 	heldCopies := newFolder != nil && s.heldCopiesToMove(ctx, titleID, *newFolder)
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
@@ -244,7 +247,7 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 		} else if t.Tags == nil {
 			t.Tags = []string{}
 		}
-		if !show {
+		if !show && !book {
 			t.GateDriver, t.GateOpensAt = Gate(t.ReleaseGate, t.GateDelayDays, DatesOf(t))
 		}
 		if err := database.Update(tx, "titles", &t, by); err != nil {
@@ -291,7 +294,13 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 			}
 			res.SlotChanges = append(res.SlotChanges, ch...)
 		}
-		if !show {
+		switch {
+		case book:
+			if moves, err = bookGatesTx(ctx, tx, t, now, by); err != nil {
+				return err
+			}
+			opened, closed = splitMoves(moves)
+		case !show:
 			opened, closed, err = applyGateTx(ctx, tx, t, now, by)
 			if err != nil {
 				return err
@@ -322,7 +331,11 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 	}
 	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventTitleEdited, TitleID: &titleID, Summary: "Changed " + t.Name,
 		Data: map[string]any{"change": c, "slot_changes": res.SlotChanges}, GroupKey: GroupKey(titleID)})
-	s.gateEvents(ctx, t, opened, closed, by, nil)
+	if book {
+		s.bookGateEvents(ctx, t, moves, by, nil)
+	} else {
+		s.gateEvents(ctx, t, opened, closed, by, nil)
+	}
 	if needMove {
 		id, _, err := s.Queue.Enqueue(ctx, KindMoveTitle, &domain.Subject{Type: "title", ID: titleID},
 			map[string]any{"library_folder_id": newFolder.ID, "apply": moveNow, "held_only": moveNow}, moveKey(titleID, moveNow), by)
@@ -366,6 +379,9 @@ func setCustomName(t *mediafiles.Title, n string) {
 // the title is kept up to date; each Slot then follows mediafiles.SlotKept
 // with its episode's and season's switches, as search does.
 func goodEnoughTx(ctx context.Context, tx *sql.Tx, v mediafiles.Version, keep bool, by domain.Actor) ([]SlotChange, error) {
+	if v.BookFormat != "" {
+		return nil, nil // no Pick rules judge books yet
+	}
 	var pr mediafiles.PickRules
 	if err := database.Get(ctx, tx, "pick_rules", v.PickRulesID, &pr); err != nil {
 		return nil, err

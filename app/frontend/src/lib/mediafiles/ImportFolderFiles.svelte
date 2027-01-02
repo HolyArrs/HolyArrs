@@ -1,12 +1,16 @@
-<!-- The files a scanned show or artist folder holds, folded under a one-line summary. -->
+<!-- The files a scanned show or artist folder holds, folded under a one-line summary, or a book's ebook and audiobook. -->
 <script lang="ts">
 	import { albumFolderLine, cutFilesLine, episodeFileLine, fileName, musicFolderLine, showFolderLine, trackFileLine, type AdoptCandidate } from './organise.ts';
+	import ImportBookForms from './ImportBookForms.svelte';
+	import type { FormPicks } from './import-books.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
-	let { f }: { f: AdoptCandidate } = $props();
+	let { f, id, picks = $bindable() }: { f: AdoptCandidate; /** The title picked for the folder. */ id?: string; picks?: FormPicks } = $props();
 </script>
 
-{#if f.albums?.length}
+{#if f.book}
+	<ImportBookForms {f} {id} bind:picks />
+{:else if f.albums?.length}
 	<details class="eps" data-testid="music-albums">
 		<summary class="xs">{musicFolderLine(f)}</summary>
 		<ul class="files albums">

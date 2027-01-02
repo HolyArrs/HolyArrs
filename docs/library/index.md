@@ -28,6 +28,79 @@ New install: start with [Library folders](folders.md). The shared-folder layout 
 
 Movies loads more titles as you scroll. Search, sorting, filter counts and **Select all** cover every matching movie you can see, including movies further down the list.
 
+## Browse books
+
+This is a held-back feature: add `books` to `HOLYARRS_FLAGS` to turn it on. See [Held-back features](../run/updates.md#held-back-features).
+
+**Books** in the side panel lists every book, with ebooks and audiobooks together. On a phone, pick it in the switch at the top of the Library. It has the same views, **Sort and filter** and **Columns** as Movies.
+
+On a cover, a book icon stands for the ebook and headphones for the audiobook:
+
+| Icon | Meaning |
+|---|---|
+| White | In your Library |
+| Amber | Missing |
+| Faint | Not out yet |
+| None | You do not keep this form up to date |
+
+A book with one form in your Library and the other missing shows **Ebook missing** or **Audiobook missing**. It counts under both **Missing** and **In library**.
+
+In **Sort and filter**:
+
+- **In library as** keeps the books you have as an ebook, as an audiobook, or as both.
+- **Author** keeps one author's books, including those written with someone else.
+- **Group by series** puts books under their series, in order. **Group by author** puts a book under each of its authors. Headings show in every view except **Posters**.
+
+The search box on the page finds titles, authors and series, with or without accents.
+
+### A book's page
+
+Pick a book to open its page. It has the same tabs as a movie's page.
+
+- **Overview** shows who wrote the book, which series it is part of, who reads the audiobook, and the other books of that series and by that author. A check means every form you keep is in your Library, a dash means one of them is. Open a book from there.
+- **Library** shows the ebook and the audiobook side by side: the length or format, the size, who reads it, and its files. An audiobook in many files lists its parts in order, and says when one is missing or when their order is not certain.
+- **History** and **Settings** are for people who manage the Library.
+
+Under **Versions** on the **Library** tab you choose which copies the book has:
+
+- **Add** adds the form that is missing, or one more edition or narration, such as a full cast recording beside the one you have.
+- **Change** picks another edition or narration, or takes any. A file that is already there stays.
+- The menu of a copy stops it, deletes its files, or removes it from the book. The other copies stay. A book's only copy can't be removed: delete the book instead.
+
+To delete the whole book, open **Settings** and click **Delete book**. If HolyArrs took it for the wrong book, click **More**, then **Change match**, and look the right one up by title and author or by ISBN.
+
+### The page of an author or a series
+
+Every author has a page, and so does every series of books. Open one from a book's page, from **Open author** or **Open series** beside a heading when you group the Library, or from the **Author** and **Book series** columns in the list.
+
+- **Overview** shows the books as covers: an author's by series, and a series in reading order, with books between two others in their place, such as 1.5. A check means every copy is in your Library, a dash means some are.
+- **Library** counts the books that are out and says what is missing. `1 / 2` on a book means one of its two copies is there. Open a row to see each copy.
+
+Books you don't have are listed too. Click the plus on one, choose **Ebook**, **Audiobook** or both, then **Add to library**. **Add missing books** adds every book that is out and not in your Library.
+
+If the metadata server doesn't answer, the page shows only the books in your Library.
+
+### Naming and renaming books
+
+Open **Settings → Naming** to set the folder and file patterns for books:
+
+- **Author folder** (`{author}` or `{author_sort}`), optional **Book series folder** (`{bookseries}`), and **Book folder** (`{book_title} ({year})`, `{bookseries_number}`).
+- **Book file** for ebooks and single-file audiobooks, and **Multipart audiobook files** for audiobooks in two or more parts (parts are numbered in order, such as `01` to `80`).
+- Click `?` on any pattern to see the available words and live examples.
+
+To rename a book already in your Library, open **More → Rename files** on the book's page (or **Rename files** under its **Settings** tab), or open **Library → Rename** for the whole Library. Companion files such as `cover.jpg` move with the book when its folder changes, and files in look-only folders are never renamed.
+
+### Finding releases and Quality Rules for books
+
+Books have separate Quality Rules for ebooks and audiobooks under **Settings → Quality Rules**:
+
+- **Ebook (EPUB first)** orders formats from PDF, MOBI and AZW3 up to EPUB, with EPUB as good enough.
+- **Audiobook (standard)** orders bitrates from low bitrate up to standard (64 to 96 kbps), high bitrate (128 kbps and up) and lossless (FLAC), and prefers chaptered M4B and unabridged recordings.
+
+Each copy of a book keeps its own Quality Rules (chosen when adding a book or under **Versions** on the **Library** tab). From a book's **Library** tab or **More** menu, click **Search now** or **Choose a release** (for the whole book or for one copy) to search Indexers in the book categories (`7020` for ebooks, `3030` for audiobooks), inspect why each release passed or was refused (wrong form, wrong author, wrong volume, abridged copy, dramatized adaptation, or multi-book pack), and turn down releases you do not want. Sending a book release to a Downloader is coming next.
+
+HolyArrs can't add books from **Search** yet. Kids do not see books, because books have no age rating.
+
 ## Opening a title
 
 A movie or TV show opened from the Library starts on its **Library** tab, at the management controls. Opened from any other page (Explore, New & Popular, Search, Calendar and the rest), it starts on **Overview**.

@@ -17,10 +17,11 @@ var folderErrs = map[string][2]error{
 	"movie": {ErrNoFolder, ErrNotMovieFolder},
 	"show":  {ErrNoShowFolder, ErrNotShowFolder},
 	"music": {ErrNoMusicFolder, ErrNotMusicFolder},
+	"book":  {ErrNoBookFolder, ErrNotBookFolder},
 }
 
-// TitleFolder picks the Library folder a new title of kind (movie, show or
-// music) goes into: id when given (a pick by hand always wins), else the
+// TitleFolder picks the Library folder a new title of kind (movie, show,
+// music or book) goes into: id when given (a pick by hand always wins), else the
 // folder set on the Pick rules the add asked for, else the storage groups' pick (see PlaceNewTitle), else the first real folder of
 // the kind when no storage group holds one. rules is the Pick rules the add
 // asked for (0: none), downloadPaths the Downloader folders, unattended an

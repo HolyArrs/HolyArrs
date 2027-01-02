@@ -234,8 +234,9 @@ func TitlesLooking(ctx context.Context, q database.Lister, states [3]string, soo
 
 // titlesLookingWhere reads the looking Slots once, as a list of Title ids.
 // A subquery tied to each Title made SQLite walk every wanted Slot once per
-// Title, which took half a minute on a large library.
-const titlesLookingWhere = `state = 'active' AND id IN (
+// Title, which took half a minute on a large library. Books are left out:
+// nothing matches a release to one here.
+const titlesLookingWhere = `state = 'active' AND kind != 'book' AND id IN (
 		SELECT i.title_id FROM slots sl JOIN items i ON i.id = sl.item_id
 		JOIN versions v ON v.id = sl.version_id
 		WHERE (sl.state IN (?, ?, ?) OR ` + soonSQL + `) AND NOT ` + LookOnlySQL + `) ORDER BY sort_name, id`

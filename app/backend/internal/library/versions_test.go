@@ -102,6 +102,12 @@ func TestAddVersionRules(t *testing.T) {
 	if vs[1].PickRulesID != ge || vs[1].KeepUpToDate || !vs[0].KeepUpToDate {
 		t.Fatalf("after edit %+v", vs)
 	}
+	// Any edition is what a movie has anyway; one of a book it cannot take.
+	for edition, want := range map[int64]error{0: nil, 1: mediafiles.ErrBookFormat} {
+		if _, err := EditVersion(ctx, s, id, v.ID, VersionChange{BookEditionID: &edition}, domain.System); !errors.Is(err, want) {
+			t.Fatalf("book edition %d on a movie: %v", edition, err)
+		}
+	}
 	svc := &Service{Store: s, Now: func() time.Time { return now }}
 	if _, err := svc.Edit(ctx, id, TitleChange{PickRulesID: &pr4k}, false, domain.System); err != nil {
 		t.Fatal(err)

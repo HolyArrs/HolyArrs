@@ -82,6 +82,9 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 	if err := database.Get(ctx, db, "releases", releaseID, &rel); err != nil {
 		return Choice{}, ErrNoRelease
 	}
+	if s.isBookRelease(ctx, rel, slotID) {
+		return Choice{}, ErrBookSendNotReady
+	}
 	if isDiscography(rel.Name, rel.Size) {
 		defer s.lockDiscography(ctx)()
 	}

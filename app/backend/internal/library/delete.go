@@ -125,6 +125,9 @@ func planRemove(ctx context.Context, db Reader, titleID int64, c RemoveChoice, n
 	if t.State == "removed" {
 		return RemovePlan{}, t, ErrAlreadyRemoved
 	}
+	if t.Kind == "book" {
+		c.NeverAdd = false // the Never-add list holds no books, and the plan says so
+	}
 	rules, err := importer.ReadFileRules(ctx, db)
 	if err != nil {
 		return RemovePlan{}, t, err
@@ -259,6 +262,7 @@ func (s *Service) RemoveLocked(ctx context.Context, titleID int64, c RemoveChoic
 	if p, err = s.planWithAside(ctx, p, c, by); err != nil {
 		return p, err
 	}
+	c = p.Choice
 	holdErr := s.holdFiles(ctx, &p, t.ID, by)
 	ctx = context.WithoutCancel(ctx) // files may have gone by now
 	if holdErr != nil {
@@ -270,6 +274,8 @@ func (s *Service) RemoveLocked(ctx context.Context, titleID int64, c RemoveChoic
 		what = "show"
 	case "artist":
 		what = "artist"
+	case "book":
+		what = "book"
 	}
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		ts, who := database.FormatTime(s.now()), ActorText(by)
@@ -606,7 +612,7 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 	now := s.now()
 	cutoff := now.AddDate(0, 0, -rules.HoldingDays)
 	dayCutoff := now.Truncate(24*time.Hour).AddDate(0, 0, -rules.HoldingDays)
-	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", "1=1 ORDER BY id")
+	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", mediafiles.ShownFoldersSQL()+" ORDER BY id")
 	if err != nil {
 		return 0, err
 	}
@@ -662,7 +668,7 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 				}
 				s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventHoldingCleaned,
 					Summary: fmt.Sprintf("Emptied %s from the holding folder of %s", e.Name(), lf.Label),
-					Data:    map[string]any{"library_folder_id": lf.ID, "day": e.Name(), "kept_days": rules.HoldingDays}})
+					Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "day": e.Name(), "kept_days": rules.HoldingDays}})
 				continue
 			}
 			// Part of the day may be old enough: each File by its own time.
@@ -674,7 +680,7 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 			if removed > 0 {
 				s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventHoldingCleaned,
 					Summary: fmt.Sprintf("Emptied %d from %s in the holding folder of %s", removed, e.Name(), lf.Label),
-					Data:    map[string]any{"library_folder_id": lf.ID, "day": e.Name(), "files": removed, "kept_days": rules.HoldingDays}})
+					Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "day": e.Name(), "files": removed, "kept_days": rules.HoldingDays}})
 			}
 		}
 	}

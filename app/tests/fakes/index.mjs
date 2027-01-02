@@ -23,6 +23,7 @@ export {
 } from './ports.mjs';
 export { fakeArtists } from './artists.mjs';
 export { fakeShows } from './shows.mjs';
+export { bookDay, fakeAuthors, fakeBooks, fakeBookSeries } from './books.mjs';
 export { fakeArtistVideos, fakeVideoAddress, fakeYouTube, tmdbMovies, videoArtist, youtubeURL } from './movies.mjs';
 export { deezerURL } from './musicbrainz.mjs';
 export { metadataCalls, metadataEnv } from './tmdb.mjs';

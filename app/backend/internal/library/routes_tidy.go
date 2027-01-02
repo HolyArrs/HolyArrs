@@ -11,7 +11,7 @@ import (
 // previewTidy answers the Tidy my folders preview: where each loose movie
 // would go, the ones that cannot move and why, and the ones with no year.
 func (h *FolderHandlers) previewTidy(w http.ResponseWriter, r *http.Request) {
-	id, ok := pathID(w, r)
+	id, ok := folderID(w, r, h.Store)
 	if !ok {
 		return
 	}
@@ -25,7 +25,7 @@ func (h *FolderHandlers) previewTidy(w http.ResponseWriter, r *http.Request) {
 
 // applyTidy moves the files of the preview the hash names.
 func (h *FolderHandlers) applyTidy(w http.ResponseWriter, r *http.Request) {
-	id, ok := pathID(w, r)
+	id, ok := folderID(w, r, h.Store)
 	if !ok {
 		return
 	}
@@ -45,7 +45,7 @@ func (h *FolderHandlers) applyTidy(w http.ResponseWriter, r *http.Request) {
 
 // undoTidy puts the files of the last tidy back.
 func (h *FolderHandlers) undoTidy(w http.ResponseWriter, r *http.Request) {
-	id, ok := pathID(w, r)
+	id, ok := folderID(w, r, h.Store)
 	if !ok {
 		return
 	}

@@ -46,6 +46,56 @@ When you restore a movie or show that a rule deleted, HolyArrs marks it **Never 
 For instant moves, keep downloads and media under one shared parent folder on one disk, such as `/data/downloads` and `/data/media/movies`. Separate `/movies`, `/tv`, `/music` and `/downloads` mounts make every import a full copy. The layout is in [Folders and hardlinks](../start/folders.md). To switch an existing setup, see [Move to one data folder](move-to-one-folder.md).
 :::
 
+## Add a books folder
+
+This is a held-back feature: add `books` to `HOLYARRS_FLAGS` to turn it on. See [Held-back features](../run/updates.md#held-back-features).
+
+One folder holds ebooks and audiobooks together. In [Add a folder](#add-a-folder), pick **Books** under **Holds** and enter a path such as `/data/media/books`. The folder gets the same check as the others when you save it, and you can give it tags or tick **Look only: never change files here**.
+
+A books folder has no **Quality** row and can't join a storage group.
+
+When you take `books` out of `HOLYARRS_FLAGS` again, the folder is hidden and HolyArrs leaves it and its files alone. It comes back when you turn the switch on. Until then its path counts as taken, so no other Library folder can use it.
+
+### Bring in the books you have
+
+Bringing books in only reads the folder. Nothing is moved, renamed or changed. All of these work, side by side in one folder:
+
+```
+Mara Ellwood/The Salt Lantern/The Salt Lantern.epub
+Mara Ellwood/The Salt Lantern/The Salt Lantern.m4b
+Mara Ellwood/The Tidewater Lamps/2 - The Drowned Observatory/01.mp3
+The Ferryman's Ledger.epub
+```
+
+1. Open **Library > Import a library** and pick the folder (listed as "Books: ...").
+2. Press **Scan**.
+   You should see one entry for each book, with its ebook and its audiobook under it. An audiobook of many files is one line, such as "80 parts".
+3. For a book under **Unsure** or **Not matched**, read why under its name. **How it compares** shows what the files say beside the book that was found, and **Files in order** the parts as they will play.
+4. Pick another book from the list, or choose **Not this one? Look up** and search by title and author, ISBN or `holyarrs:<id>`.
+5. To choose the **Edition** yourself, pick it from the list. **Any edition** is right when you don't know which one it is. Untick **Ebook** or **Audiobook** to leave that one out.
+6. Tick the books you want and press **Adopt**.
+
+HolyArrs looks at the ids, title, author, narrator and language inside the files, at the folder names and at the running time. When the tags name another title or author than the folder, the book waits for you. A running time that is more than 3% off is another recording, so the book waits for you. A file that does not say how long it is counts neither for nor against.
+
+| What you see | What it means |
+|---|---|
+| **Another Version** | The book is in your Library with another edition. Tick it to have both |
+| **Still being copied** | A file changed in the last two minutes or has the name of an unfinished download. Scan again later |
+| **Cannot be read** | Every file of the book is broken, locked or of a kind HolyArrs does not read. The reason is beside each file |
+| A part seems to be missing | The numbers of the parts have a gap. You can bring the book in as it is |
+
+A pdf or picture beside an audiobook stays with it and is not listed as an ebook. When a book is in the Library and you add its other form to the folder, the next scan offers it for the same book.
+
+### When files change on disk
+
+HolyArrs looks through its Library folders on a timer, books folders too. A renamed or moved file is found again by its size and date. A new file in a book's own folder joins that book when it surely belongs there; other new files wait in **Import a library**. When half of the books or more are gone at once, or the folder is empty, nothing is marked missing: a drive is then most likely not mounted.
+
+The parts of an audiobook keep their order. To put them in another one, rename them so that every name has its number, such as `01.mp3`, `02.mp3`: the next look plays them in that order. When names and tags disagree or a part has no number, the known order stays, and a new file that would make it a guess is left out. A part that is gone stays listed as missing until it is back or a new file takes its place.
+
+Did you copy a book to another folder and delete the old one? Its old files are marked missing. Bring the new folder in under **Import a library**, and the book takes its files from there.
+
+To look at once, press **Run now** on **Rescan the Library** under **Jobs** on **Settings > Maintenance**. **Check files against disk** in the folder's settings only compares, and does not follow a file that was renamed.
+
 ## What the check tells you
 
 The check confirms the folder exists, writes and removes a small test file, tries a hardlink from each active Downloader folder, and looks for at least 100 MB free. When HolyArrs cannot write in the Downloader folder itself, it tries the folders in it that are not Library folders. **Check again** in a folder's settings runs it again.

@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"net/http"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -52,6 +53,7 @@ var ScheduleInfos = map[string]ScheduleInfo{
 	"refresh_titles":          {Label: "Refresh movie details", About: "Reads names, dates and artwork of every movie again from TMDB.", Min: 6 * schHour, Max: 7 * schDay, Step: schHour},
 	"refresh_shows":           {Label: "Refresh show details", About: "Reads seasons, episodes and air dates of every show again.", Min: 6 * schHour, Max: 7 * schDay, Step: schHour},
 	"refresh_artists":         {Label: "Refresh artist details", About: "Reads albums and Pressings of every artist again from MusicBrainz.", Min: 6 * schHour, Max: 7 * schDay, Step: schHour},
+	"refresh_books":           {Label: "Refresh book details", About: "Reads editions and release dates of the books again from the HolyArrs metadata server.", Min: 6 * schHour, Max: 7 * schDay, Step: schHour},
 	"artist_pictures":         {Label: "Find artist pictures", About: "Fills missing artist photos, wide backgrounds and logos from the HolyArrs metadata server.", Min: schHour, Max: 7 * schDay, Step: schHour},
 	"check_library_folders":   {Label: "Check Library folders", About: "Checks that every Library folder is there and has free space. The write and hardlink test runs at start-up, on Run now and when folders change.", Min: schHour, Max: schDay, Step: schHour},
 	"sync_outside_lists":      {Label: "Read Outside lists", About: "Adds what TMDB and Trakt lists hold now.", Min: 15 * schMinute, Max: schDay, Step: 5 * schMinute},
@@ -262,6 +264,7 @@ func (h *ScheduleHandlers) listSchedules(w http.ResponseWriter, r *http.Request)
 		webserver.Internal(w, "api", err)
 		return
 	}
+	scs = slices.DeleteFunc(scs, func(sc domain.Schedule) bool { return parts.HeldBack(parts.JobOwner(sc.Kind)) })
 	out, err := h.scheduleViews(r.Context(), scs...)
 	if err != nil {
 		webserver.Internal(w, "api", err)
@@ -310,6 +313,9 @@ func (h *ScheduleHandlers) activeJobs(w http.ResponseWriter, r *http.Request) {
 	}
 	out := []ActiveJob{}
 	for _, j := range js {
+		if parts.JobHeldBack(r.Context(), h.Store.Read(), j) {
+			continue
+		}
 		label := strings.ReplaceAll(j.Kind, "_", " ")
 		if info, ok := ScheduleInfos[j.Kind]; ok {
 			label = info.Label
@@ -329,7 +335,7 @@ func (h *ScheduleHandlers) scheduleOf(w http.ResponseWriter, r *http.Request) (d
 		webserver.Internal(w, "api", err)
 		return domain.Schedule{}, false
 	}
-	if len(scs) == 0 {
+	if len(scs) == 0 || parts.HeldBack(parts.JobOwner(scs[0].Kind)) {
 		webserver.Fail(w, http.StatusNotFound, "no such schedule")
 		return domain.Schedule{}, false
 	}

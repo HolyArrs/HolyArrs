@@ -115,10 +115,11 @@
 			[
 				['movie', 'movies'],
 				['show', 'shows'],
-				['artist', 'music']
+				['artist', 'music'],
+				['book', 'books']
 			] as const
 		)
-			.filter(([, part]) => partsNow.answer?.parts.find((p) => p.part === part)?.on !== false)
+			.filter(([, part]) => (part === 'books' ? !!partsNow.answer?.books : partsNow.answer?.parts.find((p) => p.part === part)?.on !== false))
 			.map(([k]) => k)
 	);
 	$effect(() => {
@@ -168,7 +169,7 @@
 		try {
 			const views = JSON.parse(sessionStorage.getItem('holyarrs.preview.library-views') ?? '{}');
 			const links: Record<string, string> = {};
-			for (const kind of ['movie', 'show', 'artist']) {
+			for (const kind of ['movie', 'show', 'artist', 'book']) {
 				const href = views[kind]?.href;
 				if (typeof href !== 'string') continue;
 				const url = new URL(href, window.location.origin);

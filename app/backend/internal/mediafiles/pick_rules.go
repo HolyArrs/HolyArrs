@@ -291,6 +291,9 @@ func StepWord(step string) string {
 	if w, ok := stepPlain[step]; ok {
 		return w
 	}
+	if w, ok := bookStepPlain[step]; ok {
+		return w
+	}
 	return step
 }
 
@@ -371,6 +374,7 @@ func AnyMusic() PickRulesBody {
 var shippedSets = map[string]func() PickRulesBody{
 	SaveSpaceName: SaveSpace, GoodEverydayName: GoodEveryday, BestName: Best, FourKName: FourK,
 	AnyMusicName: AnyMusic, Lossy320Name: Lossy320, LosslessFirstName: LosslessFirst,
+	EbookFirstName: EbookFirst, AudiobookStandardName: AudiobookStandard,
 }
 
 // AllowedSteps lists the steps b may pick, lowest first.

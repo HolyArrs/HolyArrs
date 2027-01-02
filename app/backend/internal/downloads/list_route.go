@@ -6,6 +6,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // ListDownloads serves GET /api/v1/downloads: the newest Downloads (?limit=).
@@ -14,7 +15,7 @@ import (
 // its Events and its row.
 func ListDownloads(store *database.Store) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		ds, err := database.Select[domain.Download](r.Context(), store.Read(), "downloads", "state NOT IN ('cleaned', 'vanished') ORDER BY id DESC LIMIT ?", limit(r, 50))
+		ds, err := database.Select[domain.Download](r.Context(), store.Read(), "downloads", "state NOT IN ('cleaned', 'vanished') AND "+mediafiles.ShownSlotListSQL("downloads.slot_ids")+" ORDER BY id DESC LIMIT ?", limit(r, 50))
 		if err != nil {
 			webserver.Internal(w, "api", err)
 			return

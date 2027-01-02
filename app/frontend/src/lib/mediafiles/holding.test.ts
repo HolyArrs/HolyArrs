@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { daysLeft, daysLeftWords, fileName } from './holding.ts';
+import { daysLeft, daysLeftWords, fileName, heldCopies, type HeldFile } from './holding.ts';
 
 describe('holding', () => {
 	const now = Date.parse('2026-11-03T12:00:00Z');
@@ -15,6 +15,11 @@ describe('holding', () => {
 		expect(daysLeftWords('2026-11-04T00:00:00Z', now)).toBe('1 day left');
 		expect(daysLeftWords('2026-11-03T00:00:00Z', now)).toBe('Goes today');
 		expect(daysLeftWords(undefined, now)).toBe('Kept until you empty it');
+	});
+	it('counts the parts of one audiobook as one copy', () => {
+		const file = (id: number, copy?: string) => ({ id, copy }) as HeldFile;
+		expect(heldCopies([file(1, '7 2026-11-03'), file(2, '7 2026-11-03'), file(3, '8 2026-11-03')])).toBe(2);
+		expect(heldCopies([file(1), file(2)])).toBe(2);
 	});
 	it('takes the file name off a path', () => {
 		expect(fileName('Dune (2024)/Dune.mkv')).toBe('Dune.mkv');

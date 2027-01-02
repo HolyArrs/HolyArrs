@@ -11,6 +11,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/alerts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // ErrNotFollowable says the title is not a movie, a show or an artist in
@@ -152,7 +153,7 @@ func (s *Service) IsFollowing(ctx context.Context, userID, titleID int64) (bool,
 
 // Following lists what a person follows, by name.
 func (s *Service) Following(ctx context.Context, userID int64) ([]Followed, error) {
-	rows, err := s.Store.Reader(ctx).QueryContext(ctx, followingSQL, userID)
+	rows, err := s.Store.Reader(ctx).QueryContext(ctx, followingSQL+mediafiles.ShownTitlesSQL("t")+" ORDER BY t.sort_name, t.id", userID)
 	if err != nil {
 		return nil, err
 	}

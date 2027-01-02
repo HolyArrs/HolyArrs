@@ -15,6 +15,8 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // Gate is the one door every request to the metadata server goes through
@@ -284,38 +286,47 @@ func (g *Gate) RoundTrip(req *http.Request) (*http.Response, error) {
 
 // extraPaths are what Your own keys may ask the server for, by extra: a path
 // goes only while its extra is ticked, and the sign-up ("" below) while any
-// is. Nothing else: pictures, artists and albums stay off.
+// is. Nothing else: other pictures, artists and albums stay off.
 var extraPaths = []struct{ path, id string }{
 	{"/metadata/v1/installations", ""},
 	{"/metadata/v1/lists/service-top", "streaming"},
 	{"/metadata/v1/wikidata/title/", "wiki"}, {"/metadata/v1/wikidata/person/", "wiki"}, {"/metadata/v1/wikidata/award-winners", "wiki"},
 	{"/metadata/v1/anime/map", "anime"},
 	{"/metadata/v1/music/charts", "charts"}, {"/metadata/v1/music/charts/", "charts"}, {"/metadata/v1/music/new", "charts"}, {"/metadata/v1/lists/music-trending", "charts"}, {"/metadata/v1/music/lists/shelves", "charts"},
+	{"/metadata/v1/books/", BooksExtra}, {"/metadata/v1/img/" + BookCoverPicture + "/", BooksExtra}, {"/metadata/v1/img/" + EditionCoverPicture + "/", BooksExtra}, {"/metadata/v1/img/" + AuthorPicture + "/", BooksExtra},
+}
+
+// extraOf is the extra a path of the server belongs to.
+func extraOf(path string) (id string, ok bool) {
+	// The server's address may carry a path of its own.
+	if i := strings.Index(path, "/metadata/v1/"); i >= 0 {
+		path = path[i:]
+	}
+	for _, e := range extraPaths {
+		if path == e.path || strings.HasSuffix(e.path, "/") && strings.HasPrefix(path, e.path) {
+			return e.id, true
+		}
+	}
+	return "", false
 }
 
 // allowed says the mode lets this request go to the server.
 func (g *Gate) allowed(req *http.Request) bool {
+	id, known := extraOf(req.URL.Path)
+	if id == BooksExtra && !startup.FeatureOn(startup.Books) {
+		return false // held back: nothing about books is asked in any mode
+	}
 	if g.Modes.Server() {
 		return true
 	}
 	if !g.Modes.Extras() {
 		return false
 	}
-	// The server's address may carry a path of its own.
-	path := req.URL.Path
 	// No climbing out of an allowed path ("/metadata/v1/anime/map/../tmdb").
-	if strings.Contains(path, "..") || strings.Contains(req.URL.RawPath, "%") {
+	if strings.Contains(req.URL.Path, "..") || strings.Contains(req.URL.RawPath, "%") {
 		return false
 	}
-	if i := strings.Index(path, "/metadata/v1/"); i >= 0 {
-		path = path[i:]
-	}
-	for _, e := range extraPaths {
-		if path == e.path || strings.HasSuffix(e.path, "/") && strings.HasPrefix(path, e.path) {
-			return e.id == "" || g.Modes.ExtraOn(e.id)
-		}
-	}
-	return false
+	return known && (id == "" || g.Modes.ExtraOn(id))
 }
 
 type gatePassedKey struct{}

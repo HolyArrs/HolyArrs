@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { indexerKey, indexerPort } from './ports.mjs';
-import { squash } from './http.mjs';
+import { send, squash } from './http.mjs';
+import { bookItem, bookReleases, bookTorrent, findBooks, setBookFiles } from './book-releases.mjs';
 import { fakeArtists } from './artists.mjs';
 import { tmdbMovies } from './movies.mjs';
 import { fakeShows } from './shows.mjs';
@@ -120,11 +121,59 @@ export const packFiles = [
 ];
 const packTorrent = Buffer.from('d4:infod5:filesl' + packFiles.map(([p, n]) => `d6:lengthi${n}e4:pathl${String(p).split('/').map(bstr).join('')}ee`).join('') + 'e4:name' + bstr('The.Lantern.Keepers.2031.1080p.WEB-DL.H264-HOLYARRS') + '12:piece lengthi262144e6:pieces0:ee');
 
-/** Starts the fake Torznab Source and rss feed. */
+/** The same answer as a usenet Source gives it: NZB files, and nothing only a torrent has. @param {string} xml */
+const asNewznab = (xml) =>
+	xml.replace(/<torznab:attr name="(seeders|peers|infohash)" value="[^"]*"\/>/g, '')
+		.replace(/\/(?:dl|pack)\/([0-9a-f]+)\.torrent"/g, '/nzb/$1.nzb"').replace(/\/books\/([a-z0-9-]+)\.torrent"/g, '/books/$1.nzb"')
+		.replaceAll('application/x-bittorrent', 'application/x-nzb').replaceAll('torznab:attr', 'newznab:attr')
+		.replace('xmlns:torznab="http://torznab.com/schemas/2015/feed"', 'xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/"');
+
+/** A readable NZB of one made-up article. @param {string} name */
+const nzb = (name) => '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd">\n' +
+	`<nzb xmlns="http://www.newzbin.com/DTD/2003/nzb"><file poster="stand-in" date="1704067200" subject="&quot;${name}&quot; yEnc (1/1)">` +
+	`<groups><group>alt.binaries.stand-in</group></groups><segments><segment bytes="1000" number="1">${name}@stand-in</segment></segments></file></nzb>`;
+
+/**
+ * Starts the fake Torznab Source and rss feed. The same Source under /usenet/api is a Newznab one, with NZB files.
+ * Test controls: GET /asked lists every API call since the last /asked?clear=1, without the key, and what was answered;
+ * /set?slow=N&retry=S answers the next N API calls with 429 (and Retry-After: S); /set?release=ID&files=PATH makes a
+ * book Release's .torrent list what is in that folder, or that one file; /releases lists the book Releases.
+ */
 export function startIndexerFake() {
+	/** @type {(Record<string, string | number> & { status: number })[]} */
+	let asked = [];
+	let slow = 0;
+	let retry = '60';
 	const indexer = createServer((req, res) => {
 		const url = new URL(req.url ?? '/', 'http://x');
+		const books = () => bookReleases.map((r) => ({ id: r.id, title: r.title, why: r.why, hash: bookTorrent(r).hash }));
+		if (url.pathname === '/asked') {
+			const all = asked;
+			if (url.searchParams.has('clear')) asked = [];
+			return send(res, 200, all);
+		}
+		if (url.pathname === '/releases') return send(res, 200, books());
+		if (url.pathname === '/set') {
+			slow = Number(url.searchParams.get('slow') ?? slow);
+			retry = url.searchParams.get('retry') ?? retry;
+			const id = url.searchParams.get('release');
+			if (id) setBookFiles(id, url.searchParams.get('files') ?? '');
+			return send(res, 200, id ? books().find((r) => r.id === id) : { slow, retry });
+		}
 		res.setHeader('Content-Type', 'application/xml');
+		if (url.pathname.startsWith('/usenet/')) {
+			const end = res.end.bind(res);
+			res.end = (/** @type {any} */ xml) => end(typeof xml === 'string' ? asNewznab(xml) : xml);
+		}
+		const file = url.pathname.match(/^\/(?:books|nzb)\/([a-z0-9-]+)\.(torrent|nzb)$/);
+		if (file) {
+			const book = bookReleases.find((r) => r.id === file[1]);
+			if (file[2] === 'nzb') return send(res, 200, nzb(file[1]), 'application/x-nzb');
+			if (!book) return send(res, 404, 'no such file', 'text/plain');
+			res.setHeader('Content-Type', 'application/x-bittorrent');
+			res.end(bookTorrent(book).data);
+			return;
+		}
 		// A site behind a bot check: a check page, as Cloudflare answers it.
 		if (url.pathname.startsWith('/guarded/')) {
 			res.writeHead(403, { 'Content-Type': 'text/html', 'Cf-Mitigated': 'challenge', Server: 'cloudflare' });
@@ -164,6 +213,14 @@ export function startIndexerFake() {
 			res.end('<error code="100" description="wrong key"/>');
 			return;
 		}
+		const question = Object.fromEntries([...url.searchParams].filter(([k]) => k !== 'apikey'));
+		asked.push({ path: url.pathname, ...question, status: slow > 0 ? 429 : 200 });
+		if (slow > 0) {
+			slow--;
+			res.writeHead(429, { 'Retry-After': retry });
+			res.end('<?xml version="1.0" encoding="UTF-8"?><error code="429" description="Request limit reached"/>');
+			return;
+		}
 		// A movie search by IMDb id answers after a short wait (so Home can
 		// show it running) with three made-up Releases: a 1080p and a 720p
 		// web copy, and a cam copy the default Pick rules refuse. A search
@@ -189,6 +246,15 @@ export function startIndexerFake() {
 			setTimeout(() => res.end(`<?xml version="1.0"?><rss version="2.0" xmlns:torznab="http://torznab.com/schemas/2015/feed"><channel><title>lab</title>${items}</channel></rss>`), 1500);
 			return;
 		}
+		// A book search, by author and title or by words.
+		if (t === 'book' || t === 'search') {
+			const cats = (url.searchParams.get('cat') ?? '').split(',').filter(Boolean).map(Number);
+			const found = findBooks(['author', 'title', 'q'].map((k) => url.searchParams.get(k) ?? '').join(' '), cats).slice(0, Number(url.searchParams.get('limit') ?? 50));
+			if (found.length || t === 'book') {
+				res.end(`<?xml version="1.0"?><rss version="2.0" xmlns:torznab="http://torznab.com/schemas/2015/feed"><channel><title>lab</title>${found.map(bookItem).join('')}</channel></rss>`);
+				return;
+			}
+		}
 		if (t === 'movie' || t === 'search') {
 			const m = tmdbMovies.find((x) => x.imdb_id === `tt${url.searchParams.get('imdbid')}`) ??
 				tmdbMovies.find((x) => url.searchParams.get('q') && squash(url.searchParams.get('q') ?? '').startsWith(squash(x.title)));
@@ -198,8 +264,10 @@ export function startIndexerFake() {
 		}
 		res.end('<?xml version="1.0"?><caps><limits max="50"/><searching><search available="yes" supportedParams="q"/>' +
 			'<movie-search available="yes" supportedParams="q,imdbid"/><tv-search available="yes" supportedParams="q,season,ep,tvdbid"/>' +
-			'<music-search available="yes" supportedParams="q,artist,album"/></searching>' +
-			'<categories><category id="2000"/><category id="3000"/><category id="5000"/></categories></caps>');
+			'<music-search available="yes" supportedParams="q,artist,album"/>' +
+			'<book-search available="yes" supportedParams="q,author,title"/></searching>' +
+			'<categories><category id="2000"/><category id="3000" name="Audio"><subcat id="3030" name="Audio/Audiobook"/></category><category id="5000"/>' +
+			'<category id="7000" name="Books"><subcat id="7020" name="Books/EBook"/></category></categories></caps>');
 	});
 	indexer.listen(indexerPort, '127.0.0.1');
 	return indexer;

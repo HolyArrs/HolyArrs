@@ -61,6 +61,10 @@ var wordAliases = map[string]string{
 	"artistname": "artist", "artistcleanname": "artist", "artistnamethe": "artist_sort", "artistcleannamethe": "artist_sort",
 	"albumtitle": "album", "albumcleantitle": "album", "albumdisambiguation": "edition", "medium": "disc",
 	"trackartistname": "track_artist", "trackartistcleanname": "track_artist", "trackcleantitle": "track_title",
+	// Books.
+	"authorname": "author", "authorcleanname": "author", "authorsortname": "author_sort", "authornamelastfirst": "author_sort",
+	"booktitle": "book_title", "bookcleantitle": "book_title", "booksorttitle": "book_sort_title", "booktitlethe": "book_sort_title",
+	"bookseriesname": "bookseries", "bookseriesposition": "bookseries_number", "partnumber": "part", "partcount": "part_total",
 }
 
 // tok is one {word} of a pattern.

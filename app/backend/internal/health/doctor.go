@@ -26,6 +26,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // Status marks one finding.
@@ -590,7 +591,7 @@ func clockChecks(r *Report, now time.Time, tz string) {
 
 // readFolders lists the Library folders (path, kind).
 func readFolders(ctx context.Context, db database.Lister) ([][2]string, error) {
-	rows, err := db.QueryContext(ctx, "SELECT path, kind FROM library_folders WHERE stand_in = 0 ORDER BY kind, path")
+	rows, err := db.QueryContext(ctx, "SELECT path, kind FROM library_folders WHERE stand_in = 0 AND "+mediafiles.ShownFoldersSQL()+" ORDER BY kind, path")
 	if err != nil {
 		return nil, err
 	}

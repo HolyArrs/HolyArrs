@@ -72,7 +72,7 @@ func (h *Handlers) calendar(w http.ResponseWriter, r *http.Request) {
 	libraryEmpty := false
 	if len(out) == 0 {
 		var one int
-		err := h.Store.Read().QueryRowContext(r.Context(), "SELECT 1 FROM titles WHERE state != 'removed' LIMIT 1").Scan(&one)
+		err := h.Store.Read().QueryRowContext(r.Context(), "SELECT 1 FROM titles t WHERE t.state != 'removed' AND "+mediafiles.ShownTitlesSQL("t")+" LIMIT 1").Scan(&one)
 		if err != nil && err != sql.ErrNoRows {
 			webserver.Internal(w, "api", err)
 			return
@@ -325,7 +325,7 @@ func (h *Handlers) calendarFollows(ctx context.Context, es []library.CalendarEnt
 	me := viewer(ctx)
 	var mine, people int
 	if err := db.QueryRowContext(ctx, `SELECT count(*) FROM follows f JOIN titles t ON t.id = f.title_id
-		WHERE f.user_id = ? AND t.state != 'removed'`, me).Scan(&mine); err != nil {
+		WHERE f.user_id = ? AND t.state != 'removed' AND `+mediafiles.ShownTitlesSQL("t"), me).Scan(&mine); err != nil {
 		return nil, 0, 0, err
 	}
 	// Shows followed before they are in the Library count too: their dates are on the calendar.

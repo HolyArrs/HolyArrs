@@ -53,6 +53,12 @@ func ReadNaming(ctx context.Context, db database.Lister) (NamingSettings, error)
 			s.MusicIllegal = v
 		case "music_rename_on_import":
 			s.MusicRenameOnImport = v != "false"
+		case "book_colon":
+			s.BookColon = v
+		case "book_illegal":
+			s.BookIllegal = v
+		case "book_rename_on_import":
+			s.BookRenameOnImport = v != "false"
 		case "adopt_scan_limit":
 			if n, err := strconv.Atoi(v); err == nil {
 				s.AdoptScanLimit = n
@@ -97,6 +103,18 @@ func ReadNaming(ctx context.Context, db database.Lister) (NamingSettings, error)
 			s.DiscFolderPattern = v
 		case "music_read_tags":
 			s.MusicReadTags = v != "false"
+		case "book_author_folder_pattern":
+			s.BookAuthorFolderPattern = v
+		case "book_series_folders":
+			s.BookSeriesFolders = v == "true"
+		case "book_series_folder_pattern":
+			s.BookSeriesFolderPattern = v
+		case "book_folder_pattern":
+			s.BookFolderPattern = v
+		case "book_file_pattern":
+			s.BookFilePattern = v
+		case "book_part_pattern":
+			s.BookPartPattern = v
 		case "title_language":
 			s.TitleLanguage = v
 		}
@@ -111,7 +129,8 @@ func ReadNaming(ctx context.Context, db database.Lister) (NamingSettings, error)
 		to   *string
 		from string
 	}{{"show_colon", &s.ShowColon, s.Colon}, {"show_illegal", &s.ShowIllegal, s.Illegal},
-		{"music_colon", &s.MusicColon, s.Colon}, {"music_illegal", &s.MusicIllegal, s.Illegal}} {
+		{"music_colon", &s.MusicColon, s.Colon}, {"music_illegal", &s.MusicIllegal, s.Illegal},
+		{"book_colon", &s.BookColon, s.Colon}, {"book_illegal", &s.BookIllegal, s.Illegal}} {
 		if !seen[f.key] {
 			*f.to = f.from
 		}
@@ -122,13 +141,17 @@ func ReadNaming(ctx context.Context, db database.Lister) (NamingSettings, error)
 	if !seen["music_rename_on_import"] {
 		s.MusicRenameOnImport = s.RenameOnImport
 	}
+	if !seen["book_rename_on_import"] {
+		s.BookRenameOnImport = s.RenameOnImport
+	}
 	s.fillShows()
 	if s.Validate() != nil {
 		d := NamingDefaults()
 		d.RenameOnImport = s.RenameOnImport
-		d.ShowRenameOnImport, d.MusicRenameOnImport = s.ShowRenameOnImport, s.MusicRenameOnImport
+		d.ShowRenameOnImport, d.MusicRenameOnImport, d.BookRenameOnImport = s.ShowRenameOnImport, s.MusicRenameOnImport, s.BookRenameOnImport
 		d.SeasonFolders = s.SeasonFolders
 		d.DiscFolders = s.DiscFolders
+		d.BookSeriesFolders = s.BookSeriesFolders
 		d.MusicReadTags = s.MusicReadTags
 		if metadata.IsTextLanguage(s.TitleLanguage) {
 			d.TitleLanguage = s.TitleLanguage
@@ -172,13 +195,18 @@ func PutNamingSettings(ctx context.Context, st *database.Store, s NamingSettings
 			"group_by_letter": fmt.Sprint(s.GroupByLetter), "show_group_by_letter": fmt.Sprint(s.ShowGroupByLetter), "letter_keep_articles": fmt.Sprint(s.LetterKeepArticles),
 			"show_colon": s.ShowColon, "show_illegal": s.ShowIllegal, "show_rename_on_import": fmt.Sprint(s.ShowRenameOnImport),
 			"music_colon": s.MusicColon, "music_illegal": s.MusicIllegal, "music_rename_on_import": fmt.Sprint(s.MusicRenameOnImport),
+			"book_colon": s.BookColon, "book_illegal": s.BookIllegal, "book_rename_on_import": fmt.Sprint(s.BookRenameOnImport),
 			"adopt_scan_limit": strconv.Itoa(s.AdoptScanLimit), "music_adopt_scan_limit": strconv.Itoa(s.MusicAdoptScanLimit), "show_folder_pattern": s.ShowFolderPattern, "season_folders": fmt.Sprint(s.SeasonFolders),
 			"season_folder_pattern": s.SeasonFolderPattern, "specials_folder": s.SpecialsFolder, "episode_pattern": s.EpisodePattern,
 			"daily_pattern": s.DailyPattern, "anime_pattern": s.AnimePattern, "multi_episode_style": s.MultiEpisodeStyle,
 			"air_date_style": s.AirDateStyle, "absolute_digits": strconv.Itoa(s.AbsoluteDigits),
 			"artist_folder_pattern": s.ArtistFolderPattern, "album_folder_pattern": s.AlbumFolderPattern, "track_pattern": s.TrackPattern,
 			"multi_disc_track_pattern": s.MultiDiscTrackPattern, "disc_folders": fmt.Sprint(s.DiscFolders), "disc_folder_pattern": s.DiscFolderPattern,
-			"music_read_tags": fmt.Sprint(s.MusicReadTags), "title_language": s.TitleLanguage} {
+			"music_read_tags": fmt.Sprint(s.MusicReadTags),
+			"book_author_folder_pattern": s.BookAuthorFolderPattern, "book_series_folders": fmt.Sprint(s.BookSeriesFolders),
+			"book_series_folder_pattern": s.BookSeriesFolderPattern, "book_folder_pattern": s.BookFolderPattern,
+			"book_file_pattern": s.BookFilePattern, "book_part_pattern": s.BookPartPattern,
+			"title_language": s.TitleLanguage} {
 			if err := database.PutSetting(tx, group, k, v, by, now); err != nil {
 				return err
 			}

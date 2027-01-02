@@ -150,12 +150,12 @@ func ac3Channels(kind string, b []byte) int {
 	return 0
 }
 
-// aacChannels reads the channel count from an esds box (MPEG-4 Systems
-// descriptors) holding an AAC AudioSpecificConfig; 0 when it cannot tell.
-// The mp4a sample entry often just says 2 whatever the real count is.
-func aacChannels(b []byte) int {
+// aacConfig reads the channel count and the profile from an esds box (MPEG-4
+// Systems descriptors) holding an AAC AudioSpecificConfig; 0 and "" when it
+// cannot tell. The mp4a sample entry often just says 2 whatever the real count is.
+func aacConfig(b []byte) (channels int, profile string) {
 	if len(b) < 4 {
-		return 0
+		return 0, ""
 	}
 	b = b[4:] // version and flags
 	// descriptor reads one tag and its 1-4 byte size (7 bits per byte).
@@ -180,7 +180,7 @@ func aacChannels(b []byte) int {
 	}
 	tag, body := descriptor()
 	if tag != 0x03 || len(body) < 3 {
-		return 0
+		return 0, ""
 	}
 	flags := body[2]
 	skip := 3
@@ -194,36 +194,76 @@ func aacChannels(b []byte) int {
 		skip += 2
 	}
 	if skip > len(body) {
-		return 0
+		return 0, ""
 	}
 	b = body[skip:]
 	if tag, body = descriptor(); tag != 0x04 || len(body) < 13 {
-		return 0
+		return 0, ""
 	}
 	b = body[13:]
 	if tag, body = descriptor(); tag != 0x05 {
-		return 0
+		return 0, ""
 	}
 	r := &bitReader{b: body}
-	if r.u(5) == 31 {
-		r.skip(6)
-	}
+	kind := aacObject(r)
 	if r.u(4) == 15 {
 		r.skip(24)
 	}
 	config := r.u(4)
 	if r.bad {
-		return 0
+		return 0, ""
 	}
 	switch {
 	case config >= 1 && config <= 6:
-		return config
+		channels = config
 	case config == 7, config == 12:
-		return 8
+		channels = 8
 	case config == 11:
-		return 7
+		channels = 7
 	}
-	return 0
+	return channels, aacProfile(kind, r)
+}
+
+// aacObject reads an audio object type, which goes on in six more bits when
+// it is over 30.
+func aacObject(r *bitReader) int {
+	kind := r.u(5)
+	if kind == 31 {
+		kind = 32 + r.u(6)
+	}
+	return kind
+}
+
+// aacProfile names an audio object type. An AAC-LC setup may still say, after
+// its own few bits, that the high half of the sound (SBR) and the second
+// channel (PS) are added the way HE-AAC does it; r stands before those bits.
+func aacProfile(kind int, r *bitReader) string {
+	switch kind {
+	case 5:
+		return "HE-AAC"
+	case 29:
+		return "HE-AACv2"
+	case 42:
+		return "xHE-AAC"
+	case 2:
+	default:
+		return ""
+	}
+	r.skip(1) // frame length
+	if r.flag() {
+		r.skip(14) // core coder delay
+	}
+	r.skip(1) // extension flag
+	if r.u(11) != 0x2b7 || aacObject(r) != 5 || !r.flag() || r.bad {
+		return "AAC-LC"
+	}
+	if r.u(4) == 15 {
+		r.skip(24)
+	}
+	if r.u(11) == 0x548 && r.flag() && !r.bad {
+		return "HE-AACv2"
+	}
+	return "HE-AAC"
 }
 
 // configTransfer reads the colour transfer from the codec setup (an hvcC

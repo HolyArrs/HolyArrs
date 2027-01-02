@@ -50,6 +50,7 @@ type gridTitle struct {
 	Asks            []gridAsk             `json:"asks,omitempty"`
 	Show            *gridShow             `json:"show,omitempty"`
 	Artist          *gridArtist           `json:"artist,omitempty"`
+	Book            *mediafiles.BookInfo  `json:"book,omitempty"`
 	// Resolutions are a show's episode file resolutions, for the Resolution
 	// filter (a movie's come from its Slots' files).
 	Resolutions []int `json:"resolutions,omitempty"`
@@ -66,6 +67,10 @@ type gridVersion struct {
 	Label           string `json:"label"`
 	Main            bool   `json:"main"`
 	LibraryFolderID int64  `json:"library_folder_id"`
+	// KeepUpToDate and BookFormat tell a book's kept ebook and audiobook
+	// apart; other kinds leave both out.
+	KeepUpToDate bool   `json:"keep_up_to_date,omitempty"`
+	BookFormat   string `json:"book_format,omitempty"`
 }
 
 type gridSlot struct {
@@ -190,11 +195,14 @@ func gridOf(v discover.TitleView) gridTitle {
 		SizeBytes:       v.SizeBytes,
 		Copy:            v.Copy,
 		LastActivity:    v.LastActivity,
+		Book:            v.Book,
 		Versions:        make([]gridVersion, 0, len(v.Versions)),
 		Slots:           make([]gridSlot, 0, len(v.Slots)),
 	}
 	for _, x := range v.Versions {
-		g.Versions = append(g.Versions, gridVersion{ID: x.ID, Label: x.Label, Main: x.Main, LibraryFolderID: x.LibraryFolderID})
+		o := gridVersion{ID: x.ID, Label: x.Label, Main: x.Main, LibraryFolderID: x.LibraryFolderID, BookFormat: x.BookFormat}
+		o.KeepUpToDate = x.BookFormat != "" && x.KeepUpToDate
+		g.Versions = append(g.Versions, o)
 	}
 	for _, s := range v.Slots {
 		o := gridSlot{ID: s.ID, VersionID: s.VersionID, State: s.State, StateLabel: s.StateLabel, Reason: s.Reason, Download: s.Download, LengthOff: s.LengthOff}

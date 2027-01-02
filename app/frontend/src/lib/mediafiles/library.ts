@@ -4,12 +4,13 @@ import type { TitleView } from '../core/types.ts';
 import type { StatusKind } from '#lib/ui/StatusPill.svelte';
 import { audienceStatus, factsOf, titleStatus, type Audience, type TitleStatus } from '#lib/ui/title-status.ts';
 import { libraryState } from './library-state.ts';
+import { bookMatches } from './book-shelf.ts';
 import { unit } from './organise.ts';
 import { t as tr } from '../core/i18n/i18n.svelte.ts';
 
 export type Filter = 'all' | 'missing' | 'gaps' | 'file_missing' | 'not_out_yet' | 'better' | 'have';
 
-export type Kind = 'all' | 'movie' | 'show' | 'artist';
+export type Kind = 'all' | 'movie' | 'show' | 'artist' | 'book';
 
 export interface AddChoices {
 	release_gate: string;
@@ -49,7 +50,8 @@ export const kinds: [Kind, string][] = [
 	pair('all', 'mediafiles.kinds.all'),
 	pair('movie', 'mediafiles.kinds.movie'),
 	pair('show', 'mediafiles.kinds.show'),
-	pair('artist', 'mediafiles.kinds.artist')
+	pair('artist', 'mediafiles.kinds.artist'),
+	pair('book', 'mediafiles.kinds.book')
 ];
 
 // Browser storage key for the Add form choices.
@@ -125,6 +127,7 @@ export function counts(ts: TitleView[]): Record<Filter, number> {
 
 export function byName(t: TitleView, q: string): boolean {
 	const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+	if (t.kind === 'book') return bookMatches(t, words);
 	const name = t.name.toLowerCase();
 	return words.every((w) => name.includes(w) || String(t.year ?? '') === w);
 }
@@ -233,8 +236,9 @@ export type AddKind = 'movie' | 'show' | 'artist';
 const addParts: Record<AddKind, string> = { movie: 'movies', show: 'shows', artist: 'music' };
 const addSearch: Record<AddKind, string> = { movie: '/search?kind=movie', show: '/search?kind=show', artist: '/search?kind=music' };
 
-/** The add buttons on an empty Library page: a kind's own page offers that kind; All offers every part that is on, movies first. */
+/** The add buttons on an empty Library page: a kind's own page offers that kind (Books has no search to add from yet); All offers every part that is on, movies first. */
 export function emptyAdds(kind: Kind, partOff: (part: string) => boolean): { kind: AddKind; href: string }[] {
+	if (kind === 'book') return [];
 	const kinds: AddKind[] = kind === 'all' ? (['movie', 'show', 'artist'] as AddKind[]).filter((k) => !partOff(addParts[k])) : [kind];
 	return kinds.map((k) => ({ kind: k, href: addSearch[k] }));
 }

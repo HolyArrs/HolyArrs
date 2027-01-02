@@ -575,19 +575,40 @@ func TestAACChannelsFromESDS(t *testing.T) {
 		{[]byte{0x11, 0x80}, false, 0},             // config 0: set elsewhere
 		{nil, false, 0},
 	} {
-		if got := aacChannels(esds(c.asc, c.long)); got != c.want {
+		if got, _ := aacConfig(esds(c.asc, c.long)); got != c.want {
 			t.Errorf("%x long %v = %d, want %d", c.asc, c.long, got, c.want)
 		}
 	}
 	for _, cut := range []int{0, 3, 6, 12, 20} {
 		b := esds([]byte{0x11, 0xb0}, false)
-		if got := aacChannels(b[:min(cut, len(b))]); got != 0 {
+		if got, profile := aacConfig(b[:min(cut, len(b))]); got != 0 || profile != "" {
 			t.Errorf("cut %d gave %d", cut, got)
 		}
 	}
 	aac := trak(tkhd(1, true, 0, 0), 48000, "soun", "eng", "", audioEntry("mp4a", 2, bx("esds", esds([]byte{0x11, 0xb0}, true))))
 	if got := inspectBytes(t, mp4File(aac)); len(got.AudioChannels) != 1 || got.AudioChannels[0] != 6 {
 		t.Errorf("mp4a 5.1 channels %v", got.AudioChannels)
+	}
+}
+
+func TestAACProfileFromESDS(t *testing.T) {
+	for asc, want := range map[string]string{
+		"1190":           "AAC-LC",
+		"139056e5a0":     "HE-AAC", // written the way an AAC-LC player can still read
+		"139056e5a54880": "HE-AACv2",
+		"139056e500":     "AAC-LC", // says there is no SBR
+		"2b920800":       "HE-AAC",
+		"eb8a1000":       "HE-AACv2",
+		"f94c40":         "xHE-AAC",
+		"0990":           "", // AAC Main
+	} {
+		if _, got := aacConfig(esds(mustHex(asc), false)); got != want {
+			t.Errorf("%s = %q, want %q", asc, got, want)
+		}
+	}
+	usac := trak(tkhd(1, true, 0, 0), 24000, "soun", "eng", "", audioEntry("mp4a", 1, bx("esds", esds(mustHex("f94c40"), true))))
+	if got := inspectBytes(t, mp4File(usac)); len(got.Tracks) != 1 || got.Tracks[0].Profile != "xHE-AAC" || got.Tracks[0].Format != "aac" {
+		t.Errorf("tracks %+v", got.Tracks)
 	}
 }
 

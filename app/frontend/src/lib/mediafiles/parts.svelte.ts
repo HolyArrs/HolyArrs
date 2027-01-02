@@ -1,5 +1,6 @@
 // Live copy of which parts of the app are switched on, for hiding what is off.
 
+import { error } from '@sveltejs/kit';
 import { api } from '../core/api.ts';
 import type { PartsAnswer } from './parts.ts';
 
@@ -16,9 +17,18 @@ export async function refreshParts(): Promise<void> {
 }
 
 // Counts as on until the answer says otherwise, so the UI does not flicker. A part hidden from this person counts as off for them.
-export const partOn = (name: string): boolean => !!partsNow.answer && find(name)?.on !== false && !find(name)?.hidden_for_you;
+export const partOn = (name: string): boolean => name === 'books' ? booksOn() : !!partsNow.answer && find(name)?.on !== false && !find(name)?.hidden_for_you;
 
-export const partOff = (name: string): boolean => find(name)?.on === false || !!find(name)?.hidden_for_you;
+export const partOff = (name: string): boolean => name === 'books' ? !booksOn() : find(name)?.on === false || !!find(name)?.hidden_for_you;
+
+// Books count as off until the answer names them.
+const booksOn = () => !!partsNow.answer?.books;
 
 // Looks up one part in the current answer.
 const find = (name: string) => partsNow.answer?.parts.find((p) => p.part === name);
+
+/** A page of books: while they are held back its address is as unknown as any other. */
+export async function booksOnly(): Promise<void> {
+	if (!partsNow.answer) await refreshParts();
+	if (partOff('books')) error(404);
+}

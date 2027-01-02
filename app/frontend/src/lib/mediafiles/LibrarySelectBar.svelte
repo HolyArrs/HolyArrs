@@ -77,8 +77,8 @@
 			{#if kind === 'show' && folderItems.length}<span class="bar-menu" title={t('shows.page.seasonFolders')} data-testid="select-season-folders"><Menu label={t('shows.page.seasonFolders')} variant="button" items={folderItems} width={260} placement="above" portal>{#snippet trigger()}<Icon name="folder" size={16} /><span>{t('shows.page.seasonFolders')}</span>{/snippet}</Menu></span>{/if}
 			{#if rulesItems.length}<Menu label={t('mediafiles.select.qualityLabel')} variant="button" text={t('mediafiles.select.quality')} icon="star" items={rulesItems} width={220} placement="above" portal />{/if}
 			<Menu label={t('mediafiles.select.tags')} variant="button" text={t('mediafiles.select.tags')} icon="tag" items={tagsItems} width={200} placement="above" portal />
-			<Button size="md" icon="search" disabled={busy || !pickedCount} onclick={() => searchTitles(pickedIds)}>{t('mediafiles.select.searchNow')}</Button>
-			<Button size="md" icon="pencil" disabled={busy || !pickedCount} onclick={() => renameTitles(pickedIds)} data-testid="select-rename">{t('library.rename.title')}</Button>
+			{#if kind !== 'book'}<Button size="md" icon="search" disabled={busy || !pickedCount} onclick={() => searchTitles(pickedIds)}>{t('mediafiles.select.searchNow')}</Button>
+			<Button size="md" icon="pencil" disabled={busy || !pickedCount} onclick={() => renameTitles(pickedIds)} data-testid="select-rename">{t('library.rename.title')}</Button>{/if}
 			{#if relinkOn}<Button size="md" icon="folder" disabled={busy || !pickedCount} onclick={() => relinkTitles(pickedIds)} data-testid="select-relink">{t('mediafiles.bulk.relink')}</Button>{/if}
 			{#if kind === 'movie'}<Button size="md" icon="copy" disabled={busy || !copyPicksCount} onclick={reviewCopies} data-testid="select-find-copy">{t('mediafiles.select.findCopy')}</Button>{/if}
 		{/if}
