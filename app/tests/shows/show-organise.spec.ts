@@ -1,12 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { moviesDir, noSidewaysScroll, owner, signIn, titleAction, openSeasonNamed, episodeAction, seasonKept } from '../helpers/helpers.ts';
+import { moviesDir, noSidewaysScroll, owner, signIn, titleAction, openSeasonNamed, episodeAction, seasonKept, episodeState, openOwnTab, openLibraryTab } from '../helpers/helpers.ts';
 import { axe as scan } from '../helpers/axe.ts';
 
 // Organise for shows (5.2): Quarry Bells sits on disk before HolyArrs knows
 // it. The owner imports it from the show Library folder (nothing moves),
-// renames its files from the show page, deletes one episode of a
+// renames its files from the show page, takes a file off an episode and
+// matches it back, deletes one episode of a
 // multi-episode file (the file stays) and then the season (its files go to
 // the holding folder), reads an episode's History, finds this week's
 // episode on the Calendar, picks how pack Alerts are told, and checks it all
@@ -80,6 +81,35 @@ test('Rename files on the show page renames the adopted episodes to the episode 
 	const season1 = readdirSync(join(folder, 'Season 1')).sort();
 	expect(season1).toEqual(['Quarry Bells - S01E01 - Echo 1080p WEB.mkv', 'Quarry Bells - S01E02-E03 - Dust + Granite 1080p WEB.mkv']);
 	expect(existsSync(files.extra)).toBe(true);
+});
+
+test('Take off this episode moves the file to Leftover files, and Match puts it back', async () => {
+	const name = 'Quarry Bells - S01E01 - Echo 1080p WEB.mkv';
+	const s1 = await openSeasonNamed(page, 'Season 1');
+	await s1.getByRole('button', { name: /^Episode 1:/ }).click();
+	const sheet = page.getByRole('dialog', { name: 'Season 1 · Episode 1' });
+	await sheet.getByTestId('episode-take-off').click();
+	await expect(page.getByText('Moved to Leftover files')).toBeVisible();
+	await expect(sheet).toBeHidden();
+	await expect(await episodeState(page, 'S01E01')).toContainText('Missing');
+	expect(existsSync(join(folder, 'Season 1', name))).toBe(true);
+
+	await openOwnTab(page, 'Settings');
+	await page.getByTestId('leftovers-row').click();
+	const list = page.getByRole('dialog', { name: 'Leftover files' });
+	const left = list.getByTestId('leftover').filter({ hasText: name });
+	await expect(left).toBeVisible();
+	await axe(page, 'a file taken off an episode');
+	await left.getByRole('button', { name: 'Match', exact: true }).click();
+	const match = page.getByRole('dialog', { name: 'Match file' });
+	await match.getByRole('checkbox', { name: /S01E01/ }).check();
+	await match.getByRole('button', { name: 'Match', exact: true }).click();
+	await expect(page.getByText('1 file matched')).toBeVisible();
+	await expect(left).toHaveCount(0);
+	await list.getByRole('button', { name: 'Close', exact: true }).click();
+	await expect(list).toBeHidden();
+	await openLibraryTab(page);
+	await expect(await episodeState(page, 'S01E01')).toContainText('1080p');
 });
 
 test('deleting one episode of a multi-episode file keeps the file; deleting the season holds its files', async () => {
