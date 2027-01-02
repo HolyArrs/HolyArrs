@@ -174,6 +174,7 @@ The same page sets the free space an import must leave (default and minimum 100 
 | `Copper.Valley.S01E02E03.1080p.WEB.mkv` | Episodes 2 and 3 |
 | `The.Late.Lamp.Show.2025.03.14.mkv` | The episode that aired that day |
 | `[Group] Starfall Kitchen - 112.mkv` | Running number 112 |
+| `0112 Starfall Kitchen S03E12.mkv` | Season 3, episode 12, when 112 is that episode's running number |
 
 </details>
 
