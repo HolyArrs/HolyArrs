@@ -259,6 +259,28 @@ func TestPluginHooksEndToEnd(t *testing.T) {
 		t.Errorf("bridge call both may make: %d", bridged.Status)
 	}
 
+	// The Home card links to the page for the owner; a member, who may not open it, gets the row alone.
+	var inv struct{ Path string }
+	_ = json.Unmarshal(owner.call("POST", "/api/v1/users/invites", `{}`, 201), &inv)
+	memberJar, _ := cookiejar.New(nil)
+	member := &signedIn{t: t, base: srv.URL, c: &http.Client{Jar: memberJar}}
+	decodeJSON(t, member.call("POST", "/api/v1/auth/invites/"+strings.TrimPrefix(inv.Path, "/invite/"), `{"name":"mia","password":"long enough pass 123"}`, 201), &setup)
+	member.csrf = setup.CSRF
+	if code, _ := p.do("PUT", "/api/v1/plugin-hooks/home-widget", hooks.Card{Title: "Now watching", Rows: []hooks.CardRow{{Value: "12", Text: "playing now", Link: "/add-ons/stub/player"}}}); code != 204 {
+		t.Fatal("widget refused")
+	}
+	for _, who := range []struct {
+		name string
+		s    *signedIn
+		code int
+	}{{"owner", owner, 200}, {"member", member, 404}} {
+		who.s.call("POST", "/api/v1/plugin-pages/stub/player/open", "", who.code)
+		b := string(who.s.call("GET", "/api/v1/plugin-widgets", "", 200))
+		if !strings.Contains(b, "playing now") || strings.Contains(b, `"link":"/add-ons/stub/player"`) != (who.code == 200) {
+			t.Errorf("the %s's card: %s", who.name, b)
+		}
+	}
+
 	// 8. People's names.
 	if code, b := p.do("GET", "/api/v1/plugin-hooks/users", nil); code != 200 || !strings.Contains(string(b), `"name":"luis"`) || strings.Contains(string(b), "role") {
 		t.Errorf("users %d %s", code, b)

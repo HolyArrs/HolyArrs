@@ -56,9 +56,9 @@ func (h *Handlers) pages(w http.ResponseWriter, r *http.Request) {
 // sends that address's token back as keep, so it goes on working.
 func (h *Handlers) openPage(w http.ResponseWriter, r *http.Request) {
 	pl, pg := r.PathValue("plugin"), r.PathValue("page")
-	p, ok := h.Reg.page(pl, pg)
 	who, _ := webserver.From(r.Context())
-	if !ok || h.Viewer == nil || !h.Reg.granted(pl, "pages.add") || !h.mayOpen(who, pl, pg) {
+	p, ok := h.pageFor(who, pl, pg)
+	if !ok || h.Viewer == nil {
 		webserver.Fail(w, http.StatusNotFound, "no such plugin page")
 		return
 	}
@@ -265,6 +265,12 @@ func (h *Handlers) mayOpen(who webserver.Caller, pl, pg string) bool {
 		return allow == "everyone" && kids
 	}
 	return allow == "everyone" || allow == "admins" && who.Role == webserver.RoleAdmin
+}
+
+// pageFor is page pg of pl, when it is there now and who may open it.
+func (h *Handlers) pageFor(who webserver.Caller, pl, pg string) (Page, bool) {
+	p, ok := h.Reg.page(pl, pg)
+	return p, ok && h.Reg.granted(pl, "pages.add") && h.mayOpen(who, pl, pg)
 }
 
 // mayLoad says whether who may load file f from the opened page pg: every file
