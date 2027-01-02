@@ -107,7 +107,7 @@ func joining(j showJoin, open map[int64]bool) []int64 {
 	sure, picked := false, map[string]bool{}
 	var more []int64
 	for _, st := range PlanEpisodes(j.cands, probe) {
-		if st.Method != "hardlink" || slices.ContainsFunc(st.Why, func(w string) bool { return strings.Contains(w, "(grabbed as ") }) {
+		if st.Method != "hardlink" || probe.holdRun(&st) || slices.ContainsFunc(st.Why, func(w string) bool { return strings.Contains(w, "(grabbed as ") }) {
 			continue
 		}
 		there := j.whole(st.SourceFile)
