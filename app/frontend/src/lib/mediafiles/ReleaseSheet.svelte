@@ -22,9 +22,15 @@
 	let { open = $bindable(false), titleId, name, scope = null, show = false, words: wordsOn = true, onchosen, check, head }: { open?: boolean; titleId: number; name: string; scope?: { label: string; query: string; body: Record<string, unknown> } | null; show?: boolean; words?: boolean; onchosen?: () => void; check?: ReleaseCheck; head?: Snippet } = $props();
 	// A show is searched by season or episode: the whole-show sheet lists what was found and says where to search.
 	const partOnly = $derived(show && !scope);
+	// A season or a whole show has no one episode to give a left-out release to, so those rows offer no Pick.
+	const noEpisode = $derived(show && typeof scope?.body.slot_id !== 'number');
 
 	let releases = $state<ReleaseView[]>([]);
 	let total = $state(0);
+	// Releases left out as other titles, listed only when asked for.
+	let leftOut = $state<ReleaseView[]>([]);
+	let leftOutCount = $state(0);
+	let leftOpen = $state(false);
 	let last = $state<LastSearch | null>(null);
 	let running = $state<number[]>([]);
 	let rulesChanged = $state(false);
@@ -104,6 +110,7 @@
 	$effect(() => {
 		const list = open ? `${titleId} ${scope?.query ?? ''} ${src}` : '';
 		if (open) void load(list === listFor);
+		if (list !== listFor) leftOpen = false;
 		listFor = list;
 	});
 	// Poll while a search runs so results show as they arrive.
@@ -134,8 +141,10 @@
 			// Another Source was picked while this list was on its way.
 			if (from !== src) return;
 			releases = p.releases;
+			leftOut = p.left_out ?? [];
+			leftOutCount = p.left_out_count ?? leftOut.length;
 			// A new check numbers its releases from 1 again: an open file list that belongs to no row of this list closes.
-			const open = releases.find((r) => r.id === filesId);
+			const open = [...releases, ...leftOut].find((r) => r.id === filesId);
 			if (filesId && (!open || !(filesPath(open) in fileLists))) filesId = 0;
 			sources = p.sources ?? sourcesOf(p.releases);
 			total = p.total;
@@ -245,6 +254,61 @@
 	const deciding = (r: ReleaseView) => keyReasons(r.reasons).sort((x, y) => (weight[x.effect] ?? 9) - (weight[y.effect] ?? 9)).slice(0, 2);
 </script>
 
+{#snippet row(r: ReleaseView, left: boolean)}
+	{@const why = deciding(r)}
+	{@const page = releasePage(r.info_url)}
+	{@const best = r.outcome === 'chosen' && r.state !== 'chosen' && r.state !== 'turned_down'}
+	<li class="rs-row" class:best class:off={!r.passed || r.state === 'turned_down'} data-testid="release">
+		<div class="rs-main">
+			<p class="rs-tags">
+				{#if best}<span class="rs-rec">{t('mediafiles.releaseSheet.recommended')}</span>{/if}
+				<ReleaseTags release={r} />
+				{#if !best}<span class="rs-verdict {verdictTone(r)}" data-testid="verdict">{verdict(r)}</span>{/if}
+			</p>
+			<p class="rs-name" title={r.name}>{#if page}<a class="rs-link" href={page} target="_blank" rel="noopener noreferrer" aria-label={t('mediafiles.releaseSheet.openPage', { name: r.name, source: r.source_name })} data-testid="release-page-link">{r.name}<Icon name="arrowUpRight" size={13} /></a>{:else}{r.name}{/if}</p>
+			<p class="rs-facts">
+				<span>{bytes(r.size)}</span>
+				{#if r.est_bitrate}<span data-testid="release-bitrate">≈ {bitrateWords(r.est_bitrate)}</span>{/if}
+				{#if r.seeders != null}<span class:low={r.seeders < 5}>{t('mediafiles.release.seeders', { n: r.seeders })}</span>{/if}
+				{#if r.freeleech}<span class="rs-free" data-testid="release-freeleech">{t('mediafiles.release.freeleech')}</span>{/if}
+				{#if r.double_upload}<span class="rs-free" data-testid="release-double-upload">{t('mediafiles.release.doubleUpload')}</span>{/if}
+				{#if r.protocol === 'torrent' && r.id > 0}<button type="button" class="rs-filesbtn" aria-expanded={filesId === r.id} aria-controls={filesId === r.id ? `rs-files-${r.id}` : undefined} onclick={() => toggleFiles(r)} data-testid="release-files">{fileCount(r) ? tn('mediafiles.unit.file', fileCount(r)) : t('mediafiles.releaseSheet.files')}<Icon name={filesId === r.id ? 'chevronUp' : 'chevronDown'} size={12} /></button>{:else if fileCount(r)}<span>{tn('mediafiles.unit.file', fileCount(r))}</span>{/if}
+				<span>{r.source_name}</span>
+				<span>{protocolWord(r.protocol)}</span>
+				{#if r.passed || r.points}<span data-testid="release-points">{t('mediafiles.release.points', { n: r.points })}</span>{/if}
+				{#if r.published_at}<span>{releaseAge(r.published_at)}</span>{/if}
+			</p>
+			{#if whyId === r.id || confirmId === r.id}
+				<ul class="rs-all" data-testid="release-reasons">{#each r.reasons as w, i (i)}<li class="rs-why {w.effect}">{serverWords(w.text)}</li>{/each}</ul>
+			{:else}
+				{#each why as w, i (i)}<p class="rs-why {w.effect}">{serverWords(w.text)}</p>{/each}
+			{/if}
+			{#if filesId === r.id}
+				{@const fl = fileLists[filesPath(r)]}
+				<div class="rs-files" id="rs-files-{r.id}" data-testid="release-file-list" aria-live="polite">
+					{#if fl === 'loading' || fl === undefined}<p class="muted">{t('mediafiles.releaseSheet.filesLoading')}</p>
+					{:else if fl === 'failed'}<p class="muted">{t('mediafiles.releaseSheet.filesNone.unreadable')}</p>
+					{:else if 'gone' in fl}<p class="muted">{fl.gone}</p>
+					{:else if fl.reason}<p class="muted">{t(`mediafiles.releaseSheet.filesNone.${fl.reason}`)}</p>
+					{:else}
+						<ul>{#each fl.files as f, i (i)}<li><span class="rs-fpath">{f.path}</span><span class="rs-fsize">{bytes(f.size)}</span></li>{/each}</ul>
+						{#if fl.total > fl.files.length}<p class="muted">{t('mediafiles.releaseSheet.filesMore', { shown: fl.files.length, total: fl.total })}</p>{/if}
+					{/if}
+				</div>
+			{/if}
+			{#if confirmId === r.id}<p class="rs-warn" role="alert">{t('mediafiles.releaseSheet.anywayWarn')}</p>{/if}
+			{#if r.reasons.length > why.length && confirmId !== r.id}<button type="button" class="rs-link rs-whybtn" aria-expanded={whyId === r.id} onclick={() => (whyId = whyId === r.id ? 0 : r.id)}>{whyId === r.id ? t('mediafiles.releaseSheet.whyHide') : t('mediafiles.releaseSheet.whyAll', { n: r.reasons.length })}</button>{/if}
+		</div>
+		{#if r.state !== 'chosen'}
+			<div class="rs-act">
+				{#if !(left && noEpisode)}<button type="button" class="rs-choose" class:quiet={!best} class:warn={confirmId === r.id} disabled={busyId === r.id} onclick={() => choose(r)}>{confirmId === r.id ? t('mediafiles.releaseSheet.pickAnyway') : t('mediafiles.releaseSheet.pick')}</button>{/if}
+				{#if r.state !== 'turned_down' && !check && !left}<button type="button" class="rs-x" aria-label={t('mediafiles.releaseSheet.neverPick', { name: r.name })} title={t('mediafiles.releaseSheet.neverPickThis')} disabled={busyId === r.id} onclick={() => turnDown(r)}><Icon name="x" size={14} /></button>{/if}
+				{#if r.state !== 'turned_down' && !check && !left && r.read?.group}<button type="button" class="rs-x" aria-label={t('mediafiles.releaseSheet.blockGroup', { group: r.read.group })} title={t('mediafiles.releaseSheet.blockGroup', { group: r.read.group })} disabled={busyId === r.id} onclick={() => blockGroup(r, r.read?.group ?? '')} data-testid="release-block-group"><Icon name="declined" size={14} /></button>{/if}
+			</div>
+		{/if}
+	</li>
+{/snippet}
+
 <Sheet bind:open title={check ? t('discover.titleOwned.checkReleases') : t('mediafiles.releaseSheet.choose')} description={scope ? `${name} · ${scope.label}` : name} size="lg" steady>
 	<div class="rs" data-testid="release-sheet">
 		{@render head?.()}
@@ -338,63 +402,32 @@
 			{/if}
 			<ul class="rs-list">
 				{#each sorted as r (r.id)}
-					{@const why = deciding(r)}
-					{@const page = releasePage(r.info_url)}
-					{@const best = r.outcome === 'chosen' && r.state !== 'chosen' && r.state !== 'turned_down'}
-					<li class="rs-row" class:best class:off={!r.passed || r.state === 'turned_down'} data-testid="release">
-						<div class="rs-main">
-							<p class="rs-tags">
-								{#if best}<span class="rs-rec">{t('mediafiles.releaseSheet.recommended')}</span>{/if}
-								<ReleaseTags release={r} />
-								{#if !best}<span class="rs-verdict {verdictTone(r)}" data-testid="verdict">{verdict(r)}</span>{/if}
-							</p>
-							<p class="rs-name" title={r.name}>{#if page}<a class="rs-link" href={page} target="_blank" rel="noopener noreferrer" aria-label={t('mediafiles.releaseSheet.openPage', { name: r.name, source: r.source_name })} data-testid="release-page-link">{r.name}<Icon name="arrowUpRight" size={13} /></a>{:else}{r.name}{/if}</p>
-							<p class="rs-facts">
-								<span>{bytes(r.size)}</span>
-								{#if r.est_bitrate}<span data-testid="release-bitrate">≈ {bitrateWords(r.est_bitrate)}</span>{/if}
-								{#if r.seeders != null}<span class:low={r.seeders < 5}>{t('mediafiles.release.seeders', { n: r.seeders })}</span>{/if}
-								{#if r.freeleech}<span class="rs-free" data-testid="release-freeleech">{t('mediafiles.release.freeleech')}</span>{/if}
-								{#if r.double_upload}<span class="rs-free" data-testid="release-double-upload">{t('mediafiles.release.doubleUpload')}</span>{/if}
-								{#if r.protocol === 'torrent' && r.id > 0}<button type="button" class="rs-filesbtn" aria-expanded={filesId === r.id} aria-controls={filesId === r.id ? `rs-files-${r.id}` : undefined} onclick={() => toggleFiles(r)} data-testid="release-files">{fileCount(r) ? tn('mediafiles.unit.file', fileCount(r)) : t('mediafiles.releaseSheet.files')}<Icon name={filesId === r.id ? 'chevronUp' : 'chevronDown'} size={12} /></button>{:else if fileCount(r)}<span>{tn('mediafiles.unit.file', fileCount(r))}</span>{/if}
-								<span>{r.source_name}</span>
-								<span>{protocolWord(r.protocol)}</span>
-								{#if r.passed || r.points}<span data-testid="release-points">{t('mediafiles.release.points', { n: r.points })}</span>{/if}
-								{#if r.published_at}<span>{releaseAge(r.published_at)}</span>{/if}
-							</p>
-							{#if whyId === r.id || confirmId === r.id}
-								<ul class="rs-all" data-testid="release-reasons">{#each r.reasons as w, i (i)}<li class="rs-why {w.effect}">{serverWords(w.text)}</li>{/each}</ul>
-							{:else}
-								{#each why as w, i (i)}<p class="rs-why {w.effect}">{serverWords(w.text)}</p>{/each}
-							{/if}
-							{#if filesId === r.id}
-								{@const fl = fileLists[filesPath(r)]}
-								<div class="rs-files" id="rs-files-{r.id}" data-testid="release-file-list" aria-live="polite">
-									{#if fl === 'loading' || fl === undefined}<p class="muted">{t('mediafiles.releaseSheet.filesLoading')}</p>
-									{:else if fl === 'failed'}<p class="muted">{t('mediafiles.releaseSheet.filesNone.unreadable')}</p>
-									{:else if 'gone' in fl}<p class="muted">{fl.gone}</p>
-									{:else if fl.reason}<p class="muted">{t(`mediafiles.releaseSheet.filesNone.${fl.reason}`)}</p>
-									{:else}
-										<ul>{#each fl.files as f, i (i)}<li><span class="rs-fpath">{f.path}</span><span class="rs-fsize">{bytes(f.size)}</span></li>{/each}</ul>
-										{#if fl.total > fl.files.length}<p class="muted">{t('mediafiles.releaseSheet.filesMore', { shown: fl.files.length, total: fl.total })}</p>{/if}
-									{/if}
-								</div>
-							{/if}
-							{#if confirmId === r.id}<p class="rs-warn" role="alert">{t('mediafiles.releaseSheet.anywayWarn')}</p>{/if}
-							{#if r.reasons.length > why.length && confirmId !== r.id}<button type="button" class="rs-link rs-whybtn" aria-expanded={whyId === r.id} onclick={() => (whyId = whyId === r.id ? 0 : r.id)}>{whyId === r.id ? t('mediafiles.releaseSheet.whyHide') : t('mediafiles.releaseSheet.whyAll', { n: r.reasons.length })}</button>{/if}
-						</div>
-						{#if r.state !== 'chosen'}
-							<div class="rs-act">
-								<button type="button" class="rs-choose" class:quiet={!best} class:warn={confirmId === r.id} disabled={busyId === r.id} onclick={() => choose(r)}>{confirmId === r.id ? t('mediafiles.releaseSheet.pickAnyway') : t('mediafiles.releaseSheet.pick')}</button>
-								{#if r.state !== 'turned_down' && !check}<button type="button" class="rs-x" aria-label={t('mediafiles.releaseSheet.neverPick', { name: r.name })} title={t('mediafiles.releaseSheet.neverPickThis')} disabled={busyId === r.id} onclick={() => turnDown(r)}><Icon name="x" size={14} /></button>{/if}
-								{#if r.state !== 'turned_down' && !check && r.read?.group}<button type="button" class="rs-x" aria-label={t('mediafiles.releaseSheet.blockGroup', { group: r.read.group })} title={t('mediafiles.releaseSheet.blockGroup', { group: r.read.group })} disabled={busyId === r.id} onclick={() => blockGroup(r, r.read?.group ?? '')} data-testid="release-block-group"><Icon name="declined" size={14} /></button>{/if}
-							</div>
-						{/if}
-					</li>
+					{@render row(r, false)}
 				{:else}
 					<li class="rs-none muted">{#if filter === 'good'}{t('mediafiles.releaseSheet.noMatches')}{' '}{#if hidden}<button type="button" class="rs-link" onclick={() => (filter = 'all')}>{t('mediafiles.releaseSheet.showHidden', { n: hidden })}</button>{/if}{:else}{t('mediafiles.releaseSheet.noFilterMatches')}{/if}</li>
 				{/each}
 			</ul>
 			{#if total > releases.length && limit < 500}<button type="button" class="rs-search rs-more" disabled={loading} onclick={more}>{t('mediafiles.releaseSheet.showMore', { shown: releases.length, total })}</button>{/if}
+		{/if}
+		{#if leftOutCount}
+			<div class="rs-run rs-wrap" data-testid="release-left-out">
+				<span>{t('mediafiles.releaseSheet.leftOut', { n: leftOutCount })}</span>
+				{#if leftOut.length}
+					<button type="button" class="rs-link" aria-expanded={leftOpen} onclick={() => (leftOpen = !leftOpen)}>{leftOpen ? t('mediafiles.releaseSheet.leftOutHide') : t('mediafiles.releaseSheet.leftOutShow')}</button>
+				{:else if !partOnly}
+					<span>{t('mediafiles.releaseSheet.leftOutAgain')}</span>
+				{/if}
+			</div>
+			{#if leftOpen && leftOut.length}
+				{#if leftOutCount > leftOut.length}<p class="muted">{t('mediafiles.releaseSheet.leftOutCapped', { shown: leftOut.length, total: leftOutCount })}</p>{/if}
+				<!-- A season or a whole show has no one episode to give a release to. -->
+				{#if noEpisode}<p class="muted">{t('mediafiles.releaseSheet.leftOutEpisode')}</p>{/if}
+				<ul class="rs-list" data-testid="release-left-out-list">
+					{#each leftOut as r (r.id)}
+						{@render row(r, true)}
+					{/each}
+				</ul>
+			{/if}
 		{/if}
 	</div>
 </Sheet>

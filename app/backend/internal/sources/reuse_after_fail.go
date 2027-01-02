@@ -41,7 +41,7 @@ func (s *Searcher) recentFound(ctx context.Context, c slotCtx, now time.Time) []
 	srcs := map[int64]*domain.Source{}
 	var out []found
 	for _, rel := range rels {
-		if TurnedDownFor(rel, slotID) {
+		if TurnedDownFor(rel, slotID) || rel.Parsed[leftOutKey] == true {
 			continue
 		}
 		src, ok := srcs[rel.SourceID]

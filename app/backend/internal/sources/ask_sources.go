@@ -102,11 +102,12 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 		var items []Item
 		var slowed error
 		if err == nil {
-			own := &dropTally{}
+			own := &dropTally{keep: q.drops != nil && q.drops.keep}
 			qq.drops = own
 			qq.hand = hand
 			items, slowed, err = cl.searchNamed(ctx, qq, qq.other.n)
 			q.drops.add(src.Name, own.take())
+			q.drops.hold(src, cl.cfg, own.items)
 		}
 		if err != nil {
 			if ctx.Err() != nil {

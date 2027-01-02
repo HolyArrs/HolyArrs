@@ -485,6 +485,9 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 			if f.item.OtherYear {
 				rel.Parsed[otherYearKey] = true
 			}
+			if f.item.LeftOut {
+				rel.Parsed[leftOutKey] = true
+			}
 			if kind == "movie" && (f.item.TMDb > 0 || f.item.IMDb != "") {
 				rel.Parsed[movieIDsKey] = map[string]any{"tmdb": f.item.TMDb, "imdb": f.item.IMDb}
 			}

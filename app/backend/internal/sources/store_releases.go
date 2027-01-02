@@ -527,9 +527,15 @@ func sourcesOfJobs(ctx context.Context, db *sql.DB, jobIDs []any, onlySlots []in
 	return out, rows.Err()
 }
 
+// jobsLeftOut adds up what the searches of the Jobs left out, listed or not.
+func jobsLeftOut(ctx context.Context, db *sql.DB, marks string, jobIDs []any) (n int, err error) {
+	err = db.QueryRowContext(ctx, "SELECT COALESCE(sum(COALESCE(json_extract(result, '$.left_out'), json_extract(result, '$.dropped'), 0)), 0) FROM jobs WHERE id IN "+marks, jobIDs...).Scan(&n)
+	return n, err
+}
+
 // ofJobsSQL is the condition for the Releases the Jobs found, and its arguments.
 func ofJobsSQL(jobIDs []any, onlySlots []int64) (string, []any) {
-	in := "job_id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(jobIDs)), ",") + ")"
+	in := "job_id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(jobIDs)), ",") + ") AND NOT " + leftOutSQL
 	args := append([]any{}, jobIDs...)
 	if len(onlySlots) > 0 {
 		in += " AND (COALESCE(json_array_length(matched_slot_ids), 0) = 0 OR EXISTS (SELECT 1 FROM json_each(matched_slot_ids) WHERE value IN (" +
@@ -687,6 +693,10 @@ func lastSearch(ctx context.Context, db *sql.DB, titleID int64, filters []slotFi
 		out.Found = int(n)
 	}
 	if n, ok := j.Result["dropped"].(float64); ok {
+		out.Dropped = int(n)
+	}
+	// A search that kept what it left out counted each release once.
+	if n, ok := j.Result["left_out"].(float64); ok {
 		out.Dropped = int(n)
 	}
 	if xs, ok := j.Result["dropped_sources"].([]any); ok {

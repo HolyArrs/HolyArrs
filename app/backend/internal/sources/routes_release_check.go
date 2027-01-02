@@ -79,11 +79,18 @@ func (h *Handlers) getCheck(w http.ResponseWriter, r *http.Request) {
 	}
 	views = limitViews(r.Context(), h.Store.Read(), views, time.Now().UTC())
 	body := map[string]any{"releases": views, "total": len(views), "limit": len(views), "offset": 0, "running_job_ids": []int64{}}
+	if out := h.search().checkLeftOut(id); len(out) > 0 {
+		n, _ := j.Result["left_out"].(float64)
+		body["left_out"], body["left_out_count"] = limitViews(r.Context(), h.Store.Read(), out, time.Now().UTC()), int(n)
+	}
 	if j.State == "queued" || j.State == "running" {
 		body["running_job_ids"] = []int64{id}
 	} else if len(views) == 0 {
 		ls := &LastSearch{At: j.EndedAt, Failed: j.State == "failed"}
 		if n, ok := j.Result["dropped"].(float64); ok {
+			ls.Dropped = int(n)
+		}
+		if n, ok := j.Result["left_out"].(float64); ok {
 			ls.Dropped = int(n)
 		}
 		if xs, ok := j.Result["dropped_sources"].([]any); ok {

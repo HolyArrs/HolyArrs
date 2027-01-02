@@ -91,12 +91,12 @@ func (c *Client) search(ctx context.Context, q Query) ([]Item, bool, error) {
 				// loose: keep both and let the judge decide.
 				return append(items, byName...), false, nil
 			}
-			q.drops.add("", len(items))
+			q.drops.drop(items)
 			return byName, false, nil
 		}
 	}
 	if wrong {
-		q.drops.add("", len(items))
+		q.drops.drop(items)
 		return nil, true, nil
 	}
 	return items, true, nil
@@ -220,6 +220,12 @@ func namesTitle(q Query, items []Item) bool {
 type dropTally struct {
 	mu sync.Mutex
 	by map[string]int
+	// keep is set for a Choose a release search, which also keeps the
+	// answers themselves for the person to see (see storeLeftOut): items are
+	// a Client's, found the same with their Source.
+	keep  bool
+	items []Item
+	found []found
 }
 
 func (d *dropTally) add(source string, n int) {

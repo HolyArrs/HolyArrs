@@ -171,6 +171,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 	// A search that only lists Releases for a person asks every Source;
 	// otherwise the kept-back Sources wait until the others give nothing.
 	aq := albumQuery(ti, part)
+	aq.drops = personTally(hand, show)
 	aq.pass = askFirst
 	if show {
 		aq.pass = askEvery
@@ -244,13 +245,11 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 		}
 		return nil
 	})
-	refused := 0
-	for _, v := range vs {
-		if v.Outcome == "refused" {
-			refused++
-		}
-	}
+	refused := refusedOf(vs)
 	result["releases"], result["refused"], result["sources_answered"] = len(all), refused, answered
+	if err := s.storeLeftOut(ctx, by, &jobID, targets, set.pr.Body.BlockedGroups, ti, all, aq.drops, result); err != nil {
+		return err
+	}
 	s.publish("releases", map[string]any{"slot_id": targets[0], "count": len(all)})
 	if show {
 		result["shown"] = true

@@ -92,6 +92,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	"waiting for an indexer's pick limit; asking the other indexers too": 'sources',
 	// sources settle.go: a Slot whose Release waits out a delay.
 	'holding {name}': 'sources',
+	// sources left_out.go: why an answer was left out as another title, kept in consts.
+	"the Source's id for it is another title's": 'sources', 'the Source sent it for this search, but nothing shows it is this title': 'sources',
 	// health.go, clear_waiting.go, downloader_kinds.go, save_folder.go, ip_check.go, plugin_check.go and states.go: check messages put together from a name or a count.
 	...Object.fromEntries([
 		"HolyArrs can't tell whether {name} got 1 download. Look in {name2}, then press Give up on it in Settings > Downloaders. A download already there stays",

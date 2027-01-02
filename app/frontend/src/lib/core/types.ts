@@ -518,6 +518,7 @@ export interface ReleasePage {
 	rules_changed?: boolean;
 	// Only with no releases: the newest finished search and what came of it.
 	last_search?: LastSearch;
+	left_out?: ReleaseView[]; left_out_count?: number; // left out as other titles: a capped list, and how many in all
 }
 
 export interface Choice {

@@ -261,10 +261,24 @@ func (h *Handlers) titleReleases(w http.ResponseWriter, r *http.Request) {
 		h.named(r.Context(), out)
 		out = limitViews(r.Context(), db, out, time.Now().UTC())
 	}
+	leftOut, leftOutCount := []ReleaseView{}, 0
+	if len(jobIDs) > 0 {
+		rels, n, err := leftOutOfJobs(r.Context(), db, jobIDs, sourceID)
+		if err != nil {
+			webserver.Internal(w, "sources", err)
+			return
+		}
+		for _, x := range rels {
+			leftOut = append(leftOut, releaseView(x))
+		}
+		h.named(r.Context(), leftOut)
+		leftOut, leftOutCount = limitViews(r.Context(), db, leftOut, time.Now().UTC()), n
+	}
 	stale := len(jobIDs) > 0 && rulesChangedSince(r.Context(), db, t.ID, jobIDs)
 	// Searches of this Title still running, so a screen can wait for them.
 	running := runningSearchJobs(r.Context(), db, t.ID)
-	body := map[string]any{"releases": out, "total": total, "limit": n, "offset": off, "running_job_ids": running, "rules_changed": stale, "sources": from}
+	body := map[string]any{"releases": out, "total": total, "limit": n, "offset": off, "running_job_ids": running, "rules_changed": stale, "sources": from,
+		"left_out": leftOut, "left_out_count": leftOutCount}
 	// With nothing to list, say whether a search ran and what came of it.
 	if total == 0 && sourceID == 0 {
 		if ls := lastSearch(r.Context(), db, t.ID, filters); ls != nil {

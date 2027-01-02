@@ -420,7 +420,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	q.other = s.nameAsk(ctx, ti, handSearch)
 	s.addNames(ctx, &q, ti, c.ver.AudioLanguages)
 	pinWords(&q, words)
-	q.drops = &dropTally{}
+	q.drops = &dropTally{keep: show}
 	if !show && !handSearch {
 		q.slots = []int64{slotID}
 	}
@@ -612,15 +612,13 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	}
 	_ = s.Store.Write(ctx, func(tx *sql.Tx) error { return mediafiles.TouchItemSearchedTx(tx, c.it.ID, now) })
 
-	refused := 0
-	for _, v := range vs {
-		if v.Outcome == "refused" {
-			refused++
-		}
-	}
+	refused := refusedOf(vs)
 	result := map[string]any{"releases": len(all), "refused": refused, "sources_answered": answered, "version_id": c.ver.ID, "pick_rules_id": c.ver.PickRulesID}
 	if dropped > 0 {
 		result["dropped"], result["dropped_sources"] = dropped, droppedBy
+	}
+	if err := s.storeLeftOut(ctx, by, &jobID, []int64{slotID}, c.pr.Body.BlockedGroups, ti, all, q.drops, result); err != nil {
+		return err
 	}
 	s.publish("releases", map[string]any{"slot_id": slotID, "count": len(all)})
 	switch {
