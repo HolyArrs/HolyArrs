@@ -1,6 +1,7 @@
 // Public surface of the mediafiles module.
 
 export type * from './types.ts';
+export { videoLadder } from './video-ladder.ts';
 export { activeCount } from './table.ts';
 export { airedEpisodes } from './table.ts';
 export { allEpisodes } from './library-state.ts';

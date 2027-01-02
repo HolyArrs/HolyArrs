@@ -6,7 +6,6 @@ export { moveTrait } from './pick-rules.ts';
 export { applySize } from './pick-rules.ts';
 export { moveStepBlock, stepBlocks, toggleEqualAbove } from './pick-rules.ts';
 export { applyStepSizes } from './pick-rules.ts';
-export { videoLadder } from './pick-rules.ts';
 export { blankBody } from './pick-rules.ts';
 export { BULK_DONE } from './manage.ts';
 export { byClient } from './manage.ts';
