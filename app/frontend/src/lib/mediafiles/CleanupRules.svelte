@@ -10,6 +10,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { ask } from '#lib/ui/ask.svelte.ts';
+	import { booksAvailable } from './parts.svelte.ts';
 	import { draftOf, draftReady, emptyDraft, mayTurnOn, ruleBody, ruleLine, skipWords, whyWords, type CleanupPreview, type CleanupRule, type RuleDraft, type RuleList, type RuleState } from './cleanup-rules.ts';
 
 	let { folders = [] }: { folders?: { id: number; kind: string; label: string; path: string }[] } = $props();
@@ -175,9 +176,10 @@
 		<label class="row-f">{t('mediafiles.cleanup.name')}<input class="input" bind:value={draft.name} maxlength="100" required data-testid="cleanup-name" /></label>
 		<div class="pair">
 			<label class="row-f">{t('mediafiles.cleanup.kind')}
-				<select class="input" bind:value={draft.kind} onchange={() => (draft.folder = null)}>
+				<select class="input" bind:value={draft.kind} onchange={() => { draft.folder = null; if (draft.kind === 'book') { draft.finished = false; draft.lastWatched = null; draft.collection = ''; draft.plexLabel = false; draft.appliesTo = draft.appliesTo === 'ebooks' || draft.appliesTo === 'audiobooks' ? draft.appliesTo : 'titles'; } else if (draft.appliesTo === 'ebooks' || draft.appliesTo === 'audiobooks') { draft.appliesTo = 'titles'; } }} data-testid="cleanup-kind">
 					<option value="movie">{t('mediafiles.cleanup.movies')}</option>
 					<option value="show">{t('mediafiles.cleanup.shows')}</option>
+					{#if booksAvailable()}<option value="book">{t('mediafiles.cleanup.books')}</option>{/if}
 				</select>
 			</label>
 			<label class="row-f">{t('mediafiles.cleanup.folder')}
@@ -187,10 +189,20 @@
 				</select>
 			</label>
 		</div>
+		{#if draft.kind === 'book' && booksAvailable()}
+			<label class="row-f">{t('mediafiles.cleanup.appliesTo')}
+				<select class="input" bind:value={draft.appliesTo} data-testid="cleanup-applies-to">
+					<option value="titles">{t('mediafiles.cleanup.wholeBooks')}</option>
+					<option value="ebooks">{t('mediafiles.cleanup.ebooks')}</option>
+					<option value="audiobooks">{t('mediafiles.cleanup.audiobooks')}</option>
+				</select>
+			</label>
+		{/if}
 		<fieldset class="block" aria-describedby="cleanup-all-must">
 			<legend>{t('mediafiles.cleanup.when')}</legend>
 			<p class="lead" id="cleanup-all-must">{t('mediafiles.cleanup.allMust')}</p>
 			<div class="conds">
+				{#if draft.kind !== 'book'}
 				<div class="cond-row">
 					<label class="cond">
 						<span class="words"><input type="checkbox" bind:checked={draft.finished} disabled={!list?.watch_history} /> <span>{t('mediafiles.cleanup.finished')}</span></span>
@@ -216,10 +228,11 @@
 						<span class="days"><input class="input num" type="number" min="0" max="3650" inputmode="numeric" disabled={!list?.watch_history} value={draft.lastWatched ?? ''} oninput={(e) => (draft.lastWatched = numberOrNull(e.currentTarget.value))} aria-label={t('mediafiles.cleanup.days')} /> <span class="unit">{t('mediafiles.cleanup.daysAgo')}</span></span>
 					</label>
 				</div>
+				{/if}
 				<div class="cond-row">
 					<label class="cond">
-						<span class="words">{t('mediafiles.cleanup.addedUnwatched')}</span>
-						<span class="days"><input class="input num" type="number" min="0" max="3650" inputmode="numeric" disabled={!list?.watch_history} value={draft.addedUnwatched ?? ''} oninput={(e) => (draft.addedUnwatched = numberOrNull(e.currentTarget.value))} aria-label={t('mediafiles.cleanup.days')} /> <span class="unit">{t('mediafiles.cleanup.daysAgo')}</span></span>
+						<span class="words">{draft.kind === 'book' ? t('mediafiles.cleanup.addedBook') : t('mediafiles.cleanup.addedUnwatched')}</span>
+						<span class="days"><input class="input num" type="number" min="0" max="3650" inputmode="numeric" disabled={draft.kind !== 'book' && !list?.watch_history} value={draft.addedUnwatched ?? ''} oninput={(e) => (draft.addedUnwatched = numberOrNull(e.currentTarget.value))} aria-label={t('mediafiles.cleanup.days')} data-testid="cleanup-added-days" /> <span class="unit">{t('mediafiles.cleanup.daysAgo')}</span></span>
 					</label>
 				</div>
 				{#if users.length}
@@ -234,6 +247,7 @@
 						</div>
 					</div>
 				{/if}
+				{#if draft.kind !== 'book'}
 				<div class="cond-row">
 					<label class="row-f">
 						<span class="words">{t('mediafiles.cleanup.inCollection')}</span>
@@ -241,6 +255,7 @@
 					</label>
 					<p class="sub" id="cleanup-collection-hint">{t('mediafiles.cleanup.collectionHint')}</p>
 				</div>
+				{/if}
 			</div>
 		</fieldset>
 		<div class="block">
@@ -251,12 +266,16 @@
 						<span class="days"><input class="input num" type="number" min="0" max="365" inputmode="numeric" bind:value={draft.grace} required /></span>
 					</label>
 				</div>
+				{#if draft.kind !== 'book' || !draft.appliesTo || draft.appliesTo === 'titles'}
 				<div class="cond-row">
 					<label class="tick"><input type="checkbox" bind:checked={draft.neverAdd} /> <span>{t('mediafiles.cleanup.neverAdd')}</span></label>
 				</div>
+				{/if}
+				{#if draft.kind !== 'book'}
 				<div class="cond-row">
 					<label class="tick"><input type="checkbox" bind:checked={draft.plexLabel} /> <span>{t('mediafiles.cleanup.serverMark')}</span></label>
 				</div>
+				{/if}
 			</div>
 			<p class="sub safety">{t('mediafiles.cleanup.safety')}</p>
 		</div>
@@ -276,13 +295,13 @@
 		{#if preview.too_wide}<p class="form-error" role="alert">{t('mediafiles.cleanup.tooWide')}</p>{/if}
 		{#if !preview.unread && !preview.matches.length && !preview.skipped.length}<p class="hint">{t('mediafiles.cleanup.nothing')}</p>{/if}
 		<ul class="found">
-			{#each preview.matches as m (m.title_id)}
+			{#each preview.matches as m (m.version_id ? `v:${m.version_id}` : m.title_id)}
 				<li data-testid="cleanup-match">
-					<span class="what"><a href={to(`/library/${m.title_id}`)}><b>{m.name}</b></a>{#if m.year}<span class="muted">{` (${m.year})`}</span>{/if}<br /><span class="xs muted">{whyWords(m.why)} · {bytes(m.bytes)}</span></span>
+					<span class="what"><a href={to(`/library/${m.title_id}`)}><b>{m.name}</b></a>{#if m.year}<span class="muted">{` (${m.year})`}</span>{/if}{#if m.book_format}<span class="muted">{` · ${t(m.book_format === 'audiobook' ? 'mediafiles.cleanup.audiobook' : 'mediafiles.cleanup.ebook')}`}{#if m.parts && m.parts > 1}{` · ${t('mediafiles.cleanup.parts', { n: m.parts })}`}{/if}</span>{/if}<br /><span class="xs muted">{whyWords(m.why)} · {bytes(m.bytes)}</span></span>
 					<Button size="sm" onclick={() => keep(m.title_id)}>{t('mediafiles.cleanup.keep')}</Button>
 				</li>
 			{/each}
-			{#each preview.skipped as m (m.title_id)}
+			{#each preview.skipped as m (m.version_id ? `v:${m.version_id}` : m.title_id)}
 				<li class="skipped" data-testid="cleanup-skipped">
 					<span class="what"><b>{m.name}</b>{#if m.year}<span class="muted">{` (${m.year})`}</span>{/if}<br /><span class="xs muted">{skipWords(m.skip)}</span></span>
 				</li>

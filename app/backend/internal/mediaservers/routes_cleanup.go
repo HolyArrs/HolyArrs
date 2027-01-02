@@ -14,6 +14,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -84,6 +85,15 @@ func (h *Handlers) listCleanupRules(w http.ResponseWriter, r *http.Request) {
 	if rules == nil {
 		rules = []CleanupRule{}
 	}
+	if !startup.FeatureOn(startup.Books) {
+		filtered := []CleanupRule{}
+		for _, rule := range rules {
+			if rule.Kind != "book" {
+				filtered = append(filtered, rule)
+			}
+		}
+		rules = filtered
+	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"rules": rules, "watch_history": on, "people": people})
 }
 
@@ -112,6 +122,10 @@ func (h *Handlers) editCleanupRule(w http.ResponseWriter, r *http.Request) {
 	old, err := getCleanupRule(r.Context(), h.Store.Read(), id)
 	if err != nil {
 		ruleFail(w, err)
+		return
+	}
+	if old.Kind == "book" && !startup.FeatureOn(startup.Books) {
+		webserver.Fail(w, http.StatusNotFound, "not found")
 		return
 	}
 	in, ok := readRule(w, r, old.GraceDays)
@@ -145,6 +159,12 @@ func (h *Handlers) removeCleanupRule(w http.ResponseWriter, r *http.Request) {
 	id, ok := ruleID(w, r)
 	if !ok {
 		return
+	}
+	if !startup.FeatureOn(startup.Books) {
+		if old, err := getCleanupRule(r.Context(), h.Store.Read(), id); err == nil && old.Kind == "book" {
+			webserver.Fail(w, http.StatusNotFound, "not found")
+			return
+		}
 	}
 	if err := deleteCleanupRule(r.Context(), h.Store, id); err != nil {
 		ruleFail(w, err)
@@ -190,6 +210,10 @@ func (h *Handlers) previewCleanupRule(w http.ResponseWriter, r *http.Request) {
 		ruleFail(w, err)
 		return
 	}
+	if rule.Kind == "book" && !startup.FeatureOn(startup.Books) {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+		return
+	}
 	out, err := h.Cleanup.Preview(r.Context(), rule)
 	if err != nil {
 		internalError(w, err)
@@ -197,7 +221,7 @@ func (h *Handlers) previewCleanupRule(w http.ResponseWriter, r *http.Request) {
 	}
 	// A preview that could not read the collection does not count, nor does one
 	// of a watch rule while watch history is off: it finds nothing.
-	if !out.Unread && (out.WatchHistory || !usesWatch(rule.Conditions)) {
+	if !out.Unread && (out.WatchHistory || !readsWatch(rule)) {
 		if err := stampCleanupPreview(r.Context(), h.Store, rule, time.Now().UTC()); err != nil {
 			internalError(w, err)
 			return
@@ -219,17 +243,29 @@ func (h *Handlers) leavingSoon(w http.ResponseWriter, r *http.Request) {
 		internalError(w, err)
 		return
 	}
+	verMarks, err := listVersionMarks(r.Context(), h.Store.Read())
+	if err != nil {
+		internalError(w, err)
+		return
+	}
 	ids := make([]int64, 0, len(marks))
 	for id := range marks {
 		ids = append(ids, id)
 	}
-	shows := []int64{}
+	extra := []int64{}
 	for _, m := range epMarks {
-		if !slices.Contains(shows, m.TitleID) {
-			shows = append(shows, m.TitleID)
+		if !slices.Contains(extra, m.TitleID) {
+			extra = append(extra, m.TitleID)
 		}
 	}
-	briefs, err := mediafiles.TitleBriefs(r.Context(), h.Store.Read(), append(slices.Clone(ids), shows...))
+	if startup.FeatureOn(startup.Books) {
+		for _, m := range verMarks {
+			if !slices.Contains(extra, m.TitleID) {
+				extra = append(extra, m.TitleID)
+			}
+		}
+	}
+	briefs, err := mediafiles.TitleBriefs(r.Context(), h.Store.Read(), append(slices.Clone(ids), extra...))
 	if err != nil {
 		internalError(w, err)
 		return
@@ -238,7 +274,7 @@ func (h *Handlers) leavingSoon(w http.ResponseWriter, r *http.Request) {
 	out := []LeavingTitle{}
 	for _, id := range ids {
 		b, ok := briefs[id]
-		if !ok || !max.Allows(b.Kind, b.Rating) {
+		if !ok || (b.Kind == "book" && !startup.FeatureOn(startup.Books)) || !max.Allows(b.Kind, b.Rating) {
 			continue
 		}
 		m := marks[id]
@@ -259,7 +295,16 @@ func (h *Handlers) leavingSoon(w http.ResponseWriter, r *http.Request) {
 		internalError(w, err)
 		return
 	}
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"titles": out, "episodes": eps})
+	resp := map[string]any{"titles": out, "episodes": eps}
+	if startup.FeatureOn(startup.Books) {
+		books, err := h.leavingBookCopies(r, verMarks, briefs)
+		if err != nil {
+			internalError(w, err)
+			return
+		}
+		resp["book_copies"] = books
+	}
+	webserver.WriteJSON(w, http.StatusOK, resp)
 }
 
 // leavingEpisodes lists the marked episodes of shows the person may see,
@@ -311,7 +356,7 @@ func (h *Handlers) getKeep(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	b, found := briefs[id]
-	if !found || !accounts.KidMax(r).Allows(b.Kind, b.Rating) {
+	if !found || (b.Kind == "book" && !startup.FeatureOn(startup.Books)) || !accounts.KidMax(r).Allows(b.Kind, b.Rating) {
 		webserver.Fail(w, http.StatusNotFound, mediafiles.ErrNoTitle.Error())
 		return
 	}
@@ -354,7 +399,10 @@ func (h *Handlers) putKeep(w http.ResponseWriter, r *http.Request) {
 			if err := dropCleanupMark(tx, id); err != nil {
 				return err
 			}
-			return dropShowEpisodeMarks(tx, id)
+			if err := dropShowEpisodeMarks(tx, id); err != nil {
+				return err
+			}
+			return dropTitleVersionMarks(tx, id)
 		}
 		return nil
 	})

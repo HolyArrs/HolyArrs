@@ -299,7 +299,7 @@ export { default as SavedTrailerRow } from './SavedTrailerRow.svelte';
 export { default as SavedTrailersCard } from './SavedTrailersCard.svelte';
 export type { ReleaseCheck } from './releases.ts';
 export { chosenToast } from './chosen-toast.ts';
-export { daysUntil, whyWords, type LeavingTitle } from './cleanup-rules.ts';
+export { daysUntil, whyWords, type LeavingBookCopy, type LeavingTitle } from './cleanup-rules.ts';
 export type { BulkRemove, RelinkCopy, RelinkResult } from './bulk.ts';
 export { eachTitle, bulkReport, refreshTitle, relinkReport, applyMusicDefaults } from './library-actions.ts';
 export { default as LibraryBookChips } from './LibraryBookChips.svelte';

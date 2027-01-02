@@ -102,7 +102,10 @@ func updateCleanupRule(ctx context.Context, s *database.Store, r *CleanupRule, b
 			if _, err := tx.Exec("DELETE FROM cleanup_marks WHERE rule_id = ?", r.ID); err != nil {
 				return err
 			}
-			_, err := tx.Exec("DELETE FROM cleanup_episode_marks WHERE rule_id = ?", r.ID)
+			if _, err := tx.Exec("DELETE FROM cleanup_episode_marks WHERE rule_id = ?", r.ID); err != nil {
+				return err
+			}
+			_, err := tx.Exec("DELETE FROM cleanup_version_marks WHERE rule_id = ?", r.ID)
 			return err
 		}
 		return nil
@@ -228,6 +231,60 @@ func dropEpisodeMark(tx *sql.Tx, itemID int64) error {
 // dropShowEpisodeMarks takes every episode of a show off the list.
 func dropShowEpisodeMarks(tx *sql.Tx, titleID int64) error {
 	_, err := tx.Exec("DELETE FROM cleanup_episode_marks WHERE title_id = ?", titleID)
+	return err
+}
+
+// versionMark is one book copy (ebook or audiobook Version) on Leaving soon.
+type versionMark struct {
+	VersionID int64
+	TitleID   int64
+	RuleID    int64
+	Why       []string
+	Bytes     int64
+	MarkedAt  time.Time
+	LeavesAt  time.Time
+}
+
+func listVersionMarks(ctx context.Context, q database.Lister) (map[int64]versionMark, error) {
+	rows, err := q.QueryContext(ctx, "SELECT version_id, title_id, rule_id, why, bytes, marked_at, leaves_at FROM cleanup_version_marks")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64]versionMark{}
+	for rows.Next() {
+		var m versionMark
+		var why, marked, leaves string
+		if err := rows.Scan(&m.VersionID, &m.TitleID, &m.RuleID, &why, &m.Bytes, &marked, &leaves); err != nil {
+			return nil, err
+		}
+		_ = json.Unmarshal([]byte(why), &m.Why)
+		m.MarkedAt, _ = time.Parse(time.RFC3339Nano, marked)
+		m.LeavesAt, _ = time.Parse(time.RFC3339Nano, leaves)
+		out[m.VersionID] = m
+	}
+	return out, rows.Err()
+}
+
+func putVersionMark(tx *sql.Tx, m versionMark) error {
+	why, _ := json.Marshal(m.Why)
+	if m.Why == nil {
+		why = []byte("[]")
+	}
+	_, err := tx.Exec(`INSERT INTO cleanup_version_marks(version_id, title_id, rule_id, why, bytes, marked_at, leaves_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+		ON CONFLICT (version_id) DO UPDATE SET title_id = excluded.title_id, rule_id = excluded.rule_id, why = excluded.why, bytes = excluded.bytes,
+		marked_at = excluded.marked_at, leaves_at = excluded.leaves_at`,
+		m.VersionID, m.TitleID, m.RuleID, string(why), m.Bytes, database.FormatTime(m.MarkedAt), database.FormatTime(m.LeavesAt))
+	return err
+}
+
+func dropVersionMark(tx *sql.Tx, versionID int64) error {
+	_, err := tx.Exec("DELETE FROM cleanup_version_marks WHERE version_id = ?", versionID)
+	return err
+}
+
+func dropTitleVersionMarks(tx *sql.Tx, titleID int64) error {
+	_, err := tx.Exec("DELETE FROM cleanup_version_marks WHERE title_id = ?", titleID)
 	return err
 }
 

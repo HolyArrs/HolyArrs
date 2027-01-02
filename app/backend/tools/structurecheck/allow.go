@@ -180,6 +180,7 @@ var tableOwner = map[string]string{
 	"cleanup_rules":         "mediaservers",
 	"cleanup_marks":         "mediaservers",
 	"cleanup_episode_marks": "mediaservers",
+	"cleanup_version_marks": "mediaservers",
 
 	// alerts
 	"alerts": "alerts",

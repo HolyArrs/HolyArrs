@@ -18,9 +18,9 @@ export interface CleanupConditions {
 export interface CleanupRule {
 	id: number;
 	name: string;
-	kind: 'movie' | 'show';
-	/** Whole titles, or a show's episodes. */
-	applies_to?: 'titles' | 'episodes';
+	kind: 'movie' | 'show' | 'book';
+	/** Whole titles, a show's episodes, or one form of a book. */
+	applies_to?: 'titles' | 'episodes' | 'ebooks' | 'audiobooks';
 	library_folder_id: number | null;
 	conditions: CleanupConditions;
 	grace_days: number;
@@ -39,9 +39,12 @@ export interface RuleList {
 /** One title a rule picks; skip says why it is left alone. */
 export interface CleanupMatch {
 	title_id: number;
-	kind: 'movie' | 'show';
+	kind: 'movie' | 'show' | 'book';
 	name: string;
 	year?: number;
+	version_id?: number;
+	book_format?: 'ebook' | 'audiobook';
+	parts?: number;
 	bytes: number;
 	why: string[];
 	skip?: string;
@@ -61,9 +64,21 @@ export interface CleanupPreview {
 /** One title on the Leaving soon list. */
 export interface LeavingTitle {
 	id: number;
-	kind: 'movie' | 'show';
+	kind: 'movie' | 'show' | 'book';
 	name: string;
 	year?: number;
+	bytes: number;
+	why: string[];
+	leaves_at: string;
+}
+
+export interface LeavingBookCopy {
+	title_id: number;
+	version_id: number;
+	name: string;
+	year?: number;
+	book_format: 'ebook' | 'audiobook';
+	parts?: number;
 	bytes: number;
 	why: string[];
 	leaves_at: string;
@@ -72,7 +87,7 @@ export interface LeavingTitle {
 /** The editor's fields; a number left empty turns its condition off. */
 export interface RuleDraft {
 	name: string;
-	kind: 'movie' | 'show';
+	kind: 'movie' | 'show' | 'book';
 	folder: number | null;
 	finished: boolean;
 	finishedDays: number;
@@ -85,8 +100,8 @@ export interface RuleDraft {
 	neverAdd: boolean;
 	plexLabel: boolean;
 	state: RuleState;
-	/** Kept as saved; the editor does not change them yet. */
-	appliesTo?: 'titles' | 'episodes';
+	/** Whole titles, episodes, ebooks or audiobooks. */
+	appliesTo?: 'titles' | 'episodes' | 'ebooks' | 'audiobooks';
 	keepNewest?: number;
 }
 
@@ -133,19 +148,31 @@ export function draftOf(r: CleanupRule): RuleDraft {
 /** The rule the server takes from a draft. */
 export function ruleBody(d: RuleDraft) {
 	const conditions: CleanupConditions = {};
-	if (d.finished) conditions.finished_by = { people: d.people, days: d.finishedDays };
-	if (d.lastWatched !== null && Number.isFinite(d.lastWatched)) conditions.last_watched_days = d.lastWatched;
+	const isBook = d.kind === 'book';
+	if (!isBook && d.finished) conditions.finished_by = { people: d.people, days: d.finishedDays };
+	if (!isBook && d.lastWatched !== null && Number.isFinite(d.lastWatched)) conditions.last_watched_days = d.lastWatched;
 	if (d.addedUnwatched !== null && Number.isFinite(d.addedUnwatched)) conditions.added_unwatched_days = d.addedUnwatched;
 	if (d.askedBy.length) conditions.asked_by = d.askedBy;
-	if (d.collection.trim()) conditions.in_collection = d.collection.trim();
-	if (d.keepNewest !== undefined) conditions.keep_newest = d.keepNewest;
-	return { name: d.name.trim(), kind: d.kind, ...(d.appliesTo ? { applies_to: d.appliesTo } : {}), library_folder_id: d.folder, conditions, grace_days: d.grace, never_add: d.neverAdd, plex_label: d.plexLabel, state: d.state };
+	if (!isBook && d.collection.trim()) conditions.in_collection = d.collection.trim();
+	if (!isBook && d.keepNewest !== undefined) conditions.keep_newest = d.keepNewest;
+	const appliesTo = isBook ? (d.appliesTo === 'ebooks' || d.appliesTo === 'audiobooks' ? d.appliesTo : 'titles') : d.appliesTo;
+	return {
+		name: d.name.trim(),
+		kind: d.kind,
+		...(appliesTo ? { applies_to: appliesTo } : {}),
+		library_folder_id: d.folder,
+		conditions,
+		grace_days: d.grace,
+		never_add: isBook && appliesTo !== 'titles' ? false : d.neverAdd,
+		plex_label: isBook ? false : d.plexLabel,
+		state: d.state
+	};
 }
 
 /** A draft can be saved: a name and at least one condition. */
 export function draftReady(d: RuleDraft): boolean {
 	// An emptied days box is not 0 days: that would pick everything finished up to now.
-	if (d.finished && typeof d.finishedDays !== 'number') return false;
+	if (d.kind !== 'book' && d.finished && typeof d.finishedDays !== 'number') return false;
 	return !!d.name.trim() && Object.keys(ruleBody(d).conditions).length > 0;
 }
 
@@ -176,9 +203,14 @@ export function daysUntil(at: string, now = Date.now()): number {
 export function ruleLine(r: CleanupRule): string {
 	const parts: string[] = [];
 	const c = r.conditions;
+	if (r.kind === 'book') {
+		if (r.applies_to === 'ebooks') parts.push(t('mediafiles.cleanup.ebooks'));
+		else if (r.applies_to === 'audiobooks') parts.push(t('mediafiles.cleanup.audiobooks'));
+		else parts.push(t('mediafiles.cleanup.books'));
+	}
 	if (c.finished_by) parts.push(t('mediafiles.cleanup.line.finished', { n: c.finished_by.days }));
 	if (c.last_watched_days !== undefined) parts.push(t('mediafiles.cleanup.line.lastWatched', { n: c.last_watched_days }));
-	if (c.added_unwatched_days !== undefined) parts.push(t('mediafiles.cleanup.line.addedUnwatched', { n: c.added_unwatched_days }));
+	if (c.added_unwatched_days !== undefined) parts.push(t(r.kind === 'book' ? 'mediafiles.cleanup.line.addedBook' : 'mediafiles.cleanup.line.addedUnwatched', { n: c.added_unwatched_days }));
 	if (c.asked_by?.length) parts.push(t('mediafiles.cleanup.line.askedBy', { n: c.asked_by.length }));
 	if (c.in_collection) parts.push(t('mediafiles.cleanup.line.inCollection', { name: c.in_collection }));
 	return parts.join(' · ') + ' · ' + t('mediafiles.cleanup.line.grace', { n: r.grace_days });

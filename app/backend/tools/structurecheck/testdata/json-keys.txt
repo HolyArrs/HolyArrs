@@ -2118,6 +2118,7 @@ remove_search_again
 remove_stalled
 remove_turn_down
 removed
+removed_book_copies
 removed_episodes
 rename_on_import
 replace

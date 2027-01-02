@@ -18,6 +18,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -116,18 +117,21 @@ type FinishedBy struct {
 // rule's match is one episode: EpisodeID, Season and Episode name it, and
 // the title is its show.
 type CleanupMatch struct {
-	TitleID   int64               `json:"title_id"`
-	Kind      string              `json:"kind"`
-	Name      string              `json:"name"`
-	Year      int                 `json:"year,omitempty"`
-	EpisodeID int64               `json:"episode_id,omitempty"`
-	Season    int                 `json:"season,omitempty"`
-	Episode   int                 `json:"episode,omitempty"`
-	Bytes     int64               `json:"bytes"`
-	Why       []string            `json:"why"`
-	Skip      string              `json:"skip,omitempty"`
-	Plan      *library.RemovePlan `json:"plan,omitempty"`
-	added     time.Time           // the title's AddedAt
+	TitleID    int64               `json:"title_id"`
+	Kind       string              `json:"kind"`
+	Name       string              `json:"name"`
+	Year       int                 `json:"year,omitempty"`
+	EpisodeID  int64               `json:"episode_id,omitempty"`
+	Season     int                 `json:"season,omitempty"`
+	Episode    int                 `json:"episode,omitempty"`
+	VersionID  int64               `json:"version_id,omitempty"`
+	BookFormat string              `json:"book_format,omitempty"`
+	Parts      int                 `json:"parts,omitempty"`
+	Bytes      int64               `json:"bytes"`
+	Why        []string            `json:"why"`
+	Skip       string              `json:"skip,omitempty"`
+	Plan       *library.RemovePlan `json:"plan,omitempty"`
+	added      time.Time           // the title's AddedAt
 }
 
 // CleanupPreview is what a rule would pick today.
@@ -152,8 +156,9 @@ type CleanupRunResult struct {
 	Removed  int `json:"removed"`
 	// RemovedEpisodes counts episodes deleted by episode rules; Marked and
 	// Unmarked count episodes and titles alike.
-	RemovedEpisodes int      `json:"removed_episodes"`
-	Stopped         []string `json:"stopped"`
+	RemovedEpisodes   int      `json:"removed_episodes"`
+	RemovedBookCopies int      `json:"removed_book_copies,omitempty"`
+	Stopped           []string `json:"stopped"`
 }
 
 // RemoveFunc deletes a title from the Library (library.Service.Remove);
@@ -167,6 +172,9 @@ type Cleanup struct {
 	// RemoveEpisodes deletes episodes of a show and keeps the show
 	// (library.Service.RemoveEpisodes); apply false only plans.
 	RemoveEpisodes RemoveEpisodesFunc
+	// StopVersion deletes one book copy (ebook or audiobook) while leaving
+	// other copies of the book untouched.
+	StopVersion StopVersionFunc
 	// AskedBy lists, per title, who asked for it; OpenAsks the titles with
 	// an ask not available yet (requests).
 	AskedBy  func(ctx context.Context) (map[int64][]int64, error)
@@ -189,7 +197,8 @@ type cleanupSnap struct {
 	titles      []mediafiles.CleanupCandidate
 	// episodes are each show's episodes with a file, read only for an
 	// episode rule.
-	episodes    map[int64][]mediafiles.CleanupEpisode
+	episodes   map[int64][]mediafiles.CleanupEpisode
+	bookCopies []mediafiles.CleanupBookCopy
 	people      []watchAccount
 	seen        map[watchAccount]map[seenKey]time.Time
 	lastSeen    map[int64]time.Time
@@ -225,60 +234,6 @@ func (c *Cleanup) now() time.Time {
 	return time.Now().UTC()
 }
 
-// CheckRule refuses a rule that cannot be saved.
-func CheckRule(r CleanupRule, watchOn bool) error {
-	r.Name = strings.TrimSpace(r.Name)
-	switch {
-	case r.Name == "" || len([]rune(r.Name)) > 100:
-		return ruleError("a rule needs a name of up to 100 characters")
-	case r.Kind == "artist":
-		return ruleError("music has no watch data yet, so clean-up rules are for movies and shows only")
-	case r.Kind != "movie" && r.Kind != "show":
-		return ruleError("a rule is for movies or shows")
-	case r.GraceDays < 0 || r.GraceDays > 365:
-		return ruleError("the wait is 0 to 365 days")
-	case r.State != "preview" && r.State != "on" && r.State != "off":
-		return ruleError("a rule is in preview, on or off")
-	case r.AppliesTo != "" && r.AppliesTo != "titles" && r.AppliesTo != "episodes":
-		return ruleError("a rule applies to whole titles or to episodes")
-	}
-	if r.AppliesTo == "episodes" {
-		return checkEpisodeRule(r, watchOn)
-	}
-	k := r.Conditions
-	if k.KeepNewest != nil {
-		return ruleError("keep the newest episodes is for a rule that applies to episodes")
-	}
-	if k.FinishedBy == nil && k.LastWatchedDays == nil && k.AddedUnwatchedDays == nil && len(k.AskedBy) == 0 && k.InCollection == "" {
-		return ruleError("a rule needs at least one condition")
-	}
-	for _, d := range []*int{k.LastWatchedDays, k.AddedUnwatchedDays} {
-		if d != nil && (*d < 0 || *d > 3650) {
-			return ruleError("days are 0 to 3650")
-		}
-	}
-	if k.FinishedBy != nil && (k.FinishedBy.Days < 0 || k.FinishedBy.Days > 3650) {
-		return ruleError("days are 0 to 3650")
-	}
-	switch {
-	case len([]rune(k.InCollection)) > 100:
-		return ruleError("a collection name has up to 100 characters")
-	case strings.EqualFold(strings.TrimSpace(k.InCollection), leavingLabelText):
-		return ruleError("Leaving soon is HolyArrs' own collection; name another one")
-	}
-	if usesWatch(k) && !watchOn {
-		return ruleError("turn on watch history first: watch conditions need it")
-	}
-	return nil
-}
-
-// usesWatch says the conditions read the watch history.
-func usesWatch(k CleanupConditions) bool {
-	return k.FinishedBy != nil || k.LastWatchedDays != nil || k.AddedUnwatchedDays != nil
-}
-
-func readsWatch(r CleanupRule) bool { return usesWatch(r.Conditions) }
-
 // Preview works out what a rule picks now. The first matches carry the
 // delete plan a hand delete would show. Nothing changes.
 func (c *Cleanup) Preview(ctx context.Context, r CleanupRule) (CleanupPreview, error) {
@@ -288,13 +243,14 @@ func (c *Cleanup) Preview(ctx context.Context, r CleanupRule) (CleanupPreview, e
 	}
 	all := evaluate(r, snap, c.now())
 	episodes := r.AppliesTo == "episodes"
-	out := CleanupPreview{Matches: []CleanupMatch{}, Skipped: []CleanupMatch{}, FolderTitles: snap.scopeCount(r), WatchHistory: snap.watchOn, Unread: snap.unread[collectionKey(r.Conditions.InCollection)] || (usesWatch(r.Conditions) && snap.watchUnread)}
+	bookCopies := isBookCopyRule(r)
+	out := CleanupPreview{Matches: []CleanupMatch{}, Skipped: []CleanupMatch{}, FolderTitles: snap.scopeCount(r), WatchHistory: snap.watchOn, Unread: snap.unread[collectionKey(r.Conditions.InCollection)] || (readsWatch(r) && snap.watchUnread)}
 	for _, m := range all {
 		if m.Skip != "" {
 			out.Skipped = append(out.Skipped, m)
 			continue
 		}
-		if !episodes && len(out.Matches) < cleanupPreviewMax && c.Remove != nil {
+		if !episodes && !bookCopies && len(out.Matches) < cleanupPreviewMax && c.Remove != nil {
 			p, err := c.Remove(ctx, m.TitleID, library.RemoveChoice{DeleteFiles: true, NeverAdd: r.NeverAdd}, false, domain.System)
 			if err == nil {
 				m.Plan = &p
@@ -305,6 +261,9 @@ func (c *Cleanup) Preview(ctx context.Context, r CleanupRule) (CleanupPreview, e
 	}
 	if episodes {
 		c.planEpisodes(ctx, out.Matches)
+	}
+	if bookCopies {
+		c.planBookCopies(ctx, out.Matches)
 	}
 	out.TooWide = ruleTooWide(r, len(out.Matches), out.FolderTitles)
 	return out, nil
@@ -330,7 +289,20 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 	if err != nil {
 		return res, err
 	}
-	if len(marks) == 0 && len(epMarks) == 0 && !slices.ContainsFunc(rules, func(r CleanupRule) bool { return r.State == "on" }) {
+	verMarks, err := listVersionMarks(ctx, c.Store.Read())
+	if err != nil {
+		return res, err
+	}
+	if !startup.FeatureOn(startup.Books) {
+		var kept []CleanupRule
+		for _, r := range rules {
+			if r.Kind != "book" {
+				kept = append(kept, r)
+			}
+		}
+		rules = kept
+	}
+	if len(marks) == 0 && len(epMarks) == 0 && (!startup.FeatureOn(startup.Books) || len(verMarks) == 0) && !slices.ContainsFunc(rules, func(r CleanupRule) bool { return r.State == "on" }) {
 		// Marks of the last rule are gone, but a server may still show them.
 		if shown, err := leavingShown(ctx, c.Store.Read()); err != nil || !shown {
 			return res, err // nothing to do: no media server calls
@@ -355,7 +327,7 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 	ruleOf := map[int64]int64{}
 	for _, r := range rules {
 		byID[r.ID] = r
-		if r.State != "on" || r.AppliesTo == "episodes" {
+		if r.State != "on" || r.AppliesTo == "episodes" || isBookCopyRule(r) {
 			continue
 		}
 		var picked []CleanupMatch
@@ -430,6 +402,9 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 	c.removeDue(ctx, by, marks, held, byID, snap, now, &res)
 	c.label(ctx, marks, byID)
 	if err := c.runEpisodes(ctx, by, rules, epMarks, snap, now, &res); err != nil {
+		return res, err
+	}
+	if err := c.runBookCopies(ctx, by, rules, verMarks, snap, now, &res); err != nil {
 		return res, err
 	}
 	return res, nil
@@ -558,6 +533,12 @@ func (c *Cleanup) snapshot(ctx context.Context, rules ...CleanupRule) (*cleanupS
 		}
 		s.handsOff = parts.HandsOff(ctx, q)
 	}
+	if startup.FeatureOn(startup.Books) && slices.ContainsFunc(rules, isBookCopyRule) {
+		if s.bookCopies, err = mediafiles.CleanupBookCopies(ctx, q); err != nil {
+			return nil, err
+		}
+		s.handsOff = parts.HandsOff(ctx, q)
+	}
 	if s.watchOn {
 		if s.watchWhy, err = watchHistoryOld(ctx, q, c.now(), watchStale); err != nil {
 			return nil, err
@@ -630,6 +611,9 @@ func (s *cleanupSnap) scopeCount(r CleanupRule) int {
 	if r.AppliesTo == "episodes" {
 		return s.episodeCount(r)
 	}
+	if isBookCopyRule(r) {
+		return s.bookCopyCount(r)
+	}
 	if r.LibraryFolderID != nil {
 		return s.folderCount[*r.LibraryFolderID]
 	}
@@ -661,6 +645,9 @@ func evaluate(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMatch {
 	if r.AppliesTo == "episodes" {
 		return evaluateEpisodes(r, s, now)
 	}
+	if isBookCopyRule(r) {
+		return evaluateBookCopies(r, s, now)
+	}
 	out := []CleanupMatch{}
 	for _, t := range s.titles {
 		if t.Kind != r.Kind || (r.LibraryFolderID != nil && !slices.Contains(t.Folders, *r.LibraryFolderID)) {
@@ -682,7 +669,7 @@ func evaluate(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMatch {
 // meets checks every set condition; unknown or stale watch data never matches.
 func meets(k CleanupConditions, t mediafiles.CleanupCandidate, s *cleanupSnap, now time.Time) ([]string, bool) {
 	var why []string
-	if usesWatch(k) && (!s.watchOn || s.watchUnread) {
+	if t.Kind != "book" && usesWatch(k) && (!s.watchOn || s.watchUnread) {
 		return nil, false
 	}
 	if k.FinishedBy != nil {
