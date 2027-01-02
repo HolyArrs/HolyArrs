@@ -15,6 +15,10 @@ import (
 // The result set so far is kept for the next run.
 func (r *Run) RunAgain(wait time.Duration) { r.again = wait }
 
+// Again is the wait RunAgain last asked for; 0 when the Job ends this time.
+// Handler tests read it to see how long a Job asked to wait.
+func (r *Run) Again() time.Duration { return r.again }
+
 // end saves how an attempt went, or queues the Job again when it asked to.
 func (q *Queue) end(r *Run, j Job, err error, code string, cancelled bool) {
 	if err == nil && !cancelled && r.again > 0 {

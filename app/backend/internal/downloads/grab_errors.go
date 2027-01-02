@@ -147,9 +147,81 @@ func waitsForSite(r *jobs.Run, err error) bool {
 	if why == "" || errors.Is(err, ErrUncertain) || time.Since(r.Job.CreatedAt) > most {
 		return false
 	}
-	r.SetResult(map[string]any{"site_wait": why})
+	r.SetResult(withSourceWaits(r, map[string]any{"site_wait": why}))
 	r.RunAgain(siteWait)
 	return true
+}
+
+// A grab waits for a Source that asks it to: the time the Source names, but at
+// least a minute the first time, then two, four, eight minutes and so on, so a
+// Source that keeps saying no is read a few times in the hour, not every
+// minute. Each send waits until at most sourceWaitMost after its first wait. A
+// wait that would end later ends the grab at once, with the Release not turned
+// down, so the Slot is wanted again and the search can choose.
+const sourceWaitMost = time.Hour
+
+// waitsForSource puts a grab off for as long as its Source asked, when a
+// Downloader got that answer. No try is used up: trying again sooner would read
+// the link again, also when a Downloader before it refused the Release.
+func (m *Manager) waitsForSource(ctx context.Context, r *jobs.Run, relID int64, err error) bool {
+	wait, ok := sourceWaitIn(err)
+	if !ok || errors.Is(err, ErrUncertain) {
+		return false
+	}
+	n, _ := r.Job.Result["source_waits"].(float64)
+	// One reading of the clock: with a second one, a first wait of exactly the
+	// hour would count as past it.
+	now := time.Now()
+	first := now
+	if since, ok := r.Job.Result["source_wait_since"].(float64); ok && n > 0 {
+		first = time.Unix(int64(since), 0)
+	}
+	after := max(wait.after, sources.Backoff(int(n)+1))
+	if now.Sub(first)+after > sourceWaitMost {
+		m.giveUp(ctx, r.Job.Subject.ID, relID, err.Error(), false, domain.Actor{Kind: "job", ID: r.Job.ID})
+		r.SetResult(map[string]any{"not_sent": err.Error()})
+		return true
+	}
+	note := wait.msg
+	var rel domain.Release
+	var src domain.Source
+	db := m.Store.Read()
+	if database.Get(ctx, db, "releases", relID, &rel) == nil && database.Get(ctx, db, "sources", rel.SourceID, &src) == nil {
+		note = "The Source " + src.Name + " asked HolyArrs to slow down, so it waits a while"
+	}
+	r.SetResult(map[string]any{"site_wait": note, "source_waits": n + 1, "source_wait_since": float64(first.Unix())})
+	r.RunAgain(after)
+	return true
+}
+
+// sourceWaitIn finds a Source's wait in err. The send stops at it, so no
+// Downloader after it was asked.
+func sourceWaitIn(err error) (sourceWait, bool) {
+	var g grabFailed
+	if errors.As(err, &g) {
+		for _, e := range g {
+			if w, ok := sourceWaitIn(e); ok {
+				return w, true
+			}
+		}
+		return sourceWait{}, false
+	}
+	var w sourceWait
+	return w, errors.As(err, &w)
+}
+
+// withSourceWaits adds the Source waits counted so far to res, so that another
+// kind of wait in between does not start the count and the hour again.
+func withSourceWaits(r *jobs.Run, res map[string]any) map[string]any {
+	if res == nil {
+		res = map[string]any{}
+	}
+	for _, k := range []string{"source_waits", "source_wait_since"} {
+		if v, ok := r.Job.Result[k]; ok {
+			res[k] = v
+		}
+	}
+	return res
 }
 
 // notAnNZB is a Source's answer to a Release link that is not a usable NZB: a

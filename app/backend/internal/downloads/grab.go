@@ -52,12 +52,13 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		}
 	}
 	if errors.Is(err, errSending) && time.Since(r.Job.CreatedAt) < notArrivedGrace { // later it counts as a failed try
+		r.SetResult(withSourceWaits(r, nil))
 		r.RunAgain(15 * time.Second)
 		return nil
 	}
 	var wait *spaceNotice
 	if errors.As(err, &wait) {
-		r.SetResult(map[string]any{"space_wait": wait})
+		r.SetResult(withSourceWaits(r, map[string]any{"space_wait": wait}))
 		r.RunAgain(30 * time.Second)
 		return nil
 	}
@@ -106,7 +107,7 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(map[string]any{"not_sent": rr.msg})
 		return nil
 	}
-	if waitsForSite(r, err) || m.endNotNZB(ctx, r, int64(relID), err) {
+	if waitsForSite(r, err) || m.waitsForSource(ctx, r, int64(relID), err) || m.endNotNZB(ctx, r, int64(relID), err) {
 		return nil
 	}
 	if m.handleTaken(ctx, r, int64(relID), err) {
@@ -343,7 +344,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				}
 				if unreachable(err) {
 					failed = append(failed, d.ID)
-				} else if errors.As(err, new(notAnNZB)) {
+				} else if errors.As(err, new(notAnNZB)) || errors.As(err, new(sourceWait)) {
 					break // the next Downloader would read the same link and get the same answer
 				}
 				continue

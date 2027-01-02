@@ -89,9 +89,20 @@ func (m *Manager) spaceWaits(ctx context.Context) []spaceNotice {
 	return append(out, m.siteWaits(ctx)...)
 }
 
-// siteWaits are the Releases whose grab waits for their site's card.
+// pageWaits are the waits the Downloads page shows. The disk-space notices are
+// a held-back feature; the grabs that wait for their Source or its site's card
+// show either way.
+func (m *Manager) pageWaits(ctx context.Context) []spaceNotice {
+	if spaceFeature() {
+		return m.spaceWaits(ctx)
+	}
+	return m.siteWaits(ctx)
+}
+
+// siteWaits are the Releases whose grab waits for their Source or its site's
+// card.
 func (m *Manager) siteWaits(ctx context.Context) []spaceNotice {
-	var out []spaceNotice
+	out := []spaceNotice{}
 	for id, why := range jobs.LiveNotes(ctx, m.Store.Read(), KindGrab, "release_id", "site_wait") {
 		var rel domain.Release
 		if database.Get(ctx, m.Store.Read(), "releases", id, &rel) == nil {

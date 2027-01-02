@@ -28,7 +28,8 @@ func NeedsSite(ctx context.Context, q *sql.DB) bool {
 }
 
 // StuckReason is what a Slot that StuckChoice reports shows: that its Release
-// waits for the site list, or that no Downloader has confirmed it.
+// waits for the site list or for its Source, or that no Downloader has
+// confirmed it.
 func StuckReason(ctx context.Context, q database.Querier, sl mediafiles.Slot) string {
 	why := ""
 	if sl.ChosenReleaseID != nil {

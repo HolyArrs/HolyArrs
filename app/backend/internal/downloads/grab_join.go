@@ -30,6 +30,7 @@ func (m *Manager) handleTaken(ctx context.Context, r *jobs.Run, relID int64, err
 	if d, wait := m.shared(ctx, append(m.alsoChosen(ctx, slotID, relID), slotID), hash); d != nil && wait {
 		// Kept now, so a listing without a hash is not read from its Indexer each time.
 		_ = m.Store.Write(ctx, func(tx *sql.Tx) error { return sources.LearnInfoHashTx(tx, relID, hash) })
+		r.SetResult(withSourceWaits(r, nil))
 		r.RunAgain(15 * time.Second)
 		return true
 	}

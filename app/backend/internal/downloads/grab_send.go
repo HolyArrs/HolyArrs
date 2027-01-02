@@ -137,7 +137,7 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 	link := rel.LinkRef
 	if m.Link != nil {
 		if link, err = m.Link(ctx, rel); err != nil {
-			return "", false, err
+			return "", false, linkWait(err)
 		}
 	}
 	var src domain.Source
