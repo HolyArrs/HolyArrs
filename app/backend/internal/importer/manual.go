@@ -263,6 +263,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 		if id := found[0].ItemID; BonusByName(found[0].Season, bt.unnamed[id], bt.minutes[id]) {
 			noteBonus(f, bt.names, cmp.Or(bt.minutes[id], bt.t.RuntimeMinutes))
 		}
+		f.moreEpisodes = len(found) > 1
 		season, episode := found[0].Season, found[0].Episode
 		f.Guess.Season, f.Guess.Episode, item = &season, &episode, found[0].ItemID
 	}
@@ -598,13 +599,7 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 		release = releaseStem(src)
 	}
 	if item.Kind == "track" {
-		// A track's file name carries no format, so add it the way adopted music does.
-		ext := strings.ToLower(filepath.Ext(src))
-		word := strings.ToUpper(strings.TrimPrefix(ext, "."))
-		if info, err := mediafiles.Inspect(target); err == nil && info.AudioWord() != "" && (ext == ".m4a" || ext == ".mka" || ext == ".mp4") {
-			word = info.AudioWord()
-		}
-		release += " [" + word + "]"
+		release += trackFormat(src, target)
 	} else if r, _ := facts["resolution"].(string); r == "" || r == strconv.Itoa(p.Resolution.Value)+"p" {
 		// A file of another size than its name claims is judged by what it is.
 		mediafiles.RecordReleaseQuality(info, release, p)

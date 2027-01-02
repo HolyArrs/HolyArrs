@@ -58,7 +58,8 @@ func TestImportByHandRefusesSecondFileForSameSlot(t *testing.T) {
 }
 
 // A title with a second Version: the scan keeps to the main one and says there
-// are more, and a watched folder fills only the main one, whatever the quality.
+// are more, and a watched folder fills only the main one, with the better copy by
+// its rules (4K here).
 func TestByHandTitleWithTwoVersions(t *testing.T) {
 	w := showSetup(t, []int{1}, ep(1))
 	ctx := context.Background()
@@ -108,11 +109,11 @@ func TestByHandTitleWithTwoVersions(t *testing.T) {
 	if err := im.WatchPass(ctx); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := os.Stat(hd); !os.IsNotExist(err) {
-		t.Fatal("the first file should have moved into the main Version")
+	if _, err := os.Stat(uhd); !os.IsNotExist(err) {
+		t.Fatal("the better file should have moved into the main Version")
 	}
-	if _, err := os.Stat(uhd); err != nil {
-		t.Fatal("the second file should have stayed")
+	if _, err := os.Stat(hd); err != nil {
+		t.Fatal("the other file should have stayed")
 	}
 	var filled, other int
 	if err := w.s.Read().QueryRow("SELECT count(*), coalesce(sum(id != ?), 0) FROM slots WHERE file_id IS NOT NULL", w.slots[1]).Scan(&filled, &other); err != nil || filled != 1 || other != 0 {

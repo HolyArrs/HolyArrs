@@ -244,6 +244,8 @@ A video without a file extension can be imported when its Matroska, WebM or MP4 
 
 A watched folder leaves some videos for you to import by hand. One is a bonus video by its name: `trailer`, `trailers`, `teaser`, `featurette`, `featurettes`, `extra`, `extras`, `bonus`, `interview`, `deleted`, `behindthescenes` or `behind the scenes`, outside the names of the title and its episodes. **Import files by hand** notes it, and you can still pick it. A video that plays at least two thirds of the listed running time is not left for such a word. Specials (season 0) are not judged by these words, and neither is an episode that has no name and no running time of its own in the Library. A watched folder also leaves a clip too short to be the full video. That needs a known running time and **Check file sizes at import**; without them only clips under 15 seconds are left.
 
+When watched folders hold several files for the same movie, episode or track, the best one by that copy's Quality Rules goes in: the surest match first, then a file with only that episode, the audio languages asked for, what the rules allow, quality and points, and last the larger file. The others stay where they are. If one of them is still being copied in, HolyArrs waits for it before it chooses.
+
 Files are placed like automatic imports: a link when the file and the Library folder are on the same drive (no extra space used), otherwise a real copy. The original stays where it was.
 
 Type one full path per line, such as `/imports` or `D:\Imports`. Up to 32. A whole disk such as `/` or `C:\` is refused.
