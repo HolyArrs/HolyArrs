@@ -47,3 +47,22 @@ func ExternalIDs(ctx context.Context, q database.Lister, ids []int64) (map[int64
 	}
 	return out, rows.Err()
 }
+
+// IDsOfExternal lists the Downloads with this id in their Downloader, in any
+// case: the old apps write it in capitals. It is empty, not nil, without one.
+func IDsOfExternal(ctx context.Context, q database.Lister, external string) ([]int64, error) {
+	rows, err := q.QueryContext(ctx, "SELECT id FROM downloads WHERE lower(external_id) = lower(?)", external)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []int64{}
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out = append(out, id)
+	}
+	return out, rows.Err()
+}

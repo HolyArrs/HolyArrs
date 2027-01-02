@@ -70,6 +70,8 @@ type historyRow struct {
 
 // historyMax caps how many Events one History answer reads. The old apps
 // page through history, and phone apps ask for at most a few hundred rows.
+// What was asked for (a download, a title) is narrowed down before the cap,
+// so an older one is still found.
 const historyMax = 5000
 
 // history pages this side's download and import Events, newest first.
@@ -82,7 +84,12 @@ func (h *handler) history(w http.ResponseWriter, r *http.Request) {
 	if query(r, "sortDirection") == "" {
 		p.asc, p.word = false, "descending"
 	}
-	rows, err := h.historyRows(ctx)
+	of, err := h.historyOf(r)
+	if err != nil {
+		internalError(w, err)
+		return
+	}
+	rows, err := h.historyRows(ctx, of)
 	if err != nil {
 		internalError(w, err)
 		return
@@ -93,18 +100,6 @@ func (h *handler) history(w http.ResponseWriter, r *http.Request) {
 	if v := query(r, "eventType"); v != "" {
 		rows = slices.DeleteFunc(rows, func(x historyRow) bool {
 			return !strings.EqualFold(x.EventType, v) && v != historyNumber(h.side, x.EventType)
-		})
-	}
-	if v := query(r, "downloadId"); v != "" {
-		// This filter runs before pagination, when DownloadID is still unset.
-		ids, err := h.historyDownloadIDs(ctx, rows)
-		if err != nil {
-			internalError(w, err)
-			return
-		}
-		rows = slices.DeleteFunc(rows, func(x historyRow) bool {
-			id := x.event.DownloadID
-			return id == nil || !strings.EqualFold(ids[*id], v)
 		})
 	}
 	if ids := idsParam(r, "episodeId"); len(ids) > 0 {
@@ -125,6 +120,32 @@ func (h *handler) history(w http.ResponseWriter, r *http.Request) {
 		"totalRecords": len(rows), "records": page})
 }
 
+// historyOf is the download and the titles a History call asks for.
+func (h *handler) historyOf(r *http.Request) (of database.EventsOf, err error) {
+	ctx, db := r.Context(), h.Store.Read()
+	if v := query(r, "downloadId"); v != "" {
+		if of.DownloadIDs, err = downloads.IDsOfExternal(ctx, db, v); err != nil {
+			return of, err
+		}
+	}
+	if ids := idsParam(r, "movieIds"); len(ids) > 0 {
+		of.TitleIDs = ids
+	} else if ids := idsParam(r, "episodeId"); len(ids) > 0 {
+		of.TitleIDs = []int64{}
+		for _, id := range ids {
+			t, err := mediafiles.ItemTitleID(ctx, db, id)
+			if errors.Is(err, sql.ErrNoRows) {
+				continue
+			}
+			if err != nil {
+				return of, err
+			}
+			of.TitleIDs = append(of.TitleIDs, t)
+		}
+	}
+	return of, nil
+}
+
 // historyNumber is the number the old apps also accept for an event type.
 func historyNumber(side, t string) string {
 	n := map[string]int{"grabbed": 1, "downloadFolderImported": 3, "downloadFailed": 4}[t]
@@ -139,7 +160,7 @@ func historyNumber(side, t string) string {
 
 // historyRows reads this side's rows, newest first, with only the fields
 // they are filtered by; fillHistory adds the rest to the rows answered.
-func (h *handler) historyRows(ctx context.Context) ([]historyRow, error) {
+func (h *handler) historyRows(ctx context.Context, of database.EventsOf) ([]historyRow, error) {
 	kind := map[string]string{"sonarr": "show", "radarr": "movie"}[h.side]
 	db := h.Store.Read()
 	kinds, err := mediafiles.TitleKinds(ctx, db)
@@ -150,7 +171,7 @@ func (h *handler) historyRows(ctx context.Context) ([]historyRow, error) {
 	for k := range historyKinds {
 		keys = append(keys, k)
 	}
-	evs, err := h.Store.TitleEventsOfKinds(ctx, keys, historyMax)
+	evs, err := h.Store.TitleEventsOfKinds(ctx, keys, of, historyMax)
 	if err != nil {
 		return nil, err
 	}
