@@ -372,6 +372,7 @@
 	"library.stats.kind.movies": "Movies",
 	"library.stats.kind.shows": "Shows",
 	"library.stats.kind.music": "Music",
+	"library.stats.kind.books": "Books",
 	"library.stats.loading": "Loading Library stats",
 	"library.stats.empty": "Nothing in the Library yet",
 	"library.stats.emptyText": "Stats show up once titles have files.",
