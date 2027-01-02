@@ -57,7 +57,7 @@
 	// The tracks, episodes and movies a ticked file goes to.
 	const taken = $derived(new Set(files.filter((f) => ticked[f.path]).map((f) => placeKey(picks[f.path]))));
 	const seasons = $derived([...new Set(episodes.map((e) => e.season))].sort((a, b) => a - b));
-	const seasonEps = $derived(episodes.filter((e) => e.season === season));
+	const seasonEps = $derived(episodes.filter((e) => e.season === season && e.episode > 0));
 	const pickedTrack = $derived(tracks.find((x) => x.id === trackId));
 	const discs = $derived(Math.max(1, ...tracks.map((x) => x.disc)));
 

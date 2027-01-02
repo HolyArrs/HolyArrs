@@ -261,13 +261,14 @@ func TitleBriefs(ctx context.Context, db database.Lister, ids []int64) (map[int6
 	return out, rows.Err()
 }
 
-// EpisodeNumbers is the season and episode number of each episode asked for.
+// EpisodeNumbers is the season and episode number of each episode asked for, 0
+// for one with no number.
 func EpisodeNumbers(ctx context.Context, db database.Lister, ids []int64) (map[int64][2]int, error) {
 	out := map[int64][2]int{}
 	if len(ids) == 0 {
 		return out, nil
 	}
-	rows, err := db.QueryContext(ctx, `SELECT id, COALESCE(json_extract(numbers, '$.season'), 0), COALESCE(json_extract(numbers, '$.episode'), 0)
+	rows, err := db.QueryContext(ctx, `SELECT id, COALESCE(json_extract(numbers, '$.season'), 0), MAX(COALESCE(json_extract(numbers, '$.episode'), 0), 0)
 		FROM items WHERE kind = 'episode' AND id IN (SELECT value FROM json_each(?))`, idsJSON(ids))
 	if err != nil {
 		return nil, err

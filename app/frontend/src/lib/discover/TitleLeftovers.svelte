@@ -9,6 +9,7 @@
 	import { api, message } from '#lib/core/api.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
+	import { episodeCode } from '#lib/core/episodes.ts';
 	import { bytes } from '#lib/core/format.ts';
 	import { followJob, type JobView } from '#lib/mediafiles/index.ts';
 	import type { OwnedTitle } from './title-owned.svelte.ts';
@@ -235,7 +236,7 @@
 	}
 
 	const seasonWord = (n: number) => (n === 0 ? t('discover.leftovers.specials') : t('discover.leftovers.seasonN', { n }));
-	const se = (p: [number, number]) => `S${String(p[0]).padStart(2, '0')}E${String(p[1]).padStart(2, '0')}`;
+	const se = (p: [number, number]) => episodeCode(...p);
 </script>
 
 {#if own.manage && o}

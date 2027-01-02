@@ -88,7 +88,7 @@ export function shiftGuess(leftovers: Leftover[], episodes: MatchEpisode[]): Shi
 		const seasons = new Set(episodes.map((e) => e.season));
 		for (const to of seasons) {
 			if (to === from) continue;
-			const empty = new Map(episodes.filter((e) => e.season === to && !e.hasFile).map((e) => [e.episode, e]));
+			const empty = new Map(episodes.filter((e) => e.season === to && !e.hasFile && e.episode > 0).map((e) => [e.episode, e]));
 			if (!empty.size) continue;
 			const shift = Math.min(...empty.keys()) - files[0].e;
 			const pairs: ShiftPair[] = [];

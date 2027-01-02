@@ -47,7 +47,7 @@ func refLabel(it mediafiles.Item) string {
 	if it.Numbers.Episode != nil {
 		e = *it.Numbers.Episode
 	}
-	return fmt.Sprintf("S%02dE%02d", s, e)
+	return mediafiles.EpisodeCode(s, e)
 }
 
 func fileName(f mediafiles.File) string {

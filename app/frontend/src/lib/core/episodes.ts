@@ -1,7 +1,7 @@
-// Episode label like S01E02.
+// Episode label like S01E02, or S01 for an episode with no number (one the details source no longer lists).
 export function episodeCode(season: number, episode: number): string {
 	const two = (n: number) => String(n).padStart(2, '0');
-	return `S${two(season)}E${two(episode)}`;
+	return episode > 0 ? `S${two(season)}E${two(episode)}` : `S${two(season)}`;
 }
 
 /** An episode label with its name for a second line: "S01E02 · Flood", or the label alone while the name is unknown. "TBA" names are left out. */

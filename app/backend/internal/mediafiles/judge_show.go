@@ -75,7 +75,7 @@ type EpisodeRef struct {
 }
 
 // Label names an episode the way people write it: S01E02.
-func (e EpisodeRef) Label() string { return fmt.Sprintf("S%02dE%02d", e.Season, e.Episode) }
+func (e EpisodeRef) Label() string { return EpisodeCode(e.Season, e.Episode) }
 
 // Named is the season and episode release names use for the episode.
 func (e EpisodeRef) Named() (int, int) {

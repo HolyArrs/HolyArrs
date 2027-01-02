@@ -167,7 +167,7 @@ func LoadEventPage(ctx context.Context, db Queryer, es []domain.Event) (*EventPa
 			return err
 		}
 		s.line.Season, s.line.Episode, s.line.Name = int(season.Int64), int(episode.Int64), name.String
-		s.line.Label = fmt.Sprintf("S%02dE%02d", s.line.Season, s.line.Episode)
+		s.line.Label = mediafiles.EpisodeCode(s.line.Season, s.line.Episode)
 		if kind == "track" {
 			s.isTrack, s.line.Track = true, true
 			s.line.Label = fmt.Sprintf("Track %02d", s.line.Episode)
@@ -188,7 +188,7 @@ func LoadEventPage(ctx context.Context, db Queryer, es []domain.Event) (*EventPa
 		if err := r.Scan(&id, &se, &ep, &name, &title); err != nil {
 			return err
 		}
-		p.items[id] = downloads.EpisodeLine{Season: int(se.Int64), Episode: int(ep.Int64), Label: fmt.Sprintf("S%02dE%02d", se.Int64, ep.Int64), Name: name.String}
+		p.items[id] = downloads.EpisodeLine{Season: int(se.Int64), Episode: int(ep.Int64), Label: mediafiles.EpisodeCode(int(se.Int64), int(ep.Int64)), Name: name.String}
 		p.itemTitle[id] = title
 		return nil
 	})

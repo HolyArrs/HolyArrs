@@ -11,7 +11,7 @@
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, FilePoints } from '#lib/downloads/index.ts';
 	import { goto } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
-	import { episodeWords } from '#lib/core/episodes.ts';
+	import { episodeCode, episodeWords } from '#lib/core/episodes.ts';
 	import { api, message } from '#lib/core/api.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { ago, bytes } from '#lib/core/format.ts';
@@ -53,6 +53,7 @@
 	// Custom opens the full subtitle list.
 	let subsMore = $state(false);
 
+	const numbered = $derived(ep && ep.episode > 0 ? t('shows.list.episodeFallback', { n: ep.episode }) : t('shows.page.noLongerListed'));
 	// Routine events are left out of the short history.
 	const rows = $derived(groupDownloads(events.filter((e) => !isRoutine(e.Kind))));
 	const titles = $derived(new Map(show ? [[show.id, show]] : []));
@@ -191,14 +192,14 @@
 	const date = (iso?: string) => (iso ? new Date(iso).toLocaleDateString(appLocale(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
 </script>
 
-<Sheet bind:open title={ep ? `${ep.season != null ? `${t('shows.season.named', { n: ep.season })} · ` : ''}${t('shows.list.episodeFallback', { n: ep.episode })}` : t('shows.sheet.episode')} size="md">
+<Sheet bind:open title={ep ? `${ep.season != null ? `${t('shows.season.named', { n: ep.season })} · ` : ''}${numbered}` : t('shows.sheet.episode')} size="md">
 	{#if ep}
 		<div class="es" data-testid="episode-sheet">
 			<div class="es-still">
 				{#if ep.still}<img src={ep.still} alt="" decoding="async" />{/if}
 				<span class="es-shade" aria-hidden="true"></span>
 				<div class="es-cap">
-					<h3>{ep.name ?? t('shows.list.episodeFallback', { n: ep.episode })}</h3>
+					<h3>{ep.name ?? numbered}</h3>
 					<p>{[date(ep.air_date), ep.runtime_minutes ? t('shows.sheet.minutes', { n: ep.runtime_minutes }) : ''].filter(Boolean).join(' · ')}</p>
 				</div>
 				{#if tone === 'have'}<span class="es-chip"><span class="es-dot" aria-hidden="true"></span>{serverWords(slot?.state_label) ?? t('shows.sheet.inLibrary')}</span>{/if}
@@ -245,7 +246,7 @@
 					{#if ondelete}<button type="button" class="es-row danger" onclick={ondelete}><span><b>{t('shows.sheet.delete')}</b></span><Icon name="trash" size={16} /></button>{/if}
 				</div>
 				{#if subsMore && ep.season != null}
-					<div class="es-subs" data-testid="episode-subtitles">{#key ep.id}<SubtitlePanel {titleId} movie={false} itemId={ep.id} bare label={`S${String(ep.season).padStart(2, '0')}E${String(ep.episode).padStart(2, '0')}`} />{/key}</div>
+					<div class="es-subs" data-testid="episode-subtitles">{#key ep.id}<SubtitlePanel {titleId} movie={false} itemId={ep.id} bare label={episodeCode(ep.season, ep.episode)} />{/key}</div>
 				{/if}
 			{/if}
 

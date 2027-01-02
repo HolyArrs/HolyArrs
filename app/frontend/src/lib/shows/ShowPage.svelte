@@ -492,7 +492,7 @@
 		shownOf(n).map((ep) => ({
 			...pointsOf(ep),
 			key: ep.id,
-			number: order === 'aired' ? String(ep.episode) : episodeLabel(ep, order),
+			number: order === 'aired' ? String(ep.episode || '') : episodeLabel(ep, order),
 			name: ep.name || t('shows.page.nameUnknown'),
 			still: still(ep),
 			runtime: ep.runtime_minutes ?? ep.runtime,

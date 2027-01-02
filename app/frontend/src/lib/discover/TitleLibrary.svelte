@@ -21,7 +21,7 @@
 	import SettingRow from '#lib/ui/SettingRow.svelte';
 	import SettingPick from '#lib/ui/SettingPick.svelte';
 	import type { OwnedTitle } from './title-owned.svelte.ts';
-	import { addedOn, airWords, finaleEpisode, epFile, fileLangs as langs, pathEnd, titleFacts, anyMissing, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SearchWordsRow from './SearchWordsRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
+	import { addedOn, airWords, episodeCalled, episodeSpoken, episodeTitle, finaleEpisode, epFile, fileLangs as langs, pathEnd, titleFacts, anyMissing, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SearchWordsRow from './SearchWordsRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { downloadTone, FilePoints, editedLine } from '#lib/downloads/index.ts';
 	import { followJob, ticksKey, ticksMoved, leftInDownloader, fileDetails, fileGone, fileHere, qualityBadges, readTags, saveHref, saveClick, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
@@ -29,7 +29,7 @@
 	import { SubtitlePanel, SubtitleChips, subtitleChips, type TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
-	import { episodeWords } from '#lib/core/episodes.ts';
+	import { episodeCode, episodeWords } from '#lib/core/episodes.ts';
 	import { api, message } from '#lib/core/api.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -435,19 +435,19 @@
 										{@const aired = !e.air_date || Date.parse(e.air_date) <= Date.now() || !!st?.file}
 										<!-- The row is not a button itself, since it holds buttons: the title button opens the episode and stretches over the row. -->
 										<div class="epr {tone}" class:future={!aired}>
-											{#if manage}<KeepTick small look={e.keep_up_to_date !== false ? 'on' : 'off'} label={t('discover.titleLibrary.keepEpisodeUpTo', { episode: e.episode })} title={e.keep_up_to_date !== false ? t('discover.titleLibrary.keptUpToDate') : t('discover.titleLibrary.notKeptUpToDate')} onclick={(ev) => { ev.stopPropagation(); void keepEpisode(e, se.number); }} />{/if}
-											<span class="epr-still">{#if e.still}<img src={e.still.replace('/w780/', '/w300/')} alt="" loading="lazy" decoding="async" />{/if}<span class="epr-n">{e.episode}</span></span>
-											<button type="button" class="epr-text" aria-label={t('discover.titleLibrary.episodeNamed', { episode: e.episode, name: e.name ?? '' })} onclick={() => { epPicked = rawEp(e); epOpen = true; }}>
-												<b>{e.name ?? t('discover.titleLibrary.episodeN', { episode: e.episode })}{#if e.episode === finaleEpisode(se.number, sl.eps[se.number] ?? [])}<span class="epr-tag">{t('discover.titleLibrary.finale')}</span>{/if}</b>
-												<small>{[airWords(e.air_day, e.air_date), e.runtime_minutes ? t('discover.titleLibrary.runtimeMin', { n: e.runtime_minutes }) : '', epFile(e)].filter(Boolean).join(' · ')}{#if pts?.text}<span class="epr-ptm" title={pts.label}> · {t('shows.list.points')} {pts.text}</span>{/if}</small>
+											{#if manage}<KeepTick small look={e.keep_up_to_date !== false ? 'on' : 'off'} label={t('discover.titleLibrary.keepEpisodeUpTo', { episode: episodeCalled(e) })} title={e.keep_up_to_date !== false ? t('discover.titleLibrary.keptUpToDate') : t('discover.titleLibrary.notKeptUpToDate')} onclick={(ev) => { ev.stopPropagation(); void keepEpisode(e, se.number); }} />{/if}
+											<span class="epr-still">{#if e.still}<img src={e.still.replace('/w780/', '/w300/')} alt="" loading="lazy" decoding="async" />{/if}{#if e.episode > 0}<span class="epr-n">{e.episode}</span>{/if}</span>
+											<button type="button" class="epr-text" aria-label={episodeSpoken(e)} onclick={() => { epPicked = rawEp(e); epOpen = true; }}>
+												<b>{episodeTitle(e)}{#if e.episode > 0 && e.episode === finaleEpisode(se.number, sl.eps[se.number] ?? [])}<span class="epr-tag">{t('discover.titleLibrary.finale')}</span>{/if}</b>
+												<small>{[e.episode > 0 ? '' : t('shows.page.noLongerListed'), airWords(e.air_day, e.air_date), e.runtime_minutes ? t('discover.titleLibrary.runtimeMin', { n: e.runtime_minutes }) : '', epFile(e)].filter(Boolean).join(' · ')}{#if pts?.text}<span class="epr-ptm" title={pts.label}> · {t('shows.list.points')} {pts.text}</span>{/if}</small>
 												{#if manage && chosenWhy(st)}<small class="epr-why" data-testid="episode-chosen-why">{serverWords(chosenWhy(st))}</small>{/if}
 											</button>
 											{#if pts}<span class="epr-pts" data-testid="episode-points" title={pts.label}>{#if pts.text}<small>{t('shows.list.points')}</small>{pts.text}{/if}</span>{/if}
 											<StatusLabel tone={aired ? tone : 'future'}>{gone ? t('mediafiles.state.missingFile') : aired ? epQuality(e) || (st?.state === 'not_out_yet' ? t('discover.titleLibrary.waitingAfterAir') : '') || serverWords(st?.state_label) || t('discover.titleLibrary.missing') : t('discover.titleLibrary.notOutYet')}</StatusLabel>
 											{#if manage && st}
 												<span class="epr-acts">
-													<RowIcon icon="search" title={t('discover.titleLibrary.lookForItNow')} label={t('discover.titleLibrary.lookForEpisode', { episode: e.episode })} disabled={tone === 'downloading' || busyAction === `e${e.id}`} onclick={(ev) => { ev.stopPropagation(); void epSearch({ slot_id: st.id }, `e${e.id}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: episodeWords(se.number, e.episode, e.name), season: se.number }); }} />
-													<RowIcon icon="grid" title={t('discover.titleLibrary.chooseAReleaseFor3')} label={t('discover.titleLibrary.chooseAReleaseFor4', { episode: e.episode })} onclick={(ev) => { ev.stopPropagation(); own.openPick({ label: [`S${se.number} E${e.episode}`, verLabel].filter(Boolean).join(' · '), query: ver ? `slot_id=${st.id}` : `item_id=${e.id}`, body: { slot_id: st.id } }); }} />
+													<RowIcon icon="search" title={t('discover.titleLibrary.lookForItNow')} label={t('discover.titleLibrary.lookForEpisode', { episode: episodeCalled(e) })} disabled={tone === 'downloading' || busyAction === `e${e.id}`} onclick={(ev) => { ev.stopPropagation(); void epSearch({ slot_id: st.id }, `e${e.id}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: episodeWords(se.number, e.episode, e.name), season: se.number }); }} />
+													<RowIcon icon="grid" title={t('discover.titleLibrary.chooseAReleaseFor3')} label={t('discover.titleLibrary.chooseAReleaseFor4', { episode: episodeCalled(e) })} onclick={(ev) => { ev.stopPropagation(); own.openPick({ label: [e.episode > 0 ? `S${se.number} E${e.episode}` : `S${se.number}`, verLabel].filter(Boolean).join(' · '), query: ver ? `slot_id=${st.id}` : `item_id=${e.id}`, body: { slot_id: st.id } }); }} />
 												</span>
 											{/if}
 										</div>
@@ -464,7 +464,7 @@
 								{#each eo.outside.map((x) => onlyVersion(x, ver)) as e (e.id)}
 									{@const gone = fileGone(e.slots[0])}
 									{@const tone = gone ? 'missing' : epTone(e.slots[0]?.state ?? '')}
-										<div class="epr {tone}"><span class="epr-still">{#if e.still}<img src={e.still.replace('/w780/', '/w300/')} alt="" loading="lazy" decoding="async" />{/if}<span class="epr-n">{e.episode}</span></span><button type="button" class="epr-text" aria-label={t('discover.titleLibrary.episodeNamed', { episode: e.episode, name: e.name ?? '' })} onclick={() => { epPicked = rawEp(e); epOpen = true; }}><b>{e.name ?? t('discover.titleLibrary.episodeN', { episode: e.episode })}</b><small>{[t('discover.titleLibrary.seasonN', { n: e.season ?? 0 }), epFile(e)].filter(Boolean).join(' · ')}</small></button><StatusLabel {tone}>{gone ? t('mediafiles.state.missingFile') : epQuality(e) || serverWords(e.slots[0]?.state_label) || t('discover.titleLibrary.missing')}</StatusLabel></div>
+										<div class="epr {tone}"><span class="epr-still">{#if e.still}<img src={e.still.replace('/w780/', '/w300/')} alt="" loading="lazy" decoding="async" />{/if}{#if e.episode > 0}<span class="epr-n">{e.episode}</span>{/if}</span><button type="button" class="epr-text" aria-label={episodeSpoken(e)} onclick={() => { epPicked = rawEp(e); epOpen = true; }}><b>{episodeTitle(e)}</b><small>{[t('discover.titleLibrary.seasonN', { n: e.season ?? 0 }), epFile(e)].filter(Boolean).join(' · ')}</small></button><StatusLabel {tone}>{gone ? t('mediafiles.state.missingFile') : epQuality(e) || serverWords(e.slots[0]?.state_label) || t('discover.titleLibrary.missing')}</StatusLabel></div>
 								{/each}
 							</div>
 						</LibraryRow>
@@ -585,7 +585,7 @@
 			</div>
 		</Sheet>
 		{#if o.show}<SeasonToolsSheet bind:open={toolsOpen} bind:mode={toolsMode} titleId={o.id} season={toolsSeason} episodes={sl.eps[toolsSeason] ?? []} packWindow={o.show.pack_window ?? 0} names={manage && !o.show.episode_group ? (o.show.seasons?.find((s) => s.number === toolsSeason)?.other_names ?? []) : undefined} onnames={() => own.loadOwned(o.id)} onchange={() => sl.load(o.id, toolsSeason)} ondelete={() => { toolsOpen = false; showDeleter?.open({ season: toolsSeason, label: toolsSeason === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: toolsSeason }) }); }} />{/if}
-		{#if o.show}<EpisodeSheet bind:open={epOpen} ep={epPicked && onlyVersion(epPicked, ver)} version={verLabel} titleId={o.id} tmdb={o.ids?.tmdb} {manage} show={o} ondelete={() => { const e = epPicked; if (!e) return; epOpen = false; showDeleter?.open({ episodeIds: [e.id], label: `S${String(e.season ?? 0).padStart(2, '0')}E${String(e.episode).padStart(2, '0')}` }); }} />{/if}
+		{#if o.show}<EpisodeSheet bind:open={epOpen} ep={epPicked && onlyVersion(epPicked, ver)} version={verLabel} titleId={o.id} tmdb={o.ids?.tmdb} {manage} show={o} ondelete={() => { const e = epPicked; if (!e) return; epOpen = false; showDeleter?.open({ episodeIds: [e.id], label: episodeCode(e.season ?? 0, e.episode) }); }} />{/if}
 		<!-- One season or one episode (and its files) goes through the show's delete dialog. -->
 		{#if o.show}<ShowDeleteDialog bind:this={showDeleter} titleId={o.id} name={o.name} ondone={() => { sl.eps = {}; sl.open.clear(); void own.loadOwned(o.id); }} />{/if}
 {/if}

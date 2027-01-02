@@ -116,7 +116,7 @@
 			<ul class="st-files">
 				{#each rows as r (r.id)}
 					<li>
-						<span class="st-n">{r.ep}</span>
+						<span class="st-n">{r.ep || ''}</span>
 						<span class="st-main"><b title={r.name}>{r.name}</b><small>{[r.quality, r.size, r.group].filter(Boolean).join(' · ')}</small></span>
 						{#if r.langs.length}<span class="st-langs">{#each r.langs as l (l)}<span>{l}</span>{/each}</span>{/if}
 					</li>

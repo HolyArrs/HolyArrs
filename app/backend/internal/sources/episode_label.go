@@ -1,8 +1,6 @@
 package sources
 
 import (
-	"fmt"
-
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -11,5 +9,5 @@ func episodeLabel(it mediafiles.Item) string {
 	if it.Numbers.Season == nil || it.Numbers.Episode == nil {
 		return "an episode"
 	}
-	return fmt.Sprintf("S%02dE%02d", *it.Numbers.Season, *it.Numbers.Episode)
+	return mediafiles.EpisodeCode(*it.Numbers.Season, *it.Numbers.Episode)
 }

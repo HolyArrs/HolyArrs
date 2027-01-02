@@ -1,6 +1,7 @@
 package mediafiles
 
 import (
+	"fmt"
 	"slices"
 	"time"
 
@@ -235,6 +236,20 @@ type Numbers struct {
 	Alias      *EpisodeAlias `json:"alias,omitempty"`
 	Disc       *int          `json:"disc,omitempty"`
 	Track      *int          `json:"track,omitempty"`
+}
+
+// Unnumbered says an episode has no number of its own: its details source no
+// longer lists it and gave its number to another one. It is kept for its File
+// under a negative number, which is never shown or put in a file name.
+func (n Numbers) Unnumbered() bool { return n.Episode != nil && *n.Episode < 0 }
+
+// EpisodeCode names an episode the way people write it: S01E02, or S01 for one
+// with no number (Numbers.Unnumbered).
+func EpisodeCode(season, episode int) string {
+	if episode < 0 {
+		return fmt.Sprintf("S%02d", season)
+	}
+	return fmt.Sprintf("S%02dE%02d", season, episode)
 }
 
 // OtherNumber is the Alias, or its zero value when there is none.

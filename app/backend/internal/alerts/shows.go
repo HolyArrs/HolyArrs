@@ -11,6 +11,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // Show names the show a message is about.
@@ -31,8 +32,8 @@ type Episode struct {
 	Name   string `json:"name,omitempty"`
 }
 
-// Label is S01E02.
-func (e Episode) Label() string { return fmt.Sprintf("S%02dE%02d", e.Season, e.Number) }
+// Label is S01E02, or S01 for an episode with no number.
+func (e Episode) Label() string { return mediafiles.EpisodeCode(e.Season, e.Number) }
 
 // How a pack import is told (setting pack_alerts).
 const (
@@ -164,7 +165,7 @@ func episodesOf(ctx context.Context, db database.Querier, slotIDs []int64) []Epi
 	return out
 }
 
-// episodesFromLabels reads "S01E02" labels an Event lists.
+// episodesFromLabels reads the labels (Episode.Label) an Event lists.
 func episodesFromLabels(e domain.Event) []Episode {
 	// Stored events read back as []any; a live one still holds []string.
 	raw, _ := e.Data["episodes"].([]any)
@@ -177,9 +178,12 @@ func episodesFromLabels(e domain.Event) []Episode {
 	for _, x := range raw {
 		s, _ := x.(string)
 		var ep Episode
-		if _, err := fmt.Sscanf(s, "S%02dE%02d", &ep.Season, &ep.Number); err == nil {
-			out = append(out, ep)
+		if n, _ := fmt.Sscanf(s, "S%02dE%02d", &ep.Season, &ep.Number); n == 1 {
+			ep.Number = -1
+		} else if n < 1 {
+			continue
 		}
+		out = append(out, ep)
 	}
 	return out
 }
