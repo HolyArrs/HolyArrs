@@ -123,23 +123,32 @@ func (r arrReader) buildReadarr(s *Snapshot, in *arrRows, profileName map[int64]
 		authorList = append(authorList, a)
 	}
 
-	// Index book files by bookId.
+	// Index backup editions by bookId and editionId -> bookId (Readarr's
+	// BookFiles SQLite table carries EditionId rather than BookId).
+	edsByBook := map[int64][]map[string]any{}
+	edToBook := map[int64]int64{}
+	for _, ed := range in.sets["editions"] {
+		bid := num(ed["bookid"])
+		if bid != 0 {
+			edsByBook[bid] = append(edsByBook[bid], ed)
+			if eid := num(ed["id"]); eid != 0 {
+				edToBook[eid] = bid
+			}
+		}
+	}
+
+	// Index book files by bookId (falling back to EditionId -> BookId for backups).
 	filesByBook := map[int64][]string{}
 	for _, bf := range in.sets["bookfiles"] {
 		bid := num(bf["bookid"])
+		if bid == 0 {
+			bid = edToBook[num(bf["editionid"])]
+		}
 		if bid == 0 {
 			continue
 		}
 		if p := str(bf["path"]); p != "" {
 			filesByBook[bid] = append(filesByBook[bid], p)
-		}
-	}
-
-	// Index backup editions by bookId.
-	edsByBook := map[int64][]map[string]any{}
-	for _, ed := range in.sets["editions"] {
-		if bid := num(ed["bookid"]); bid != 0 {
-			edsByBook[bid] = append(edsByBook[bid], ed)
 		}
 	}
 

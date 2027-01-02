@@ -590,6 +590,9 @@ func (c *Control) resumeLocked(e *entry) error {
 	}
 	if !c.ownerOnLocked(e.owner) {
 		if e.owner == Media {
+			if startup.FeatureOn(startup.Books) {
+				return NeedsError{"Movies, TV shows, Music and Books are all off; turn one on first."}
+			}
 			return NeedsError{"Movies, TV shows and Music are all off; turn one on first."}
 		}
 		return OffError{Part(e.owner)}
@@ -619,6 +622,9 @@ func (c *Control) RestartStage(name string) error {
 	if !c.ownerOnLocked(e.owner) {
 		c.mu.Unlock()
 		if e.owner == Media {
+			if startup.FeatureOn(startup.Books) {
+				return NeedsError{"Movies, TV shows, Music and Books are all off; turn one on first."}
+			}
 			return NeedsError{"Movies, TV shows and Music are all off; turn one on first."}
 		}
 		return OffError{Part(e.owner)}

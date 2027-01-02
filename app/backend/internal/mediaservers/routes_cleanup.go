@@ -373,6 +373,18 @@ func (h *Handlers) getKeep(w http.ResponseWriter, r *http.Request) {
 	out := map[string]any{"keep": keep, "leaves_at": nil}
 	if m, ok := marks[id]; ok {
 		out["leaves_at"] = m.LeavesAt.UTC().Format(time.RFC3339)
+	} else if startup.FeatureOn(startup.Books) {
+		if vMarks, err := listVersionMarks(r.Context(), h.Store.Read()); err == nil {
+			var soonest time.Time
+			for _, vm := range vMarks {
+				if vm.TitleID == id && (soonest.IsZero() || vm.LeavesAt.Before(soonest)) {
+					soonest = vm.LeavesAt
+				}
+			}
+			if !soonest.IsZero() {
+				out["leaves_at"] = soonest.UTC().Format(time.RFC3339)
+			}
+		}
 	}
 	webserver.WriteJSON(w, http.StatusOK, out)
 }

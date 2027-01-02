@@ -232,16 +232,16 @@ const TakenBackWhy = "its file was restored after a clean-up rule deleted it"
 // read; a rule for whole shows may still pick the show. What a person deleted is
 // left as it was. Call it before the rows say who restored them.
 func KeepRestoredTx(ctx context.Context, tx *sql.Tx, titleID, fileID int64) (kept, episode bool, err error) {
-	var whole, keep, show bool
+	var whole, keep, partScoped bool
 	kinds := "'movie', 'show'"
 	if startup.FeatureOn(startup.Books) {
 		kinds = "'movie', 'show', 'book'"
 	}
-	err = tx.QueryRowContext(ctx, `SELECT title_job, keep, kind = 'show' FROM (SELECT t.keep, t.kind,
+	err = tx.QueryRowContext(ctx, `SELECT title_job, keep, kind IN ('show', 'book') FROM (SELECT t.keep, t.kind,
 			t.state = 'removed' AND json_extract(t.updated_by, '$.kind') = 'job' AS title_job,
 			f.state = 'gone' AND json_extract(f.updated_by, '$.kind') = 'job' AS file_job
 			FROM titles t JOIN files f ON f.id = ? WHERE t.id = ? AND t.kind IN (`+kinds+`))
-		WHERE title_job OR file_job`, fileID, titleID).Scan(&whole, &keep, &show)
+		WHERE title_job OR file_job`, fileID, titleID).Scan(&whole, &keep, &partScoped)
 	if errors.Is(err, sql.ErrNoRows) {
 		return false, false, nil
 	}
@@ -252,7 +252,7 @@ func KeepRestoredTx(ctx context.Context, tx *sql.Tx, titleID, fileID int64) (kep
 		_, err = tx.ExecContext(ctx, "UPDATE titles SET keep = 1 WHERE id = ?", titleID)
 		return err == nil, false, err
 	}
-	return keep, show && !keep, nil
+	return keep, partScoped && !keep, nil
 }
 
 // TitleBriefs is the kind, name, year and rating of each title asked for
@@ -314,7 +314,9 @@ type CleanupBookCopy struct {
 	Label      string
 	FolderID   int64
 	LookOnly   bool
+	Kept       bool
 	Keep       bool
+	TakenBack  bool
 	Protected  bool
 	Bytes      int64
 	Parts      int
@@ -328,7 +330,9 @@ func CleanupBookCopies(ctx context.Context, db database.Lister) ([]CleanupBookCo
 		return []CleanupBookCopy{}, nil
 	}
 	rows, err := db.QueryContext(ctx, `SELECT t.id, v.id, t.name, COALESCE(t.year, 0), t.rating,
-		COALESCE(v.book_format, ''), v.label, v.library_folder_id, lf.look_only, t.keep,
+		COALESCE(v.book_format, ''), v.label, v.library_folder_id, lf.look_only,
+		MAX(f.origin NOT IN ('imported', 'adopted') OR lf.look_only), t.keep,
+		EXISTS (SELECT 1 FROM slots s WHERE s.version_id = v.id AND COALESCE(s.last_reason, '') = ?),
 		MAX(f.protected), SUM(f.size), SUM(CASE WHEN f.role = 'main' THEN 1 ELSE 0 END),
 		t.created_at, COALESCE(MAX(CASE WHEN f.role = 'main' THEN f.added_at END), MAX(f.added_at))
 		FROM titles t
@@ -336,7 +340,7 @@ func CleanupBookCopies(ctx context.Context, db database.Lister) ([]CleanupBookCo
 		JOIN library_folders lf ON lf.id = v.library_folder_id
 		JOIN files f ON f.version_id = v.id AND f.state = 'present'
 		WHERE t.kind = 'book' AND t.state != 'removed' AND v.book_format IN ('ebook', 'audiobook')
-		GROUP BY v.id ORDER BY SUM(f.size) DESC, v.id`)
+		GROUP BY v.id ORDER BY SUM(f.size) DESC, v.id`, TakenBackWhy)
 	if err != nil {
 		return nil, err
 	}
@@ -346,7 +350,7 @@ func CleanupBookCopies(ctx context.Context, db database.Lister) ([]CleanupBookCo
 		var c CleanupBookCopy
 		var created, filed string
 		if err := rows.Scan(&c.TitleID, &c.VersionID, &c.Name, &c.Year, &c.Rating,
-			&c.BookFormat, &c.Label, &c.FolderID, &c.LookOnly, &c.Keep,
+			&c.BookFormat, &c.Label, &c.FolderID, &c.LookOnly, &c.Kept, &c.Keep, &c.TakenBack,
 			&c.Protected, &c.Bytes, &c.Parts, &created, &filed); err != nil {
 			return nil, err
 		}

@@ -186,5 +186,6 @@
 	"books.follow.stopped": "Stopped following {name}",
 	"books.follow.failed": "Could not update follow",
 	"books.search.missing": "Search for missing books too",
-	"books.search.missingHint": "Include released missing books and audiobooks in daily and bulk searches."
+	"books.search.missingHint": "Include released missing books and audiobooks in daily and bulk searches.",
+	"books.api.readarr": "Readarr API"
 }

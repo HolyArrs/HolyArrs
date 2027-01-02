@@ -157,7 +157,12 @@ func BookOnNeverAdd(ctx context.Context, db database.Querier, ids []string) (boo
 			continue
 		}
 		var n int
-		if err := db.QueryRowContext(ctx, "SELECT count(*) FROM never_add WHERE kind = 'book' AND json_extract(source_ids, '$.holyarrs') = ?", id).Scan(&n); err != nil {
+		if err := db.QueryRowContext(ctx, `SELECT count(*) FROM never_add WHERE kind = 'book' AND (
+			json_extract(source_ids, '$.holyarrs') = ?1 OR
+			json_extract(source_ids, '$.goodreads') = ?1 OR
+			json_extract(source_ids, '$.openlibrary') = ?1 OR
+			json_extract(source_ids, '$.isbn') = ?1
+		)`, id).Scan(&n); err != nil {
 			return false, err
 		}
 		if n > 0 {
@@ -165,6 +170,44 @@ func BookOnNeverAdd(ctx context.Context, db database.Querier, ids []string) (boo
 		}
 	}
 	return false, nil
+}
+
+// RemoveMovedVersionTx removes a non-main Version added by a migration (along
+// with its slots and file rows) without touching any files on disk. It returns
+// removed=false when the version is already gone, became the main copy, or has
+// an active download.
+func RemoveMovedVersionTx(ctx context.Context, tx *sql.Tx, titleID, versionID int64) (removed bool, busy bool, err error) {
+	var isMain int
+	err = tx.QueryRowContext(ctx, "SELECT is_main FROM versions WHERE id = ? AND title_id = ?", versionID, titleID).Scan(&isMain)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, false, nil
+	}
+	if err != nil {
+		return false, false, err
+	}
+	if isMain != 0 {
+		return false, true, nil
+	}
+	var active int
+	if err := tx.QueryRowContext(ctx, "SELECT count(*) FROM slots WHERE version_id = ? AND active_download_id IS NOT NULL", versionID).Scan(&active); err != nil {
+		return false, false, err
+	}
+	if active > 0 {
+		return false, true, nil
+	}
+	if _, err := tx.ExecContext(ctx, "DELETE FROM slots WHERE version_id = ?", versionID); err != nil {
+		return false, false, err
+	}
+	if _, err := tx.ExecContext(ctx, "DELETE FROM files WHERE version_id = ? AND parent_file_id IS NOT NULL", versionID); err != nil {
+		return false, false, err
+	}
+	if _, err := tx.ExecContext(ctx, "DELETE FROM files WHERE version_id = ?", versionID); err != nil {
+		return false, false, err
+	}
+	if _, err := tx.ExecContext(ctx, "DELETE FROM versions WHERE id = ?", versionID); err != nil {
+		return false, false, err
+	}
+	return true, false, nil
 }
 
 // AddBookNeverAddTx records a deleted book on the Never-add list if not already there.

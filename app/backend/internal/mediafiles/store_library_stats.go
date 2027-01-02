@@ -52,7 +52,7 @@ var statFacts = []statFact{
 	{key: "video_codec", missing: "unknown", video: true, allowed: []string{"h264", "hevc", "av1", "vp9", "mpeg2", "xvid", "vc1"}},
 	{key: "resolution", missing: "unknown", video: true, allowed: []string{"2160p", "1080p", "720p", "576p", "480p"}},
 	{key: "hdr", missing: "sdr", video: true, allowed: []string{"hdr10", "hlg", "dv", "dv+hdr10"}},
-	{key: "container", missing: "unknown", allowed: []string{"matroska", "webm", "mp4"}, fromExt: []string{"flac", "mp3", "m4a", "ogg", "opus", "wav", "epub", "pdf", "mobi", "azw3", "m4b"}},
+	{key: "container", missing: "unknown", allowed: []string{"matroska", "webm", "mp4"}, fromExt: []string{"flac", "mp3", "m4a", "ogg", "opus", "wav", "aac", "wma", "epub", "pdf", "mobi", "azw3", "azw", "kf8", "m4b"}},
 	{key: "audio_codec", missing: "unknown", allowed: []string{"aac", "ac3", "eac3", "dts", "truehd", "flac", "alac", "mp3", "mp2", "opus", "vorbis", "pcm", "wavpack", "tta"},
 		fromExt: []string{"flac", "mp3", "opus"}},
 	{key: "audio_channels", missing: "unknown", allowed: []string{"1.0", "2.0", "3.0", "4.0", "5.0", "5.1", "6.1", "7.1"}},
@@ -68,8 +68,15 @@ func statKindEnabled(title string) bool {
 	return title != "book" || startup.FeatureOn(startup.Books)
 }
 
-func statHasVideo(title string) bool {
-	return title != "artist" && title != "book"
+func statHasFact(title string, sf statFact) bool {
+	switch title {
+	case "book":
+		return sf.key == "container"
+	case "artist":
+		return !sf.video
+	default:
+		return true
+	}
 }
 
 func sqlList(vals []string) string {
@@ -163,7 +170,7 @@ func LibraryStatsOf(ctx context.Context, s *database.Store, shown func(kind stri
 		}
 		ks := LibraryKindStats{Kind: k.name, Facts: map[string][]LibraryStatBucket{}}
 		for _, sf := range statFacts {
-			if !sf.video || statHasVideo(k.title) { // music and book files have no picture
+			if statHasFact(k.title, sf) {
 				ks.Facts[sf.key] = []LibraryStatBucket{}
 			}
 		}
@@ -202,7 +209,7 @@ func LibraryStatsOf(ctx context.Context, s *database.Store, shown func(kind stri
 		}
 		perKind[kind].add(title, size)
 		for i, sf := range statFacts {
-			if sf.video && !statHasVideo(kind) {
+			if !statHasFact(kind, sf) {
 				continue
 			}
 			key := statKey{kind, sf.key, sf.bucket(kind, status, ext, factText(facts[i+1]))}

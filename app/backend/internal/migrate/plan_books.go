@@ -178,6 +178,14 @@ func (b *builder) bookTitle(s *Snapshot, i int, t Title) {
 			continue
 		}
 		preset := b.presets[b.presetKey(s.Kind, c.ProfileID)]
+		if preset != "" {
+			lp := strings.ToLower(preset)
+			if form == mediafiles.BookAudiobook && strings.Contains(lp, "ebook") && !strings.Contains(lp, "audiobook") {
+				preset = ""
+			} else if form == mediafiles.BookEbook && strings.Contains(lp, "audiobook") && !strings.Contains(lp, "ebook") {
+				preset = ""
+			}
+		}
 		if preset == "" {
 			if form == mediafiles.BookAudiobook {
 				preset = "Audiobook (standard)"

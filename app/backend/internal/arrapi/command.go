@@ -402,9 +402,12 @@ func (h *handler) listCommands(w http.ResponseWriter, r *http.Request) {
 			if !ok {
 				continue // a Slot of the other side
 			}
-			if h.side == "radarr" {
+			switch h.side {
+			case "radarr":
 				body["movieIds"] = []int64{m.Title}
-			} else {
+			case "readarr":
+				body["bookIds"] = []int64{m.Title}
+			default:
 				body["episodeIds"], body["seriesId"] = []int64{m.Item}, m.Title
 			}
 		}
@@ -430,7 +433,7 @@ func (h *handler) slotMedia(ctx context.Context, js []domain.Job) (map[int64]med
 	if err != nil {
 		return nil, err
 	}
-	kind := map[string]string{"sonarr": "show", "radarr": "movie"}[h.side]
+	kind := map[string]string{"sonarr": "show", "radarr": "movie", "readarr": "book"}[h.side]
 	maps.DeleteFunc(owners, func(_ int64, o mediafiles.SlotOwner) bool { return kinds[o.Title] != kind })
 	return owners, nil
 }
@@ -456,6 +459,17 @@ func (h *handler) getCommand(w http.ResponseWriter, r *http.Request) {
 		notFound(w)
 		return
 	}
+	if j.Kind == jobs.KindSearchSlot && j.Subject != nil && j.Subject.Type == "slot" {
+		media, err := h.slotMedia(r.Context(), []domain.Job{j})
+		if err != nil {
+			internalError(w, err)
+			return
+		}
+		if _, ok := media[j.Subject.ID]; !ok {
+			notFound(w)
+			return
+		}
+	}
 	writeJSON(w, http.StatusOK, jobRecord(j, name, map[string]any{"name": name}))
 }
 
@@ -464,23 +478,43 @@ func (h *handler) getCommand(w http.ResponseWriter, r *http.Request) {
 func jobCommandName(kind, side string) string {
 	switch kind {
 	case jobs.KindSearchSlot, jobs.KindSearchSeason:
-		if side == "radarr" {
+		switch side {
+		case "radarr":
 			return "MoviesSearch"
+		case "readarr":
+			if kind == jobs.KindSearchSlot {
+				return "BookSearch"
+			}
+			return ""
 		}
 		if kind == jobs.KindSearchSlot {
 			return "EpisodeSearch"
 		}
 		return "SeriesSearch"
 	case jobs.KindSearchMissing:
+		if side == "readarr" {
+			return "MissingBookSearch"
+		}
 		return "MissingEpisodeSearch"
 	case library.KindRefreshTitle:
-		if side == "radarr" {
+		switch side {
+		case "radarr":
 			return "RefreshMovie"
+		case "readarr":
+			return "RefreshBook"
 		}
 		return "RefreshSeries"
+	case library.KindRefreshBooks:
+		if side == "readarr" {
+			return "RefreshAuthor"
+		}
+		return ""
 	case library.KindScanTitle, library.KindRescanTitle, library.KindRescan:
-		if side == "radarr" {
+		switch side {
+		case "radarr":
 			return "RescanMovie"
+		case "readarr":
+			return "RescanFolders"
 		}
 		return "RescanSeries"
 	}

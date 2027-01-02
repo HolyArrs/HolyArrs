@@ -283,20 +283,32 @@ func buildLazyLibrarian(version string, authors, books []map[string]any, cfg map
 	}
 
 	// Derive root folders from book files when EBOOK_DIR/AUDIO_DIR were absent.
+	// Prefer the parent of a path segment matching the book's author name so
+	// parent mounts (/mnt/media) or author folders (/books/Author) are not
+	// promoted into Library folders; fall back to the common directory prefix
+	// across book files when no author segment matches.
 	if len(s.Folders) == 0 {
+		var fallbackDirs []string
 		for _, bm := range books {
+			author := clip(str(bm["authorname"]), maxName)
+			if author == "" {
+				author = authorNameByID[clip(str(bm["authorid"]), 60)]
+			}
 			for _, fp := range []string{str(bm["bookfile"]), str(bm["audiofile"])} {
 				dir := llFileDir(fp)
 				if dir == "" {
 					continue
 				}
-				parent := path.Dir(dir)
-				grand := path.Dir(parent)
-				if grand != "" && grand != "/" && grand != "." {
-					addFolder(grand)
-				} else if parent != "" && parent != "/" && parent != "." {
-					addFolder(parent)
+				if root := llRootAboveAuthor(dir, author); root != "" {
+					addFolder(root)
+				} else {
+					fallbackDirs = append(fallbackDirs, dir)
 				}
+			}
+		}
+		if len(s.Folders) == 0 && len(fallbackDirs) > 0 {
+			if root := llCommonBookRoot(fallbackDirs); root != "" {
+				addFolder(root)
 			}
 		}
 	}
@@ -373,7 +385,7 @@ func buildLazyLibrarian(version string, authors, books []map[string]any, cfg map
 				Form:      mediafiles.BookEbook,
 				Path:      p,
 				Folder:    root,
-				Monitored: llActiveStatus(eStatus) || eFile != "",
+				Monitored: llActiveStatus(eStatus),
 				Files:     files,
 			})
 			addForm(mediafiles.BookEbook)
@@ -397,7 +409,7 @@ func buildLazyLibrarian(version string, authors, books []map[string]any, cfg map
 				Form:      mediafiles.BookAudiobook,
 				Path:      p,
 				Folder:    root,
-				Monitored: llActiveStatus(aStatus) || aFile != "",
+				Monitored: llActiveStatus(aStatus),
 				Files:     files,
 			})
 			addForm(mediafiles.BookAudiobook)
@@ -455,6 +467,58 @@ func buildLazyLibrarian(version string, authors, books []map[string]any, cfg map
 	}
 
 	return s
+}
+
+// llRootAboveAuthor returns the folder directly above the path segment that
+// matches author, or "" when no segment matches or the result would be "/".
+func llRootAboveAuthor(dir, author string) string {
+	author = strings.TrimSpace(author)
+	if dir == "" || author == "" {
+		return ""
+	}
+	clean := path.Clean(strings.ReplaceAll(dir, `\`, "/"))
+	parts := strings.Split(clean, "/")
+	for i := len(parts) - 1; i >= 1; i-- {
+		if strings.EqualFold(strings.TrimSpace(parts[i]), author) {
+			root := strings.Join(parts[:i], "/")
+			if root != "" && root != "/" && root != "." {
+				return root
+			}
+		}
+	}
+	return ""
+}
+
+// llCommonBookRoot finds a safe shared root folder from book file directories
+// when no author segment could be identified.
+func llCommonBookRoot(dirs []string) string {
+	if len(dirs) == 1 {
+		d := path.Clean(strings.ReplaceAll(dirs[0], `\`, "/"))
+		parent := path.Dir(d)
+		// Avoid promoting single-segment top-level directories like /srv or /mnt.
+		if parent != "" && parent != "/" && parent != "." && strings.Count(strings.Trim(parent, "/"), "/") >= 1 {
+			return parent
+		}
+		if d != "" && d != "/" && d != "." {
+			return d
+		}
+		return ""
+	}
+	segs := strings.Split(path.Clean(strings.ReplaceAll(dirs[0], `\`, "/")), "/")
+	for _, raw := range dirs[1:] {
+		other := strings.Split(path.Clean(strings.ReplaceAll(raw, `\`, "/")), "/")
+		n := min(len(segs), len(other))
+		i := 0
+		for i < n && segs[i] == other[i] {
+			i++
+		}
+		segs = segs[:i]
+	}
+	root := strings.Join(segs, "/")
+	if root == "" || root == "/" || root == "." {
+		return ""
+	}
+	return root
 }
 
 // Keep unused errors import away if unneeded.

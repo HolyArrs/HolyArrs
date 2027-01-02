@@ -36,7 +36,7 @@ func TestClosedAreasNeverMapped(t *testing.T) {
 		"/api/v1/plugins", "/api/v1/plugin-images", "/api/v1/auth", "/api/v1/users", "/api/v1/my/",
 		"/api/v1/settings", "/api/v1/app/", "/api/v1/parts", "/api/v1/stages", "/api/v1/backups",
 		"/api/v1/migrate", "/api/v1/bridges", "/api/v1/mcp", "/mcp", "/live", "/api/v1/openapi",
-		"/api/v1/logs/", "/api/v1/support", "/sonarr/", "/radarr/", "/oauth", "/.well-known",
+		"/api/v1/logs/", "/api/v1/support", "/sonarr/", "/radarr/", "/lidarr/", "/readarr/", "/oauth", "/.well-known",
 	}
 	for r := range PluginScopes {
 		_, path, _ := strings.Cut(r, " ")

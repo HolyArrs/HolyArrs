@@ -313,6 +313,7 @@
 	"mediafiles.parts.needsSubtitles": "Needs Movies or TV shows.",
 	"mediafiles.parts.needsWishlist": "Needs Movies, TV shows or Music.",
 	"mediafiles.parts.allMedia": "Movies, TV shows and Music",
+	"mediafiles.parts.allMediaWithBooks": "Movies, TV shows, Music and Books",
 	"mediafiles.parts.pickOne": "Pick at least one of Movies, TV shows and Music.",
 	"mediafiles.parts.subtitlesNeed": "Subtitles need Movies or TV shows.",
 	"mediafiles.poster.titleOnly": "Title only",

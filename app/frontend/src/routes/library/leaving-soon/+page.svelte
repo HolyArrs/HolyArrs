@@ -5,7 +5,7 @@
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import { titleArt, LibraryToolPage } from '#lib/mediafiles/index.ts';
-	import { daysUntil, whyWords, type LeavingBookCopy, type LeavingTitle } from '#lib/mediafiles/index.ts';
+	import { daysUntil, partOff, whyWords, type LeavingBookCopy, type LeavingTitle } from '#lib/mediafiles/index.ts';
 	import { onMount } from 'svelte';
 	import { to } from '#lib/core/paths.ts';
 	import { api, message } from '#lib/core/api.ts';
@@ -21,8 +21,26 @@
 	let loaded = $state(false);
 	let error = $state('');
 	let art = $state<Map<number, string>>(new Map());
+	type LeavingRow =
+		| { kind: 'title'; key: string; leaves_at: string; item: LeavingTitle }
+		| { kind: 'book_copy'; key: string; leaves_at: string; item: LeavingBookCopy };
 	const canKeep = $derived(session.can('users'));
-	const totalLeaving = $derived(titles.length + bookCopies.length);
+	const visibleRows = $derived.by(() => {
+		const hideBooks = partOff('books');
+		const rows: LeavingRow[] = [];
+		for (const x of titles) {
+			if (hideBooks && x.kind === 'book') continue;
+			rows.push({ kind: 'title', key: `t:${x.id}`, leaves_at: x.leaves_at, item: x });
+		}
+		if (!hideBooks) {
+			for (const c of bookCopies) {
+				rows.push({ kind: 'book_copy', key: `b:${c.version_id}`, leaves_at: c.leaves_at, item: c });
+			}
+		}
+		rows.sort((a, b) => a.leaves_at.localeCompare(b.leaves_at));
+		return rows;
+	});
+	const totalLeaving = $derived(visibleRows.length);
 
 	async function load() {
 		try {
@@ -66,31 +84,33 @@
 {:else}
 	<div class="tp-sheet">
 		<ul class="tp-rows">
-			{#each titles as x (x.id)}
-				{@const left = daysUntil(x.leaves_at)}
-				<li class="row-item" data-testid="leaving-title">
-					<span class="tp-art" style="--poster-ratio: 2 / 3"><Poster src={art.get(x.id)} name={x.name} /></span>
-					<div class="grow">
-						<span><a class="name" href={to(`/library/${x.id}`)}>{x.name}</a>{#if x.year}<span class="muted">{` (${x.year})`}</span>{/if}</span>
-						<span class="tp-sub">{t('mediafiles.cleanup.leavesOn', { date: date(x.leaves_at) })} · {bytes(x.bytes)}</span>
-						{#if canKeep}<span class="tp-sub">{whyWords(x.why)}</span>{/if}
-					</div>
-					<span class="left" class:soon={left <= 1}>{t('mediafiles.cleanup.daysLeft', { n: left })}</span>
-					{#if canKeep}<Button size="sm" onclick={() => keep(x.id)} data-testid="leaving-keep">{t('mediafiles.cleanup.keep')}</Button>{/if}
-				</li>
-			{/each}
-			{#each bookCopies as c (c.version_id)}
-				{@const left = daysUntil(c.leaves_at)}
-				<li class="row-item" data-testid="leaving-book-copy">
-					<span class="tp-art" style="--poster-ratio: 2 / 3"><Poster src={art.get(c.title_id)} name={c.name} /></span>
-					<div class="grow">
-						<span><a class="name" href={to(`/library/${c.title_id}`)}>{c.name}</a><span class="muted">{` · ${t(c.book_format === 'audiobook' ? 'mediafiles.cleanup.audiobook' : 'mediafiles.cleanup.ebook')}`}{#if c.parts && c.parts > 1}{` · ${t('mediafiles.cleanup.parts', { n: c.parts })}`}{/if}</span></span>
-						<span class="tp-sub">{t('mediafiles.cleanup.leavesOn', { date: date(c.leaves_at) })} · {bytes(c.bytes)}</span>
-						{#if canKeep}<span class="tp-sub">{whyWords(c.why)}</span>{/if}
-					</div>
-					<span class="left" class:soon={left <= 1}>{t('mediafiles.cleanup.daysLeft', { n: left })}</span>
-					{#if canKeep}<Button size="sm" onclick={() => keep(c.title_id)} data-testid="leaving-keep">{t('mediafiles.cleanup.keep')}</Button>{/if}
-				</li>
+			{#each visibleRows as row (row.key)}
+				{@const left = daysUntil(row.leaves_at)}
+				{#if row.kind === 'title'}
+					{@const x = row.item}
+					<li class="row-item" data-testid="leaving-title">
+						<span class="tp-art" style="--poster-ratio: 2 / 3"><Poster src={art.get(x.id)} name={x.name} /></span>
+						<div class="grow">
+							<span><a class="name" href={to(`/library/${x.id}`)}>{x.name}</a>{#if x.year}<span class="muted">{` (${x.year})`}</span>{/if}</span>
+							<span class="tp-sub">{t('mediafiles.cleanup.leavesOn', { date: date(x.leaves_at) })} · {bytes(x.bytes)}</span>
+							{#if canKeep}<span class="tp-sub">{whyWords(x.why)}</span>{/if}
+						</div>
+						<span class="left" class:soon={left <= 1}>{t('mediafiles.cleanup.daysLeft', { n: left })}</span>
+						{#if canKeep}<Button size="sm" onclick={() => keep(x.id)} data-testid="leaving-keep">{t('mediafiles.cleanup.keep')}</Button>{/if}
+					</li>
+				{:else}
+					{@const c = row.item}
+					<li class="row-item" data-testid="leaving-book-copy">
+						<span class="tp-art" style="--poster-ratio: 2 / 3"><Poster src={art.get(c.title_id)} name={c.name} /></span>
+						<div class="grow">
+							<span><a class="name" href={to(`/library/${c.title_id}`)}>{c.name}</a><span class="muted">{` · ${t(c.book_format === 'audiobook' ? 'mediafiles.cleanup.audiobook' : 'mediafiles.cleanup.ebook')}`}{#if c.parts && c.parts > 1}{` · ${t('mediafiles.cleanup.parts', { n: c.parts })}`}{/if}</span></span>
+							<span class="tp-sub">{t('mediafiles.cleanup.leavesOn', { date: date(c.leaves_at) })} · {bytes(c.bytes)}</span>
+							{#if canKeep}<span class="tp-sub">{whyWords(c.why)}</span>{/if}
+						</div>
+						<span class="left" class:soon={left <= 1}>{t('mediafiles.cleanup.daysLeft', { n: left })}</span>
+						{#if canKeep}<Button size="sm" onclick={() => keep(c.title_id)} data-testid="leaving-keep">{t('mediafiles.cleanup.keep')}</Button>{/if}
+					</li>
+				{/if}
 			{/each}
 		</ul>
 	</div>

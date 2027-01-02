@@ -18,9 +18,10 @@ type ReadarrAuthorRow struct {
 	Name          string
 	SortName      string
 	Overview      string
-	BookCount     int
-	BookFileCount int
-	SizeOnDisk    int64
+	BookCount      int
+	BooksWithFiles int
+	BookFileCount  int
+	SizeOnDisk     int64
 	Added         time.Time
 	RootFolder    string
 	Monitored     bool
@@ -73,10 +74,15 @@ func ReadarrAuthors(ctx context.Context, db database.Lister, authorID int64) ([]
 	}
 	rows, err := db.QueryContext(ctx, `SELECT a.id, COALESCE(a.source_id, ''), a.name, COALESCE(a.sort_name, a.name),
 		'', COUNT(DISTINCT t.id),
+		COALESCE((SELECT COUNT(DISTINCT t2.id) FROM book_author_titles bat2
+			JOIN titles t2 ON t2.id = bat2.title_id AND t2.kind = 'book' AND t2.state != 'removed'
+			JOIN versions v2 ON v2.title_id = t2.id
+			JOIN files f ON f.version_id = v2.id AND f.state = 'present' AND f.role = 'main' AND f.parent_file_id IS NULL
+			WHERE bat2.author_id = a.id), 0),
 		COALESCE((SELECT COUNT(DISTINCT f.id) FROM book_author_titles bat2
 			JOIN titles t2 ON t2.id = bat2.title_id AND t2.kind = 'book' AND t2.state != 'removed'
 			JOIN versions v2 ON v2.title_id = t2.id
-			JOIN files f ON f.version_id = v2.id AND f.state = 'present' AND f.role = 'main'
+			JOIN files f ON f.version_id = v2.id AND f.state = 'present' AND f.role = 'main' AND f.parent_file_id IS NULL
 			WHERE bat2.author_id = a.id), 0),
 		COALESCE((SELECT SUM(f.size) FROM book_author_titles bat2
 			JOIN titles t2 ON t2.id = bat2.title_id AND t2.kind = 'book' AND t2.state != 'removed'
@@ -106,7 +112,7 @@ func ReadarrAuthors(ctx context.Context, db database.Lister, authorID int64) ([]
 		var added string
 		var mon int
 		if err := rows.Scan(&r.ID, &r.SourceID, &r.Name, &r.SortName, &r.Overview, &r.BookCount,
-			&r.BookFileCount, &r.SizeOnDisk, &added, &r.RootFolder, &mon); err != nil {
+			&r.BooksWithFiles, &r.BookFileCount, &r.SizeOnDisk, &added, &r.RootFolder, &mon); err != nil {
 			return nil, err
 		}
 		r.SourceID = strings.TrimPrefix(r.SourceID, BookIDKey+":")
@@ -143,7 +149,7 @@ func ReadarrBooks(ctx context.Context, db database.Lister, authorID, titleID int
 		COALESCE((SELECT COALESCE(a.sort_name, a.name) FROM book_author_titles bat JOIN book_authors a ON a.id = bat.author_id WHERE bat.title_id = t.id ORDER BY bat.position, bat.author_id LIMIT 1), ''),
 		COALESCE((SELECT COALESCE(be.release_date, '') FROM book_editions be WHERE be.title_id = t.id AND be.release_date IS NOT NULL AND be.release_date != '' ORDER BY be.id LIMIT 1), ''),
 		0,
-		COALESCE((SELECT COUNT(*) FROM versions v JOIN files f ON f.version_id = v.id WHERE v.title_id = t.id AND f.state = 'present' AND f.role = 'main'), 0),
+		COALESCE((SELECT COUNT(*) FROM versions v JOIN files f ON f.version_id = v.id WHERE v.title_id = t.id AND f.state = 'present' AND f.role = 'main' AND f.parent_file_id IS NULL), 0),
 		COALESCE((SELECT SUM(f.size) FROM versions v JOIN files f ON f.version_id = v.id WHERE v.title_id = t.id AND f.state = 'present' AND f.role = 'main'), 0),
 		EXISTS (SELECT 1 FROM items i JOIN slots s ON s.item_id = i.id WHERE i.title_id = t.id AND s.state IN ('wanted', 'searching', 'held') AND s.file_id IS NULL),
 		EXISTS (SELECT 1 FROM items i JOIN slots s ON s.item_id = i.id WHERE i.title_id = t.id AND s.state = 'better_wanted'),

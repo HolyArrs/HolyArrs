@@ -10,7 +10,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { ask } from '#lib/ui/ask.svelte.ts';
-	import { booksAvailable } from './parts.svelte.ts';
+	import { booksAvailable, partOff } from './parts.svelte.ts';
 	import { draftOf, draftReady, emptyDraft, mayTurnOn, ruleBody, ruleLine, skipWords, whyWords, type CleanupPreview, type CleanupRule, type RuleDraft, type RuleList, type RuleState } from './cleanup-rules.ts';
 
 	let { folders = [] }: { folders?: { id: number; kind: string; label: string; path: string }[] } = $props();
@@ -179,7 +179,7 @@
 				<select class="input" bind:value={draft.kind} onchange={() => { draft.folder = null; if (draft.kind === 'book') { draft.finished = false; draft.lastWatched = null; draft.collection = ''; draft.plexLabel = false; draft.appliesTo = draft.appliesTo === 'ebooks' || draft.appliesTo === 'audiobooks' ? draft.appliesTo : 'titles'; } else if (draft.appliesTo === 'ebooks' || draft.appliesTo === 'audiobooks') { draft.appliesTo = 'titles'; } }} data-testid="cleanup-kind">
 					<option value="movie">{t('mediafiles.cleanup.movies')}</option>
 					<option value="show">{t('mediafiles.cleanup.shows')}</option>
-					{#if booksAvailable()}<option value="book">{t('mediafiles.cleanup.books')}</option>{/if}
+					{#if booksAvailable() && !partOff('books')}<option value="book">{t('mediafiles.cleanup.books')}</option>{/if}
 				</select>
 			</label>
 			<label class="row-f">{t('mediafiles.cleanup.folder')}
@@ -189,7 +189,7 @@
 				</select>
 			</label>
 		</div>
-		{#if draft.kind === 'book' && booksAvailable()}
+		{#if draft.kind === 'book' && booksAvailable() && !partOff('books')}
 			<label class="row-f">{t('mediafiles.cleanup.appliesTo')}
 				<select class="input" bind:value={draft.appliesTo} data-testid="cleanup-applies-to">
 					<option value="titles">{t('mediafiles.cleanup.wholeBooks')}</option>

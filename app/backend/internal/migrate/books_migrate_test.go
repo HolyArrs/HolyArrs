@@ -489,3 +489,184 @@ func TestMoveBooksAppsRefusedWhenSwitchOff(t *testing.T) {
 		t.Fatal("Probe LazyLibrarian should fail when books switch is off")
 	}
 }
+
+func TestMoveReadarrBackupEditionIDSharedFolderAndSecondCopyUndo(t *testing.T) {
+	t.Setenv("HOLYARRS_FLAGS", "books")
+	ctx := context.Background()
+	st, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = st.Close() })
+	if err := st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec(`INSERT INTO users (id, created_at, created_by, updated_at, updated_by, name, role, state, password_hash)
+			VALUES (1, '2026-01-01T00:00:00Z', '{}', '2026-01-01T00:00:00Z', '{}', 'owner', 'owner', 'active', '')`)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	// Shared {Author}/{Book}.epub folder with 2 books + an unrelated .m4b that must NOT be over-adopted.
+	ebookRoot := filepath.Join(t.TempDir(), "ebooks")
+	audioRoot := filepath.Join(t.TempDir(), "audiobooks")
+	authorDir := filepath.Join(ebookRoot, "Mara Ellwood")
+	audioDir := filepath.Join(audioRoot, "Mara Ellwood", "The Salt Lantern")
+	if err := os.MkdirAll(authorDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(audioDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	ep1 := filepath.Join(authorDir, "The Salt Lantern.epub")
+	ep2 := filepath.Join(authorDir, "The Drowned Observatory.epub")
+	strayAudio := filepath.Join(authorDir, "The Salt Lantern.m4b")
+	a1 := filepath.Join(audioDir, "Part 01.mp3")
+	writeFakeEPUB(t, ep1, "The Salt Lantern", "Mara Ellwood")
+	writeFakeEPUB(t, ep2, "The Drowned Observatory", "Mara Ellwood")
+	writeFakeMP3(t, strayAudio)
+	writeFakeMP3(t, a1)
+
+	// Build a Readarr SQLite backup where BookFiles has EditionId (NOT BookId) + Goodreads exclusion.
+	dbPath := filepath.Join(t.TempDir(), "readarr.db")
+	rdb, err := sql.Open("sqlite", dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = rdb.Exec(`
+		CREATE TABLE VersionInfo (Version INTEGER);
+		CREATE TABLE RootFolders (Id INTEGER, Path TEXT, Name TEXT);
+		CREATE TABLE QualityProfiles (Id INTEGER, Name TEXT);
+		CREATE TABLE AuthorMetadata (Id INTEGER, ForeignAuthorId TEXT, Name TEXT);
+		CREATE TABLE Authors (Id INTEGER, AuthorMetadataId INTEGER, Path TEXT, Monitored INTEGER, QualityProfileId INTEGER);
+		CREATE TABLE Books (Id INTEGER, AuthorMetadataId INTEGER, ForeignBookId TEXT, Title TEXT, ReleaseDate TEXT, Monitored INTEGER);
+		CREATE TABLE Editions (Id INTEGER, BookId INTEGER, ForeignEditionId TEXT, Isbn13 TEXT, Format TEXT, Monitored INTEGER);
+		CREATE TABLE BookFiles (Id INTEGER, EditionId INTEGER, Path TEXT);
+		CREATE TABLE ImportListExclusions (Id INTEGER, ForeignId TEXT, AuthorName TEXT);
+		INSERT INTO VersionInfo VALUES (45);
+		INSERT INTO RootFolders VALUES (1, ?1, 'Ebooks');
+		INSERT INTO QualityProfiles VALUES (1, 'Ebook');
+		INSERT INTO AuthorMetadata VALUES (10, 'au-mara-ellwood', 'Mara Ellwood');
+		INSERT INTO Authors VALUES (1, 10, ?2, 1, 1);
+		INSERT INTO Books VALUES (101, 10, 'bk-salt-lantern', 'The Salt Lantern', '2015-05-01', 1);
+		INSERT INTO Books VALUES (102, 10, 'bk-drowned-observatory', 'The Drowned Observatory', '2018-03-01', 1);
+		INSERT INTO Editions VALUES (501, 101, 'ed-e1', '9780000000001', 'EPUB', 1);
+		INSERT INTO Editions VALUES (502, 102, 'ed-e2', '9780000000002', 'EPUB', 1);
+		INSERT INTO BookFiles VALUES (901, 501, ?3);
+		INSERT INTO BookFiles VALUES (902, 502, ?4);
+		INSERT INTO ImportListExclusions VALUES (1, '999888777', 'Excluded Goodreads Book');
+	`, ebookRoot, authorDir, ep1, ep2)
+	_ = rdb.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	snap1, err := Read(ctx, Source{Kind: Readarr, Path: dbPath})
+	if err != nil {
+		t.Fatalf("Read readarr.db backup: %v", err)
+	}
+	if len(snap1.Titles) != 2 || len(snap1.Titles[0].BookCopies[0].Files) != 1 || len(snap1.Titles[1].BookCopies[0].Files) != 1 {
+		t.Fatalf("expected 2 books with EditionId-joined files, got %+v", snap1.Titles)
+	}
+
+	meta := fakeBookMeta{
+		authors: []metadata.BookAuthor{{ID: "au-mara-ellwood", Name: "Mara Ellwood"}},
+		books: []metadata.Book{
+			{
+				ID: "bk-salt-lantern", Title: "The Salt Lantern", FirstPublished: "2015-05-01",
+				Authors: []metadata.BookAuthorName{{ID: "au-mara-ellwood", Name: "Mara Ellwood"}},
+				Editions: []metadata.BookEdition{
+					{ID: "ed-e1", Format: metadata.BookEbook, ISBNs: []string{"9780000000001"}, Published: "2015-05-01"},
+					{ID: "ed-a1", Format: metadata.BookAudiobook, ASINs: []string{"B00SALT001"}, Published: "2015-05-01"},
+				},
+			},
+			{
+				ID: "bk-drowned-observatory", Title: "The Drowned Observatory", FirstPublished: "2018-03-01",
+				Authors: []metadata.BookAuthorName{{ID: "au-mara-ellwood", Name: "Mara Ellwood"}},
+				Editions: []metadata.BookEdition{
+					{ID: "ed-e2", Format: metadata.BookEbook, ISBNs: []string{"9780000000002"}, Published: "2018-03-01"},
+				},
+			},
+		},
+	}
+	lib := &library.Service{Store: st, Queue: jobs.New(st, jobs.Options{}), Books: meta, Now: func() time.Time { return time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC) }}
+	mv := &Mover{Store: st, Library: lib, Now: lib.Now}
+	by := domain.Actor{Kind: "user", ID: 1}
+
+	// Move 1: Ebook Readarr backup adopts BOTH books from shared Author folder, WITHOUT over-adopting strayAudio.m4b.
+	p1 := BuildPlan([]Input{{ID: 1, Snap: snap1}}, Choices{})
+	var move1 int64
+	_ = st.Write(ctx, func(tx *sql.Tx) error {
+		res, err := tx.Exec(`INSERT INTO moves (created_at, owner_id, snapshots, choices, state) VALUES ('2026-06-01T00:00:00Z', 1, '[1]', '{}', 'running')`)
+		if err == nil {
+			move1, _ = res.LastInsertId()
+		}
+		return err
+	})
+	rep1 := mv.Run(ctx, move1, p1, false, by, nil)
+	if rep1.Counts[ResFailed] != 0 || rep1.Counts[ResAdopted] != 2 {
+		t.Fatalf("move 1 failed: counts=%v notMoved=%+v lines=%+v", rep1.Counts, p1.NotMoved, rep1.Lines)
+	}
+	_ = mv.setState(ctx, move1, "done", rep1)
+
+	saltID, _ := mediafiles.BookByIDs(ctx, st.Read(), 0, []string{"bk-salt-lantern"}, nil)
+	copies1, _ := mediafiles.BookCopies(ctx, st.Read(), saltID)
+	if len(copies1) != 1 || copies1[0].BookFormat != mediafiles.BookEbook {
+		t.Fatalf("expected only ebook copy (not stray .m4b), got %+v", copies1)
+	}
+
+	// Goodreads exclusion idempotence on re-run.
+	onNever, err := mediafiles.BookOnNeverAdd(ctx, st.Read(), []string{"999888777"})
+	if err != nil || !onNever {
+		t.Fatalf("expected Goodreads exclusion in never_add: on=%v err=%v", onNever, err)
+	}
+
+	// Move 2: Audio Readarr adds a second Copy onto the existing Salt Lantern book -> Undo removes ONLY the audiobook copy + audio folder!
+	snap2 := &Snapshot{
+		Kind:    Readarr,
+		Folders: []Folder{{Path: audioRoot}},
+		Titles: []Title{{
+			SourceID: 201, Kind: "book", Name: "The Salt Lantern", Author: "Mara Ellwood",
+			IDs: map[string]string{"holyarrs": "bk-salt-lantern"}, Path: audioDir, Folder: audioRoot, Monitored: true,
+			BookCopies: []BookCopySnap{{Form: mediafiles.BookAudiobook, Path: audioDir, Folder: audioRoot, Monitored: true, Files: []string{a1}}},
+		}},
+	}
+	p2 := BuildPlan([]Input{{ID: 2, Snap: snap2}}, Choices{})
+	var move2 int64
+	_ = st.Write(ctx, func(tx *sql.Tx) error {
+		res, err := tx.Exec(`INSERT INTO moves (created_at, owner_id, snapshots, choices, state) VALUES ('2026-06-02T00:00:00Z', 1, '[2]', '{}', 'running')`)
+		if err == nil {
+			move2, _ = res.LastInsertId()
+		}
+		return err
+	})
+	rep2 := mv.Run(ctx, move2, p2, false, by, nil)
+	if rep2.Counts[ResFailed] != 0 || rep2.Counts[ResAdopted] != 1 {
+		t.Fatalf("move 2 failed: counts=%v lines=%+v", rep2.Counts, rep2.Lines)
+	}
+	_ = mv.setState(ctx, move2, "done", rep2)
+	copies2, _ := mediafiles.BookCopies(ctx, st.Read(), saltID)
+	if len(copies2) != 2 {
+		t.Fatalf("expected 2 copies after move 2, got %+v", copies2)
+	}
+
+	undo2, err := mv.Undo(ctx, move2, by)
+	if err != nil || undo2.Counts[ResFailed] != 0 {
+		t.Fatalf("undo move 2 failed: err=%v counts=%v lines=%+v", err, undo2.Counts, undo2.Lines)
+	}
+	copiesAfterUndo, _ := mediafiles.BookCopies(ctx, st.Read(), saltID)
+	if len(copiesAfterUndo) != 1 || copiesAfterUndo[0].BookFormat != mediafiles.BookEbook {
+		t.Fatalf("expected only ebook copy remaining after undo move 2, got %+v", copiesAfterUndo)
+	}
+	var audioFolderCount int
+	_ = st.Read().QueryRow(`SELECT count(*) FROM library_folders WHERE path = ?`, audioRoot).Scan(&audioFolderCount)
+	if audioFolderCount != 0 {
+		t.Fatalf("expected imported audio library folder removed on undo, got %d", audioFolderCount)
+	}
+
+	// "Don't bring them" skips books in that folder instead of falling back to ebookRoot.
+	pLeft := BuildPlan([]Input{{ID: 3, Snap: snap2}}, Choices{LeaveFolders: []string{filepath.ToSlash(audioRoot)}})
+	repLeft := mv.Run(ctx, move2+1, pLeft, false, by, nil)
+	if repLeft.Counts[ResAdopted] != 0 || repLeft.Counts[ResCreated] != 0 || repLeft.Counts[ResSkipped] == 0 {
+		t.Fatalf("expected Don't bring them to skip book, got counts=%v lines=%+v", repLeft.Counts, repLeft.Lines)
+	}
+}

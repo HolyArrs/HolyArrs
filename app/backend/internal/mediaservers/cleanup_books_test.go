@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -262,5 +263,131 @@ func TestBookAudiobookCleanupPreviewAndRunLeavesEbookIntact(t *testing.T) {
 	_ = json.Unmarshal(rec.Body.Bytes(), &listed)
 	if len(listed.Rules) != 0 {
 		t.Fatalf("expected 0 rules when books switch is off, got %+v", listed.Rules)
+	}
+}
+
+func TestBookCleanupPreservesMarksWhenOffSkipsFoundAndProtectsRestored(t *testing.T) {
+	t.Setenv("HOLYARRS_FLAGS", "books")
+	ctx := context.Background()
+	st, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = st.Close() })
+
+	root := filepath.Join(t.TempDir(), "books")
+	if err := os.MkdirAll(root, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	lf, err := library.AddFolder(ctx, st, library.FolderInput{Path: root, Kind: "book", Label: "Books"}, nil, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Date(2026, 6, 1, 12, 0, 0, 0, time.UTC)
+	titleID, _, audioVID, _, _ := addCleanupBook(t, st, lf.ID, root, "The Glass Compass", now.AddDate(0, 0, -60), true, 4)
+	foundTitleID, _, foundAudioVID, _, _ := addCleanupBook(t, st, lf.ID, root, "Found On Disk Book", now.AddDate(0, 0, -60), false, 2)
+	// Mark foundTitleID's files as origin='found' (never auto-deleted).
+	if err := st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE files SET origin = 'found' WHERE version_id = ?`, foundAudioVID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	for i := 1; i <= 6; i++ {
+		addCleanupBook(t, st, lf.ID, root, fmt.Sprintf("Fresh Book %d", i), now.AddDate(0, 0, -5), false, 1)
+	}
+
+	lib := &library.Service{Store: st, Now: func() time.Time { return now }}
+	cl := &Cleanup{Store: st, Remove: lib.Remove, RemoveEpisodes: lib.RemoveEpisodes, StopVersion: lib.StopVersion, Now: lib.Now}
+
+	days := 30
+	// 1. Whole-book rule with 7-day grace marks titleID in cleanup_marks.
+	wholeRule := CleanupRule{Name: "Old whole books", Kind: "book", AppliesTo: "titles", LibraryFolderID: &lf.ID, Conditions: CleanupConditions{AddedUnwatchedDays: &days}, GraceDays: 7, State: "on"}
+	if err := insertCleanupRule(ctx, st, &wholeRule, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := cl.Run(ctx, domain.Actor{Kind: "job"}); err != nil {
+		t.Fatal(err)
+	}
+	marksBefore, _ := listCleanupMarks(ctx, st.Read())
+	if _, ok := marksBefore[titleID]; !ok {
+		t.Fatalf("expected whole-book mark on title %d", titleID)
+	}
+
+	// Switch books OFF and run cleanup -> whole-book mark MUST NOT be deleted!
+	t.Setenv("HOLYARRS_FLAGS", "")
+	if _, err := cl.Run(ctx, domain.Actor{Kind: "job"}); err != nil {
+		t.Fatal(err)
+	}
+	marksWhileOff, _ := listCleanupMarks(ctx, st.Read())
+	if _, ok := marksWhileOff[titleID]; !ok {
+		t.Fatal("whole-book cleanup mark was lost while books switch was off")
+	}
+
+	// Turn books back on and switch to an audiobook copy rule with 7-day grace.
+	t.Setenv("HOLYARRS_FLAGS", "books")
+	wholeRule.State = "off"
+	_ = updateCleanupRule(ctx, st, &wholeRule, domain.System)
+
+	copyRule := CleanupRule{Name: "Old audiobooks grace", Kind: "book", AppliesTo: "audiobooks", LibraryFolderID: &lf.ID, Conditions: CleanupConditions{AddedUnwatchedDays: &days}, GraceDays: 7, State: "on"}
+	if err := insertCleanupRule(ctx, st, &copyRule, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	// Preview: foundTitleID must have skip='file_kept' (never marked or looped).
+	prev, err := cl.Preview(ctx, copyRule)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, m := range prev.Matches {
+		if m.TitleID == foundTitleID && m.Skip != "file_kept" {
+			t.Fatalf("expected origin=found book copy to skip with file_kept, got %+v", m)
+		}
+	}
+	if _, err := cl.Run(ctx, domain.Actor{Kind: "job"}); err != nil {
+		t.Fatal(err)
+	}
+
+	// GET /api/v1/titles/{id}/keep must include leaves_at from cleanup_version_marks.
+	h := &Handlers{Store: st, Cleanup: cl}
+	mux := http.NewServeMux()
+	h.cleanupRoutes(mux)
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, httptest.NewRequest("GET", fmt.Sprintf("/api/v1/titles/%d/keep", titleID), nil))
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"leaves_at":"2026-06-08T12:00:00Z"`) {
+		t.Fatalf("GET /titles/{id}/keep missing copy leaves_at: %d %s", rec.Code, rec.Body)
+	}
+
+	// Simulate job delete of audioVID followed by KeepRestoredTx -> slot gets TakenBackWhy -> next preview skips as keep.
+	var parentFileID int64
+	if err := st.Write(ctx, func(tx *sql.Tx) error {
+		if err := tx.QueryRow(`SELECT id FROM files WHERE version_id = ? AND parent_file_id IS NULL LIMIT 1`, audioVID).Scan(&parentFileID); err != nil {
+			return err
+		}
+		if _, err := tx.Exec(`UPDATE files SET state = 'gone', updated_by = '{"kind":"job"}' WHERE id = ?`, parentFileID); err != nil {
+			return err
+		}
+		_, partScoped, err := mediafiles.KeepRestoredTx(ctx, tx, titleID, parentFileID)
+		if err != nil {
+			return err
+		}
+		if !partScoped {
+			t.Fatal("expected KeepRestoredTx to return partScoped=true for job-deleted book copy")
+		}
+		if _, err := tx.Exec(`UPDATE files SET state = 'present' WHERE id = ?`, parentFileID); err != nil {
+			return err
+		}
+		_, err = tx.Exec(`UPDATE slots SET last_reason = ? WHERE version_id = ?`, mediafiles.TakenBackWhy, audioVID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	prevAfter, err := cl.Preview(ctx, copyRule)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, m := range prevAfter.Matches {
+		if m.VersionID == audioVID && m.Skip != "keep" {
+			t.Fatalf("expected restored book copy to be skipped with keep, got %+v", m)
+		}
 	}
 }

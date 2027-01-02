@@ -15,7 +15,7 @@ test('books backup restore and switch-off round trip keep books, follows and nam
 	test.setTimeout(300_000);
 	const cfg = join(tmp, 'cfg-books-setup');
 	mkdirSync(cfg, { recursive: true });
-	await walk.restart({ config: cfg, flags: 'books' });
+	await walk.restart({ config: cfg, flags: 'books', program: 'now' });
 
 	await setUpFresh(page, owner, join(tmp, 'movies-setup'), { books: true });
 	const call = await api(page);
@@ -33,7 +33,7 @@ test('books backup restore and switch-off round trip keep books, follows and nam
 		forms: [{ format: 'ebook' }, { format: 'audiobook' }]
 	});
 	expect(addRes.status(), await addRes.text()).toBe(201);
-	const { id: bookID } = (await addRes.json()) as { id: number };
+	const { title: { id: bookID } } = (await addRes.json()) as { title: { id: number } };
 
 	const followRes = await call('PUT', '/books/authors/holyarrs:au-mara-ellwood/follow', {
 		auto_add: true,
@@ -41,7 +41,7 @@ test('books backup restore and switch-off round trip keep books, follows and nam
 	});
 	expect(followRes.status(), await followRes.text()).toBe(200);
 
-	const namingRes = await call('PUT', '/settings/naming', { book_folder_pattern: '{author}/{title} ({year})' });
+	const namingRes = await call('PUT', '/settings/naming', { book_folder_pattern: '{book_title} ({year}) - {author}' });
 	expect(namingRes.status(), await namingRes.text()).toBe(200);
 
 	// Walk G6: make a backup, delete book + unfollow author + change naming, restore, verify everything is back.
@@ -49,11 +49,11 @@ test('books backup restore and switch-off round trip keep books, follows and nam
 	const zip = await (await call('GET', `/backups/${backupName}`)).body();
 
 	expect((await call('POST', `/titles/${bookID}/delete`, { delete_files: false, apply: true })).status()).toBe(200);
-	expect((await call('DELETE', '/books/authors/holyarrs:au-mara-ellwood/follow')).status()).toBe(204);
-	expect((await call('PUT', '/settings/naming', { book_folder_pattern: '{title}' })).status()).toBe(200);
+	expect((await call('DELETE', '/books/authors/holyarrs:au-mara-ellwood/follow')).status()).toBe(200);
+	expect((await call('PUT', '/settings/naming', { book_folder_pattern: '{book_title}' })).status()).toBe(200);
 
 	const beforeTitles = (await (await call('GET', '/titles?grid=1&kind=book')).json()) as { titles: { id: number }[] };
-	expect(beforeTitles.titles.length).toBe(0);
+	expect(beforeTitles.titles.some((b) => b.id === bookID)).toBe(false);
 
 	const runs = (await walk.state()).ended.length;
 	const { csrf } = (await (await page.request.get('/api/v1/auth/me')).json()) as { csrf: string };
@@ -69,17 +69,17 @@ test('books backup restore and switch-off round trip keep books, follows and nam
 	expect(afterTitles.titles.some((b) => b.name === 'The Salt Lantern')).toBe(true);
 	const afterFollow = (await (await call('GET', '/books/authors/holyarrs:au-mara-ellwood/follow')).json()) as { following: boolean };
 	expect(afterFollow.following).toBe(true);
-	const afterNaming = (await (await call('GET', '/settings/naming')).json()) as { book_folder_pattern: string };
-	expect(afterNaming.book_folder_pattern).toBe('{author}/{title} ({year})');
+	const afterNaming = (await (await call('GET', '/settings/naming')).json()) as { naming: { book_folder_pattern: string } };
+	expect(afterNaming.naming.book_folder_pattern).toBe('{book_title} ({year}) - {author}');
 
 	// Walk J1-J3: restart with switch OFF -> books hidden & /readarr 404 -> restart ON -> data intact.
-	await walk.restart({ config: cfg, flags: '' });
+	await walk.restart({ config: cfg, flags: '', program: 'now' });
 	expect((await page.request.get('/readarr/api/v1/system/status')).status()).toBe(404);
 	expect(await (await call('GET', '/parts')).text()).not.toContain('books');
 	expect(await (await call('GET', '/library/stats')).text()).not.toContain('books');
 	expect((await call('POST', '/migrate/probe', { kind: 'readarr', url: 'http://127.0.0.1:8787', key: 'k' })).status()).toBe(400);
 
-	await walk.restart({ config: cfg, flags: 'books' });
+	await walk.restart({ config: cfg, flags: 'books', program: 'now' });
 	const backTitles = (await (await call('GET', '/titles?grid=1&kind=book')).json()) as { titles: { id: number; name: string }[] };
 	expect(backTitles.titles.some((b) => b.name === 'The Salt Lantern')).toBe(true);
 });

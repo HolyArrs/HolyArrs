@@ -119,7 +119,7 @@ type readarrBook struct {
 func readarrAuthorOf(r mediafiles.ReadarrAuthorRow, defaultProf int64) readarrAuthor {
 	pct := 0.0
 	if r.BookCount > 0 {
-		pct = float64(min(r.BookFileCount, r.BookCount)) * 100 / float64(r.BookCount)
+		pct = float64(min(r.BooksWithFiles, r.BookCount)) * 100 / float64(r.BookCount)
 	}
 	return readarrAuthor{
 		ID:                r.ID,

@@ -737,7 +737,7 @@ func (r *run) one(group string, it Item) (string, string) {
 	if it.Collection != nil {
 		return r.collection(it)
 	}
-	if id, ok := r.madeItem(it); ok && group != GroupRules && it.Ask == nil &&
+	if id, ok := r.madeItem(it); ok && group != GroupRules && it.Ask == nil && (it.Title == nil || it.Title.Book == nil) && it.BookFollow == nil &&
 		(it.Person == nil || it.Person.StableIdentity && it.Person.Choice != PersonSkip && it.Person.Choice != PersonMerge && it.Person.Role != "owner") {
 		if it.Person != nil {
 			r.people[it.Key] = id

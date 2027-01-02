@@ -217,16 +217,24 @@ func (r *run) presetID(name, titleKind string) int64 {
 	if name == "" {
 		return 0
 	}
-	// Pick rules this move made from a profile, whatever name they got here.
-	if id := r.ruleIDs[name]; id != 0 {
-		return id
-	}
 	filter := `kinds NOT LIKE '%"music"%' AND kinds NOT LIKE '%"ebook"%' AND kinds NOT LIKE '%"audiobook"%'`
 	switch titleKind {
 	case "artist":
 		filter = `kinds LIKE '%"music"%'`
 	case "book":
 		filter = `(kinds LIKE '%"ebook"%' OR kinds LIKE '%"audiobook"%')`
+	case mediafiles.BookEbook:
+		filter = `kinds LIKE '%"ebook"%'`
+	case mediafiles.BookAudiobook:
+		filter = `kinds LIKE '%"audiobook"%'`
+	}
+	// Pick rules this move made from a profile, whatever name they got here,
+	// verified against the requested kind/form so ebook rules never bind to an
+	// audiobook copy or vice versa.
+	if id := r.ruleIDs[name]; id != 0 {
+		if r.id("SELECT id FROM pick_rules WHERE id = ? AND "+filter, id) != 0 {
+			return id
+		}
 	}
 	return r.id("SELECT id FROM pick_rules WHERE name = ? AND "+filter, name)
 }

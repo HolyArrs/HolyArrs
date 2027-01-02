@@ -296,10 +296,10 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/account', 'calendar-link', 'Calendar link', 'calendar ical ics subscribe google apple thunderbird'),
 	e('/settings/account', 'sessions-me', 'My signed-in devices', 'sessions devices sign out everywhere'),
 	e('/settings/account', 'keys-me', 'My API keys', 'api key token make revoke reset my account', true),
-	{ href: '/settings/naming', anchor: 'book-naming', booksOnly: true, get label() { return t('books.naming.card'); }, words: 'book books ebook audiobook author naming rename pattern' },
+	{ href: '/settings/naming', anchor: 'book-names', booksOnly: true, get label() { return t('books.naming.card'); }, words: 'book books ebook audiobook author naming rename pattern' },
 	{ href: '/settings/search', anchor: 'books-search', booksOnly: true, get label() { return t('books.search.missing'); }, words: 'book books ebook audiobook missing search nightly' },
 	{ href: '/settings/requests', anchor: 'per-week-books', booksOnly: true, get label() { return t('books.ask.booksReq'); }, words: 'book books ebook audiobook request limit quota weekly' },
-	{ href: '/settings/api', anchor: 'seerr-card', booksOnly: true, label: 'Readarr API', words: 'readarr book books api key old app' }
+	{ href: '/settings/api', anchor: 'seerr-card', booksOnly: true, get label() { return t('books.api.readarr'); }, words: 'readarr book books api key old app' }
 ];
 
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');

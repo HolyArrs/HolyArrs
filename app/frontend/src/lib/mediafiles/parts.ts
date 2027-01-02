@@ -80,7 +80,10 @@ export function offPartName(a: PartsAnswer | null, path: string): string | null 
 	const owner = screenOwner(a.screens, path);
 	if (!owner || owner === 'core' || owner === 'title') return null;
 	const on = (p: string) => { const x = a.parts.find((y) => y.part === p); return (x?.on ?? true) && !x?.hidden_for_you; };
-	if (owner === 'media') return on('movies') || on('shows') || on('music') || (a.parts.some((x) => x.part === 'books') && on('books')) ? null : t('mediafiles.parts.allMedia');
+	if (owner === 'media') {
+		const hasBooks = a.parts.some((x) => x.part === 'books');
+		return on('movies') || on('shows') || on('music') || (hasBooks && on('books')) ? null : t(hasBooks ? 'mediafiles.parts.allMediaWithBooks' : 'mediafiles.parts.allMedia');
+	}
 	if (on(owner)) return null;
 	return a.parts.find((x) => x.part === owner)?.name ?? owner;
 }

@@ -13,6 +13,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // Move credentials live in the move_credentials table: an old app's
@@ -188,6 +189,9 @@ func ListMoveCredentials(ctx context.Context, st *database.Store, v *secrets.Vau
 		return out, nil
 	}
 	for _, k := range MoveKinds {
+		if (k == "readarr" || k == "lazylibrarian") && !startup.FeatureOn(startup.Books) {
+			continue
+		}
 		rows, err := moveRows(ctx, st.Read(), k)
 		if err != nil {
 			return out, err

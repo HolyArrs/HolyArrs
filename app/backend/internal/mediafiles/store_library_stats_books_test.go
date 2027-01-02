@@ -98,6 +98,12 @@ func TestLibraryStatsBooksCountsAllPartsAndHidesWhenOff(t *testing.T) {
 	if _, hasVideo := bk.Facts["video_codec"]; hasVideo {
 		t.Fatal("books stats must not include video facts")
 	}
+	if _, hasAudio := bk.Facts["audio_codec"]; hasAudio {
+		t.Fatal("books stats must not include unchecked audio_codec fact")
+	}
+	if _, hasCh := bk.Facts["audio_channels"]; hasCh {
+		t.Fatal("books stats must not include unchecked audio_channels fact")
+	}
 	containers := bk.Facts["container"]
 	if !slices.ContainsFunc(containers, func(b LibraryStatBucket) bool { return b.Value == "epub" && b.Files == 1 && b.Bytes == epubBytes }) {
 		t.Fatalf("missing epub bucket in %+v", containers)

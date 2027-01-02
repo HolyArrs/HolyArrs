@@ -150,7 +150,7 @@ func (h *Handlers) libraryStatFiles(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	kind, fact := statKinds[kindIndex].title, statFacts[factIndex]
-	if !statKindEnabled(kind) || (h.KindShown != nil && !h.KindShown(kind)) || (fact.video && !statHasVideo(kind)) {
+	if !statKindEnabled(kind) || (h.KindShown != nil && !h.KindShown(kind)) || !statHasFact(kind, fact) {
 		webserver.Fail(w, http.StatusBadRequest, "that part is off")
 		return
 	}

@@ -114,11 +114,11 @@ func evaluateBookCopies(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupM
 		}
 		skip := ""
 		switch {
-		case cp.Keep:
+		case cp.Keep || cp.TakenBack:
 			skip = "keep"
 		case cp.Protected:
 			skip = "protected"
-		case cp.LookOnly:
+		case cp.LookOnly || cp.Kept:
 			skip = "file_kept"
 		case s.handsOff:
 			skip = "hands_off"
@@ -266,7 +266,16 @@ func (c *Cleanup) removeDueBookCopies(ctx context.Context, by domain.Actor, mark
 		if !okFolder(folderOf[m.VersionID]) {
 			continue
 		}
-		if _, err := c.StopVersion(ctx, m.TitleID, m.VersionID, library.RemoveChoice{DeleteFiles: true, InSight: true}, true, by); err != nil {
+		choice := library.RemoveChoice{DeleteFiles: true, InSight: true}
+		p, err := c.StopVersion(ctx, m.TitleID, m.VersionID, choice, false, by)
+		if err != nil {
+			log.Printf("clean-up rules: preview book copy %d (title %d): %v", m.VersionID, m.TitleID, err)
+			continue
+		}
+		if p.Skipped || len(p.Waits) > 0 || len(p.Held) == 0 {
+			continue
+		}
+		if _, err := c.StopVersion(ctx, m.TitleID, m.VersionID, choice, true, by); err != nil {
 			log.Printf("clean-up rules: book copy %d (title %d): %v", m.VersionID, m.TitleID, err)
 			continue
 		}

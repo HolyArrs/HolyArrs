@@ -293,11 +293,14 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 	if err != nil {
 		return res, err
 	}
+	hiddenRules := map[int64]bool{}
 	if !startup.FeatureOn(startup.Books) {
 		var kept []CleanupRule
 		for _, r := range rules {
 			if r.Kind != "book" {
 				kept = append(kept, r)
+			} else {
+				hiddenRules[r.ID] = true
 			}
 		}
 		rules = kept
@@ -349,10 +352,15 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 			}
 		}
 	}
-	// A mark whose collection or watch history could not be read is held: it
-	// keeps its wait, and nothing is deleted for it until the server answers.
+	// A mark whose rule is hidden (for example a book rule while the books
+	// switch is off) or whose collection or watch history could not be read is
+	// held: it keeps its wait, and nothing is deleted for it.
 	held := map[int64]bool{}
 	for id, m := range marks {
+		if hiddenRules[m.RuleID] {
+			held[id] = true
+			continue
+		}
 		r := byID[m.RuleID]
 		if _, ok := want[id]; !ok && r.State == "on" && !slices.Contains(res.Stopped, r.Name) &&
 			(snap.unread[collectionKey(r.Conditions.InCollection)] || (usesWatch(r.Conditions) && snap.watchUnread)) {

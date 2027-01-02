@@ -3316,5 +3316,9 @@
 	"server.migrate.readarr": "Readarr",
 	"server.migrate.the-same-book-copy-came-from": "the same book copy came from another app or twice from this one; it is imported once",
 	"server.migrate.unfollowed-author": "unfollowed author",
-	"server.migrate.will-follow": "will follow {name} ({formats})"
+	"server.migrate.will-follow": "will follow {name} ({formats})",
+	"server.migrate.added-copy-but-its-undo-mark": "added copy, but its undo mark was not kept: {error}",
+	"server.migrate.left-out-is-set-to-don": "left out: {skippedleft} is set to \"Don't bring them\"; pick a folder for it and import again",
+	"server.migrate.removed-the-added-copy-its-files": "removed the added copy; its files stay where they are",
+	"server.migrate.this-copy-has-active-downloads-or": "this copy has active downloads or became the main copy, so it stays"
 }

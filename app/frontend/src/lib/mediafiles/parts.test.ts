@@ -49,7 +49,7 @@ describe('pages of parts that are off', () => {
 		expect(offPartName(answer(['movies', 'shows']), '/library')).toBeNull();
 		expect(offPartName(answer(['movies', 'shows', 'music']), '/library')).toBe('Movies, TV shows and Music');
 		expect(offPartName(answer(['movies', 'shows', 'music'], true), '/library')).toBeNull();
-		expect(offPartName(answer(['movies', 'shows', 'music', 'books'], true), '/library')).toBe('Movies, TV shows and Music');
+		expect(offPartName(answer(['movies', 'shows', 'music', 'books'], true), '/library')).toBe('Movies, TV shows, Music and Books');
 	});
 });
 

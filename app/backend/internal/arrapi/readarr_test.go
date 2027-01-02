@@ -3,6 +3,7 @@ package arrapi
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -70,7 +71,8 @@ func TestReadarrSide_EndToEndAndSwitchOff(t *testing.T) {
 		t.Fatal(err)
 	}
 	booksDir := t.TempDir()
-	if _, err := library.AddFolder(ctx, st, library.FolderInput{Path: booksDir, Kind: "book", Label: "Books"}, nil, domain.System); err != nil {
+	lf, err := library.AddFolder(ctx, st, library.FolderInput{Path: booksDir, Kind: "book", Label: "Books"}, nil, domain.System)
+	if err != nil {
 		t.Fatal(err)
 	}
 	q := jobs.New(st, jobs.Options{})
@@ -170,10 +172,111 @@ func TestReadarrSide_EndToEndAndSwitchOff(t *testing.T) {
 		t.Fatalf("history: %d %s", rec.Code, rec.Body)
 	}
 
-	// 6. Search command.
+	// 6. Search & RefreshAuthor commands + polling GET /command/{id} and GET /command.
 	rec = send("POST", "/readarr/api/v1/command", map[string]any{"name": "BookSearch", "bookIds": []int64{added.ID}})
-	if rec.Code != http.StatusCreated || !strings.Contains(rec.Header().Get("Location"), "/readarr/api/v1/command/") {
-		t.Fatalf("command BookSearch: %d %s loc=%q", rec.Code, rec.Body, rec.Header().Get("Location"))
+	loc := rec.Header().Get("Location")
+	if rec.Code != http.StatusCreated || !strings.Contains(loc, "/readarr/api/v1/command/") {
+		t.Fatalf("command BookSearch: %d %s loc=%q", rec.Code, rec.Body, loc)
+	}
+	if rec = send("GET", loc, nil); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"name":"BookSearch"`) {
+		t.Fatalf("poll BookSearch: %d %s", rec.Code, rec.Body)
+	}
+	if rec = send("GET", "/readarr/api/v1/command", nil); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"name":"BookSearch"`) {
+		t.Fatalf("list commands: %d %s", rec.Code, rec.Body)
+	}
+	rec = send("POST", "/readarr/api/v1/command", map[string]any{"name": "RefreshAuthor"})
+	loc = rec.Header().Get("Location")
+	if rec.Code != http.StatusCreated || !strings.Contains(loc, "/readarr/api/v1/command/") {
+		t.Fatalf("command RefreshAuthor: %d %s loc=%q", rec.Code, rec.Body, loc)
+	}
+	if rec = send("GET", loc, nil); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"name":"RefreshAuthor"`) {
+		t.Fatalf("poll RefreshAuthor: %d %s", rec.Code, rec.Body)
+	}
+
+	// 6b. Multi-part audiobook must count as 1 book file (not 80) in author stats.
+	var secondBookID int64
+	if err := st.Write(ctx, func(tx *sql.Tx) error {
+		t2 := &mediafiles.Title{Kind: "book", Name: "The Drowned Observatory", SortName: "Drowned Observatory", Status: "released",
+			SourceIDs: map[string]string{"holyarrs": "bk-obs"}, MetadataSource: "holyarrs", KeepUpToDate: true,
+			NewPartsPolicy: "all", ReleaseGate: "released", GateDriver: "none", MusicTypes: []string{}, WhyAdded: "by_hand", Artwork: []string{}, State: "active", Tags: []string{}}
+		if _, err := database.Insert(tx, "titles", t2, domain.System); err != nil {
+			return err
+		}
+		secondBookID = t2.ID
+		var auID int64
+		if err := tx.QueryRow(`SELECT id FROM book_authors LIMIT 1`).Scan(&auID); err != nil {
+			return err
+		}
+		if _, err := tx.Exec(`INSERT INTO book_author_titles (author_id, title_id, position) VALUES (?, ?, 0)`, auID, t2.ID); err != nil {
+			return err
+		}
+		it := &mediafiles.Item{TitleID: t2.ID, Kind: "book", KeepUpToDate: true}
+		if _, err := database.Insert(tx, "items", it, domain.System); err != nil {
+			return err
+		}
+		v := &mediafiles.Version{TitleID: t2.ID, Label: "Audiobook", PickRulesID: profs[0].ID, LibraryFolderID: lf.ID, FolderName: "Observatory", KeepUpToDate: true, IsMain: true, AudioLanguages: []string{}, BookFormat: mediafiles.BookAudiobook}
+		if _, err := database.Insert(tx, "versions", v, domain.System); err != nil {
+			return err
+		}
+		var parentID int64
+		for i := 0; i < 8; i++ {
+			f := &mediafiles.File{VersionID: v.ID, RelativePath: "Observatory/Part" + itoa(int64(i+1)) + ".mp3", Role: "main", Size: 1024, State: "present", Origin: "imported", PlacedBy: "copy"}
+			if i > 0 {
+				p := parentID
+				f.ParentFileID = &p
+			}
+			if _, err := database.Insert(tx, "files", f, domain.System); err != nil {
+				return err
+			}
+			if i == 0 {
+				parentID = f.ID
+			}
+		}
+		_, err := database.Insert(tx, "slots", &mediafiles.Slot{ItemID: it.ID, VersionID: v.ID, State: mediafiles.SlotInLibrary, FileID: &parentID}, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	rec = send("GET", "/readarr/api/v1/author", nil)
+	var authors []struct {
+		Statistics struct {
+			BookCount      int     `json:"bookCount"`
+			BookFileCount  int     `json:"bookFileCount"`
+			PercentOfBooks float64 `json:"percentOfBooks"`
+		} `json:"statistics"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &authors); err != nil || len(authors) != 1 {
+		t.Fatalf("author stats parse: %d %s", rec.Code, rec.Body)
+	}
+	if authors[0].Statistics.BookCount != 2 || authors[0].Statistics.BookFileCount != 1 || authors[0].Statistics.PercentOfBooks != 50 {
+		t.Fatalf("multi-part audiobook inflated author stats: %+v", authors[0].Statistics)
+	}
+	if rec = send("DELETE", "/readarr/api/v1/book/"+itoa(secondBookID), nil); rec.Code != http.StatusOK {
+		t.Fatalf("delete second book: %d %s", rec.Code, rec.Body)
+	}
+
+	// 6c. DELETE /queue/{id} recognizes book downloads on the readarr side (reaches Downloads instead of 404).
+	var slotID int64
+	_ = st.Read().QueryRow(`SELECT s.id FROM slots s JOIN items i ON i.id = s.item_id WHERE i.title_id = ? LIMIT 1`, added.ID).Scan(&slotID)
+	var dlID int64
+	if err := st.Write(ctx, func(tx *sql.Tx) error {
+		dlr := &domain.Downloader{Name: "qBit", Adapter: "qbittorrent", Protocol: "torrent", URL: "http://127.0.0.1:8080", CategoryBooks: "books", AfterImport: "leave", State: "ok", PathMap: []domain.PathMap{}}
+		dlrID, err := database.Insert(tx, "downloaders", dlr, domain.System)
+		if err != nil {
+			return err
+		}
+		d := &domain.Download{DownloaderID: dlrID, SlotIDs: []int64{slotID}, ExternalID: "book-hash-1", State: "downloading", FilesSeen: []domain.SeenFile{}}
+		id, err := database.Insert(tx, "downloads", d, domain.System)
+		dlID = id
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if on, err := (&handler{Deps: Deps{Store: st}, side: "readarr"}).downloadOnSide(ctx, dlID); err != nil || !on {
+		t.Fatalf("downloadOnSide(readarr) for book download = %v, %v; want true", on, err)
+	}
+	if rec = send("DELETE", "/readarr/api/v1/queue/"+itoa(dlID*1000)+"?removeFromClient=false", nil); rec.Code != http.StatusServiceUnavailable {
+		t.Fatalf("DELETE /readarr/api/v1/queue/{id}: got %d %s, want 503 (past downloadOnSide)", rec.Code, rec.Body)
 	}
 
 	// 7. Prowlarr book indexer sync.

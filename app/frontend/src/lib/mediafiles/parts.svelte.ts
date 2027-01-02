@@ -33,5 +33,5 @@ const find = (name: string) => partsNow.answer?.parts.find((p) => p.part === nam
 /** A page of books: while they are held back its address is as unknown as any other. */
 export async function booksOnly(): Promise<void> {
 	if (!partsNow.answer) await refreshParts();
-	if (partOff('books')) error(404);
+	if (!booksAvailable()) error(404);
 }

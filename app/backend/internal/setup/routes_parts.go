@@ -9,6 +9,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -43,7 +44,11 @@ func (h *PartHandlers) Routes(m *http.ServeMux) {
 func PartOffBody(o parts.Owner) map[string]string {
 	name := "This part"
 	if o == parts.Media {
-		name = "Movies, TV shows and Music are all off, so this"
+		if startup.FeatureOn(startup.Books) {
+			name = "Movies, TV shows, Music and Books are all off, so this"
+		} else {
+			name = "Movies, TV shows and Music are all off, so this"
+		}
 	} else if parts.Valid(parts.Part(o)) {
 		name = parts.PartLabel(parts.Part(o))
 	}

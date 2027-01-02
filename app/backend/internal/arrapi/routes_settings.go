@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"slices"
 	"sort"
 	"strings"
 
@@ -53,7 +54,7 @@ func (h *Handlers) Wait() {
 // maySend reports whether a side may tell its hooks: the arr API is on
 // and the side still has a key. Taking a side's key away stops its hooks.
 func (h *Handlers) maySend(ctx context.Context, side string) bool {
-	if h.Auth == nil || !h.On(ctx) {
+	if h.Auth == nil || !h.On(ctx) || !slices.Contains(accounts.ActiveArrSides(), side) {
 		return false
 	}
 	keys, err := h.Auth.ArrKeys(ctx)
@@ -217,8 +218,12 @@ func (h *Handlers) pushed(ctx context.Context) (map[string]any, error) {
 	if err != nil {
 		return nil, err
 	}
+	active := accounts.ActiveArrSides()
 	profiles := []PushedProfile{}
 	for _, p := range rows {
+		if !slices.Contains(active, p.Side) {
+			continue
+		}
 		profiles = append(profiles, PushedProfile{Side: p.Side, Name: p.Name, PickRulesID: p.PickRulesID, Notes: append([]string{}, p.Notes...), UpdatedAt: p.Updated})
 	}
 	sort.Slice(profiles, func(i, j int) bool { return profiles[i].PickRulesID < profiles[j].PickRulesID })
@@ -262,7 +267,11 @@ func (h *Handlers) SaveSwitches(ctx context.Context, who domain.Actor, enabled, 
 func (h *Handlers) makeKey(w http.ResponseWriter, r *http.Request) {
 	side := r.PathValue("side")
 	if !sideAllowed(side) {
-		webserver.Fail(w, http.StatusNotFound, "the side is sonarr, radarr or lidarr")
+		msg := "the side is sonarr, radarr or lidarr"
+		if startup.FeatureOn(startup.Books) {
+			msg = "the side is sonarr, radarr, lidarr or readarr"
+		}
+		webserver.Fail(w, http.StatusNotFound, msg)
 		return
 	}
 	if h.Auth == nil {
