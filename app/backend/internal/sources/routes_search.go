@@ -260,7 +260,11 @@ func (h *Handlers) titleReleases(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		for _, x := range rels {
-			out = append(out, releaseView(x))
+			v := releaseView(x)
+			if oneEpisode {
+				v = forOneEpisode(v, only)
+			}
+			out = append(out, v)
 		}
 		h.named(r.Context(), out)
 		out = limitViews(r.Context(), db, out, time.Now().UTC())

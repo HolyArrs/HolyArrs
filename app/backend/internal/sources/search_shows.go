@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"cmp"
 	"context"
 	"fmt"
 	"slices"
@@ -84,7 +85,7 @@ type showSet struct {
 	// otherCopy is what other copies take of each episode Item, when this is
 	// the show's 4K copy (mediafiles.OtherCopies); judgeShow sets it.
 	otherCopy map[int64]int
-	// protected holds the Slots whose copy is protected; a release policy never sees or upgrades them. Read once per judging pass, and only when the profile asks a policy.
+	// protected holds the Slots whose copy is protected; a release policy never sees or upgrades them, and a list leaves them out of a pack. Read once per judging pass, and only for those two.
 	protected map[int64]bool
 }
 
@@ -299,7 +300,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 	byIDs := make([]bool, len(all))
 	namesake, doubts := s.namesakes(ctx, tref), make([]doubt, len(all))
 	var asks []policyAsk
-	if body.ReleasePolicy != "" && s.ReleasePolicy != nil {
+	if body.ReleasePolicy != "" && s.ReleasePolicy != nil || set.listing {
 		set.protected = map[int64]bool{}
 		for _, e := range set.eps {
 			if e.sl != nil && e.cur != nil && slotHasProtectedCopy(ctx, s.Store.Read(), e.sl.ID) {
@@ -494,8 +495,11 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 			ss.GateDetail = "every episode it holds has aired"
 		}
 	}
-	var noGain, turnedSome []string
-	var left []int64 // listed for a person, and left to the other copy
+	var noGain []epWhy
+	var turnedSome []string
+	var left []int64             // listed for a person: left to the other copy
+	var short, guarded []*epSlot // listed for a person: has a copy that would not gain, or a protected one
+	_, step := mediafiles.StepOf(rel.Name, set.pr.Body)
 	targetTurned := false
 	for _, e := range covered {
 		if e.sl == nil {
@@ -504,7 +508,7 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		isTarget := set.target[e.sl.ID]
 		if !isTarget && !(e.kept && slices.Contains(lookingNow, e.sl.State)) {
 			if e.kept && e.sl.State != mediafiles.SlotNotOutYet {
-				noGain = append(noGain, e.ref.Label()+" is "+strings.ReplaceAll(string(e.sl.State), "_", " "))
+				noGain = append(noGain, epWhy{e.ref, "is " + strings.ReplaceAll(string(e.sl.State), "_", " ")})
 			}
 			continue
 		}
@@ -513,12 +517,19 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 			targetTurned = targetTurned || isTarget
 			continue
 		}
+		if set.listing && set.protected[e.sl.ID] {
+			guarded = append(guarded, e)
+			continue
+		}
 		if set.listing && set.leftToOther(rel, e) != "" {
 			left = append(left, e.sl.ID)
 		}
 		ok, used := set.gains(rel, e)
 		if !ok {
-			noGain = append(noGain, e.ref.Label()+" "+set.noGainWhy(rel, e))
+			noGain = append(noGain, epWhy{e.ref, set.noGainWhy(rel, e)})
+			if set.listing && e.hasFile && step >= 0 { // the import replaces a better copy only when the name says a quality
+				short = append(short, e)
+			}
 			continue
 		}
 		if used {
@@ -535,7 +546,7 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 			Detail: "turned down before for " + strings.Join(turnedSome, ", ") + "; not used for those"})
 	}
 	if len(noGain) > 0 {
-		r := mediafiles.Reason{Step: "match", Rule: "pack_share", Effect: "warn", Detail: "not every episode would gain: " + strings.Join(noGain, "; ")}
+		r := mediafiles.Reason{Step: "match", Rule: "pack_share", Effect: "warn", Detail: "not every episode would gain: " + whyText(noGain)}
 		if !rules.packAny {
 			r.Effect = "fail"
 			r.Detail += " (Settings > Search: every episode must gain)"
@@ -556,9 +567,10 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 	switch {
 	case !hasTarget && targetTurned && len(ss.SlotIDs) == 0:
 		ss.TurnedDown = []string{rel.Name}
-	case !hasTarget:
+	case !hasTarget && (rules.packAny || len(short) == 0): // else the line above says it
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("no_gain", "not better than the copies in place of what was searched for"))
 	}
+	offer(ss, covered, short, guarded, rules.packAny)
 }
 
 // gains says the Release improves on the Slot's copy, and used says it does only because a release policy advised the upgrade. A Slot with advice is compared under the Version's effective rules, as Judge reads them; every other Slot keeps the stock comparison.
@@ -586,10 +598,7 @@ func (set showSet) noGainWhy(rel mediafiles.ReleaseFacts, e *epSlot) string {
 	if why := set.leftToOther(rel, e); why != "" {
 		return why
 	}
-	if why := mediafiles.GainsWhy(rel, set.pr.Body, e.cur); why != "" {
-		return why
-	}
-	return "already has a copy as good"
+	return cmp.Or(mediafiles.GainsWhy(rel, set.pr.Body, e.cur), mediafiles.NoGain(rel, set.pr.Body, e.cur))
 }
 
 // policySlots lists the Slots a show Release's episodes match that this search could fill: with several episodes, only those asked for or kept and looking. Advice never widens this set.
