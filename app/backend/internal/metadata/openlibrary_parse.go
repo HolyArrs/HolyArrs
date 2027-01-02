@@ -275,19 +275,29 @@ func (re olEdition) toBookEdition(workTitle string) (BookEdition, bool) {
 }
 
 func attachMatchedEdition(b Book, raw olEdition, isbn string) Book {
+	if ed, ok := raw.toBookEdition(b.Title); ok {
+		if isbn != "" && !slices.Contains(ed.ISBNs, isbn) {
+			ed.ISBNs = append([]string{isbn}, ed.ISBNs...)
+		}
+		ed.clean(b.Title)
+		if idx := slices.IndexFunc(b.Editions, func(e BookEdition) bool { return e.ID == ed.ID }); idx >= 0 {
+			for _, v := range ed.ISBNs {
+				if !slices.Contains(b.Editions[idx].ISBNs, v) {
+					b.Editions[idx].ISBNs = append(b.Editions[idx].ISBNs, v)
+				}
+			}
+			return b
+		}
+		b.Editions = append(b.Editions, ed)
+		return b
+	}
+	if isbn == "" {
+		return b
+	}
 	for _, e := range b.Editions {
 		if slices.Contains(e.ISBNs, isbn) {
 			return b
 		}
-	}
-	if ed, ok := raw.toBookEdition(b.Title); ok {
-		if !slices.Contains(ed.ISBNs, isbn) {
-			ed.ISBNs = append([]string{isbn}, ed.ISBNs...)
-		}
-		if !slices.ContainsFunc(b.Editions, func(e BookEdition) bool { return e.ID == ed.ID }) {
-			b.Editions = append(b.Editions, ed)
-		}
-		return b
 	}
 	if len(b.Editions) > 0 {
 		b.Editions[0].ISBNs = append(b.Editions[0].ISBNs, isbn)

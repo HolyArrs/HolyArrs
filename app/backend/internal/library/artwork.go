@@ -760,6 +760,11 @@ func (c *ArtworkCache) allowedAt(url string) bool {
 		if strings.HasPrefix(url, base+"/b/id/") || strings.HasPrefix(url, base+"/a/id/") {
 			return true
 		}
+		// Open Library covers redirect to Internet Archive storage hosts.
+		if base == metadata.OpenLibraryCovers && (strings.HasPrefix(url, metadata.ArchiveImages+"/download/") ||
+			strings.HasPrefix(url, metadata.ArchiveImages+"/view_archive.php?") || archiveCoverHost(url)) {
+			return true
+		}
 	}
 	if c.OwnMusic != nil && c.OwnMusic() {
 		return strings.HasPrefix(url, metadata.DeezerImages+"/") ||

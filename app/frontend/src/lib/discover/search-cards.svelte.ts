@@ -53,7 +53,7 @@ export const showCard = (s: LookupShow, i: number): Card => {
 };
 export const artistCard = (a: LookupArtist): Card => ({ key: `a${a.mbid}`, type: 'music', titleId: a.title_id || undefined, name: a.name, subtitle: a.disambiguation || [a.type, a.country].filter(Boolean).join(' · ') || undefined, image: appPicture(a.image), href: artistHref(a.mbid), owned: a.title_id ? inLibrary : askMark(a.ask), artist: a });
 export const bookCard = (b: BookSearchHit): Card => {
-	const bid = b.book_id || b.id.replace(/^holyarrs:/, '');
+	const bid = b.book_id || b.id.replace(/^(?:holyarrs|openlibrary):/, '');
 	const openAsk = b.asks?.ebook ?? b.asks?.audiobook;
 	return {
 		key: `b${bid}`,

@@ -43,14 +43,15 @@ test('books work with Open Library under Your own keys and switch back and forth
 	const saltID = await ensureBook('holyarrs:bk-salt-lantern', [{ format: 'ebook' }, { format: 'audiobook' }]);
 	const ferryID = await ensureBook('holyarrs:bk-ferrymans-ledger', [{ format: 'ebook' }]);
 
-	// Save a custom title edit on The Salt Lantern so we can prove user edits survive switching.
-	expect((await call('PUT', `/titles/${saltID}`, { custom_name: 'My Salt Lantern' })).status()).toBe(200);
+	// Save user edits (tags + release_gate) on The Salt Lantern so we can prove user edits survive switching.
+	expect((await call('PUT', `/titles/${saltID}`, { tags: ['favourites'], release_gate: 'announced' })).status()).toBe(200);
 
 	// Wait for initial refresh so Salt Lantern has its ISBNs saved.
-	const saltBefore = await (await call('GET', `/titles/${saltID}`)).json() as { title: { ids: Record<string, string>; name: string } };
+	const saltBefore = await (await call('GET', `/titles/${saltID}`)).json() as { title: { ids: Record<string, string>; name: string; tags: string[]; release_gate: string } };
 	expect(saltBefore.title.ids.holyarrs).toBe('bk-salt-lantern');
 	expect(saltBefore.title.ids.isbn).toBeTruthy();
-	expect(saltBefore.title.name).toBe('My Salt Lantern');
+	expect(saltBefore.title.tags).toContain('favourites');
+	expect(saltBefore.title.release_gate).toBe('announced');
 
 	try {
 		// 1. Switch to Your own keys in Settings > Metadata.
@@ -96,19 +97,20 @@ test('books work with Open Library under Your own keys and switch back and forth
 		await axe(page, 'openlibrary-author-desktop');
 
 		// 3. Refresh saved HolyArrs books under Your own keys:
-		// - Salt Lantern matches on Open Library and preserves holyarrs ID, openlibrary ID, ISBNs, custom title and series.
+		// - Salt Lantern matches on Open Library and preserves holyarrs ID, openlibrary ID, ISBNs, tags, release_gate and series.
 		expect((await call('POST', `/titles/${saltID}/refresh`)).status()).toBe(200);
-		const saltAfterOL = await (await call('GET', `/titles/${saltID}`)).json() as { title: { ids: Record<string, string>; name: string; book?: { series?: { id: number } } } };
+		const saltAfterOL = await (await call('GET', `/titles/${saltID}`)).json() as { title: { ids: Record<string, string>; name: string; tags: string[]; release_gate: string; book?: { series?: { id: number } } } };
 		expect(saltAfterOL.title.ids.holyarrs).toBe('bk-salt-lantern');
 		expect(saltAfterOL.title.ids.openlibrary).toBe('OL900011W');
 		expect(saltAfterOL.title.ids.isbn).toBeTruthy();
-		expect(saltAfterOL.title.name).toBe('My Salt Lantern');
+		expect(saltAfterOL.title.tags).toContain('favourites');
+		expect(saltAfterOL.title.release_gate).toBe('announced');
 
 		// Its book series page shows the calm Open Library series notice alongside Library books.
 		if (saltAfterOL.title.book?.series?.id) {
 			await page.goto(`/library/bookseries/${saltAfterOL.title.book.series.id}`);
 			await expect(page.getByTestId('bookset-library-only')).toContainText(/Open Library does not list full book series/i);
-			await expect(page.getByTestId('bookset')).toContainText('My Salt Lantern');
+			await expect(page.getByTestId('bookset')).toContainText('The Salt Lantern');
 		}
 
 		// - The Ferryman's Ledger is NOT in Open Library: stays untouched and shows the calm match notice on its page.
@@ -139,16 +141,17 @@ test('books work with Open Library under Your own keys and switch back and forth
 		expect((await call('POST', `/titles/${saltID}/refresh`)).status()).toBe(200);
 		expect((await call('POST', `/titles/${ferryID}/refresh`)).status()).toBe(200);
 
-		const saltBack = await (await call('GET', `/titles/${saltID}`)).json() as { title: { ids: Record<string, string>; name: string } };
+		const saltBack = await (await call('GET', `/titles/${saltID}`)).json() as { title: { ids: Record<string, string>; name: string; tags: string[]; release_gate: string } };
 		expect(saltBack.title.ids.holyarrs).toBe('bk-salt-lantern');
 		expect(saltBack.title.ids.openlibrary).toBe('OL900011W');
-		expect(saltBack.title.name).toBe('My Salt Lantern');
+		expect(saltBack.title.tags).toContain('favourites');
+		expect(saltBack.title.release_gate).toBe('announced');
 
 		const ferryBookPage = await (await call('GET', `/titles/${ferryID}/book`)).json() as { match_note?: string };
 		expect(ferryBookPage.match_note ?? '').toBe('');
 
-		// Clean up the custom name and temporary Open Library-only book.
-		await call('PUT', `/titles/${saltID}`, { custom_name: '' });
+		// Clean up the temporary edits and Open Library-only book.
+		await call('PUT', `/titles/${saltID}`, { tags: [], release_gate: 'released' });
 		await call('DELETE', `/titles/${fogTitleID}`);
 	} finally {
 		await call('PUT', '/settings/metadata', { mode: 'full', extras: [] }).catch(() => {});

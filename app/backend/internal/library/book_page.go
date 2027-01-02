@@ -197,7 +197,7 @@ func (s *Service) ShelvesOfBook(ctx context.Context, titleID int64, art func([]s
 	}
 	shown := map[string]bool{} // by the server's ids
 	fromLibrary := func(b mediafiles.KinBook) ShelfBook {
-		row := ShelfBook{ID: bookSourceID(b.ServerID), Name: b.Name, Position: b.Position, TitleID: b.TitleID, Forms: b.Forms}
+		row := ShelfBook{ID: mediafiles.BookQualifiedID(b.Source, b.ServerID), Name: b.Name, Position: b.Position, TitleID: b.TitleID, Forms: b.Forms}
 		if b.Year != nil {
 			row.Year = *b.Year
 		}
@@ -242,18 +242,26 @@ func (s *Service) ShelvesOfBook(ctx context.Context, titleID int64, art func([]s
 		out.Books = out.Books[:min(len(out.Books), shelfBooks)]
 		return out
 	}
+	active := activeBookSource(p)
 	if kin.SetRow != 0 {
 		var rows []metadata.BookRow
 		if kin.SetSource != "" {
-			_, rawSetID := mediafiles.SplitBookRef(kin.SetSource)
-			set, err := p.Series(ctx, rawSetID)
-			if errors.Is(err, metadata.ErrBookSeriesUnavailable) {
+			setSite, rawSetID := mediafiles.SplitBookRef(kin.SetSource)
+			if active == metadata.OpenLibrarySource {
 				out.LibraryOnly = true
 				out.SourceNote = "openlibrary_no_series"
+			} else if setSite != active {
+				out.LibraryOnly = true
 			} else {
-				out.LibraryOnly = out.LibraryOnly || err != nil
+				set, err := p.Series(ctx, rawSetID)
+				if errors.Is(err, metadata.ErrBookSeriesUnavailable) {
+					out.LibraryOnly = true
+					out.SourceNote = "openlibrary_no_series"
+				} else {
+					out.LibraryOnly = out.LibraryOnly || err != nil
+				}
+				rows = set.Books
 			}
-			rows = set.Books
 		}
 		mine := slices.DeleteFunc(slices.Clone(have), func(b mediafiles.KinBook) bool { return !b.InSet })
 		slices.SortStableFunc(mine, func(a, b mediafiles.KinBook) int { return cmp.Compare(orderOf(a), orderOf(b)) })
@@ -270,10 +278,14 @@ func (s *Service) ShelvesOfBook(ctx context.Context, titleID int64, art func([]s
 	if kin.AuthorRow != 0 {
 		var rows []metadata.BookRow
 		if kin.AuthorSource != "" {
-			_, rawAuthorID := mediafiles.SplitBookRef(kin.AuthorSource)
-			author, err := p.Author(ctx, rawAuthorID, 1)
-			out.LibraryOnly = out.LibraryOnly || err != nil
-			rows = author.Books
+			authorSite, rawAuthorID := mediafiles.SplitBookRef(kin.AuthorSource)
+			if authorSite != active {
+				out.LibraryOnly = true
+			} else {
+				author, err := p.Author(ctx, rawAuthorID, 1)
+				out.LibraryOnly = out.LibraryOnly || err != nil
+				rows = author.Books
+			}
 		}
 		mine := slices.DeleteFunc(slices.Clone(have), func(b mediafiles.KinBook) bool { return !b.ByAuthor })
 		out.Author = shelf(kin.AuthorName, rows, func(metadata.BookRow) string { return "" }, mine)

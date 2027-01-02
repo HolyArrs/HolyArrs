@@ -67,6 +67,15 @@ func (s *Service) askBook(ctx context.Context, p Person, id, format string, retr
 	if err != nil {
 		return Result{}, err
 	}
+	if tid == 0 {
+		var isbns []string
+		for _, ed := range b.Editions {
+			isbns = append(isbns, ed.ISBNs...)
+		}
+		if tid, err = mediafiles.BookByISBNs(ctx, db, 0, isbns); err != nil {
+			return Result{}, err
+		}
+	}
 	if tid != 0 {
 		hasForm, ready, err := mediafiles.BookFormInLibrary(ctx, db, tid, format)
 		if err != nil {

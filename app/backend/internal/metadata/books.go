@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // booksFresh is how long a kept book, author or series is used before it is
@@ -99,6 +100,9 @@ type ModeBooks struct {
 }
 
 func (m ModeBooks) pick() (BookProvider, error) {
+	if !startup.FeatureOn(startup.Books) {
+		return nil, ErrSourceOff
+	}
 	switch m.Modes.Current() {
 	case ModeServer:
 		if m.Server != nil {

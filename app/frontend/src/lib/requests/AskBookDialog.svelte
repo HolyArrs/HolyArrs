@@ -75,7 +75,7 @@
 			for (const format of todo) {
 				const r = await api.post<{ ask: Ask; joined: boolean; already: boolean }>('/asks', {
 					kind: 'book',
-					id: book.id.startsWith('holyarrs:') ? book.id : `holyarrs:${book.id}`,
+					id: book.id.includes(':') ? book.id : /^OL[1-9][0-9]*[WAM]$/.test(book.id) ? `openlibrary:${book.id}` : `holyarrs:${book.id}`,
 					format,
 					follow
 				});

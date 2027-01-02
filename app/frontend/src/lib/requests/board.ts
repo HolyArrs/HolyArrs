@@ -141,7 +141,7 @@ export function askHref(a: Pick<Ask, 'kind' | 'tmdb_id' | 'ref' | 'title_id' | '
 		return mbid ? `/music/artist/${encodeURIComponent(mbid)}` : '';
 	}
 	if (a.kind === 'book') {
-		const id = a.book_id || (a.ref?.startsWith('holyarrs:') ? a.ref.slice(9) : '');
+		const id = a.book_id || (a.ref ? a.ref.replace(/^(?:holyarrs|openlibrary):/, '') : '');
 		return id ? `/title/book/${encodeURIComponent(id)}` : '';
 	}
 	if (!a.tmdb_id) return '';

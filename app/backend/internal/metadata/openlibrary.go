@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 )
 
 // OpenLibrary public addresses and environment override for tests.
@@ -123,45 +124,82 @@ func (o *OpenLibrary) limiter() *Limiter {
 
 const openLibraryMaxBody = 4 << 20
 
+func (o *OpenLibrary) cachePrefix() string {
+	if b := o.base(); b != OpenLibraryBase {
+		return "ol|" + b + "|"
+	}
+	return "ol|"
+}
+
 func (o *OpenLibrary) get(ctx context.Context, path string, q url.Values, dst any) error {
+	base := o.base()
+	op, err := outbound.Begin(ctx, outbound.Target{Kind: "metadata_openlibrary", Identity: []string{base, o.userAgent()}})
+	if err != nil {
+		return unreached(err)
+	}
+	outcome := outbound.Canceled
+	defer func() { op.Finish(outcome) }()
 	if lim := o.limiter(); lim != nil {
 		if err := lim.Wait(ctx); err != nil {
 			return err
 		}
 	}
-	u := o.base() + path
+	u := base + path
 	if len(q) > 0 {
 		u += "?" + q.Encode()
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
+	rctx, cancel := op.AttemptContext(ctx, 20*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(rctx, http.MethodGet, u, nil)
 	if err != nil {
 		return err
 	}
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("User-Agent", o.userAgent())
-	resp, err := o.client().Do(req)
+	cl := *o.client()
+	cl.CheckRedirect = func(req *http.Request, via []*http.Request) error {
+		if len(via) >= 5 {
+			return errors.New("too many redirects")
+		}
+		if len(via) > 0 && req.URL.Scheme != via[0].URL.Scheme {
+			return errors.New("redirect changed scheme")
+		}
+		return sameHost(req, via)
+	}
+	resp, err := cl.Do(req)
 	if err != nil {
+		if !errors.Is(err, ErrSourceOff) {
+			outcome = outbound.HTTPOutcome(0, err, ctx)
+		}
 		return unreached(err)
 	}
 	defer func() { _ = resp.Body.Close() }()
 	switch resp.StatusCode {
 	case http.StatusOK:
+		outcome = outbound.Success
 	case http.StatusNotFound, http.StatusGone:
+		outcome = outbound.Success
 		return ErrNotFound
 	case http.StatusTooManyRequests, http.StatusServiceUnavailable:
+		outcome = outbound.HTTPOutcome(resp.StatusCode, nil, ctx)
 		if lim := o.limiter(); lim != nil {
 			lim.Hold(parseRetryAfter(resp.Header.Get("Retry-After")))
 		}
 		return ErrServiceUnavailable
 	default:
+		outcome = outbound.HTTPOutcome(resp.StatusCode, nil, ctx)
 		if resp.StatusCode >= 500 {
 			return ErrServiceUnavailable
 		}
 		return ErrServiceInvalid
 	}
-	body, err := io.ReadAll(io.LimitReader(resp.Body, openLibraryMaxBody))
+	body, err := io.ReadAll(io.LimitReader(resp.Body, openLibraryMaxBody+1))
 	if err != nil {
+		outcome = outbound.HTTPOutcome(resp.StatusCode, err, ctx)
 		return ErrServiceUnavailable
+	}
+	if len(body) > openLibraryMaxBody {
+		return ErrServiceInvalid
 	}
 	if err := json.Unmarshal(body, dst); err != nil {
 		return fmt.Errorf("openlibrary: odd answer: %w", ErrServiceInvalid)
@@ -274,7 +312,7 @@ func (o *OpenLibrary) Book(ctx context.Context, id, lang string) (Book, error) {
 	if !olWorkID.MatchString(id) {
 		return Book{}, ErrNotFound
 	}
-	return keptBooks(ctx, o.Store, "ol|book|"+id, func(ctx context.Context) (Book, error) {
+	return keptBooks(ctx, o.Store, o.cachePrefix()+"book|"+id+"|"+bookLanguageCode(lang), func(ctx context.Context) (Book, error) {
 		return o.fetchBook(ctx, id, lang)
 	})
 }
@@ -324,7 +362,7 @@ func (o *OpenLibrary) fetchBook(ctx context.Context, id, lang string) (Book, err
 }
 
 func (o *OpenLibrary) authorName(ctx context.Context, id string) (string, error) {
-	return keptBooks(ctx, o.Store, "ol|author_name|"+id, func(ctx context.Context) (string, error) {
+	return keptBooks(ctx, o.Store, o.cachePrefix()+"author_name|"+id, func(ctx context.Context) (string, error) {
 		var a olAuthor
 		if err := o.get(ctx, "/authors/"+id+".json", nil, &a); err != nil {
 			return "", err
@@ -382,10 +420,9 @@ func (o *OpenLibrary) bookFromEditionPath(ctx context.Context, path, isbn, lang 
 	if err != nil {
 		return Book{}, err
 	}
-	if isbn != "" {
-		// Ensure the matched ISBN is always attached even if the work has more than 50 editions.
-		b = attachMatchedEdition(b, ed, isbn)
-	}
+	// Ensure the matched edition (and ISBN if looked up by ISBN) is attached even
+	// when the work has more than 50 editions or the work-editions entry lacked it.
+	b = attachMatchedEdition(b, ed, isbn)
 	return b, nil
 }
 
@@ -396,7 +433,7 @@ func (o *OpenLibrary) Author(ctx context.Context, id string, page int) (BookAuth
 		return BookAuthor{}, ErrNotFound
 	}
 	page = max(page, 1)
-	key := "ol|author|" + id + "|" + strconv.Itoa(page)
+	key := o.cachePrefix() + "author|" + id + "|" + strconv.Itoa(page)
 	return keptBooks(ctx, o.Store, key, func(ctx context.Context) (BookAuthor, error) {
 		var raw olAuthor
 		if err := o.get(ctx, "/authors/"+id+".json", nil, &raw); err != nil {

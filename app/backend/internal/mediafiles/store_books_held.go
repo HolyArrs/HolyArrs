@@ -282,7 +282,7 @@ func BookTitleSourceIDs(ctx context.Context, db *sql.DB, titleID int64) (bookID,
 			_ = aRows.Close()
 			return "", "", "", nil, nil, err
 		}
-		s = strings.TrimPrefix(strings.TrimSpace(s), BookIDKey+":")
+		_, s = SplitBookRef(s)
 		if s != "" && !containsString(authors, s) {
 			authors = append(authors, s)
 		}
@@ -304,7 +304,7 @@ func BookTitleSourceIDs(ctx context.Context, db *sql.DB, titleID int64) (bookID,
 			_ = sRows.Close()
 			return "", "", "", nil, nil, err
 		}
-		s = strings.TrimPrefix(strings.TrimSpace(s), BookIDKey+":")
+		_, s = SplitBookRef(s)
 		if s != "" && !containsString(series, s) {
 			series = append(series, s)
 		}
@@ -326,11 +326,12 @@ func BookSetSourceID(ctx context.Context, db database.Querier, isSeries bool, ro
 	if errors.Is(err, sql.ErrNoRows) {
 		return "", "", database.ErrNotFound
 	}
-	return strings.TrimPrefix(strings.TrimSpace(sourceID), BookIDKey+":"), name, err
+	_, clean := SplitBookRef(sourceID)
+	return clean, name, err
 }
 
-// BookAuthorSourceByName returns the canonical metadata source_id (without the
-// holyarrs: prefix) and stored name of a Library book author matching name.
+// BookAuthorSourceByName returns the canonical metadata source_id (without any
+// source prefix) and stored name of a Library book author matching name.
 func BookAuthorSourceByName(ctx context.Context, db database.Querier, name string) (sourceID, storedName string, found bool, err error) {
 	name = strings.TrimSpace(name)
 	if name == "" {
@@ -344,7 +345,8 @@ func BookAuthorSourceByName(ctx context.Context, db database.Querier, name strin
 	if err != nil {
 		return "", "", false, err
 	}
-	return strings.TrimPrefix(strings.TrimSpace(sourceID), BookIDKey+":"), storedName, sourceID != "", nil
+	_, clean := SplitBookRef(sourceID)
+	return clean, storedName, clean != "", nil
 }
 
 // BookAlreadyOrSkipped reports whether a book with id bookID (HolyArrs or

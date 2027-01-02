@@ -221,13 +221,20 @@ func (m *Modes) Set(v Mode) error {
 	return nil
 }
 
-// ExtraList is the extras ticked (in the order offered), whatever the mode.
+// ExtraList is the extras ticked (in the order offered on this install), whatever the mode.
 func (m *Modes) ExtraList() []string {
 	if m == nil {
 		return nil
 	}
 	v, _ := m.extras.Load().([]string)
-	return slices.Clone(v)
+	offered := offeredExtras()
+	out := make([]string, 0, len(v))
+	for _, id := range offered {
+		if slices.Contains(v, id) {
+			out = append(out, id)
+		}
+	}
+	return out
 }
 
 // ActiveExtras is the extras in force: those ticked while Your own keys is

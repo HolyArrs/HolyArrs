@@ -167,7 +167,7 @@ func TestAddBook(t *testing.T) {
 	opt.Forms = append(opt.Forms, BookForm{Format: "audiobook", EditionID: "ed-c"})
 	opt.WhyAdded = "author_follow"
 	id := r.add("holyarrs:bk-lantern", opt)
-	r.want("the title", `The Salt Lantern 2026 released author_follow {"goodreads":"900011","holyarrs":"bk-lantern"}`,
+	r.want("the title", `The Salt Lantern 2026 released author_follow {"asin":"B0FAKE0002","goodreads":"900011","holyarrs":"bk-lantern","isbn":"9780001100015","isbns":"9780001100015"}`,
 		"SELECT name || ' ' || year || ' ' || status || ' ' || why_added || ' ' || source_ids FROM titles WHERE id = ?", id)
 	r.want("the items", "book", "SELECT kind FROM items WHERE title_id = ?", id)
 	r.want("the copies", "Ebook ebook 1 | Audiobook audiobook 0 | Audiobook 2 audiobook 0", "SELECT label || ' ' || book_format || ' ' || is_main FROM versions WHERE title_id = ? ORDER BY id", id)
@@ -396,7 +396,7 @@ func changeBookMatch(t *testing.T, complete bool) {
 	if err := r.ChangeMatch(r.ctx, id, "holyarrs:bk-two", domain.System); err != nil {
 		t.Fatal(err)
 	}
-	r.want("the title", `Lantern Two 2001 {"holyarrs":"bk-two"}`, "SELECT name || ' ' || year || ' ' || source_ids FROM titles WHERE id = ?", id)
+	r.want("the title", `Lantern Two 2001 {"asin":"B0FAKE0002","holyarrs":"bk-two"}`, "SELECT name || ' ' || year || ' ' || source_ids FROM titles WHERE id = ?", id)
 	r.want("the picks", "Ebook any | Audiobook holyarrs:two-a | Audiobook 2 holyarrs:ed-c dropped", picks, id)
 	r.want("the author", "Ed Writer", "SELECT a.name FROM book_authors a JOIN book_author_titles l ON l.author_id = a.id WHERE l.title_id = ?", id)
 	r.want("the series", "", "SELECT position FROM book_series_titles WHERE title_id = ?", id)

@@ -332,4 +332,50 @@ func TestModeBooksRouting(t *testing.T) {
 	if _, err := mb.Search(ctx, BookQuery{Text: "salt"}); !errors.Is(err, ErrSourceOff) {
 		t.Fatalf("ModeOff: got %v, want ErrSourceOff", err)
 	}
+
+	// Books switch off -> ModeBooks returns ErrSourceOff, ExtraList hides books,
+	// and SaveExtras preserves a previously saved books extra in the DB.
+	if err := modes.Set(ModeOwn); err != nil {
+		t.Fatal(err)
+	}
+	if err := SaveExtras(ctx, st, []string{"wiki", BooksExtra}, database.System); err != nil {
+		t.Fatal(err)
+	}
+	_ = modes.SetExtras([]string{"wiki", BooksExtra})
+	t.Setenv("HOLYARRS_FLAGS", "")
+	if mb.SourceKind() != "" {
+		t.Fatalf("books off kind=%q", mb.SourceKind())
+	}
+	if slices.Contains(modes.ExtraList(), BooksExtra) {
+		t.Fatalf("ExtraList leaked books while off: %v", modes.ExtraList())
+	}
+	if err := SaveExtras(ctx, st, []string{"anime"}, database.System); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("HOLYARRS_FLAGS", startup.Books)
+	reloaded := NewModes(func(string) string { return "" })
+	reloaded.LoadMode(ctx, st.Read())
+	if !slices.Contains(reloaded.ExtraList(), BooksExtra) || !slices.Contains(reloaded.ExtraList(), "anime") {
+		t.Fatalf("SaveExtras while books off dropped saved books extra: %v", reloaded.ExtraList())
+	}
+}
+
+func TestOpenLibraryBlocksCrossHostRedirect(t *testing.T) {
+	other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		t.Errorf("cross-host redirect should never be followed: %s", r.URL)
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer other.Close()
+
+	srv := openLibraryStandIn(t, nil, func(w http.ResponseWriter, r *http.Request) bool {
+		if r.URL.Path == "/isbn/9780001100015.json" {
+			http.Redirect(w, r, other.URL+"/books/OL50001M.json", http.StatusFound)
+			return true
+		}
+		return false
+	})
+	ol := &OpenLibrary{BaseURL: srv.URL}
+	if _, err := ol.BookBy(context.Background(), "isbn", "9780001100015", "en"); err == nil {
+		t.Fatal("expected error on cross-host redirect")
+	}
 }

@@ -56,7 +56,7 @@ func (s *Service) refreshBook(ctx context.Context, t mediafiles.Title, by domain
 	}
 	if errors.Is(err, metadata.ErrNotFound) || errors.Is(err, metadata.ErrAmbiguousBook) {
 		note := bookMismatchNote(active, errors.Is(err, metadata.ErrAmbiguousBook))
-		if err := s.saveBookMatchNote(ctx, t.ID, note); err != nil {
+		if err := mediafiles.SetBookMatchNote(ctx, s.Store, t.ID, note); err != nil {
 			return out, err
 		}
 		return out, nil
@@ -100,7 +100,13 @@ func (s *Service) refreshBook(ctx context.Context, t mediafiles.Title, by domain
 func (s *Service) resolveBookForRefresh(ctx context.Context, p BookSource, active string, t mediafiles.Title) (b metadata.Book, directUsed bool, err error) {
 	if active == metadata.OpenLibrarySource {
 		if olid := t.SourceIDs[mediafiles.BookOpenLibraryKey]; olid != "" {
-			got, err := p.Book(ctx, olid, bookLanguage)
+			var got metadata.Book
+			var err error
+			if metadata.IsOpenLibraryEditionID(olid) {
+				got, err = p.BookBy(ctx, "openlibrary", olid, bookLanguage)
+			} else {
+				got, err = p.Book(ctx, olid, bookLanguage)
+			}
 			if err == nil {
 				return got, true, nil
 			}
@@ -196,21 +202,16 @@ func (s *Service) resolveBookByISBNs(ctx context.Context, p BookSource, t mediaf
 }
 
 func bookMismatchNote(active string, ambiguous bool) string {
-	where := "the HolyArrs server"
 	if active == metadata.OpenLibrarySource {
-		where = "Open Library"
+		if ambiguous {
+			return "openlibrary_ambiguous"
+		}
+		return "openlibrary_unmatched"
 	}
 	if ambiguous {
-		return "More than one book matched on " + where + "; your saved details, files and choices were left unchanged."
+		return "holyarrs_ambiguous"
 	}
-	return "Could not match this book on " + where + " using its saved ISBNs or IDs; your saved details, files and choices were left unchanged."
-}
-
-func (s *Service) saveBookMatchNote(ctx context.Context, titleID int64, note string) error {
-	return s.Store.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.ExecContext(ctx, "UPDATE titles SET book_match_note = ? WHERE id = ? AND state != 'removed'", note, titleID)
-		return err
-	})
+	return "holyarrs_unmatched"
 }
 
 // saveBookTx writes a book's Title with everything its details hold.
@@ -344,15 +345,15 @@ func (s *Service) changeBookMatch(ctx context.Context, titleID int64, id string,
 		if err := database.Get(ctx, tx, "titles", titleID, &was); err != nil {
 			return err
 		}
-		if slices.Contains(b.MergedFrom, was.SourceIDs[mediafiles.BookIDKey]) {
+		key := mediafiles.BookIDKey
+		if metadata.BookSourceKind(b.Source) == metadata.OpenLibrarySource {
+			key = mediafiles.BookOpenLibraryKey
+		}
+		if slices.Contains(b.MergedFrom, was.SourceIDs[key]) {
 			return ErrSameMatch
 		}
 		if err := refuseBook(ctx, tx, titleID, b); err != nil {
 			return err
-		}
-		key := mediafiles.BookIDKey
-		if metadata.BookSourceKind(b.Source) == metadata.OpenLibrarySource {
-			key = mediafiles.BookOpenLibraryKey
 		}
 		var err error
 		if was, t, _, err = s.StartMatchTx(ctx, tx, titleID, map[string]string{key: b.ID}, by); err != nil {

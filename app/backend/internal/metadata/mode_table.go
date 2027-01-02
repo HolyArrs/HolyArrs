@@ -42,7 +42,7 @@ func SourceRows() []SourceRow {
 			Server: true,
 			Own:    true,
 			Extra:  true,
-			Hosts:  []string{"openlibrary.org", "covers.openlibrary.org"},
+			Hosts:  []string{"openlibrary.org", "covers.openlibrary.org", "archive.org", "ia<digits>.us.archive.org", "dn<digits>.ca.archive.org"},
 		})
 	}
 	return SourceTable

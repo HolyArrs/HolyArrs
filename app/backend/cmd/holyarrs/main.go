@@ -437,11 +437,8 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}
 	musicSources := ownPictures(musicDeps(hosted.Service, serverDeezer, serverDeezerAlbum, serverBio), hosted, version)
 	// Pictures come from public addresses only; a picture stand-in named
-	// by HOLYARRS_DEEZER_URL (tests) may be on this machine.
-	artworkHTTP := library.ArtworkClient()
-	if env := os.Getenv("HOLYARRS_DEEZER_URL"); env != "" && env != "off" || standIn(metadata.EnvOpenLibraryURL) {
-		artworkHTTP = &http.Client{Timeout: 20 * time.Second, Transport: http.DefaultTransport}
-	}
+	// by HOLYARRS_DEEZER_URL or HOLYARRS_OPENLIBRARY_URL (tests) may be on this machine.
+	artworkHTTP := artworkClient()
 	// The metadata server's picture addresses ride its pooled connection.
 	if u, err := url.Parse(hosted.Service.Base()); err == nil {
 		artworkHTTP.Transport = metadata.HostRoute{Host: u.Host, Via: hosted.Transport, Rest: artworkHTTP.Transport}
@@ -452,10 +449,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	sources.UserAgent = "HolyArrs/" + version
 	library.UseSubtitleNames(subtitles.Names{})
 	sr.SearchMovies = md.Search
-	booksMD, olCovers := bookSource(s, hosted, version)
-	ownBooksArt := func() bool {
-		return startup.FeatureOn(startup.Books) && hosted.Modes.Direct() && !hosted.Modes.ExtraOn(metadata.BooksExtra)
-	}
+	booksMD, olCovers, ownBooksArt := bookSource(s, hosted, version)
 	lib := &library.Service{Store: s, Queue: q, Metadata: md, Books: booksMD, Live: hub, SavePath: c.SavePath, ArtistImages: pictures,
 		OwnArt:      library.OwnMusicArt{Enabled: hosted.Modes.Direct, Artists: directMusic, Deezer: musicSources.OwnPictures},
 		ImageServer: hosted.Service.Base() + "/metadata/v1/img",

@@ -194,6 +194,7 @@ alt_episode
 alt_names
 alt_season
 alternateTitles
+alternate_names
 alternative_titles
 alts
 amount
@@ -310,6 +311,8 @@ authorName
 authorNameLastFirst
 authorTitle
 author_details
+author_key
+author_name
 authorization_endpoint
 authors
 auto_add
@@ -356,6 +359,7 @@ better_hours
 better_wanted
 bio
 biography
+birth_date
 birth_place
 birthday
 birthplace
@@ -557,6 +561,7 @@ content_notes
 content_path
 content_ratings
 content_urls
+contributors
 controls
 cookie
 cookies
@@ -571,6 +576,7 @@ country
 counts
 cover
 coverType
+cover_i
 cover_medium
 cover_xl
 covered
@@ -613,6 +619,7 @@ day_down
 days
 days_kept
 dead_metadata_minutes
+death_date
 death_place
 deathday
 deb
@@ -691,6 +698,7 @@ dl_speed
 dlspeed
 docker
 docker_value
+docs
 done
 done_at
 double_upload
@@ -909,6 +917,8 @@ first_air
 first_air_date
 first_aired
 first_last
+first_publish_date
+first_publish_year
 first_published
 first_release_date
 first_tried_at
@@ -1123,6 +1133,7 @@ icon_url
 id
 idPattern
 id_files
+identifiers
 ids
 ignore_picture_tracks
 illegal
@@ -1195,6 +1206,8 @@ isUpgrade
 is_finished
 is_primary
 is_private
+isbn_10
+isbn_13
 isbns
 iso_3166_1
 iso_639_1
@@ -1413,6 +1426,7 @@ mappedMovieId
 mappedSeriesId
 marked
 match
+match_note
 matched
 matched_at
 matched_by_id
@@ -1677,6 +1691,7 @@ notes
 notes_short
 notifications
 nth
+numFound
 numSeeders
 num_complete
 num_file
@@ -1686,6 +1701,7 @@ num_peers
 num_seeds
 number
 number_of_episodes
+number_of_pages
 number_of_seasons
 numbering
 nzb_key
@@ -1859,9 +1875,11 @@ person_id
 personal_view
 phase
 photo
+photos
 physical
 physicalRelease
 physical_date
+physical_format
 pic_missed
 pick
 pick_many
@@ -1987,9 +2005,11 @@ proxy_password
 proxy_url
 public_client
 publishDate
+publish_date
 published
 published_at
 publisher
+publishers
 pushover_key
 qbittorrent
 qid
@@ -2432,6 +2452,7 @@ source_flags
 source_id
 source_languages
 source_name
+source_note
 source_resolution
 source_video
 sources
@@ -2502,6 +2523,7 @@ studios
 sub
 subdl
 subject
+subjects
 submit
 subs
 subsonic-response
@@ -2890,6 +2912,8 @@ without
 won
 words
 work
+work_count
+works
 world_rank
 writable
 writable_locked

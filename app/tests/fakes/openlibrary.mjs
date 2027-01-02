@@ -87,7 +87,7 @@ const olWorks = {
 			}
 		]
 	},
-	// Open Library-only book (not in HolyArrs fakeBooks, ebook edition only — no audiobook edition).
+	// Open Library-only book (not in HolyArrs fakeBooks, ebook edition only, no audiobook edition).
 	OL900077W: {
 		key: '/works/OL900077W',
 		title: 'The Fog Signal',

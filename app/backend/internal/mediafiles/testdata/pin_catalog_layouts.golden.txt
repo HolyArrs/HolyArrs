@@ -33,6 +33,7 @@ SearchWords []string `db:"search_words,json"`
 SearchAdded []string `db:"search_added,json"`
 SourceIDs map[string]string `db:"source_ids,json"`
 MetadataSource string `db:"metadata_source"`
+BookMatchNote string `db:"book_match_note"`
 EpisodeOrder *string `db:"episode_order"`
 EpisodeGroupID *string `db:"episode_group_id"`
 KeepUpToDate bool `db:"keep_up_to_date"`

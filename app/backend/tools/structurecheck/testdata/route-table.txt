@@ -95,6 +95,7 @@ GET /api/v1/app/update auth=manage_library scope=read assurance=false part=core
 GET /api/v1/app/update/install auth=settings scope=admin assurance=false part=core
 GET /api/v1/artists/lookup auth=signed_in scope=read assurance=false part=music
 GET /api/v1/artwork/img/{kind}/{id}/{file} auth=signed_in scope=read assurance=false part=media
+GET /api/v1/artwork/openlibrary/{kind}/{id} auth=signed_in scope=read assurance=false part=books
 GET /api/v1/artwork/tmdb/{size}/{file} auth=signed_in scope=read assurance=false part=media
 GET /api/v1/artwork/tvdb auth=signed_in scope=read assurance=false part=media
 GET /api/v1/artwork/{name} auth=signed_in scope=read assurance=false part=media

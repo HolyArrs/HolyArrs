@@ -13,6 +13,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
@@ -152,30 +153,35 @@ func musicSource(s *database.Store, version string) *metadata.MusicBrainz {
 // bookSource wires book metadata according to the active metadata mode:
 // HolyArrs metadata server in full mode (or in Your own keys when the books
 // extra is ticked), and Open Library directly in Your own keys otherwise.
-// HOLYARRS_OPENLIBRARY_URL points at a local stand-in in tests.
-func bookSource(s *database.Store, hosted *metadata.Hosted, version string) (metadata.ModeBooks, string) {
+// HOLYARRS_OPENLIBRARY_URL points at a local stand-in in tests, or "off" to
+// disable direct Open Library lookups.
+func bookSource(s *database.Store, hosted *metadata.Hosted, version string) (metadata.ModeBooks, string, func() bool) {
 	env := strings.TrimRight(strings.TrimSpace(os.Getenv(metadata.EnvOpenLibraryURL)), "/")
-	allowOwnBooks := func(m metadata.Mode) bool {
-		return m == metadata.ModeOwn && !hosted.Modes.ExtraOn(metadata.BooksExtra)
+	ownBooks := func() bool {
+		return startup.FeatureOn(startup.Books) && hosted.Modes.Direct() && !hosted.Modes.ExtraOn(metadata.BooksExtra)
 	}
-	var baseTransport http.RoundTripper
-	if env != "" && env != "off" {
-		t := http.DefaultTransport.(*http.Transport).Clone()
-		t.Proxy = nil
+	if env == "off" {
+		return metadata.ModeBooks{
+			Modes:  hosted.Modes,
+			Server: metadata.Books{Service: hosted.Service, Store: s},
+		}, "", func() bool { return false }
+	}
+	allowOwnBooks := func(m metadata.Mode) bool {
+		return startup.FeatureOn(startup.Books) && m == metadata.ModeOwn && !hosted.Modes.ExtraOn(metadata.BooksExtra)
+	}
+	t := http.DefaultTransport.(*http.Transport).Clone()
+	t.Proxy = nil
+	if env != "" {
 		t.DialContext = outbound.BuiltinDialer(outbound.NotMetadata)
-		baseTransport = t
 	} else {
-		t := http.DefaultTransport.(*http.Transport).Clone()
-		t.Proxy = nil
 		t.DialContext = outbound.BuiltinDialer(outbound.PublicOnly)
-		baseTransport = t
 	}
 	ol := &metadata.OpenLibrary{
-		HTTP:      &http.Client{Timeout: 20 * time.Second, Transport: hosted.Modes.Guard(baseTransport, allowOwnBooks)},
+		HTTP:      &http.Client{Timeout: 20 * time.Second, Transport: hosted.Modes.Guard(t, allowOwnBooks)},
 		UserAgent: metadata.UserAgentFor(version),
 		Store:     s,
 	}
-	if env != "" && env != "off" {
+	if env != "" {
 		ol.BaseURL = env
 		ol.CoversURL = env
 	}
@@ -183,5 +189,18 @@ func bookSource(s *database.Store, hosted *metadata.Hosted, version string) (met
 		Modes:  hosted.Modes,
 		Server: metadata.Books{Service: hosted.Service, Store: s},
 		Direct: ol,
-	}, ol.CoversBase()
+	}, ol.CoversBase(), ownBooks
+}
+
+// artworkClient returns the HTTP client for artwork fetches, using a local-capable
+// (still no-proxy, no-metadata-IP) transport when Deezer or Open Library points at
+// a test stand-in.
+func artworkClient() *http.Client {
+	if env := os.Getenv("HOLYARRS_DEEZER_URL"); env != "" && env != "off" || standIn(metadata.EnvOpenLibraryURL) {
+		t := http.DefaultTransport.(*http.Transport).Clone()
+		t.Proxy = nil
+		t.DialContext = outbound.BuiltinDialer(outbound.NotMetadata)
+		return &http.Client{Timeout: 20 * time.Second, Transport: t}
+	}
+	return library.ArtworkClient()
 }

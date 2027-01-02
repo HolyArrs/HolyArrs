@@ -20,6 +20,7 @@ func init() {
 	routeOwners["GET /api/v1/explore/books"] = Of(Books)
 	routeOwners["GET /api/v1/titles/{id}/book"] = Of(Books)
 	routeOwners["GET /api/v1/titles/{id}/book/shelves"] = Of(Books)
+	routeOwners["GET /api/v1/artwork/openlibrary/{kind}/{id}"] = Of(Books)
 	routeOwners["GET /readarr/"] = Of(Books)
 	routeOwners["POST /readarr/"] = Of(Books)
 	routeOwners["PUT /readarr/"] = Of(Books)

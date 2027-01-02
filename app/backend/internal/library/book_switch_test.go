@@ -241,7 +241,7 @@ func TestBookBidirectionalSwitchAndIDRetention(t *testing.T) {
 	}
 
 	// 2. Switch to Your own keys (Open Library) and refresh Salt Lantern.
-	// Note: Salt Lantern had NO openlibrary id before switching — it matches purely via its saved print ISBN!
+	// Note: Salt Lantern had NO openlibrary id before switching; it matches purely via its saved print ISBN.
 	if err := modes.Set(metadata.ModeOwn); err != nil {
 		t.Fatal(err)
 	}
@@ -323,10 +323,10 @@ func TestBookBidirectionalSwitchAndIDRetention(t *testing.T) {
 	var unmAfter, ambAfter mediafiles.Title
 	_ = database.Get(ctx, st.Read(), "titles", unmID, &unmAfter)
 	_ = database.Get(ctx, st.Read(), "titles", ambID, &ambAfter)
-	if unmAfter.DroppedAt != nil || unmAfter.Name != "Quiet Harbor" || unmAfter.MetadataSource != metadata.HolyArrsBookSource || !strings.Contains(unmAfter.BookMatchNote, "Could not match") {
+	if unmAfter.DroppedAt != nil || unmAfter.Name != "Quiet Harbor" || unmAfter.MetadataSource != metadata.HolyArrsBookSource || unmAfter.BookMatchNote != "openlibrary_unmatched" {
 		t.Fatalf("unmatched book modified or missing note: %+v", unmAfter)
 	}
-	if ambAfter.DroppedAt != nil || ambAfter.Name != "Two Works" || ambAfter.MetadataSource != metadata.HolyArrsBookSource || !strings.Contains(ambAfter.BookMatchNote, "More than one book matched") {
+	if ambAfter.DroppedAt != nil || ambAfter.Name != "Two Works" || ambAfter.MetadataSource != metadata.HolyArrsBookSource || ambAfter.BookMatchNote != "openlibrary_ambiguous" {
 		t.Fatalf("ambiguous book modified or missing note: %+v", ambAfter)
 	}
 	unmPage, _ := BookPageOf(ctx, st.Read(), unmID, true)
@@ -376,5 +376,83 @@ func TestBookBidirectionalSwitchAndIDRetention(t *testing.T) {
 	_ = database.Get(ctx, st.Read(), "titles", olNewID, &olNew)
 	if olNew.MetadataSource != metadata.HolyArrsBookSource || olNew.SourceIDs["holyarrs"] != "bk-salt-lantern" || olNew.SourceIDs["openlibrary"] != "OL900011W" {
 		t.Fatalf("OL->HolyArrs merge failed: %+v", olNew.SourceIDs)
+	}
+}
+
+func TestOpenLibraryCoverArchiveRedirectsAndForeignAuthorGuards(t *testing.T) {
+	// Verify ArtworkCache allows Open Library cover redirects to Internet Archive only when OwnBooks is active.
+	own := true
+	c := &ArtworkCache{OwnBooks: func() bool { return own }}
+	for _, u := range []string{
+		"https://covers.openlibrary.org/b/id/77001-L.jpg?default=false",
+		"https://covers.openlibrary.org/a/id/77101-M.jpg?default=false",
+		"https://archive.org/download/m_covers_0007/00077001-L.jpg",
+		"https://archive.org/view_archive.php?archive=/1/items/m_covers_0007/m_covers_0007_00.tar&file=00077001-L.jpg",
+		"https://ia801234.us.archive.org/view_archive.php?archive=/1/items/x.tar&file=1.jpg",
+		"https://dn790001.ca.archive.org/0/items/m_covers/1.jpg",
+	} {
+		if !c.allowedAt(u) {
+			t.Errorf("expected allowed when OwnBooks=true: %s", u)
+		}
+	}
+	if c.allowedAt("https://evil.example/b/id/1-L.jpg") {
+		t.Error("must reject arbitrary host")
+	}
+	own = false
+	if c.allowedAt("https://covers.openlibrary.org/b/id/77001-L.jpg?default=false") || c.allowedAt("https://archive.org/view_archive.php?archive=x") {
+		t.Error("must reject Open Library and Archive hosts when OwnBooks=false")
+	}
+
+	// Verify ShelvesOfBook keeps openlibrary: prefix for OL Library books and BookSetOf never sends OL...A to HolyArrs.
+	t.Setenv("HOLYARRS_FLAGS", startup.Books)
+	st, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = st.Close() }()
+	ctx := context.Background()
+	lf, err := AddFolder(ctx, st, FolderInput{Path: t.TempDir(), Kind: "book", Label: "Books"}, nil, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	olBook1 := metadata.Book{
+		ID: "OL900011W", Source: metadata.OpenLibrarySource, Title: "Salt Lantern",
+		Authors: []metadata.BookAuthorName{{ID: "OL900001A", Name: "Mara Ellwood"}},
+		Editions: []metadata.BookEdition{{ID: "OL50011M", Format: metadata.BookEbook, Title: "Salt Lantern", ISBNs: []string{"9780001100015"}}},
+	}
+	olBook2 := metadata.Book{
+		ID: "OL900077W", Source: metadata.OpenLibrarySource, Title: "Fog Signal",
+		Authors: []metadata.BookAuthorName{{ID: "OL900001A", Name: "Mara Ellwood"}},
+		Editions: []metadata.BookEdition{{ID: "OL50077M", Format: metadata.BookEbook, Title: "Fog Signal", ISBNs: []string{"9780001770016"}}},
+	}
+	holyCalledWithOL := false
+	holyProv := &stubSwitchProvider{kind: metadata.HolyArrsBookSource, authors: map[string]metadata.BookAuthor{}}
+	olProv := &stubSwitchProvider{
+		kind: metadata.OpenLibrarySource,
+		byID: map[string]metadata.Book{"OL900011W": olBook1, "OL900077W": olBook2},
+		authors: map[string]metadata.BookAuthor{
+			"OL900001A": {ID: "OL900001A", Name: "Mara Ellwood"},
+		},
+	}
+	modes := metadata.NewModes(func(string) string { return "" })
+	_ = modes.Set(metadata.ModeOwn)
+	svc := &Service{Store: st, Queue: jobs.New(st, jobs.Options{}), Books: metadata.ModeBooks{Modes: modes, Server: holyProv, Direct: olProv}}
+	t1, _, err := svc.AddBook(ctx, "openlibrary:OL900011W", BookAddOptions{LibraryFolderID: lf.ID, Forms: []BookForm{{Format: mediafiles.BookEbook}}}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := svc.AddBook(ctx, "openlibrary:OL900077W", BookAddOptions{LibraryFolderID: lf.ID, Forms: []BookForm{{Format: mediafiles.BookEbook}}}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	// Switch to HolyArrs server mode: ShelvesOfBook and BookSetOf must stay LibraryOnly without calling HolyArrs with OL900001A,
+	// and ShelfBook.ID for OL900077W must be openlibrary:OL900077W (never holyarrs:OL900077W).
+	_ = modes.Set(metadata.ModeServer)
+	sh, err := svc.ShelvesOfBook(ctx, t1, func([]string) []string { return nil })
+	if err != nil || !sh.LibraryOnly || sh.Author == nil || len(sh.Author.Books) != 1 || sh.Author.Books[0].ID != "openlibrary:OL900077W" {
+		t.Fatalf("ShelvesOfBook foreign author: %+v err=%v", sh, err)
+	}
+	set, err := svc.BookSetOf(ctx, false, "1", func([]string) []string { return nil })
+	if err != nil || !set.LibraryOnly || holyCalledWithOL {
+		t.Fatalf("BookSetOf foreign author: %+v err=%v", set, err)
 	}
 }

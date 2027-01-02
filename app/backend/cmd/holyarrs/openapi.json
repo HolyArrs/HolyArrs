@@ -9331,7 +9331,7 @@
         "tags": [
           "Books"
         ],
-        "x-holyarrs-part": "",
+        "x-holyarrs-part": "books",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
       }

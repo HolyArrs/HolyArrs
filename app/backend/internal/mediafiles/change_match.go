@@ -6,6 +6,7 @@ package mediafiles
 // own choices (Pick rules, Keep up to date, tags, folders) stay.
 func (t *Title) ForgetMatch() {
 	t.SourceIDs, t.Aliases, t.SearchWords, t.SearchAdded = map[string]string{}, []string{}, []string{}, []string{}
+	t.BookMatchNote = ""
 	t.ProviderName, t.CustomName, t.OriginalName = "", nil, nil
 	t.Year, t.Overview, t.OriginalLanguage, t.EpisodeGroupID = nil, nil, nil, nil
 	t.CinemaDate, t.DigitalDate, t.PhysicalDate, t.DroppedAt, t.RefreshedAt = nil, nil, nil, nil, nil

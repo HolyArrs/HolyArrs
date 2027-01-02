@@ -122,6 +122,7 @@ func (s *Service) BookSetOf(ctx context.Context, series bool, id string, art fun
 		return BookSet{}, metadata.ErrNotFound
 	}
 	server := rawID
+	serverSite := site
 	serverQualified := site + ":" + rawID
 	if row > 0 {
 		rows, err := mediafiles.BookSetRows(ctx, db, series, row, nil)
@@ -132,12 +133,23 @@ func (s *Service) BookSetOf(ctx context.Context, series bool, id string, art fun
 			return BookSet{}, metadata.ErrNotFound
 		}
 		serverQualified = rows[0].SourceID
-		_, server = mediafiles.SplitBookRef(rows[0].SourceID)
+		serverSite, server = mediafiles.SplitBookRef(rows[0].SourceID)
 	}
+	active := activeBookSource(p)
 	var known serverSet
 	asked := metadata.ErrNotFound // a row without an id is known here only
+	foreignSource := false
 	if server != "" {
-		known, asked = readSet(ctx, p, series, server)
+		switch {
+		case series && active == metadata.OpenLibrarySource:
+			asked = metadata.ErrBookSeriesUnavailable
+		case active != "" && serverSite != active:
+			// Never send one source's author/series id to a different source.
+			foreignSource = true
+			asked = metadata.ErrNotFound
+		default:
+			known, asked = readSet(ctx, p, series, server)
+		}
 	}
 	sources := append([]string{serverQualified}, known.merged...)
 	if known.id != "" {
@@ -160,7 +172,7 @@ func (s *Service) BookSetOf(ctx context.Context, series bool, id string, art fun
 		return BookSet{}, asked
 	}
 	out := BookSet{ID: id, Name: known.name, Overview: known.overview, Picture: known.picture, Authors: []BookSetName{}, More: known.more,
-		LibraryOnly: asked != nil && !errors.Is(asked, metadata.ErrNotFound)}
+		LibraryOnly: foreignSource || (asked != nil && !errors.Is(asked, metadata.ErrNotFound))}
 	if noSeries {
 		out.LibraryOnly = true
 		out.SourceNote = "openlibrary_no_series"

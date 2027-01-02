@@ -204,6 +204,15 @@ func BookSavedISBNs(ctx context.Context, q database.Lister, titleID int64, sourc
 	return append(isbn13, isbn10...), nil
 }
 
+// SetBookMatchNote stores the cross-source match notice code on a book Title
+// without touching any of its metadata, IDs, editions, Versions or Files.
+func SetBookMatchNote(ctx context.Context, st *database.Store, titleID int64, note string) error {
+	return st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.ExecContext(ctx, "UPDATE titles SET book_match_note = ? WHERE id = ? AND state != 'removed'", note, titleID)
+		return err
+	})
+}
+
 // BookEditions lists a book's editions, oldest row first.
 func BookEditions(ctx context.Context, q database.Lister, titleID int64) ([]BookEdition, error) {
 	return database.Select[BookEdition](ctx, q, "book_editions", "title_id = ? ORDER BY id", titleID)

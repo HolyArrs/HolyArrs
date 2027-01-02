@@ -122,6 +122,14 @@
 	const ownedFormats = $derived<BookForm[]>([...new Set((page?.copies ?? []).map((c) => c.format))]);
 	const missingAskForm = $derived(mayAsk && (['ebook', 'audiobook'] as const).some((f) => !ownedFormats.includes(f) && !page?.asks?.[f]?.mine));
 	let askSheet: ReturnType<typeof AskBookDialog> | undefined = $state();
+	const matchNoteText = $derived.by(() => {
+		const code = page?.match_note;
+		if (!code) return '';
+		if (code === 'openlibrary_unmatched' || code === 'openlibrary_ambiguous' || code === 'holyarrs_unmatched' || code === 'holyarrs_ambiguous') {
+			return t(`books.matchNote.${code}`);
+		}
+		return serverWords(code);
+	});
 	function openAsk() {
 		if (!bookRef) return;
 		askSheet?.open({
@@ -165,8 +173,8 @@
 	{#if own.ownedFailed}
 		<LoadError hasData={false} message={t('discover.titlePage.couldNotLoadThis2')} onretry={() => void own.loadOwned(id)} />
 	{/if}
-	{#if page?.match_note}
-		<p class="note match-note" role="status" data-testid="book-match-note">{page.match_note}</p>
+	{#if matchNoteText}
+		<p class="note match-note" role="status" data-testid="book-match-note">{matchNoteText}</p>
 	{/if}
 	{#if own.owned}
 		<TitleTabs tabs={own.ownTabs} value={own.ownTab} onchange={(v) => own.setTab(v)} fallback={own.defaultTab} landing={land} />
