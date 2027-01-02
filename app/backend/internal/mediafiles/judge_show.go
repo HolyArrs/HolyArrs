@@ -567,6 +567,28 @@ func GainsWhy(rel ReleaseFacts, rules PickRulesBody, cur *Current) string {
 			}
 		}
 	}
+	return NoGain(rel, rules, cur)
+}
+
+// NoGain says what stands in the way of a Release that does not gain: a
+// better copy, or one as good.
+func NoGain(rel ReleaseFacts, rules PickRulesBody, cur *Current) string {
+	if cur != nil && !sameRelease(rel.Name, cur.Download) && !sameRelease(rel.Name, cur.Release) {
+		step := StepFor(rel.Parse)
+		idx, curIdx := stepIndex(rules, step), stepIndex(rules, cur.Step)
+		if idx < 0 || curIdx < 0 { // not both in these rules: the usual order of qualities
+			for _, l := range [][]string{Ladder, MusicLadder} {
+				if a, b := slices.Index(l, step), slices.Index(l, cur.Step); a >= 0 && b >= 0 {
+					idx, curIdx = a, b
+				}
+			}
+		} else {
+			idx, curIdx = rankStep(rules, idx), rankStep(rules, curIdx)
+		}
+		if curIdx > idx && idx >= 0 || curIdx == idx && cur.Points > sumPoints(rel.Parse, rules) {
+			return "already has a better copy"
+		}
+	}
 	return "already has a copy as good"
 }
 
