@@ -350,7 +350,7 @@ func (v *Verdict) better(rel ReleaseFacts, rules PickRulesBody, cur *Current, id
 // cur on the canonical ladder: both must be known and on the same ladder,
 // whatever order the rules list their steps in.
 func ladderBelow(step, cur string) bool {
-	for _, l := range [][]string{Ladder, MusicLadder} {
+	for _, l := range [][]string{Ladder, MusicLadder, EbookLadder, AudiobookLadder} {
 		a, b := slices.Index(l, step), slices.Index(l, cur)
 		if a >= 0 && b >= 0 {
 			return a < b

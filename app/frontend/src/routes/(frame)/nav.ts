@@ -36,8 +36,8 @@ export interface NavInput {
 	allowed: (need: Exclude<Need, null>) => boolean;
 	/** True when the part that owns this path is turned off. */
 	off: (href: string) => boolean;
-	/** Library kinds whose part is on: movie, show, artist. */
-	kinds: ('movie' | 'show' | 'artist')[];
+	/** Library kinds whose part is on: movie, show, artist, book. */
+	kinds: ('movie' | 'show' | 'artist' | 'book')[];
 	waitingAsks: number;
 	decisions: number;
 	/** Downloads moving now and their average percent (staff only). */
@@ -63,9 +63,10 @@ export type SidebarPref = 'expanded' | 'collapsed';
 
 export type ShellMode = 'phone' | 'tablet' | 'desktop';
 
-const kindItem = (k: 'movie' | 'show' | 'artist'): NavItem => {
+const kindItem = (k: 'movie' | 'show' | 'artist' | 'book'): NavItem => {
 	if (k === 'movie') return { href: '/library?kind=movie', label: t('frame.nav.movies'), icon: 'film', need: null };
 	if (k === 'show') return { href: '/library?kind=show', label: t('frame.nav.shows'), icon: 'tv', need: null };
+	if (k === 'book') return { href: '/library?kind=book', label: t('frame.nav.books'), icon: 'book', need: null };
 	return { href: '/library?kind=artist', label: t('frame.nav.music'), icon: 'music', need: null };
 };
 
@@ -88,7 +89,7 @@ export function buildNav(input: NavInput): NavSection[] {
 			label: t('frame.nav.library'),
 			items: [
 				// Movie series live in the Library's Filter menu and its Group by series choice.
-				...input.kinds.filter((k) => !(input.kid && k === 'artist')).map((k) => kindItem(k)),
+				...input.kinds.filter((k) => !(input.kid && (k === 'artist' || k === 'book'))).map((k) => kindItem(k)),
 				// Library stats, for people who look after the Library (also linked from the Sort and filter panel).
 				{ href: '/library/stats', label: t('frame.nav.stats'), icon: 'gauge', need: 'manage_library' }
 			]

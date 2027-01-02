@@ -1,11 +1,13 @@
 package discover
 
 import (
+	"errors"
 	"net/http"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // MatchRoutes registers the change of what a title is matched to.
@@ -18,7 +20,7 @@ func (h *TitleHandlers) changeMatch(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	const want = `send {"id": "tmdb:<number>"} for a movie, "tmdb:", "tvdb:" or "tvmaze:" for a show, "mbid:<id>" for an artist`
+	const want = `send {"id": "tmdb:<number>"} for a movie, "tmdb:", "tvdb:" or "tvmaze:" for a show, "mbid:<id>" for an artist, "holyarrs:<id>" or "isbn:<number>" for a book`
 	var body struct {
 		ID string `json:"id"`
 	}
@@ -32,6 +34,8 @@ func (h *TitleHandlers) changeMatch(w http.ResponseWriter, r *http.Request) {
 	if err := h.Library.ChangeMatch(r.Context(), t.ID, body.ID, h.Actor(r)); err != nil {
 		if t.Kind == "artist" {
 			h.MusicError(w, err)
+		} else if t.Kind == "book" && errors.Is(err, metadata.ErrNotFound) {
+			webserver.Fail(w, http.StatusNotFound, "no book with that id")
 		} else {
 			h.ShowError(w, err)
 		}

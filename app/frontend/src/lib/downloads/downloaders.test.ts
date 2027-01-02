@@ -107,6 +107,7 @@ describe('downloaders', () => {
 			category_movies: '',
 			category_shows: '',
 			category_music: '',
+			category_books: '',
 			priority: 2,
 			path_map: [{ theirs: '/data/downloads', ours: '/downloads' }],
 			allow_local_network: true,
@@ -252,6 +253,7 @@ describe('albums on the Downloads screen and Needs a decision', () => {
 	it('names an album row Artist – Album (Year)', () => {
 		expect(rowName({ title: 'Lab Band', album: 'First Light', year: 2020, name: 'x', kind: 'artist' })).toBe('Lab Band – First Light (2020)');
 		expect(rowName({ title: 'Lab Band', name: 'x', kind: 'artist' })).toBe('Lab Band');
+		expect(rowName({ title: 'The Salt Lantern', author: 'Mara Ellwood', name: 'x', kind: 'book' })).toBe('The Salt Lantern – Mara Ellwood');
 	});
 	it('has plain words for tracks', () => {
 		expect(manyWords('artist')).toEqual({ one: 'track', many: 'tracks', pack: 'album' });

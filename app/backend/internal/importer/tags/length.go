@@ -106,63 +106,97 @@ var (
 	}
 )
 
+// mp3Frame is what the header of an MP3 frame says.
+type mp3Frame struct {
+	kbps, rate, samples int // samples a channel in one frame
+	size                int // in bytes
+	side                int // where a Xing header starts
+	channels            int
+}
+
+// readMP3Frame reads the frame header at the start of b.
+func readMP3Frame(b []byte) (mp3Frame, bool) {
+	if len(b) < 4 || b[0] != 0xFF || b[1]&0xE0 != 0xE0 {
+		return mp3Frame{}, false
+	}
+	ver, layer := (b[1]>>3)&3, (b[1]>>1)&3
+	bri, sri := b[2]>>4, (b[2]>>2)&3
+	if ver == 1 || layer == 0 || bri == 0 || bri == 15 || sri == 3 {
+		return mp3Frame{}, false
+	}
+	mpeg := map[byte]int{3: 0, 2: 1, 0: 2}[ver] // MPEG 1, 2, 2.5
+	l := 3 - int(layer)                         // 0 layer 1, 1 layer 2, 2 layer 3
+	f := mp3Frame{rate: mp3Rates[mpeg][sri], kbps: mp3Bitrates[min(mpeg, 1)][l][bri],
+		samples: map[int]int{0: 384, 1: 1152, 2: 1152}[l], side: 32 + 4, channels: 2}
+	if l == 2 && mpeg > 0 {
+		f.samples = 576
+	}
+	mono := b[3]>>6 == 3
+	if mono {
+		f.channels = 1
+	}
+	switch {
+	case mpeg == 0 && mono, mpeg > 0 && !mono:
+		f.side = 17 + 4
+	case mpeg > 0 && mono:
+		f.side = 9 + 4
+	}
+	pad := int(b[2]>>1) & 1
+	f.size = f.samples/8*f.kbps*1000/f.rate + pad
+	if l == 0 {
+		f.size = (12*f.kbps*1000/f.rate + pad) * 4
+	}
+	return f, true
+}
+
+// frames is the number of frames that the Xing, Info or VBRI header in the
+// first frame b counts, and the bytes they take; 0 when it does not say.
+func (f mp3Frame) frames(b []byte) (n, size int64) {
+	if x := f.side; len(b) >= x+12 && (bytes.Equal(b[x:x+4], []byte("Xing")) || bytes.Equal(b[x:x+4], []byte("Info"))) {
+		flags := binary.BigEndian.Uint32(b[x+4 : x+8])
+		if flags&1 != 0 {
+			n = int64(binary.BigEndian.Uint32(b[x+8 : x+12]))
+			if flags&2 != 0 && len(b) >= x+16 {
+				size = int64(binary.BigEndian.Uint32(b[x+12 : x+16]))
+			}
+		}
+	}
+	if n == 0 && len(b) >= 36+18 && bytes.Equal(b[36:40], []byte("VBRI")) {
+		n, size = int64(binary.BigEndian.Uint32(b[50:54])), int64(binary.BigEndian.Uint32(b[46:50]))
+	}
+	return n, size
+}
+
+// length is how long n frames play, in milliseconds.
+func (f mp3Frame) length(n int64) int { return int(n * int64(f.samples) * 1000 / int64(f.rate)) }
+
+// firstFrame finds the first frame in b that counts the file's frames or is
+// followed by another one.
+func firstFrame(b []byte) (at int, f mp3Frame, frames, size int64, ok bool) {
+	for i := 0; i+4 <= len(b); i++ {
+		if f, ok = readMP3Frame(b[i:]); !ok {
+			continue
+		}
+		if frames, size = f.frames(b[i:]); frames > 0 {
+			return i, f, frames, size, true
+		}
+		if next := i + f.size; next+1 < len(b) && b[next] == 0xFF && b[next+1]&0xE0 == 0xE0 {
+			return i, f, 0, 0, true
+		}
+	}
+	return 0, mp3Frame{}, 0, 0, false
+}
+
 // mp3Length finds the first frame in b (the bytes after the tag) and reads
 // its Xing, Info or VBRI frame count, else takes the bitrate as constant
 // over audio bytes.
 func mp3Length(b []byte, audio int64) int {
-	for i := 0; i+4 <= len(b); i++ {
-		if b[i] != 0xFF || b[i+1]&0xE0 != 0xE0 {
-			continue
-		}
-		ver, layer := (b[i+1]>>3)&3, (b[i+1]>>1)&3
-		bri, sri := b[i+2]>>4, (b[i+2]>>2)&3
-		if ver == 1 || layer == 0 || bri == 0 || bri == 15 || sri == 3 {
-			continue
-		}
-		mpeg := map[byte]int{3: 0, 2: 1, 0: 2}[ver] // MPEG 1, 2, 2.5
-		l := 3 - int(layer)                         // 0 layer 1, 1 layer 2, 2 layer 3
-		rate := mp3Rates[mpeg][sri]
-		kbps := mp3Bitrates[min(mpeg, 1)][l][bri]
-		perFrame := map[int]int{0: 384, 1: 1152, 2: 1152}[l]
-		if l == 2 && mpeg > 0 {
-			perFrame = 576
-		}
-		mono := b[i+3]>>6 == 3
-		side := 32
-		switch {
-		case mpeg == 0 && mono:
-			side = 17
-		case mpeg > 0 && !mono:
-			side = 17
-		case mpeg > 0 && mono:
-			side = 9
-		}
-		frame := b[i:]
-		if x := 4 + side; len(frame) >= x+12 && (bytes.Equal(frame[x:x+4], []byte("Xing")) || bytes.Equal(frame[x:x+4], []byte("Info"))) {
-			if binary.BigEndian.Uint32(frame[x+4:x+8])&1 != 0 {
-				if frames := int64(binary.BigEndian.Uint32(frame[x+8 : x+12])); frames > 0 {
-					return int(frames * int64(perFrame) * 1000 / int64(rate))
-				}
-			}
-		}
-		if len(frame) >= 36+18 && bytes.Equal(frame[36:40], []byte("VBRI")) {
-			if frames := int64(binary.BigEndian.Uint32(frame[50:54])); frames > 0 {
-				return int(frames * int64(perFrame) * 1000 / int64(rate))
-			}
-		}
-		// A constant bitrate is only trusted when the next frame is where this one says.
-		pad := int(b[i+2]>>1) & 1
-		size := perFrame/8*kbps*1000/rate + pad
-		if l == 0 {
-			size = (12*kbps*1000/rate + pad) * 4
-		}
-		if next := i + size; next+1 >= len(b) || b[next] != 0xFF || b[next+1]&0xE0 != 0xE0 {
-			continue
-		}
-		if audio -= int64(i); audio <= 0 {
-			return 0
-		}
-		return int(audio * 8 / int64(kbps))
+	at, f, frames, _, ok := firstFrame(b)
+	switch {
+	case !ok:
+		return 0
+	case frames > 0:
+		return f.length(frames)
 	}
-	return 0
+	return int(max(audio-int64(at), 0) * 8 / int64(f.kbps))
 }

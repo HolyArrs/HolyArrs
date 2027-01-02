@@ -57,18 +57,6 @@ type MovePlan struct {
 	notes            []int64 // a scan's notes of the neighbours' files, which are no Files of this Version
 }
 
-// folderKindOf is the Library folder kind a Title kind lives in, with the
-// error for a folder of another kind.
-func folderKindOf(kind string) (string, error) {
-	switch kind {
-	case "show":
-		return "show", ErrNotShowFolder
-	case "artist":
-		return "music", ErrNotMusicFolder
-	}
-	return "movie", ErrNotMovieFolder
-}
-
 // PlanMove works out moving a Title's main Version into another Library
 // folder (other Versions keep their own folders). Nothing on disk changes.
 func PlanMove(ctx context.Context, db database.Querier, lister database.Lister, titleID, folderID int64) ([]MovePlan, error) {

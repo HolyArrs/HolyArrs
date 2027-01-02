@@ -15,8 +15,6 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"golang.org/x/text/unicode/norm"
-
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
@@ -128,6 +126,9 @@ type NamingSettings struct {
 	MusicRenameOnImport bool   `json:"music_rename_on_import"`
 	MusicColon          string `json:"music_colon"`
 	MusicIllegal        string `json:"music_illegal"`
+	BookRenameOnImport  bool   `json:"book_rename_on_import"`
+	BookColon           string `json:"book_colon"`
+	BookIllegal         string `json:"book_illegal"`
 	// Show patterns: the show folder (when a show is added), the season
 	// folder (SeasonFolders off puts episodes straight in the show folder),
 	// the folder for season 0, and the episode file for each episode order.
@@ -165,6 +166,14 @@ type NamingSettings struct {
 	// MusicReadTags lets matching read a track file's own tags (title,
 	// track and disc numbers) when its name is not enough.
 	MusicReadTags bool `json:"music_read_tags"`
+	// Book patterns: the author folder, optional book series folder, book
+	// folder, single-file book name, and multipart audiobook file name.
+	BookAuthorFolderPattern string `json:"book_author_folder_pattern"`
+	BookSeriesFolders       bool   `json:"book_series_folders"`
+	BookSeriesFolderPattern string `json:"book_series_folder_pattern"`
+	BookFolderPattern       string `json:"book_folder_pattern"`
+	BookFilePattern         string `json:"book_file_pattern"`
+	BookPartPattern         string `json:"book_part_pattern"`
 	// TitleLanguage is the app language whose TMDB name new movie and show
 	// names use, when one was kept with the title's details; "" keeps the
 	// stored name (as Radarr's movie title language does). Names already on
@@ -199,6 +208,7 @@ const DefaultMusicAdoptScanLimit = 50
 func NamingDefaults() NamingSettings {
 	s := NamingSettings{FilePattern: DefaultFilePattern, FolderPattern: DefaultFolderPattern, Colon: ColonSmart, Illegal: IllegalReplace, RenameOnImport: true,
 		ShowColon: ColonSmart, ShowIllegal: IllegalReplace, ShowRenameOnImport: true, MusicColon: ColonSmart, MusicIllegal: IllegalReplace, MusicRenameOnImport: true,
+		BookColon: ColonSmart, BookIllegal: IllegalReplace, BookRenameOnImport: true,
 		AdoptScanLimit: DefaultAdoptScanLimit, MusicAdoptScanLimit: DefaultMusicAdoptScanLimit, SeasonFolders: true, MusicReadTags: true}
 	s.fillShows()
 	return s
@@ -223,7 +233,9 @@ func (s *NamingSettings) fillShows() {
 	// A part's colon and character rules left empty take the movie ones.
 	s.ShowColon, s.ShowIllegal = cmp.Or(s.ShowColon, s.Colon), cmp.Or(s.ShowIllegal, s.Illegal)
 	s.MusicColon, s.MusicIllegal = cmp.Or(s.MusicColon, s.Colon), cmp.Or(s.MusicIllegal, s.Illegal)
+	s.BookColon, s.BookIllegal = cmp.Or(s.BookColon, s.Colon), cmp.Or(s.BookIllegal, s.Illegal)
 	s.fillMusic()
+	s.fillBooks()
 }
 
 // Literal braces: "{tmdb-{tmdb}}" keeps its outer braces, as Sonarr's
@@ -649,64 +661,6 @@ func splitStep(step string) (res, src string) {
 		r = "SD"
 	}
 	return r, s
-}
-
-// articles are the leading words a sort title moves to the end, by the
-// language the title is in. A translated name skips its own language's
-// articles and The (many keep an English name), never A or An, so "A bout
-// de souffle" stays under A. A language not listed skips only The.
-var articles = map[string][]string{
-	"":   {"The ", "A ", "An "},
-	"en": {"The ", "A ", "An "},
-	"fr": {"The ", "Les ", "Le ", "La ", "L'", "L’"},
-	"de": {"The ", "Der ", "Die ", "Das "},
-	"es": {"The ", "Los ", "Las ", "El ", "La "},
-	"it": {"The ", "Gli ", "Il ", "Lo ", "La ", "Le ", "L'", "L’"},
-	"pt": {"The ", "Os ", "As ", "O ", "A "},
-	"nl": {"The ", "De ", "Het "},
-	"hu": {"The ", "Az ", "A "},
-	"ca": {"The ", "Els ", "Les ", "El ", "La ", "L'", "L’"},
-}
-
-func sortTitle(t string) string { return sortTitleIn(t, "") }
-
-// sortTitleIn moves a leading article of lang to the end: "L'Homme" in
-// French becomes "Homme, L'".
-func sortTitleIn(t, lang string) string {
-	base, _, _ := strings.Cut(lang, "-") // pt-br reads as pt
-	list, ok := articles[base]
-	if !ok {
-		list = []string{"The "}
-	}
-	for _, a := range list {
-		if rest, ok := strings.CutPrefix(t, a); ok && strings.TrimSpace(rest) != "" {
-			return rest + ", " + strings.TrimSpace(a)
-		}
-	}
-	return t
-}
-
-// titleFirst is the first letter of the sort title with accents dropped, so
-// "Élite" files under E next to other E titles.
-func titleFirst(t string) string { return titleFirstIn(t, "") }
-
-// titleFirstIn is titleFirst for a title in lang (see sortTitleIn).
-func titleFirstIn(t, lang string) string { return letterOf(sortTitleIn(strings.TrimSpace(t), lang)) }
-
-// letterOf is the first letter of t as written: without accents, 0-9 for
-// a digit, # for anything else, "" when t is empty.
-func letterOf(t string) string {
-	r, _ := utf8.DecodeRuneInString(strings.TrimSpace(t))
-	switch {
-	case r == utf8.RuneError:
-		return ""
-	case unicode.IsDigit(r):
-		return "0-9"
-	case !unicode.IsLetter(r):
-		return "#"
-	}
-	base, _ := utf8.DecodeRuneInString(norm.NFD.String(string(r)))
-	return string(unicode.ToUpper(base))
 }
 
 func clean(s NamingSettings, name string) string {

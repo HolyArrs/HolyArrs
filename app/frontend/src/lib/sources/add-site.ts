@@ -32,7 +32,7 @@ export async function addSite(id: string): Promise<SourceView | null> {
 
 // siteFacts is the small line under a name: what it serves, its language when not English, and an account when it needs one.
 export function siteFacts(s: SiteChoice): string {
-	const kinds: Record<string, string> = { movie: t('settings.sources.movies'), tv: t('settings.sources.tvShows'), music: t('settings.sources.music') };
+	const kinds: Record<string, string> = { movie: t('settings.sources.movies'), tv: t('settings.sources.tvShows'), music: t('settings.sources.music'), book: t('books.sources.books') };
 	const out = [s.anime ? t('sources.suggest.anime') : s.kinds.map((k) => kinds[k]).join(' · ')];
 	if (s.language) out.push(languageName(s.language));
 	if (s.key) out.push(t('sources.suggest.account'));

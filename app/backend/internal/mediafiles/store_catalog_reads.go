@@ -234,8 +234,9 @@ func TitlesLooking(ctx context.Context, q database.Lister, states [3]string, soo
 
 // titlesLookingWhere reads the looking Slots once, as a list of Title ids.
 // A subquery tied to each Title made SQLite walk every wanted Slot once per
-// Title, which took half a minute on a large library.
-const titlesLookingWhere = `state = 'active' AND id IN (
+// Title, which took half a minute on a large library. Books are left out:
+// nothing matches a release to one here.
+const titlesLookingWhere = `state = 'active' AND kind != 'book' AND id IN (
 		SELECT i.title_id FROM slots sl JOIN items i ON i.id = sl.item_id
 		JOIN versions v ON v.id = sl.version_id
 		WHERE (sl.state IN (?, ?, ?) OR ` + soonSQL + `) AND NOT ` + LookOnlySQL + `) ORDER BY sort_name, id`
@@ -267,7 +268,8 @@ func LookingRuleTags(ctx context.Context, q database.Lister, states [3]string, s
 func HeldSlotDue(ctx context.Context, q database.Querier, now time.Time) (bool, error) {
 	var due bool
 	err := q.QueryRowContext(ctx, `SELECT EXISTS (
-		SELECT 1 FROM slots WHERE state = 'held' AND held_release_id IS NOT NULL AND next_try_at <= ?)`,
+		SELECT 1 FROM slots WHERE state = 'held' AND held_release_id IS NOT NULL AND next_try_at <= ?
+		AND item_id IN (SELECT id FROM items WHERE title_id IN (SELECT id FROM titles t WHERE `+ShownTitlesSQL("t")+`)))`,
 		database.FormatTime(now)).Scan(&due)
 	return due, err
 }
@@ -276,14 +278,14 @@ func HeldSlotDue(ctx context.Context, q database.Querier, now time.Time) (bool, 
 // longest waiting first.
 func HeldSlotsDue(ctx context.Context, q database.Lister, now time.Time) ([]Slot, error) {
 	return database.Select[Slot](ctx, q, "slots",
-		"state = 'held' AND held_release_id IS NOT NULL AND next_try_at <= ? ORDER BY next_try_at, id", database.FormatTime(now))
+		"state = 'held' AND held_release_id IS NOT NULL AND next_try_at <= ? AND item_id IN (SELECT id FROM items WHERE title_id IN (SELECT id FROM titles t WHERE "+ShownTitlesSQL("t")+")) ORDER BY next_try_at, id", database.FormatTime(now))
 }
 
 // HeldSlotsWaiting lists the Slots that hold a Release on a timed wait that
 // is not over yet.
 func HeldSlotsWaiting(ctx context.Context, q database.Lister, now time.Time) ([]Slot, error) {
 	return database.Select[Slot](ctx, q, "slots",
-		"state = 'held' AND held_release_id IS NOT NULL AND next_try_at > ? ORDER BY id", database.FormatTime(now))
+		"state = 'held' AND held_release_id IS NOT NULL AND next_try_at > ? AND item_id IN (SELECT id FROM items WHERE title_id IN (SELECT id FROM titles t WHERE "+ShownTitlesSQL("t")+")) ORDER BY id", database.FormatTime(now))
 }
 
 // SlotHasFileTx says whether a Slot has a file in place.

@@ -53,7 +53,8 @@ func (h *Handlers) linkTest(kind string) (test http.HandlerFunc, unavailable str
 }
 
 // PartGate answers 409 "this part is off" for a route of a part that is
-// off, before the route's own checks. Core routes always pass.
+// off, before the route's own checks, and 404 for one behind a held-back
+// switch. Core routes always pass.
 func (h *Handlers) PartGate(m *http.ServeMux, next http.Handler) http.Handler {
 	if h.Parts == nil {
 		return next
@@ -76,6 +77,10 @@ func (h *Handlers) PartGate(m *http.ServeMux, next http.Handler) http.Handler {
 				next.ServeHTTP(w, r) // no such title: the route answers 404
 				return
 			}
+		}
+		if parts.HeldBack(o) {
+			webserver.Fail(w, http.StatusNotFound, "not found")
+			return
 		}
 		if !h.Parts.OwnerOn(o) {
 			if o == parts.Of(parts.Subtitles) && h.Parts.HandsOffOn() {

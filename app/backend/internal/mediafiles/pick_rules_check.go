@@ -7,6 +7,8 @@ import (
 	"slices"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // FieldError is a check failure on one field of a request. Field is a dotted
@@ -88,21 +90,36 @@ func CheckPickRules(name string, kinds []string, b PickRulesBody) error {
 	if len(kinds) == 0 || len(kinds) > 3 {
 		return fieldErr("kinds", "Pick one to three kinds: movie, show or music.")
 	}
-	music := false
+	booksOn := startup.FeatureOn(startup.Books)
+	music, ebook, audiobook := false, false, false
 	seenKinds := map[string]bool{}
 	for _, kind := range kinds {
-		if seenKinds[kind] || (kind != "movie" && kind != "show" && kind != "music") {
+		valid := kind == "movie" || kind == "show" || kind == "music" || (booksOn && (kind == BookEbook || kind == BookAudiobook))
+		if seenKinds[kind] || !valid {
 			return fieldErr("kinds", "Unknown or repeated kind %q; kinds are movie, show and music.", kind)
 		}
 		seenKinds[kind] = true
 		music = music || kind == "music"
+		ebook = ebook || kind == BookEbook
+		audiobook = audiobook || kind == BookAudiobook
 	}
 	if music && len(kinds) != 1 {
 		return fieldErr("kinds", "Music Pick rules cannot also be for movies or shows.")
 	}
+	if ebook && len(kinds) != 1 {
+		return fieldErr("kinds", "Ebook Pick rules cannot be mixed with other kinds.")
+	}
+	if audiobook && len(kinds) != 1 {
+		return fieldErr("kinds", "Audiobook Pick rules cannot be mixed with other kinds.")
+	}
 	ladder, traits := Ladder, videoTraits
-	if music {
+	switch {
+	case music:
 		ladder, traits = MusicLadder, musicTraits
+	case ebook:
+		ladder, traits = EbookLadder, ebookTraits
+	case audiobook:
+		ladder, traits = AudiobookLadder, audiobookTraits
 	}
 	if len(b.Steps) == 0 || len(b.Steps) > pickMaxNested {
 		return fieldErr("body.steps", "List 1 to 64 quality steps.")

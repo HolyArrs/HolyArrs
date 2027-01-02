@@ -105,9 +105,10 @@ const statsWhere = ` WHERE f.state = 'present' AND ` + MainMediaSQL + ` AND t.st
 // MainMediaSQL keeps a main file only when it is the Library's own media: a
 // movie or episode file some Slot holds. A trailer or another extra is stored
 // as a main file no Slot points at, so counts, sizes and copy lists written
-// with this leave it out. Music files are kept as they are. Needs the files
-// table as f and the titles table as t.
-const MainMediaSQL = `f.role = 'main' AND (t.kind = 'artist' OR EXISTS (SELECT 1 FROM slots sl WHERE sl.file_id = f.id))`
+// with this leave it out. Music files are kept as they are, and every part of
+// an audiobook counts with its first. Needs the files table as f and the
+// titles table as t.
+const MainMediaSQL = `f.role = 'main' AND (t.kind = 'artist' OR EXISTS (SELECT 1 FROM slots sl WHERE sl.file_id IN (f.id, f.parent_file_id)))`
 
 // factText is one fact as read from media_info: text as itself, a number
 // as its digits, anything else (an object, a list, true) as a word no

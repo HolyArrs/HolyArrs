@@ -13,7 +13,7 @@
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { addBlockedGroup, applySize, applyStepSizes, moveStepBlock, stepBlocks, toggleEqualAbove, moveTrait, blankBody, deviceFamilies, checkBody, copyBody, copyName, fieldKey, frenchVersions, spanishVersions, isMusic, isOwnTrait, kindChoices, languages, maxPoints, neverChoices, orderChoices, preferChoices, properChoices, rulesKey, sizeFields, stepLabel, stepSizeRows, tidyBody, toggleKind, traitLabel, traitsFor, usedWords, type RulesKind, type SizeFields, type StepSizeRow } from '#lib/downloads/index.ts';
+	import { addBlockedGroup, allKindChoices, applySize, applyStepSizes, moveStepBlock, stepBlocks, toggleEqualAbove, moveTrait, blankBody, deviceFamilies, checkBody, copyBody, copyName, fieldKey, frenchVersions, spanishVersions, isBookRules, isMusic, isOwnTrait, kindChoicesFor, ladderKind, languages, maxPoints, neverChoices, orderChoices, preferChoices, properChoices, rulesKey, sizeFields, stepLabel, stepSizeRows, tidyBody, toggleKind, traitLabel, traitsFor, usedWords, type RulesKind, type SizeFields, type StepSizeRow } from '#lib/downloads/index.ts';
 	import type { OwnTrait, PickRulesBody, PickRulesDetail, PickRulesUse, TrashProfile, TrashResult } from '#lib/downloads/index.ts';
 	import { tick, untrack } from 'svelte';
 	import { page } from '$app/state';
@@ -72,6 +72,8 @@
 	});
 
 	const music = $derived(isMusic(form.kinds));
+	const nonVideo = $derived(music || isBookRules(form.kinds));
+	const shownKinds = $derived(kindChoicesFor(!session.held('books')));
 	const ladderOn = $derived(form.body.steps.filter((s) => s.allowed));
 	const blocks = $derived(stepBlocks(form.body));
 	// The row is rebuilt in its new box, so focus goes back to its button.
@@ -99,7 +101,7 @@
 	// Compared by what would be saved: the server leaves out what is off or empty, and drawing a control can fill that in.
 	const formKey = (f: Form) => JSON.stringify([f.name.trim(), [...f.kinds].sort(), f.movieFolder, f.showFolder, rulesKey(bodyToSave(f))]);
 	const dirty = $derived(loaded && !gone && !loadError && (id === null || formKey(form) !== savedKey));
-	const kindWords = $derived(form.kinds.map((k) => kindChoices.find(([c]) => c === k)?.[1] ?? k).join(', '));
+	const kindWords = $derived(form.kinds.map((k) => allKindChoices.find(([c]) => c === k)?.[1] ?? k).join(', '));
 
 	function start(f: Form) {
 		f.body.tags ??= [];
@@ -156,8 +158,8 @@
 
 	function setKind(kind: RulesKind, on: boolean) {
 		const next = toggleKind(form.kinds, kind, on);
-		// Video and music use different steps and traits: switching starts them again.
-		if (isMusic(next) !== isMusic(form.kinds) && next.length) {
+		// Video, music, ebook and audiobook use different steps and traits: switching starts them again.
+		if (ladderKind(next) !== ladderKind(form.kinds) && next.length) {
 			const body = blankBody(next[0] as RulesKind);
 			form = { ...form, kinds: next, body, ...sizesOf(body) };
 		} else {
@@ -393,7 +395,7 @@
 				<fieldset class="group" id="pr-kinds" tabindex="-1" aria-describedby={errors.kinds ? 'pr-kinds-error' : 'kinds-hint'}>
 					<legend class="label">{t('settings.pickRuleEdit.for')}</legend>
 					<div class="boxes">
-						{#each kindChoices as [k, l] (k)}
+						{#each shownKinds as [k, l] (k)}
 							<label class="checkline box"><input type="checkbox" checked={form.kinds.includes(k)} onchange={(e) => setKind(k, e.currentTarget.checked)} /> <span>{l}</span></label>
 						{/each}
 					</div>
@@ -536,7 +538,7 @@
 			{/snippet}
 		</SettingsCard>
 
-		{#if !music && id !== null}
+		{#if !nonVideo && id !== null}
 			<SettingsCard id="rules-trash" title={t('settings.pickRuleEdit.trashTitle')} description={t('settings.pickRuleEdit.trashDesc')}>
 				{#if form.body.synced}
 					<div class="synced-row" data-testid="trash-synced">
@@ -633,7 +635,7 @@
 				<input id="pr-group-add" class="input" type="text" autocomplete="off" spellcheck="false" maxlength="200" placeholder={t('settings.pickRuleEdit.addBlockedGroup')} aria-describedby="pr-group-hint" onkeydown={(e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); addGroup(e.currentTarget); } }} onblur={(e) => addGroup(e.currentTarget)} data-testid="blocked-groups-input" />
 				<span class="hint" id="pr-group-hint">{t('settings.pickRuleEdit.blockedGroupsHint')}</span>
 			</div>
-			{#if !music}
+			{#if !nonVideo}
 				<div class="field">
 					<span class="label" id="devices-label">{t('settings.pickRuleEdit.devices')}</span>
 					<div class="chips" role="group" id="pr-devices" aria-labelledby="devices-label" aria-describedby="devices-hint" data-testid="devices">

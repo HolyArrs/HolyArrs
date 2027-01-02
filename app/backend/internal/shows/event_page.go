@@ -262,23 +262,43 @@ func (p *EventPage) Episode(e domain.Event) string {
 }
 
 // Version names the Version an Event is about (its Slot's, the first of
-// the Slots it names, or its version_id), only when the title has more
-// than one Version.
+// the Slots it names, or its version_id), when the title has more than one
+// Version or is a book (whose copy form, Ebook or Audiobook, always matters).
 func (p *EventPage) Version(e domain.Event) string {
-	if e.TitleID == nil || p.titles[*e.TitleID].versions < 2 {
+	if e.TitleID == nil {
+		return ""
+	}
+	t := p.titles[*e.TitleID]
+	if t.versions < 2 && t.kind != "book" {
 		return ""
 	}
 	if f, ok := e.Data["version_id"].(float64); ok {
 		if v, ok := p.versions[int64(f)]; ok && v.title == *e.TitleID {
 			return v.label
 		}
-		return ""
+		if t.kind != "book" {
+			return ""
+		}
 	}
 	if e.SlotID != nil {
-		return p.slots[*e.SlotID].label
+		if l := p.slots[*e.SlotID].label; l != "" {
+			return l
+		}
 	}
 	if ids := eventSlots(e); len(ids) > 0 {
-		return p.slots[ids[0]].label
+		if l := p.slots[ids[0]].label; l != "" {
+			return l
+		}
+	}
+	if t.kind == "book" {
+		for _, k := range []string{"book_format", "format"} {
+			switch e.Data[k] {
+			case mediafiles.BookEbook:
+				return "Ebook"
+			case mediafiles.BookAudiobook:
+				return "Audiobook"
+			}
+		}
 	}
 	return ""
 }

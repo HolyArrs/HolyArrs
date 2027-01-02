@@ -46,6 +46,8 @@ type Payload struct {
 	// Artist and Tracks are set for a moment about an artist.
 	Artist *Artist        `json:"artist,omitempty"`
 	Tracks []Track        `json:"tracks,omitempty"`
+	// Book is set for a moment about a book.
+	Book   *Book          `json:"book,omitempty"`
 	Data   map[string]any `json:"data,omitempty"` // reasons and paths
 	// People are the names of the people who asked (no addresses).
 	People []string `json:"people,omitempty"`
@@ -231,7 +233,7 @@ func noLinks(v any) any {
 // payloadOf is the webhook payload for m, without the people who asked.
 func payloadOf(m Message) Payload {
 	p := Payload{Moment: m.Moment, Subject: m.Subject, Text: m.Text, At: time.Now().UTC(), Test: m.Moment == MomentTest, Movie: m.Movie, Show: m.Show, Episodes: m.Episodes,
-		Artist: m.Artist, Tracks: m.Tracks, Report: m.Report}
+		Artist: m.Artist, Tracks: m.Tracks, Book: m.Book, Report: m.Report}
 	if m.Event != nil {
 		p.Kind, p.At = m.Event.Kind, m.Event.At
 		// The Event holds Go values (lists of import steps and results); as

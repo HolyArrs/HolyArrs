@@ -8,7 +8,7 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 
-	let { open = $bindable(false), titleId, name, kind, ondone }: { open?: boolean; titleId: number; name: string; kind: 'movie' | 'show' | 'artist'; ondone?: (p: RemovePlan) => void } = $props();
+	let { open = $bindable(false), titleId, name, kind, ondone }: { open?: boolean; titleId: number; name: string; kind: 'movie' | 'show' | 'artist' | 'book'; ondone?: (p: RemovePlan) => void } = $props();
 
 	let files = $state(false);
 	let never = $state(false);
@@ -77,10 +77,11 @@
 				<span><b>{t('mediafiles.delete.alsoFiles')}</b><small>{t(plan?.delete_at_once ? 'mediafiles.delete.goneForGood' : 'mediafiles.delete.alsoFilesHint')}</small></span>
 				<span class="ds-switch" class:on={files} aria-hidden="true"></span>
 			</button>{/if}
-			<button type="button" class="ds-row" role="switch" aria-checked={never} onclick={() => flip('never')}>
+			<!-- No list adds books, so there is nothing to keep one off. -->
+			{#if kind !== 'book'}<button type="button" class="ds-row" role="switch" aria-checked={never} onclick={() => flip('never')}>
 				<span><b>{t('mediafiles.delete.never')}</b><small>{t('mediafiles.delete.neverHint')}</small></span>
 				<span class="ds-switch" class:on={never} aria-hidden="true"></span>
-			</button>
+			</button>{/if}
 		</div>
 
 		<section class="ds-plan" aria-live="polite" data-testid="delete-plan">

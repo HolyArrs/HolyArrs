@@ -94,10 +94,10 @@ func (h *VersionHandlers) editVersion(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var c VersionChange
-	if !webserver.Decode(w, r, &c, `send any of label, pick_rules_id, keep_up_to_date, downloader_id (0 clears), category, edition, audio_languages, new_episodes (follow, want or skip)`) {
+	if !webserver.Decode(w, r, &c, `send any of label, pick_rules_id, keep_up_to_date, downloader_id (0 clears), category, edition, audio_languages, new_episodes (follow, want or skip), book_edition_id (for a book, 0 for any)`) {
 		return
 	}
-	v, err := EditVersion(r.Context(), h.Store, t.ID, vid, c, actor(r))
+	v, err := h.Lib.EditVersion(r.Context(), t.ID, vid, c, actor(r))
 	if err != nil {
 		h.Fail(w, err)
 		return

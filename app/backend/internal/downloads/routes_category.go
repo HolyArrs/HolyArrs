@@ -104,6 +104,8 @@ func (a *Web) settleCategories(r *http.Request, d domain.Downloader, pick bool) 
 			in.CategoryShows = &v
 		case "artist":
 			in.CategoryMusic = &v
+		case "book":
+			in.CategoryBooks = &v
 		}
 	}
 	if nd, err := Change(ctx, a.Store, a.Secrets, d.ID, in, actor(r)); err == nil {

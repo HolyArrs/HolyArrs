@@ -1,4 +1,4 @@
-import { canAdopt, matchKey, score, type AdoptCandidate, type AdoptStatus } from './organise.ts';
+import { canAdopt, matchKey, score, type AdoptCandidate, type AdoptStatus, type ImportKind } from './organise.ts';
 import type { TitleView } from '../core/types.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
@@ -13,9 +13,9 @@ export type Picked = { name: string; year?: number; score?: number; poster: stri
 type BannerTitle = Pick<TitleView, 'kind' | 'name' | 'ids' | 'artist' | 'artwork' | 'backdrop' | 'logo'>;
 
 // Folders that need a look come first, then the sure ones, then the ones left alone.
-const listOrder: AdoptStatus[] = ['unsure', 'unmatched', 'not_looked_up', 'matched', 'version', 'in_library', 'never_add', 'no_video'];
+const listOrder: AdoptStatus[] = ['unsure', 'unmatched', 'not_looked_up', 'arriving', 'matched', 'version', 'in_library', 'never_add', 'no_video'];
 // The filter keeps the scan's own order of the groups.
-const filterOrder: AdoptStatus[] = ['matched', 'version', 'unsure', 'unmatched', 'not_looked_up', 'in_library', 'never_add', 'no_video'];
+const filterOrder: AdoptStatus[] = ['matched', 'version', 'unsure', 'unmatched', 'not_looked_up', 'arriving', 'in_library', 'never_add', 'no_video'];
 
 export function readImportView(v: unknown): ImportView {
 	return v === 'banners' || v === 'posters' || v === 'overview' ? v : 'rows';
@@ -91,9 +91,9 @@ export function singleFile(f: AdoptCandidate): boolean {
 	return !!f.loose || f.folder === f.main;
 }
 
-/** The folder can come in as another copy of a movie or show in the Library: it has a folder of its own with a video in it. An artist has one folder. */
-export function canCopy(f: AdoptCandidate, kind: 'movie' | 'show' | 'music'): boolean {
-	return kind === 'movie' ? !!f.main && !singleFile(f) : kind === 'show' && f.videos.length > 0;
+/** The folder can come in as another copy of a movie or show in the Library: it has a folder of its own with a video in it. An artist has one folder, and a book in the Library takes the form or the edition it lacks. */
+export function canCopy(f: AdoptCandidate, kind: ImportKind): boolean {
+	return kind === 'book' ? true : kind === 'movie' ? !!f.main && !singleFile(f) : kind === 'show' && f.videos.length > 0;
 }
 
 // The choices of the match picker: the scan's match and its others once each, plus a looked-up pick.
@@ -115,9 +115,10 @@ export function matchOptions(f: AdoptCandidate, id: string | undefined, named: R
 }
 
 // The status in words, as the filter and each folder's pill say it.
-export function statusLabel(s: AdoptStatus, kind: 'movie' | 'show' | 'music' = 'movie'): string {
+export function statusLabel(s: AdoptStatus, kind: ImportKind = 'movie'): string {
 	if (s === 'in_library') return t('mediafiles.adopt.inLibrary');
 	if (s === 'never_add') return t('mediafiles.adopt.neverAdd');
+	if (s === 'no_video' && kind === 'book') return t('mediafiles.adopt.noBook');
 	if (s === 'no_video') return t(kind === 'music' ? 'mediafiles.adopt.noAudio' : 'mediafiles.adopt.noVideo');
 	return t(`mediafiles.adopt.${s}`);
 }
@@ -146,10 +147,11 @@ export function tickCounts(folders: AdoptCandidate[], sel: Record<string, string
 }
 
 // Enough of a title for the Library's banner art: the id it asks the extras for, and the poster as the fallback.
-export function bannerTitle(kind: 'movie' | 'show' | 'music', id: string | undefined, p: Picked): BannerTitle {
+export function bannerTitle(kind: ImportKind, id: string | undefined, p: Picked): BannerTitle {
 	const [src, raw] = id?.includes(':') ? [id.slice(0, id.indexOf(':')), id.slice(id.indexOf(':') + 1)] : ['tmdb', id ?? ''];
 	const base = { name: p.name, artwork: p.poster ? [p.poster] : [], backdrop: '', logo: '' };
 	if (kind === 'music') return { ...base, kind: 'artist', ids: null, artist: src === 'mbid' && raw ? ({ mbid: raw } as TitleView['artist']) : undefined };
+	if (kind === 'book') return { ...base, kind: 'movie', ids: null, artist: undefined };
 	return { ...base, kind, ids: src === 'tmdb' && /^\d+$/.test(raw) ? { tmdb: raw } : {}, artist: undefined };
 }
 

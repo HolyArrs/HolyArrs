@@ -20,10 +20,13 @@ type ReleaseRead struct {
 	Edition    []string `json:"edition,omitempty"`
 	Group      string   `json:"group,omitempty"`
 	Proper     bool     `json:"proper,omitempty"`
-	Format     string   `json:"format,omitempty"` // music: flac, mp3, ...
-	Bitrate    int      `json:"bitrate,omitempty"`
-	BitDepth   int      `json:"bit_depth,omitempty"`
-	Lossless   bool     `json:"lossless,omitempty"`
+	Format     string `json:"format,omitempty"` // music or book: flac, mp3, epub, m4b, ...
+	Bitrate    int    `json:"bitrate,omitempty"`
+	BitDepth   int    `json:"bit_depth,omitempty"`
+	Lossless   bool   `json:"lossless,omitempty"`
+	Abridged   *bool  `json:"abridged,omitempty"`
+	Production string `json:"production,omitempty"`
+	DualForm   bool   `json:"dual_form,omitempty"`
 }
 
 // ReadOf turns the stored reading back into its short view; nil when
@@ -46,7 +49,17 @@ func ReadOf(parsed map[string]any) *ReleaseRead {
 	if m := p.Music; m != nil {
 		r.Format, r.Bitrate, r.BitDepth, r.Lossless = m.Format, m.Bitrate, m.BitDepth, m.Lossless
 	}
-	if r.Resolution == 0 && r.Source == "" && r.Codec == "" && len(r.HDR) == 0 && r.Audio == "" && r.Format == "" && len(r.Languages) == 0 && r.Group == "" {
+	if bk := p.Book; bk != nil {
+		r.Format = bk.EbookFmt
+		if bk.WantedForm == "audiobook" || (bk.WantedForm == "" && r.Format == "") {
+			r.Format = bk.AudioFmt
+		}
+		if r.Format == "" {
+			r.Format = bk.EbookFmt
+		}
+		r.Bitrate, r.Lossless, r.Abridged, r.Production, r.DualForm = bk.Bitrate, bk.Lossless, bk.Abridged, bk.Production, len(bk.Forms) == 2
+	}
+	if r.Resolution == 0 && r.Source == "" && r.Codec == "" && len(r.HDR) == 0 && r.Audio == "" && r.Format == "" && len(r.Languages) == 0 && r.Group == "" && r.Abridged == nil && r.Production == "" {
 		return nil
 	}
 	return r

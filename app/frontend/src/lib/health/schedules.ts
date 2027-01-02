@@ -101,6 +101,7 @@ const groupOfKind: Record<string, ScheduleGroupId> = {
 	refresh_titles: 'metadata',
 	refresh_shows: 'metadata',
 	refresh_artists: 'metadata',
+	refresh_books: 'metadata',
 	artist_pictures: 'metadata',
 	sync_outside_lists: 'metadata',
 	health_check: 'upkeep',

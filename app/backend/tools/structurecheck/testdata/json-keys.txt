@@ -82,6 +82,7 @@ _embedded
 _held
 _new_proof
 about
+abridged
 absolute
 absoluteEpisodeNumber
 absoluteNumber
@@ -259,6 +260,7 @@ artwork_cache_gb
 artwork_gb
 artwork_gb_choices
 as_of
+asins
 ask
 ask_4k
 ask_albums
@@ -290,6 +292,7 @@ audioTrack
 audio_channels
 audio_decision
 audio_exclude
+audio_fmt
 audio_languages
 audio_only_include
 audio_tracks
@@ -301,6 +304,7 @@ author
 authorMax
 author_details
 authorization_endpoint
+authors
 auto_approved
 auto_browser
 auto_download
@@ -364,6 +368,21 @@ blocklist_checked_at
 blocklist_stale
 blocks
 body
+book
+book_author_folder_pattern
+book_colon
+book_count
+book_edition_id
+book_file_pattern
+book_folder_pattern
+book_format
+book_illegal
+book_part_pattern
+book_rename_on_import
+book_series_folder_pattern
+book_series_folders
+books
+books_complete
 boot
 border
 born
@@ -415,10 +434,12 @@ cat
 categories
 category
 category_after_import
+category_after_import_books
 category_after_import_movies
 category_after_import_music
 category_after_import_shows
 category_after_replace
+category_books
 category_join
 category_movies
 category_music
@@ -656,6 +677,7 @@ docker_value
 done
 done_at
 double_upload
+doubts
 down
 download
 downloadAllowed
@@ -698,15 +720,18 @@ dropped_season
 dropped_sources
 dry
 dry_run
+dual_form
 duplicates
 duration
 duration_ms
 each_limit
 early_release_grace_hours
+ebook_fmt
 echoed
 edge
 edition
 edition_count
+edition_id
 editions
 editions_complete
 effect
@@ -780,6 +805,7 @@ events
 every_minutes
 every_s
 everyone
+evidence
 exceptLanguage
 exception
 exclusions
@@ -864,6 +890,7 @@ first_air
 first_air_date
 first_aired
 first_last
+first_published
 first_release_date
 first_tried_at
 first_year
@@ -905,6 +932,7 @@ form
 format
 formatItems
 formats
+forms
 forward
 found
 found_by
@@ -1002,7 +1030,9 @@ hasFile
 has_4k
 has_account
 has_announced
+has_audiobook
 has_copy
+has_ebook
 has_file
 has_key
 has_more
@@ -1142,6 +1172,7 @@ isUpgrade
 is_finished
 is_primary
 is_private
+isbns
 iso_3166_1
 iso_639_1
 issuer
@@ -1277,6 +1308,7 @@ library_folder_id
 library_folder_ids
 library_folders
 library_id
+library_only
 libs
 licence
 license
@@ -1361,6 +1393,7 @@ match
 matched
 matched_at
 matched_by_id
+matched_edition
 matches
 matchingSubtitles
 max
@@ -1401,6 +1434,7 @@ meets_version
 member
 members
 memory_mib
+merged_from
 message
 messages
 metacritic
@@ -1538,6 +1572,7 @@ naming_id
 naming_season_folders
 naming_sets
 naming_values
+narrators
 native
 nb_fan
 need_login
@@ -1683,6 +1718,7 @@ other_names
 others
 ours
 out_at
+out_precision
 outcome
 outcomes
 outputPath
@@ -1807,6 +1843,7 @@ pick_rules
 pick_rules_id
 pick_rules_name
 picked
+picked_id
 picture
 picture_big
 picture_field
@@ -1851,6 +1888,7 @@ popularity
 port
 position
 position_ms
+position_sort
 posted_at
 poster
 poster_path
@@ -1859,6 +1897,8 @@ prebuild_min_hours
 prefer
 prefer_kind
 preferred
+preferred_audiobook
+preferred_ebook
 preferred_protocol
 preferred_username
 prefetch
@@ -1890,6 +1930,7 @@ process_recipe
 processes
 processing
 processing_note
+production
 production_companies
 profile
 profile_id
@@ -1921,6 +1962,7 @@ public_client
 publishDate
 published
 published_at
+publisher
 pushover_key
 qbittorrent
 qid
@@ -2215,6 +2257,7 @@ seriesId
 seriesIds
 seriesType
 series_id
+series_num
 server
 serverAbrStreamingUrl
 serverVersion
@@ -2269,6 +2312,7 @@ show_pick_rules_id
 show_rename_on_import
 show_type
 shown
+shown_id
 shows
 shows_per_week
 side
@@ -2591,6 +2635,7 @@ tracks_changed
 tracks_dropped
 tracks_removed
 trailer_key
+trailing
 trait
 trait_id
 traits
@@ -2743,6 +2788,7 @@ version_label
 versions
 via
 via_plugin
+video
 videoCodec
 videoDetails
 videoDynamicRange

@@ -10,7 +10,7 @@ import (
 // fillKindCategory sets kind's category on Downloader id only while it is
 // still empty, so an edit made meanwhile wins.
 func fillKindCategory(ctx context.Context, s *database.Store, id int64, kind, c string) error {
-	col := map[string]string{"movie": "category_movies", "show": "category_shows", "artist": "category_music"}[kind]
+	col := map[string]string{"movie": "category_movies", "show": "category_shows", "artist": "category_music", "book": "category_books"}[kind]
 	if col == "" {
 		return nil
 	}

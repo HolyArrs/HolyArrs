@@ -8,12 +8,11 @@
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import ProgressBar from '#lib/ui/ProgressBar.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import Sheet from '#lib/ui/Sheet.svelte';
 	import Field from '#lib/ui/Field.svelte';
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
 	import { DlFind } from '#lib/downloads/index.ts';
-	import { ImportList, ImportProgress, ImportToolbar, adoptInParts, askThrough, canAdopt, cutFromJobs, cutKeyOf, cutsGone, findCut, findKept, holdWhile, importKey, itemsAreFiles, foldersThenNotes, jobForgotten, notesThenLocks, scansGone, staleCuts, keepAsking, partEnd, lookFail, quiet, scanEnd, scanFromFirstLeft, throughNow, type Cut, type PartResult, LibraryToolPage, PosterLightbox, TidyFolders, choices, fileName, findFolders, finished, followJob, throughJobs, scanCount, waitOf, lookupIdHint, lookupMatches, matchKey, canCopy, canTick, pickedOf, readImportView, showIdOf, sortFolders, startPicks, statusCounts, statusLabel, tickCounts, type AdoptCandidate, type AdoptPlan, type AdoptResult, type ImportFilter, type ImportView, type JobView, type Named, type TidyResult } from '#lib/mediafiles/index.ts';
+	import { ImportList, ImportProgress, ImportToolbar, adoptInParts, askThrough, canAdopt, cutFromJobs, cutKeyOf, cutsGone, findCut, findKept, holdWhile, importKey, itemsAreFiles, foldersThenNotes, jobForgotten, notesThenLocks, scansGone, staleCuts, keepAsking, partEnd, lookFail, quiet, scanEnd, scanFromFirstLeft, throughNow, type Cut, type PartResult, LibraryToolPage, PosterLightbox, TidyFolders, choices, fileName, findFolders, finished, followJob, throughJobs, scanCount, waitOf, matchKey, canTick, withForms, ImportLookupSheet, pickedOf, readImportView, showIdOf, sortFolders, startPicks, statusCounts, statusLabel, tickCounts, type AdoptCandidate, type AdoptPlan, type AdoptResult, type FormPicks, type ImportFilter, type ImportKind, type ImportView, type JobView, type Named, type TidyResult } from '#lib/mediafiles/index.ts';
 	import { onDestroy, onMount, tick } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
@@ -150,13 +149,11 @@
 	}
 
 	let lookFor = $state<string | null>(null);
-	let term = $state('');
-	let found = $state<{ key: string; name: string; year?: number; poster?: string; title_id?: number }[]>([]);
-	let looking = $state(false);
-	let lookError = $state('');
+	/** What was changed about each book's ebook and audiobook, by folder. */
+	let forms = $state<Record<string, FormPicks>>({});
 
-	/** The kind of the picked Library folder: movies, shows or music. */
-	const kind = $derived<'movie' | 'show' | 'music'>(plan?.kind ?? folderKind(folders.find((f) => f.id === folderId)?.kind));
+	/** The kind of the picked Library folder: movies, shows, music or books. */
+	const kind = $derived<ImportKind>(plan?.kind ?? folderKind(folders.find((f) => f.id === folderId)?.kind));
 	// The import page adds one choice of its own after Future: the episodes on disk keep getting better copies too.
 	const importSeasons: [string, string, string][] = $derived(
 		seasonChoices.flatMap((c) => (c[0] === 'future' ? [c, ['have', t('library.import.seasonsHave'), t('library.import.seasonsHaveHelp')] as [string, string, string]] : [c]))
@@ -166,13 +163,13 @@
 	// The saved Movies and TV default: with Keep up to date off, imported titles come in off, and the page says so.
 	let titleDefaults = $state<TitleDefaults | null>(null);
 	const keepOff = $derived(!lookOnly && (kind === 'movie' || (kind === 'show' && seasonsAll !== 'have')) && titleDefaults?.[kind].keep_up_to_date === false);
-	const word = $derived(kind === 'show' ? 'show' : kind === 'music' ? 'artist' : 'movie');
+	const word = $derived(kind === 'music' ? 'artist' : kind);
 	/** The picked Library folder keeps movies as files right in it. */
 	const flat = $derived(plan ? itemsAreFiles(plan) : kind === 'movie' && !!folders.find((f) => f.id === folderId)?.flat);
 	const w = $derived(t(`library.import.word.${word}`));
 	const ws = $derived(t(`library.import.words.${word}`));
 	const lookFolder = $derived(lookFor === null ? undefined : plan?.folders.find((f) => f.folder === lookFor));
-	const picks = $derived(choices(Object.fromEntries(Object.entries(ticked).filter(([, on]) => on).map(([f]) => [f, sel[f] ?? ''])), kind));
+	const picks = $derived(withForms(choices(Object.fromEntries(Object.entries(ticked).filter(([, on]) => on).map(([f]) => [f, sel[f] ?? ''])), kind), plan?.folders ?? [], forms));
 	// A scan's note says how many folders are read: shown in the person's words.
 	const scanned = $derived(scanning ? scanCount(job?.ProgressNote) : null);
 	const running = $derived(!!job && !['done', 'failed', 'cancelled'].includes(job.State));
@@ -227,17 +224,15 @@
 				: [{ kind: 'heading', label: t('library.page.bannerSize') }, ...(['large', 'comfortable', 'compact'] as const).map((d) => ({ label: densityLabels[d], checked: density === d, onselect: () => { density = d; saveDensity(myId, d, undefined, 'import'); } }))]
 	);
 
-	function folderKind(k: string | undefined): 'movie' | 'show' | 'music' {
-		return k === 'show' || k === 'music' ? k : 'movie';
+	function folderKind(k: string | undefined): ImportKind {
+		return k === 'show' || k === 'music' || k === 'book' ? k : 'movie';
 	}
 
 	let foldersFailed = $state(false);
 	async function loadFolders() {
 		foldersFailed = false;
 		try {
-			folders = (await api.get<{ library_folders: LibraryFolder[] }>('/library-folders')).library_folders.filter(
-				(f) => f.kind === 'movie' || f.kind === 'show' || f.kind === 'music'
-			);
+			folders = (await api.get<{ library_folders: LibraryFolder[] }>('/library-folders')).library_folders.filter((f) => ['movie', 'show', 'music', 'book'].includes(f.kind));
 			folderId = folders[0]?.id ?? 0;
 		} catch {
 			foldersFailed = true;
@@ -419,6 +414,7 @@
 			for (const f of p.folders) if (f.match) s[f.folder] = matchKey(f.match);
 			sel = s;
 			named = {};
+			forms = {};
 			ticked = Object.fromEntries(Object.keys(start).map((f) => [f, true]));
 		} catch (e) {
 			// A scan HolyArrs did not answer for is kept for the next visit; one it forgot, picked up on the way back, is simply gone.
@@ -428,31 +424,6 @@
 		} finally {
 			scanning = false;
 			job = null;
-		}
-	}
-
-	function openLookup(f: AdoptCandidate) {
-		lookFor = f.folder;
-		term = f.parsed_name + (f.parsed_year ? ` ${f.parsed_year}` : '');
-		found = [];
-		lookError = '';
-		// The folder name is already in the box: search it straight away.
-		void lookup();
-	}
-
-	async function lookup(e?: SubmitEvent) {
-		e?.preventDefault();
-		if (!term.trim()) return;
-		looking = true;
-		lookError = '';
-		try {
-			const of = kind === 'music' ? 'artist' : kind;
-			found = (await lookupMatches(of, term)).map((m) => (of === 'movie' ? { ...m, key: m.key.replace('tmdb:', '') } : m));
-			if (!found.length) lookError = t('library.import.nothingFound', { id: lookupIdHint[of] });
-		} catch (err) {
-			lookError = message(err);
-		} finally {
-			looking = false;
 		}
 	}
 
@@ -570,7 +541,7 @@
 				<label for="lf">{t('library.import.libraryFolder')}</label>
 				<select id="lf" class="input" bind:value={folderId} disabled={scanning || adopting || tidying}>
 					{#each folders as f (f.id)}<option value={f.id}
-							>{f.kind === 'show' ? t('library.import.showsPrefix') : f.kind === 'music' ? t('library.import.musicPrefix') : ''}{f.label ? `${f.label} (${f.path})` : f.path}</option
+							>{f.kind === 'show' ? t('library.import.showsPrefix') : f.kind === 'music' ? t('library.import.musicPrefix') : f.kind === 'book' ? t('library.import.booksPrefix') : ''}{f.label ? `${f.label} (${f.path})` : f.path}</option
 						>{/each}
 				</select>
 			</div>
@@ -640,7 +611,7 @@
 			</p>
 			{#if fail}<p class="notice bad" role="alert" data-testid="scan-warning">{t(fail.all ? 'library.import.lookFailAll' : 'library.import.lookFailSome', { n: fail.n.toLocaleString(appLocale()), total: fail.of.toLocaleString(appLocale()) })}</p>
 			{:else if plan.warning}<p class="notice bad" role="alert" data-testid="scan-warning">{serverWords(plan.warning)}</p>{/if}
-			{#if plan.kind !== 'show' && plan.kind !== 'music'}<TidyFolders folderId={plan.library_folder_id} loose={plan.loose_movies ?? 0} looseTop={plan.loose_top ?? 0} suggestFlat={!!plan.suggest_flat} bind:failed={tidyFailed} bind:busy={tidying} onDone={rescanTidied} />{/if}
+			{#if kind === 'movie'}<TidyFolders folderId={plan.library_folder_id} loose={plan.loose_movies ?? 0} looseTop={plan.loose_top ?? 0} suggestFlat={!!plan.suggest_flat} bind:failed={tidyFailed} bind:busy={tidying} onDone={rescanTidied} />{/if}
 			{#if !plan.folders.length}<p class="notice">{t(importKey('noFolders', flat), { word: w })}</p>{/if}
 			{#if plan.more && (plan.partial || !fail?.every)}
 				<div class="notice" data-testid="scan-more">
@@ -659,7 +630,7 @@
 							<span class="count" aria-live="polite">{t('mediafiles.select.count', { n: tickNow.on.toLocaleString(appLocale()) })}</span>
 							{#if tickNow.can > 0}<Button variant="plain" size="md" onclick={tickShown} data-testid="import-select-all">{allTicked ? t('mediafiles.select.none') : t('mediafiles.select.all', { n: tickNow.can.toLocaleString(appLocale()) })}</Button>{/if}
 						</div>
-						<ImportList {flat} folders={shown} {view} size={posterSize} {density} {kind} {phone} bind:sel bind:ticked {named} onlook={openLookup} onzoom={(f) => (zoom = f)} />
+						<ImportList {flat} folders={shown} {view} size={posterSize} {density} {kind} {phone} bind:sel bind:ticked {named} bind:forms onlook={(f) => (lookFor = f.folder)} onzoom={(f) => (zoom = f)} />
 					{:else}
 						<p class="notice" data-testid="import-none">{t('library.import.noneMatch')}</p>
 					{/if}
@@ -693,30 +664,7 @@
 {#if sent}<ImportProgress done={throughNow(sent, scanCount(job?.ProgressNote))} total={sent.total} {handed} {waiting} {silent} />{/if}
 </LibraryToolPage>
 
-{#if lookFolder}
-	<Sheet open title={t('library.import.lookUpFor', { word: w, folder: ltr(lookFolder.folder) })} size="md" placement="top" onclose={() => (lookFor = null)}>
-		<form class="look" onsubmit={lookup} data-testid="import-lookup">
-			<label class="sr-only" for="look-term"><Isolated text={t('library.import.lookUpFor', { word: w, folder: ltr(lookFolder.folder) })} /></label>
-			<!-- svelte-ignore a11y_autofocus -->
-			<input id="look-term" class="input" bind:value={term} placeholder={kind === 'show' ? t('library.import.phShow') : kind === 'music' ? t('library.import.phMusic') : t('library.import.phMovie')} autocomplete="off" autofocus />
-			<Button type="submit" busy={looking}>{t('library.byHand.lookUp')}</Button>
-		</form>
-		{#if lookError}<p class="form-error" role="alert">{lookError}</p>{/if}
-		{#if found.length}
-			<ul class="found">
-				{#each found as m (m.key)}
-					<li>
-						<span class="small">{m.name}{m.year ? ` (${m.year})` : ''}</span>
-						{#if m.title_id}<span class="xs muted have">{t('mediafiles.adopt.inLibrary')}</span>{/if}
-						{#if !m.title_id || canCopy(lookFolder, kind)}
-							<Button variant="plain" onclick={() => lookFolder && use(lookFolder.folder, m)}>{t('library.byHand.useThis')}</Button>
-						{/if}
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</Sheet>
-{/if}
+{#if lookFolder}{#key lookFolder.folder}<ImportLookupSheet f={lookFolder} {kind} onuse={(m) => lookFolder && use(lookFolder.folder, m)} onclose={() => (lookFor = null)} />{/key}{/if}
 
 {#if zoom}
 	{@const p = pickedOf(zoom, sel[zoom.folder], named)}
@@ -748,8 +696,7 @@
 	.tickbar { display: flex; align-items: center; gap: 6px; min-width: 0; }
 	.tickbar .count { padding: 0 8px; font: var(--t-subhead); font-weight: 600; font-variant-numeric: tabular-nums; }
 	.tickbar :global(.ui-btn.plain) { padding-inline: 6px; }
-	.list,
-	.found {
+	.list {
 		list-style: none;
 		padding: 0;
 		margin: var(--s-2) 0 0;
@@ -765,26 +712,8 @@
 	.path {
 		overflow-wrap: anywhere;
 	}
-	.look {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--s-2);
-	}
 	select.input { min-height: 40px; border-radius: var(--r-card); border-color: color-mix(in srgb, var(--text) 10%, transparent); background: color-mix(in srgb, var(--text) 5%, transparent); font: 400 14.5px/1.3 var(--font-ui); }
 	@media (pointer: coarse) { select.input { min-height: 44px; } }
-	.look .input {
-		flex: 1 1 200px;
-	}
-	.found li {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: var(--s-2);
-		min-height: 44px;
-		padding: var(--s-1) 0;
-	}
-	.found .have { margin-inline-start: auto; text-align: end; }
-	.found li + li { border-top: 1px solid var(--line); }
 	.end {
 		justify-content: flex-end;
 		align-items: center;
@@ -795,6 +724,6 @@
 		color: var(--fail);
 	}
 	@media (max-width: 600px) {
-		.pick > :global(.ui-btn), .look > :global(.ui-btn), .end > :global(.ui-btn) { width: 100%; }
+		.pick > :global(.ui-btn), .end > :global(.ui-btn) { width: 100%; }
 	}
 </style>

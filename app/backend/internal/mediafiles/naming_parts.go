@@ -15,6 +15,7 @@ const (
 	PartMovies = "movies"
 	PartShows  = "shows"
 	PartMusic  = "music"
+	PartBooks  = "books"
 )
 
 // For gives s with part's rename, colon and character rules in
@@ -28,6 +29,9 @@ func (s NamingSettings) For(part string) NamingSettings {
 	case PartMusic:
 		s.RenameOnImport = s.MusicRenameOnImport
 		s.Colon, s.Illegal = cmp.Or(s.MusicColon, s.Colon), cmp.Or(s.MusicIllegal, s.Illegal)
+	case PartBooks:
+		s.RenameOnImport = s.BookRenameOnImport
+		s.Colon, s.Illegal = cmp.Or(s.BookColon, s.Colon), cmp.Or(s.BookIllegal, s.Illegal)
 	}
 	return s
 }
@@ -87,6 +91,9 @@ func (s NamingSettings) Validate() error {
 			if musicWords[w] {
 				return fmt.Errorf("the %s cannot use music words such as {%s}", p.name, w)
 			}
+			if bookWords[w] {
+				return fmt.Errorf("the %s cannot use book words such as {%s}", p.name, w)
+			}
 		}
 		hasName := words["title"] || words["sort_title"] || words["title_year"] || words["sort_title_year"] || (p.name != "folder pattern" && p.name != "show folder pattern" && (words["release"] || words["release_torrent"]))
 		switch p.name {
@@ -118,6 +125,9 @@ func (s NamingSettings) Validate() error {
 	if err := s.validateMusic(); err != nil {
 		return err
 	}
+	if err := s.validateBooks(); err != nil {
+		return err
+	}
 	switch s.MultiEpisodeStyle {
 	case MultiRange, MultiShortRange, MultiEach, MultiEachDash:
 	default:
@@ -129,7 +139,7 @@ func (s NamingSettings) Validate() error {
 	if s.AbsoluteDigits < 2 || s.AbsoluteDigits > 4 {
 		return errors.New("the running number must have 2 to 4 digits")
 	}
-	for _, r := range [][3]string{{"", s.Colon, s.Illegal}, {"show_", s.ShowColon, s.ShowIllegal}, {"music_", s.MusicColon, s.MusicIllegal}} {
+	for _, r := range [][3]string{{"", s.Colon, s.Illegal}, {"show_", s.ShowColon, s.ShowIllegal}, {"music_", s.MusicColon, s.MusicIllegal}, {"book_", s.BookColon, s.BookIllegal}} {
 		switch r[1] {
 		case ColonSmart, ColonDash, ColonSpaceDash, ColonSpaceDashSpace, ColonRemove:
 		default:
@@ -160,6 +170,9 @@ func NamingFromJSON(b []byte) (NamingSettings, error) {
 	}
 	if _, ok := has["music_colon"]; !ok {
 		s.MusicColon, s.MusicIllegal, s.MusicRenameOnImport = s.Colon, s.Illegal, s.RenameOnImport
+	}
+	if _, ok := has["book_colon"]; !ok {
+		s.BookColon, s.BookIllegal, s.BookRenameOnImport = s.Colon, s.Illegal, s.RenameOnImport
 	}
 	return s, nil
 }

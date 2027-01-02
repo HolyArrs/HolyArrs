@@ -1,9 +1,12 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { api } from '#lib/core/api.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 	import Field from '#lib/ui/Field.svelte';
 	import type { DownloaderForm } from './downloaders.ts';
 	let { id, form = $bindable() }: { id: number; form: DownloaderForm } = $props();
+	type AfterKind = 'movies' | 'shows' | 'music' | 'books';
+	const afterKinds = $derived<AfterKind[]>(session.held('books') ? ['movies', 'shows', 'music'] : ['movies', 'shows', 'music', 'books']);
 	let afterCategories = $state<string[]>([]);
 	let afterCategoriesListed = $state(false);
 	const afterCategoryClient = $derived(id || undefined);
@@ -24,10 +27,18 @@
 		return () => { active = false; };
 	});
 	function afterCategoryOptions(current: string): string[] {
-		const main = [form.category, form.category_movies, form.category_shows, form.category_music].map((c) => c.trim().toLowerCase());
+		const main = [form.category, form.category_movies, form.category_shows, form.category_music, ...(session.held('books') ? [] : [form.category_books ?? ''])].map((c) => c.trim().toLowerCase());
 		const choices = afterCategories.filter((c) => !main.includes(c.toLowerCase()));
 		return current && !choices.includes(current) ? [current, ...choices] : choices;
 	}
+	function getAfter(k: AfterKind): string {
+		return k === 'books' ? (form.category_after_import_books ?? '') : form[`category_after_import_${k}`];
+	}
+	function setAfter(k: AfterKind, v: string) {
+		if (k === 'books') form.category_after_import_books = v;
+		else form[`category_after_import_${k}`] = v;
+	}
+	const afterLabel = (k: AfterKind) => t(k === 'movies' ? 'settings.downloaders.categoryMovies' : k === 'shows' ? 'settings.downloaders.categoryShows' : k === 'music' ? 'settings.downloaders.categoryMusic' : 'settings.downloaders.categoryBooks');
 </script>
 
 <Field id="dl-cat-after-mode" label={t('settings.downloaders.categoryAfterImport')}>
@@ -50,15 +61,15 @@
 	</Field>
 {:else if form.after_import_mode === 'type'}
 	<p class="hint">{t('settings.downloaders.afterImportTypeHint')}</p>
-	{#each ['movies', 'shows', 'music'] as kind (kind)}
-		<Field id="dl-cat-after-{kind}" label={t(kind === 'movies' ? 'settings.downloaders.categoryMovies' : kind === 'shows' ? 'settings.downloaders.categoryShows' : 'settings.downloaders.categoryMusic')}>
+	{#each afterKinds as kind (kind)}
+		<Field id="dl-cat-after-{kind}" label={afterLabel(kind)}>
 			{#if afterCategoriesListed}
-				<select id="dl-cat-after-{kind}" class="input" bind:value={form[`category_after_import_${kind as 'movies' | 'shows' | 'music'}`]} data-testid="dl-cat-after-{kind}">
+				<select id="dl-cat-after-{kind}" class="input" value={getAfter(kind)} onchange={(e) => setAfter(kind, e.currentTarget.value)} data-testid="dl-cat-after-{kind}">
 					<option value="">{t('settings.downloaders.afterImportOff')}</option>
-					{#each afterCategoryOptions(form[`category_after_import_${kind as 'movies' | 'shows' | 'music'}`]) as category (category)}<option value={category}>{category}</option>{/each}
+					{#each afterCategoryOptions(getAfter(kind)) as category (category)}<option value={category}>{category}</option>{/each}
 				</select>
 			{:else}
-				<input id="dl-cat-after-{kind}" class="input" bind:value={form[`category_after_import_${kind as 'movies' | 'shows' | 'music'}`]} maxlength="64" data-testid="dl-cat-after-{kind}" />
+				<input id="dl-cat-after-{kind}" class="input" value={getAfter(kind)} oninput={(e) => setAfter(kind, e.currentTarget.value)} maxlength="64" data-testid="dl-cat-after-{kind}" />
 			{/if}
 		</Field>
 	{/each}

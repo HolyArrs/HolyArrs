@@ -110,6 +110,7 @@ func SourceViewOf(x domain.Source, sum Summary) SourceView {
 	if x.ProxySecretRef != nil {
 		v.ProxyPassword = secrets.Masked
 	}
+	filterSourceViewBooks(&v)
 	return v
 }
 

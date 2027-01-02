@@ -7,6 +7,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	// One row of a Library tab: a season of a show, an album of an artist. Opens to its children (episodes, tracks); the same shape for both.
+	import ArtPlaceholder from './ArtPlaceholder.svelte';
 	import Icon from './Icon.svelte';
 	import Menu from './Menu.svelte';
 	import ProgressBar from './ProgressBar.svelte';
@@ -17,6 +18,7 @@
 		open = false,
 		ontoggle,
 		cover,
+		tall = false,
 		note,
 		count,
 		countTone = '',
@@ -35,6 +37,8 @@
 		ontoggle: () => void;
 		/** An album's cover. */
 		cover?: string;
+		/** A book's row: an upright cover, with a stand-in where there is none. */
+		tall?: boolean;
 		/** The small line under the name. */
 		note?: Snippet;
 		count?: string;
@@ -62,8 +66,8 @@
 	<div class="head">
 		{@render lead?.()}
 		<button type="button" class="main" aria-expanded={open} onclick={ontoggle}>
-			{#if cover}<img class="cover" src={cover} alt="" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = 'hidden')} />{/if}
-			<span class="name"><b>{name}</b>{#if note}<small>{@render note()}</small>{/if}</span>
+			{#if cover}<img class="cover" class:tall src={cover} alt="" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = 'hidden')} />{:else if tall}<span class="cover tall" aria-hidden="true"><ArtPlaceholder {name} shape="poster" /></span>{/if}
+			<span class="name"><b><bdi>{name}</bdi></b>{#if note}<small>{@render note()}</small>{/if}</span>
 			{#if count}<span class="count {countTone}" data-testid="row-count">{count}</span>{/if}
 			{@render notes?.()}
 			{#if pct != null}<span class="lbar"><ProgressBar value={pct} size="sm" tone="neutral" label={name} /></span>{/if}
@@ -87,6 +91,7 @@
 	.main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 4px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 	.main:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
 	.cover { flex: none; width: 44px; height: 44px; border-radius: var(--r-sm); object-fit: cover; background: color-mix(in srgb, var(--text) 8%, transparent); }
+	.cover.tall { position: relative; width: 36px; height: 54px; overflow: hidden; }
 	.name { display: grid; gap: 3px; min-width: 0; }
 	.name b { font: 600 15px/1.2 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.name small { color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
@@ -107,6 +112,6 @@
 		.menu :global(.trigger) { min-width: 36px; min-height: 36px; }
 		.head { padding: 0 6px 0 10px; gap: 6px; }
 		.lbar, .chev { display: none; }
-		.cover { width: 40px; height: 40px; }
+		.cover:not(.tall) { width: 40px; height: 40px; }
 	}
 </style>

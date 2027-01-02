@@ -33,6 +33,8 @@ export { default as MusicBrowseSections } from './MusicBrowseSections.svelte';
 export { default as PopularRail } from './PopularRail.svelte';
 export { default as SearchField } from './SearchField.svelte';
 export { default as TitlePage } from './TitlePage.svelte';
+export { default as BookPage } from './BookPage.svelte';
+export { default as BookSetPage } from './BookSetPage.svelte';
 export { default as TopServicesRow } from './TopServicesRow.svelte';
 export { DEFAULT_LOOK } from './calendar-captions.ts';
 export { describes } from './search-plain.ts';

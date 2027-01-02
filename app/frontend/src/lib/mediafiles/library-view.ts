@@ -12,6 +12,7 @@ import { codecLabel, languageName } from './copies.ts';
 import { libraryState } from './library-state.ts';
 import { shownScore } from '../core/rating.ts';
 import { scoreName, scoreText as outsideText, type OutsideScore } from '#lib/ui/outside-ratings.ts';
+import { authorNames, bookForms, bookLength, booksetText } from './book-shelf.ts';
 import { progressOf, releaseDate, type Column, type FilterState } from './table.ts';
 
 export type View = 'rows' | 'table' | 'posters' | 'overview';
@@ -395,9 +396,9 @@ export function outsideScores(t: TitleView): OutsideScore[] {
 	return out;
 }
 
-/** The hover text of a cell: the full path, or the score's outside scores beside it. */
+/** The hover text of a cell: the full path or a book's names, or the score's outside scores beside it. */
 export function cellTitle(t: TitleView, c: Column, series: string): string | undefined {
-	if (c.id === 'path') return cell(t, c, series);
+	if (['path', 'author', 'bookset', 'narrator'].includes(c.id)) return cell(t, c, series) || undefined;
 	if (c.id !== 'score') return undefined;
 	const words = outsideScores(t).map((s) => `${scoreName(s.source)} ${outsideText(s)}`);
 	return words.length ? [scoreText(t) ? `TMDB ${scoreText(t)}` : '', ...words].filter(Boolean).join(' · ') : undefined;
@@ -425,6 +426,11 @@ export function cell(t: TitleView, c: Column, series: string): string {
 		case 'physical': return date(t.physical_date);
 		case 'runtime': return t.runtime_minutes ? tr('mediafiles.view.runtime', { h: Math.floor(t.runtime_minutes / 60), m: t.runtime_minutes % 60 }) : '';
 		case 'series': return series;
+		case 'author': return authorNames(t);
+		case 'bookset': return booksetText(t.book);
+		case 'narrator': return (t.book?.narrators ?? []).join(', ');
+		case 'length': return bookLength(t.book?.length_ms);
+		case 'forms': return bookForms(t).map((f) => tr(`books.form.${f.form}`)).join(', ');
 		case 'albums': return t.artist ? `${t.artist.included}/${t.artist.albums}` : '';
 		case 'latest': return date(t.artist?.next_release);
 		case 'status': return libraryState(t)?.label ?? '';
@@ -440,9 +446,10 @@ export function cell(t: TitleView, c: Column, series: string): string {
 	}
 }
 
-/** The "Everything" line under a poster: next airing for shows, else rules and quality. */
+/** The "Everything" line under a poster: next airing for shows, the book series for books, else rules and quality. */
 export function posterExtra(t: TitleView): string {
 	if (t.kind === 'show' && t.show?.next_air_date) return tr('mediafiles.view.next', { date: date(t.show.next_air_date) });
+	if (t.kind === 'book') return booksetText(t.book);
 	return [t.pick_rules_name, quality(t)].filter(Boolean).join(' · ');
 }
 
@@ -450,7 +457,7 @@ export function posterExtra(t: TitleView): string {
 export function posterFacts(t: TitleView): string[] {
 	const asked = requestedBy(t);
 	return [
-		[quality(t), t.pick_rules_name].filter(Boolean).join(' · '),
+		t.kind === 'book' ? [booksetText(t.book), bookLength(t.book?.length_ms)].filter(Boolean).join(' · ') : [quality(t), t.pick_rules_name].filter(Boolean).join(' · '),
 		t.kind === 'show' && t.show?.next_air_date ? tr('mediafiles.view.next', { date: date(t.show.next_air_date) }) : '',
 		t.added_at ? tr('mediafiles.view.added', { date: date(t.added_at) }) : '',
 		asked ? tr('mediafiles.view.askedBy', { name: asked }) : ''
@@ -493,6 +500,8 @@ export function buildEntries(shown: TitleView[], grouped: boolean, seriesOfTitle
 
 export interface EntryIndexes {
 	rowById: Map<number, number>;
+	/** By row key: a book by several authors has a row under each. */
+	rowByKey: Map<string, number>;
 	entryById: Map<number, number>;
 	entryByKey: Map<string, number>;
 	shownById: Map<number, number>;
@@ -501,6 +510,7 @@ export interface EntryIndexes {
 /** Builds O(1) lookup maps for visible-row, scroll-target, and keyboard-focus lookups. */
 export function buildEntryIndexes(entries: Entry[], shown: TitleView[]): EntryIndexes {
 	const rowById = new Map<number, number>();
+	const rowByKey = new Map<string, number>();
 	const entryById = new Map<number, number>();
 	const entryByKey = new Map<string, number>();
 	const shownById = new Map<number, number>();
@@ -509,6 +519,7 @@ export function buildEntryIndexes(entries: Entry[], shown: TitleView[]): EntryIn
 		const e = entries[i];
 		if (!entryByKey.has(e.key)) entryByKey.set(e.key, i);
 		if (e.type === 'row') {
+			rowByKey.set(e.key, row);
 			if (!rowById.has(e.t.id)) rowById.set(e.t.id, row);
 			if (!entryById.has(e.t.id)) entryById.set(e.t.id, i);
 			row++;
@@ -518,7 +529,7 @@ export function buildEntryIndexes(entries: Entry[], shown: TitleView[]): EntryIn
 		const id = shown[i].id;
 		if (!shownById.has(id)) shownById.set(id, i);
 	}
-	return { rowById, entryById, entryByKey, shownById };
+	return { rowById, rowByKey, entryById, entryByKey, shownById };
 }
 
 /** A Svelte action that keeps each row's measured height in heights, under its key. One observer watches every row, so rows drawn together are measured in one go. */

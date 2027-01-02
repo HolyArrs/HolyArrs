@@ -45,6 +45,8 @@ const notAudited: Record<string, string> = {
 	'/library/[id]': 'needs a title in the library',
 	'/library/[id]/albums/[album]': 'needs an album in the library',
 	'/library/collections/[id]': 'needs a collection',
+	'/library/authors/[id]': 'held back; mediafiles/books-set.spec.ts checks it at phone size with the switch on',
+	'/library/bookseries/[id]': 'held back; mediafiles/books-set.spec.ts checks it at phone size with the switch on',
 	'/music/[kind=musicpage]/[slug]': 'needs music metadata',
 	'/music/album/[mbid]': 'needs music metadata',
 	'/music/artist/[mbid]': 'needs music metadata',

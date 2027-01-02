@@ -108,7 +108,9 @@ func (s *Service) checkFile(ctx context.Context, id int64, by domain.Actor) (Che
 	}
 	var info map[string]any
 	var err error
-	if lf.Kind == "music" {
+	if lf.Kind == "book" {
+		info, c.Reason, err = s.inspectBook(ctx, c.Path, f, by)
+	} else if lf.Kind == "music" {
 		info, c.Reason, err = s.inspectMusic(ctx, c.Path, f, by)
 	} else if info, _, err = s.inspectFile(ctx, lf, f, true, ti.Original(), by); err == nil {
 		c.Reason = videoReason(info, c.Path)
@@ -133,7 +135,7 @@ func (s *Service) checkFile(ctx context.Context, id int64, by domain.Actor) (Che
 }
 
 // factKeys are the details a check reports.
-var factKeys = []string{"resolution", "video_codec", "audio_codec", "audio_channels"}
+var factKeys = []string{"resolution", "video_codec", "audio_codec", "audio_channels", "type", mediafiles.BookCodecKey}
 
 // inspectMusic reads a music file's codec and channels and stores them, with why a read failed.
 func (s *Service) inspectMusic(ctx context.Context, full string, f mediafiles.File, by domain.Actor) (map[string]any, string, error) {

@@ -28,6 +28,7 @@
 	import { live } from '#lib/core/live.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { api } from '#lib/core/api.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { ago, protocolWord, words } from '#lib/core/format.ts';
@@ -179,7 +180,7 @@
 		busy = false;
 		isNew = formOpen = true;
 		editing = { id: 0, name: '' } as SourceView;
-		form = emptyForm();
+		form = emptyForm(!session.held('books'));
 		sendGone = false;
 		formError = '';
 	}
@@ -432,7 +433,7 @@
 				{/if}
 			</SettingGroup>
 			<SettingGroup label={t('settings.sources.media')}>
-				{#each [['movie', t('settings.sources.movies')], ['tv', t('settings.sources.tvShows')], ['music', t('settings.sources.music')]] as [k, label] (k)}
+				{#each [['movie', t('settings.sources.movies')], ['tv', t('settings.sources.tvShows')], ['music', t('settings.sources.music')], ...(!session.held('books') ? [['book', t('books.sources.books')]] : [])] as [k, label] (k)}
 					<label class="checkline"><input type="checkbox" checked={form.kinds.includes(k)} onchange={(e) => toggleKind(k, e.currentTarget.checked)} /><span>{label}</span></label>
 				{/each}
 			</SettingGroup>

@@ -152,6 +152,8 @@ Category string `db:"category"`
 AskLine string `db:"ask_line"`
 SharedFolder bool `db:"shared_folder"`
 NewEpisodes *string `db:"new_episodes"`
+BookFormat string `db:"book_format"`
+BookEditionID *int64 `db:"book_edition_id"`
 == Slot
 Meta Meta ``
 ItemID int64 `db:"item_id"`

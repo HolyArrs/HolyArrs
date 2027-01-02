@@ -245,9 +245,36 @@ export function groupDownloads(events: EventRecord[]): HistoryRow[] {
 	};
 	const rows: HistoryRow[] = [];
 	const byDownload = new Map<number, HistoryRow>();
+	const deleteParent = new Set(['title_removed', 'movie_file_removed', 'episodes_removed']);
+	const sameDeleteBatch = (a: EventRecord, b: EventRecord): boolean => {
+		if (!a.TitleID || a.TitleID !== b.TitleID) return false;
+		if ((a.Actor?.kind ?? '') !== (b.Actor?.kind ?? '') || (a.Actor?.id ?? 0) !== (b.Actor?.id ?? 0)) return false;
+		const ta = Date.parse(a.At), tb = Date.parse(b.At);
+		return Number.isFinite(ta) && Number.isFinite(tb) && Math.abs(ta - tb) <= 15_000;
+	};
 	for (const e of events) {
 		const id = downloadOf(e);
 		if (!id) {
+			// Fold file_held events from a multi-file delete (e.g. an audiobook's
+			// parts) into the accompanying Deleted row (even when version_changed
+			// sits between StopVersion's movie_file_removed and file_held), or into
+			// one grouped file_held row when they arrive without a parent removal.
+			if (e.Kind === 'file_held' && e.TitleID) {
+				let target: HistoryRow | undefined;
+				for (let j = rows.length - 1; j >= 0 && rows.length - j <= 3; j--) {
+					const cand = rows[j];
+					if (cand.steps.length || !sameDeleteBatch(cand.head, e)) continue;
+					if (deleteParent.has(cand.head.Kind) || (cand.head.Kind === 'file_held' && (cand.head.Data?.deleted === true) === (e.Data?.deleted === true))) {
+						target = cand;
+						break;
+					}
+					if (cand.head.Kind !== 'version_changed') break;
+				}
+				if (target) {
+					target.events.push(e);
+					continue;
+				}
+			}
 			rows.push({ key: `e${e.ID}`, head: e, events: [e], steps: [] });
 			continue;
 		}
