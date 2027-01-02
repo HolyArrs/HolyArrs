@@ -594,3 +594,64 @@ test.describe('Video codecs while a search is still waiting', () => {
 		await expect(page.getByRole('link', { name: /^New answer/ })).toBeVisible();
 	});
 });
+
+// Person to person keeps the same route, so the page has to start over for the new id, and Back keeps the place (#3810).
+test('"Often works with", Back and Forward each show the person in the address', async ({ page }) => {
+	await signedInCommunity(page);
+	const people = [
+		{ id: '202', name: 'Alex Kim' },
+		{ id: '303', name: 'Robin Lee' }
+	];
+	await page.route(/\/api\/v1\/people\/(202|303)\?/, (route) => {
+		const at = route.request().url().includes('/people/303?') ? 1 : 0;
+		const other = people[1 - at];
+		return json(route, { person: { ...people[at], department: 'Directing' }, movies: films, often_with: [{ ...other, id: `tmdb:${other.id}` }], page: 1, total_pages: 1 });
+	});
+	const name = page.getByRole('heading', { level: 1 });
+	const mate = (who: string) => page.locator('a.mate', { hasText: who });
+
+	// A low window, so the faces are far enough down for Back to have a place to return to (they sit near the bottom).
+	await page.setViewportSize({ width: 390, height: 500 });
+	const place = () => page.evaluate(() => Math.round(scrollY));
+	await page.goto('/people/202');
+	await expect(name).toHaveText('Alex Kim');
+	await mate('Robin Lee').scrollIntoViewIfNeeded();
+	const left = await place();
+	expect(left).toBeGreaterThan(200);
+	await mate('Robin Lee').click();
+	await expect(page).toHaveURL(/\/people\/303$/);
+	await expect(name).toHaveText('Robin Lee');
+	await expect.poll(place).toBe(0);
+	await page.goBack();
+	await expect(name).toHaveText('Alex Kim');
+	await expect.poll(async () => Math.abs((await place()) - left)).toBeLessThan(5);
+	// A scroll right after Back stays: the place is not put back a second time.
+	await page.mouse.move(195, 250);
+	await page.mouse.wheel(0, -200);
+	await expect.poll(place).toBeLessThan(left - 100);
+	await page.waitForTimeout(1200);
+	expect(await place()).toBeLessThan(left - 100);
+	await page.goForward();
+	await expect(name).toHaveText('Robin Lee');
+	// Back and at once Forward, before the first person has answered: their place must not move the second.
+	const first = /\/api\/v1\/people\/202\?/;
+	await page.route(first, async (route) => {
+		await new Promise((done) => setTimeout(done, 1500));
+		await route.fallback().catch(() => {});
+	});
+	await page.goBack();
+	// Only once the app has taken the Back (the faces are gone): a Forward any sooner is not seen by SvelteKit.
+	await expect(page.locator('a.mate')).toHaveCount(0);
+	await page.goForward();
+	await expect(page).toHaveURL(/\/people\/303$/);
+	await expect(name).toHaveText('Robin Lee');
+	await page.waitForTimeout(2500);
+	expect(await place()).toBe(0);
+	await page.unroute(first);
+	await mate('Alex Kim').click();
+	await expect(name).toHaveText('Alex Kim');
+	await page.goBack();
+	await expect(name).toHaveText('Robin Lee');
+	await page.goForward();
+	await expect(name).toHaveText('Alex Kim');
+});
