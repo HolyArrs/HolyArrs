@@ -76,12 +76,15 @@ func (im *Importer) recordStuckHolds(ctx context.Context, libPath string, titleI
 // that a removal could not put back. It fails when that is not written down, so
 // the title is not removed before.
 func (im *Importer) RecordStuckHold(ctx context.Context, libPath string, titleID int64, f mediafiles.File, held string, why error, by domain.Actor) error {
+	// Stat before acquiring SQLite's write lock so slow/remote disk I/O does
+	// not stall concurrent writers.
+	fi, serr := os.Stat(held)
 	rel := ""
 	if err := im.Store.Write(ctx, func(tx *sql.Tx) (err error) {
 		if rel, err = recordStuckHoldTx(tx, libPath, held, f.ID, by); err != nil {
 			return err
 		}
-		if fi, serr := os.Stat(held); serr == nil { // a rescan may have read the size from the new copy
+		if serr == nil { // a rescan may have read the size from the new copy
 			err = mediafiles.SetFileSizeTx(tx, f.ID, fi.Size())
 		}
 		return err
