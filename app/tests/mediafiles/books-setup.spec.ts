@@ -189,7 +189,7 @@ test('move from two Readarr servers and LazyLibrarian merges copies and undoes w
 	expect(r1.status(), await r1.text()).toBe(201);
 	const snap1 = ((await r1.json()) as { snapshot: { id: number } }).snapshot.id;
 
-	const r2 = await call('POST', '/migrate/read', { kind: 'readarr', url: `http://127.0.0.1:${oldReadarrAudioPort}`, key: oldKey, allow_local_network: true });
+	const r2 = await call('POST', '/migrate/read', { kind: 'readarr', url: `http://127.0.0.1:${oldReadarrAudioPort}`, key: `${oldKey}-audio`, allow_local_network: true });
 	expect(r2.status(), await r2.text()).toBe(201);
 	const snap2 = ((await r2.json()) as { snapshot: { id: number } }).snapshot.id;
 

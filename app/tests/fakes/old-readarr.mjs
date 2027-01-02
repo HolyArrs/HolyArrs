@@ -10,6 +10,7 @@ import { send } from './http.mjs';
 export function startOldReadarrFakes() {
 	function makeServer(port, isEbook) {
 		const state = {
+			apiKey: isEbook ? oldKey : `${oldKey}-audio`,
 			rootDir: isEbook ? '/old/ebooks' : '/old/audiobooks',
 			bookFilePath: isEbook ? '/old/ebooks/Corin Falk/The Copper Meridian/The Copper Meridian.epub' : '/old/audiobooks/Corin Falk/The Copper Meridian/01 - The Copper Meridian.mp3',
 			authorName: 'Corin Falk',
@@ -35,7 +36,7 @@ export function startOldReadarrFakes() {
 				});
 				return;
 			}
-			if (req.headers['x-api-key'] !== oldKey) return send(res, 401, {});
+			if (req.headers['x-api-key'] !== state.apiKey) return send(res, 401, {});
 			const qName = isEbook ? 'EPUB' : 'MP3 Audiobook';
 			const edFormat = isEbook ? 'Ebook' : 'Audiobook';
 			const routes = {
