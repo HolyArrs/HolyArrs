@@ -63,9 +63,8 @@ type bookSetFollowRow struct {
 }
 
 func cleanBookID(raw string) string {
-	id := strings.TrimSpace(raw)
-	id = strings.TrimPrefix(id, mediafiles.BookIDKey+":")
-	return strings.TrimSpace(id)
+	_, id := mediafiles.SplitBookRef(raw)
+	return id
 }
 
 func cleanBookFormats(in []string) []string {
@@ -111,12 +110,12 @@ func (s *Service) resolveBookSet(ctx context.Context, kind, rawID string) (sourc
 		}
 		return src, nm, nil
 	}
-	src := cleanBookID(rawID)
+	site, src := mediafiles.SplitBookRef(rawID)
 	if !metadata.ValidBookID(src) {
 		return "", "", ErrBadBookSetFollow
 	}
 	if s.Library != nil && s.Library.Books != nil {
-		if set, setErr := s.Library.BookSetOf(ctx, isSeries, mediafiles.BookIDKey+":"+src, nil); setErr == nil {
+		if set, setErr := s.Library.BookSetOf(ctx, isSeries, site+":"+src, nil); setErr == nil {
 			if id := cleanBookID(set.ID); id != "" && metadata.ValidBookID(id) {
 				src = id
 			}
@@ -147,7 +146,8 @@ func (s *Service) FollowBookID(ctx context.Context, p Person, rawID string) (int
 	}
 	name := ""
 	if s.Library != nil && s.Library.Books != nil {
-		b, err := s.Library.LookupBook(ctx, mediafiles.BookIDKey+":"+bid)
+		site, id := mediafiles.SplitBookRef(rawID)
+		b, err := s.Library.LookupBook(ctx, site+":"+id)
 		if err != nil {
 			return 0, err
 		}
@@ -202,7 +202,8 @@ func (s *Service) BookAllowedFor(ctx context.Context, p Person, rawID string) bo
 		}
 	}
 	if s.Library != nil && s.Library.Books != nil {
-		b, err := s.Library.LookupBook(ctx, mediafiles.BookIDKey+":"+bid)
+		site, id := mediafiles.SplitBookRef(rawID)
+		b, err := s.Library.LookupBook(ctx, site+":"+id)
 		return err == nil && !b.Adult
 	}
 	return false
@@ -469,7 +470,8 @@ func (s *Service) syncOneBookSetFollow(ctx context.Context, r bookSetFollowRow) 
 	if strings.HasPrefix(r.sourceID, "local:") {
 		return 0, nil
 	}
-	set, err := s.Library.BookSetOf(ctx, r.kind == "series", mediafiles.BookIDKey+":"+r.sourceID, nil)
+	site, srcID := mediafiles.SplitBookRef(r.sourceID)
+	set, err := s.Library.BookSetOf(ctx, r.kind == "series", site+":"+srcID, nil)
 	if err != nil {
 		return 0, err
 	}
@@ -752,7 +754,8 @@ func (s *Service) appendBookFollows(ctx context.Context, userID int64, existing 
 		if sf.Kind == "series" {
 			kind, seg = "book_series", "series"
 		}
-		idPath := mediafiles.BookIDKey + ":" + sf.SourceID
+		site, sid := mediafiles.SplitBookRef(sf.SourceID)
+		idPath := site + ":" + sid
 		if strings.HasPrefix(sf.SourceID, "local:") {
 			idPath = strings.TrimPrefix(sf.SourceID, "local:")
 		}

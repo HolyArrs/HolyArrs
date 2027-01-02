@@ -93,6 +93,7 @@ GET /api/v1/app/update admin
 GET /api/v1/app/update/install admin
 GET /api/v1/artists/lookup see
 GET /api/v1/artwork/img/{kind}/{id}/{file} see
+GET /api/v1/artwork/openlibrary/{kind}/{id} see
 GET /api/v1/artwork/tmdb/{size}/{file} see
 GET /api/v1/artwork/tvdb see
 GET /api/v1/artwork/{name} see

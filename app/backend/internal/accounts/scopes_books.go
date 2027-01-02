@@ -24,6 +24,7 @@ func init() {
 	RoutePerms["GET /api/v1/explore/books"] = webserver.NeedSignedIn
 	RoutePerms["GET /api/v1/titles/{id}/book"] = webserver.NeedSignedIn
 	RoutePerms["GET /api/v1/titles/{id}/book/shelves"] = webserver.NeedSignedIn
+	RoutePerms["GET /api/v1/artwork/openlibrary/{kind}/{id}"] = webserver.NeedSignedIn
 	RoutePerms["GET /readarr/"] = webserver.PermManageLibrary
 	RoutePerms["POST /readarr/"] = webserver.PermManageLibrary
 	RoutePerms["PUT /readarr/"] = webserver.PermManageLibrary

@@ -73,6 +73,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	m.HandleFunc("GET /api/v1/artwork/tmdb/{size}/{file}", a.tmdbArtwork)
 	m.HandleFunc("GET /api/v1/artwork/tvdb", a.tvdbArtwork)
 	m.HandleFunc("GET /api/v1/artwork/img/{kind}/{id}/{file}", a.serverArtwork)
+	m.HandleFunc("GET /api/v1/artwork/openlibrary/{kind}/{id}", a.openLibraryArtwork)
 	a.statusHandlers().Routes(m)
 	(&requests.TitleDefaultsHandlers{Store: a.s.Store, Actor: actor}).Routes(m)
 	a.dlh.Routes(m)

@@ -109,6 +109,7 @@
   "GET /api/v1/alerts": "alerts.read",
   "GET /api/v1/artists/lookup": "library.music.read",
   "GET /api/v1/artwork/img/{kind}/{id}/{file}": "library.artwork.read",
+  "GET /api/v1/artwork/openlibrary/{kind}/{id}": "library.artwork.read",
   "GET /api/v1/artwork/tmdb/{size}/{file}": "library.artwork.read",
   "GET /api/v1/artwork/tvdb": "library.artwork.read",
   "GET /api/v1/artwork/{name}": "library.artwork.read",

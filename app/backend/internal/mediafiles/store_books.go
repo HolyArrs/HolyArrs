@@ -6,17 +6,67 @@ import (
 	"encoding/json"
 	"errors"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // A book's id at the metadata server in Title.SourceIDs, and the ids it had
 // before the server merged them into this one, with commas between them.
 const (
-	BookIDKey  = "holyarrs"
-	BookWasKey = "holyarrs_was"
+	BookIDKey          = "holyarrs"
+	BookWasKey         = "holyarrs_was"
+	BookOpenLibraryKey = "openlibrary"
+	BookISBNKey        = "isbn"
+	BookISBNsKey       = "isbns"
+	BookASINKey        = "asin"
 )
+
+// BookQualifiedID prefixes id with source (defaulting empty source to holyarrs).
+func BookQualifiedID(source, id string) string {
+	id = strings.TrimSpace(id)
+	if id == "" {
+		return ""
+	}
+	if strings.Contains(id, ":") {
+		return id
+	}
+	return metadata.BookSourceKind(source) + ":" + id
+}
+
+// SplitBookRef separates a book, author or series ref into its source
+// ("holyarrs" or "openlibrary") and raw id.
+func SplitBookRef(raw string) (source, id string) {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return "", ""
+	}
+	if site, val, ok := strings.Cut(raw, ":"); ok {
+		return strings.ToLower(strings.TrimSpace(site)), strings.TrimSpace(val)
+	}
+	if metadata.IsOpenLibraryID(raw) {
+		return BookOpenLibraryKey, raw
+	}
+	return BookIDKey, raw
+}
+
+// TitleBookRef returns the preferred (source, id) pair for a Library book.
+func TitleBookRef(t Title) (source, id string) {
+	if t.MetadataSource == BookOpenLibraryKey {
+		if v := t.SourceIDs[BookOpenLibraryKey]; v != "" {
+			return BookOpenLibraryKey, v
+		}
+	}
+	if v := t.SourceIDs[BookIDKey]; v != "" {
+		return BookIDKey, v
+	}
+	if v := t.SourceIDs[BookOpenLibraryKey]; v != "" {
+		return BookOpenLibraryKey, v
+	}
+	return "", ""
+}
 
 // What a book's Version holds.
 const (
@@ -40,8 +90,11 @@ type BookDetails struct {
 	// EditionsComplete says Editions is every edition the source knows. Only
 	// then is one that is missing from it gone.
 	EditionsComplete bool
-	Authors          []BookAuthor // in the order on the cover
-	Series           []BookInSeries
+	// SeriesComplete says Series is every series the source knows. While false
+	// (such as Open Library), an empty Series slice keeps existing series links.
+	SeriesComplete bool
+	Authors        []BookAuthor // in the order on the cover
+	Series         []BookInSeries
 }
 
 // BookInSeries is a series and the book's place in it.
@@ -66,10 +119,14 @@ func BookByIDs(ctx context.Context, q database.Querier, except int64, server []s
 		if id == "" {
 			continue
 		}
-		for _, cond := range []string{
+		conds := []string{
 			"json_extract(source_ids, '$." + BookIDKey + "') = ?2",
 			"instr(',' || coalesce(json_extract(source_ids, '$." + BookWasKey + "'), '') || ',', ',' || ?2 || ',') > 0",
-		} {
+		}
+		if metadata.IsOpenLibraryWorkID(id) {
+			conds = append(conds, "json_extract(source_ids, '$."+BookOpenLibraryKey+"') = ?2")
+		}
+		for _, cond := range conds {
 			if got, err := find(cond, id); err != nil || got != 0 {
 				return got, err
 			}
@@ -84,6 +141,67 @@ func BookByIDs(ctx context.Context, q database.Querier, except int64, server []s
 		}
 	}
 	return 0, nil
+}
+
+// BookByISBNs finds a book in the Library, other than except, that carries
+// any of the given ISBNs on Title.SourceIDs or any of its book_editions rows.
+func BookByISBNs(ctx context.Context, q database.Querier, except int64, isbns []string) (int64, error) {
+	seen := map[string]bool{}
+	for _, raw := range isbns {
+		isbn := metadata.CleanISBN(raw)
+		if isbn == "" || seen[isbn] {
+			continue
+		}
+		seen[isbn] = true
+		var id int64
+		err := q.QueryRowContext(ctx, `SELECT id FROM titles WHERE kind = 'book' AND state != 'removed' AND id != ?1 AND (
+			json_extract(source_ids, '$.`+BookISBNKey+`') = ?2 OR
+			instr(',' || coalesce(json_extract(source_ids, '$.`+BookISBNsKey+`'), '') || ',', ',' || ?2 || ',') > 0 OR
+			EXISTS (SELECT 1 FROM book_editions be WHERE be.title_id = titles.id AND EXISTS (SELECT 1 FROM json_each(be.isbns) j WHERE j.value = ?2))
+		) ORDER BY id LIMIT 1`, except, isbn).Scan(&id)
+		if err == nil && id != 0 {
+			return id, nil
+		}
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			return 0, err
+		}
+	}
+	return 0, nil
+}
+
+// BookSavedISBNs collects all unique clean ISBNs kept for a book (ISBN-13
+// before ISBN-10), from both its book_editions rows and Title.SourceIDs.
+func BookSavedISBNs(ctx context.Context, q database.Lister, titleID int64, sourceIDs map[string]string) ([]string, error) {
+	editions, err := BookEditions(ctx, q, titleID)
+	if err != nil {
+		return nil, err
+	}
+	var isbn13, isbn10 []string
+	seen := map[string]bool{}
+	add := func(raw string) {
+		c := metadata.CleanISBN(raw)
+		if c == "" || seen[c] {
+			return
+		}
+		seen[c] = true
+		if len(c) == 13 {
+			isbn13 = append(isbn13, c)
+		} else {
+			isbn10 = append(isbn10, c)
+		}
+	}
+	if v := sourceIDs[BookISBNKey]; v != "" {
+		add(v)
+	}
+	for _, v := range strings.Split(sourceIDs[BookISBNsKey], ",") {
+		add(v)
+	}
+	for _, e := range editions {
+		for _, v := range e.ISBNs {
+			add(v)
+		}
+	}
+	return append(isbn13, isbn10...), nil
 }
 
 // BookEditions lists a book's editions, oldest row first.
@@ -115,17 +233,21 @@ func SyncBookTx(ctx context.Context, tx *sql.Tx, titleID int64, d BookDetails, n
 			}
 		}
 	}
-	if _, err := tx.ExecContext(ctx, "DELETE FROM book_series_titles WHERE title_id = ?", titleID); err != nil {
-		return err
-	}
-	for _, s := range d.Series {
-		id, err := sourceRowTx(ctx, tx, "book_series", s.SourceID, &s.BookSeries, by)
-		if err != nil {
+	// Keep existing series links when a source does not provide series catalogs
+	// (such as Open Library) and returned no series.
+	if len(d.Series) > 0 || d.SeriesComplete {
+		if _, err := tx.ExecContext(ctx, "DELETE FROM book_series_titles WHERE title_id = ?", titleID); err != nil {
 			return err
 		}
-		if _, err := tx.ExecContext(ctx, "INSERT INTO book_series_titles (series_id, title_id, position, sort_position, is_main) VALUES (?, ?, ?, ?, ?)",
-			id, titleID, s.Place.Position, s.Place.SortPosition, s.Place.IsMain); err != nil {
-			return err
+		for _, s := range d.Series {
+			id, err := sourceRowTx(ctx, tx, "book_series", s.SourceID, &s.BookSeries, by)
+			if err != nil {
+				return err
+			}
+			if _, err := tx.ExecContext(ctx, "INSERT INTO book_series_titles (series_id, title_id, position, sort_position, is_main) VALUES (?, ?, ?, ?, ?)",
+				id, titleID, s.Place.Position, s.Place.SortPosition, s.Place.IsMain); err != nil {
+				return err
+			}
 		}
 	}
 	return nil

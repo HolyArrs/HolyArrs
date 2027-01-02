@@ -142,8 +142,22 @@ func BookOnNeverAdd(ctx context.Context, db database.Querier, ids []string) (boo
 	return mediafiles.BookOnNeverAdd(ctx, db, ids)
 }
 
-// lookupBook reads the book id names, such as "holyarrs:<id>" or
-// "isbn:<number>".
+// bookSourceKind is optionally implemented by a BookSource to report its
+// active provider ("holyarrs", "openlibrary", or "" when off).
+type bookSourceKind interface{ SourceKind() string }
+
+func activeBookSource(p BookSource) string {
+	if p == nil {
+		return ""
+	}
+	if k, ok := p.(bookSourceKind); ok {
+		return k.SourceKind()
+	}
+	return metadata.HolyArrsBookSource
+}
+
+// lookupBook reads the book id names, such as "holyarrs:<id>",
+// "openlibrary:<OL...W>" or "isbn:<number>".
 func lookupBook(ctx context.Context, p BookSource, id string) (metadata.Book, error) {
 	site, value, _ := strings.Cut(strings.TrimSpace(id), ":")
 	site, value = strings.ToLower(strings.TrimSpace(site)), strings.TrimSpace(value)
@@ -151,16 +165,43 @@ func lookupBook(ctx context.Context, p BookSource, id string) (metadata.Book, er
 	case value == "":
 	case site == mediafiles.BookIDKey && metadata.ValidBookID(value):
 		return p.Book(ctx, value, bookLanguage)
+	case site == mediafiles.BookOpenLibraryKey && metadata.IsOpenLibraryWorkID(value):
+		if activeBookSource(p) == metadata.OpenLibrarySource {
+			return p.Book(ctx, value, bookLanguage)
+		}
+		return p.BookBy(ctx, site, value, bookLanguage)
 	case slices.Contains(metadata.BookBySites, site):
 		return p.BookBy(ctx, site, value, bookLanguage)
 	}
 	return metadata.Book{}, ErrBadBookID
 }
 
-// refuseBook is the error for a book already in the Library: by the server's
-// id, one it had before a merge, or another site's.
+// bookISBNs collects every unique clean ISBN from a book's editions (including
+// print editions), ISBN-13 before ISBN-10.
+func bookISBNs(b metadata.Book) []string {
+	var isbn13, isbn10 []string
+	seen := map[string]bool{}
+	for _, e := range b.Editions {
+		for _, raw := range e.ISBNs {
+			c := metadata.CleanISBN(raw)
+			if c == "" || seen[c] {
+				continue
+			}
+			seen[c] = true
+			if len(c) == 13 {
+				isbn13 = append(isbn13, c)
+			} else {
+				isbn10 = append(isbn10, c)
+			}
+		}
+	}
+	return append(isbn13, isbn10...)
+}
+
+// refuseBook is the error for a book already in the Library: by the source's
+// id, one it had before a merge, another site's id, or a shared ISBN.
 func refuseBook(ctx context.Context, q database.Querier, except int64, b metadata.Book) error {
-	id, err := mediafiles.BookByIDs(ctx, q, except, append([]string{b.ID}, b.MergedFrom...), b.IDs)
+	id, err := findBookInLibrary(ctx, q, except, b)
 	if err != nil {
 		return err
 	}
@@ -168,6 +209,26 @@ func refuseBook(ctx context.Context, q database.Querier, except int64, b metadat
 		return &BookAlreadyAddedError{TitleID: id}
 	}
 	return nil
+}
+
+func findBookInLibrary(ctx context.Context, q database.Querier, except int64, b metadata.Book) (int64, error) {
+	sites := map[string]string{}
+	for k, v := range b.IDs {
+		sites[k] = v
+	}
+	var serverIDs []string
+	if metadata.BookSourceKind(b.Source) == metadata.OpenLibrarySource {
+		if b.ID != "" {
+			sites[mediafiles.BookOpenLibraryKey] = b.ID
+		}
+	} else {
+		serverIDs = append([]string{b.ID}, b.MergedFrom...)
+	}
+	id, err := mediafiles.BookByIDs(ctx, q, except, serverIDs, sites)
+	if err != nil || id != 0 {
+		return id, err
+	}
+	return mediafiles.BookByISBNs(ctx, q, except, bookISBNs(b))
 }
 
 // AddBook adds a book by id: one Title with its single Item, its editions,
@@ -223,7 +284,7 @@ func (s *Service) AddBook(ctx context.Context, id string, opt BookAddOptions, by
 	}
 	now := s.now()
 	keep := opt.KeepUpToDate == nil || *opt.KeepUpToDate
-	t := mediafiles.Title{Kind: "book", MetadataSource: "holyarrs", KeepUpToDate: keep, NewPartsPolicy: "all",
+	t := mediafiles.Title{Kind: "book", MetadataSource: metadata.BookSourceKind(b.Source), KeepUpToDate: keep, NewPartsPolicy: "all",
 		ReleaseGate: opt.ReleaseGate, GateDelayDays: opt.GateDelayDays, GateDriver: "none", MusicTypes: []string{}, WhyAdded: opt.WhyAdded,
 		Artwork: []string{}, State: "active", Tags: TitleTags(lf, opt.Tags)}
 	applyBook(&t, b, true, now)
@@ -321,24 +382,33 @@ func (s *Service) AddBook(ctx context.Context, id string, opt BookAddOptions, by
 }
 
 // bookSourceID is the source id kept with an edition, author or series.
-func bookSourceID(id string) string { return mediafiles.BookIDKey + ":" + id }
+func bookSourceID(id string) string { return mediafiles.BookQualifiedID("", id) }
 
 // applyBook copies looked-up details onto a book. With takeID the Title takes
-// the id answered, and remembers the one it had before the server merged it.
+// the id answered by b's source while preserving all ids from other sources
+// (holyarrs, openlibrary, goodreads, isbn, isbns, asin) and any user edits.
 func applyBook(t *mediafiles.Title, b metadata.Book, takeID bool, now time.Time) {
+	src := metadata.BookSourceKind(b.Source)
+	existing := t.ID != 0
 	ids := map[string]string{}
 	for k, v := range t.SourceIDs {
 		ids[k] = v
 	}
 	if takeID {
-		was := strings.FieldsFunc(ids[mediafiles.BookWasKey], func(r rune) bool { return r == ',' })
-		if old := ids[mediafiles.BookIDKey]; old != "" && old != b.ID && !slices.Contains(was, old) {
-			was = append(was, old)
+		if src == metadata.OpenLibrarySource {
+			if b.ID != "" {
+				ids[mediafiles.BookOpenLibraryKey] = b.ID
+			}
+		} else {
+			was := strings.FieldsFunc(ids[mediafiles.BookWasKey], func(r rune) bool { return r == ',' })
+			if old := ids[mediafiles.BookIDKey]; old != "" && old != b.ID && !slices.Contains(was, old) {
+				was = append(was, old)
+			}
+			if len(was) > 0 {
+				ids[mediafiles.BookWasKey] = strings.Join(was, ",")
+			}
+			ids[mediafiles.BookIDKey] = b.ID
 		}
-		if len(was) > 0 {
-			ids[mediafiles.BookWasKey] = strings.Join(was, ",")
-		}
-		ids[mediafiles.BookIDKey] = b.ID
 	}
 	// Only the ids of sites about books: an id of its film would pull in
 	// what the rest of the app knows about the film.
@@ -347,44 +417,120 @@ func applyBook(t *mediafiles.Title, b metadata.Book, takeID bool, now time.Time)
 			ids[site] = v
 		}
 	}
+	// Preserve every ISBN (including print editions) and any ASIN across source switches.
+	mergeBookISBNs(ids, bookISBNs(b))
+	if ids[mediafiles.BookASINKey] == "" {
+		for _, e := range b.Editions {
+			if len(e.ASINs) > 0 && e.ASINs[0] != "" {
+				ids[mediafiles.BookASINKey] = e.ASINs[0]
+				break
+			}
+		}
+	}
 	t.SourceIDs = ids
-	t.Name, t.SortName, t.ProviderName = b.Title, SortName(b.Title), b.Title
+	t.MetadataSource = src
+	t.BookMatchNote = ""
+	t.ProviderName = b.Title
+	if t.CustomName != nil && strings.TrimSpace(*t.CustomName) != "" {
+		t.Name, t.SortName = *t.CustomName, SortName(*t.CustomName)
+	} else {
+		t.Name, t.SortName = b.Title, SortName(b.Title)
+	}
 	other := b.OtherNames
 	if b.Subtitle != "" {
 		other = append([]string{b.Title + ": " + b.Subtitle}, other...)
 	}
 	t.Aliases = MergeAliases(t.Aliases, b.Title, other)
+	t.KeepSearchWords()
 	str := func(v string) *string {
 		if v == "" {
 			return nil
 		}
 		return &v
 	}
-	t.Overview, t.OriginalLanguage, t.Year = str(b.Overview), str(b.Language), nil
-	t.Status = "announced"
+	if !existing || b.Overview != "" {
+		t.Overview = str(b.Overview)
+	}
+	if !existing || b.Language != "" {
+		t.OriginalLanguage = str(b.Language)
+	}
 	if first := musicDate(b.FirstPublished); first != nil {
 		y := first.Year()
 		t.Year = &y
+		t.Status = "announced"
 		if !now.Before(*first) {
 			t.Status = "released"
 		}
+	} else if !existing {
+		t.Year = nil
+		t.Status = "announced"
+	}
+	genres := b.Genres
+	if existing && len(genres) == 0 && len(t.Genres) > 0 {
+		genres = t.Genres
+	}
+	rating := metadata.BookAgeRating(b.Adult)
+	if existing && src == metadata.OpenLibrarySource && t.Rating != "" {
+		rating = t.Rating // Open Library has no adult rating flag; keep what was known
 	}
 	score, votes := 0.0, 0
 	if r := b.Rating; r != nil {
 		score, votes = r.Value/r.Max*10, int(min(r.Votes, 1<<31-1))
+	} else if existing && src == metadata.OpenLibrarySource && t.Score != nil {
+		score, votes = *t.Score, t.Votes // Open Library work endpoints carry no ratings
 	}
-	ApplyDetails(t, "", "", b.Genres, metadata.BookAgeRating(b.Adult), nil, 0, score, votes)
+	ApplyDetails(t, "", "", genres, rating, nil, 0, score, votes)
+}
+
+func mergeBookISBNs(ids map[string]string, fresh []string) {
+	var isbn13, isbn10 []string
+	seen := map[string]bool{}
+	add := func(raw string) {
+		c := metadata.CleanISBN(raw)
+		if c == "" || seen[c] {
+			return
+		}
+		seen[c] = true
+		if len(c) == 13 {
+			isbn13 = append(isbn13, c)
+		} else {
+			isbn10 = append(isbn10, c)
+		}
+	}
+	if v := ids[mediafiles.BookISBNKey]; v != "" {
+		add(v)
+	}
+	for _, v := range strings.Split(ids[mediafiles.BookISBNsKey], ",") {
+		add(v)
+	}
+	for _, v := range fresh {
+		add(v)
+	}
+	all := append(isbn13, isbn10...)
+	if len(all) == 0 {
+		return
+	}
+	if len(all) > 50 {
+		all = all[:50]
+	}
+	ids[mediafiles.BookISBNKey] = all[0]
+	ids[mediafiles.BookISBNsKey] = strings.Join(all, ",")
 }
 
 // bookDetails are the rows kept with a book: its editions, authors and
-// series. Printed editions are left out; they are never looked for.
+// series. Printed editions are left out of book_editions; their ISBNs are kept
+// on Title.SourceIDs by applyBook.
 func bookDetails(b metadata.Book) mediafiles.BookDetails {
-	d := mediafiles.BookDetails{EditionsComplete: b.EditionsComplete}
+	src := metadata.BookSourceKind(b.Source)
+	d := mediafiles.BookDetails{
+		EditionsComplete: b.EditionsComplete,
+		SeriesComplete:   b.EditionsComplete && src == metadata.HolyArrsBookSource,
+	}
 	for _, e := range b.Editions {
 		if e.Format == metadata.BookPrint {
 			continue
 		}
-		source := bookSourceID(e.ID)
+		source := mediafiles.BookQualifiedID(src, e.ID)
 		row := mediafiles.BookEdition{Format: e.Format, SourceID: &source, Name: e.Title, Language: e.Language,
 			ReleaseDate: musicDate(e.Published), ReleaseDatePrecision: musicDatePrecision(e.Published),
 			ISBNs: append([]string{}, e.ISBNs...), ASINs: append([]string{}, e.ASINs...), Narrators: append([]string{}, e.Narrators...),
@@ -396,11 +542,11 @@ func bookDetails(b metadata.Book) mediafiles.BookDetails {
 		d.Editions = append(d.Editions, row)
 	}
 	for _, a := range b.Authors {
-		source := bookSourceID(a.ID)
+		source := mediafiles.BookQualifiedID(src, a.ID)
 		d.Authors = append(d.Authors, mediafiles.BookAuthor{SourceID: &source, Name: a.Name, SortName: authorSortName(a.Name)})
 	}
 	for _, p := range b.Series {
-		source := bookSourceID(p.ID)
+		source := mediafiles.BookQualifiedID(src, p.ID)
 		d.Series = append(d.Series, mediafiles.BookInSeries{BookSeries: mediafiles.BookSeries{SourceID: &source, Name: p.Name},
 			Place: mediafiles.BookSeriesTitle{Position: p.Position, SortPosition: p.Sort, IsMain: p.Main}})
 	}
@@ -443,7 +589,8 @@ func bookFolder(ns mediafiles.NamingSettings, t mediafiles.Title, b metadata.Boo
 		}
 	}
 	if mediafiles.CleanWith(ns.For(mediafiles.PartBooks), f.Title) == "" {
-		f.Title = "Book " + mediafiles.CleanWith(ns.For(mediafiles.PartBooks), t.SourceIDs[mediafiles.BookIDKey])
+		_, fallbackID := mediafiles.TitleBookRef(t)
+		f.Title = "Book " + mediafiles.CleanWith(ns.For(mediafiles.PartBooks), fallbackID)
 	}
 	if len(b.Authors) == 0 {
 		return mediafiles.BookFolder(ns, f)

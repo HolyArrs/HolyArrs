@@ -72,7 +72,7 @@ func (h *TitleHandlers) searchBooks(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *TitleHandlers) bookSearchItem(ctx context.Context, b library.BookFound, me int64) BookSearchItem {
-	bid := strings.TrimPrefix(b.ID, mediafiles.BookIDKey+":")
+	_, bid := mediafiles.SplitBookRef(b.ID)
 	item := BookSearchItem{
 		ID:           b.ID,
 		BookID:       bid,
@@ -123,7 +123,7 @@ func (h *TitleHandlers) exploreBooks(w http.ResponseWriter, r *http.Request) {
 		if !v.Allows(t.Kind, t.Rating) {
 			continue
 		}
-		bid := t.SourceIDs[mediafiles.BookIDKey]
+		src, bid := mediafiles.TitleBookRef(t)
 		if bid != "" {
 			seenBookIDs[bid] = true
 		}
@@ -156,7 +156,7 @@ func (h *TitleHandlers) exploreBooks(w http.ResponseWriter, r *http.Request) {
 			year = *t.Year
 		}
 		it := BookSearchItem{
-			ID:           mediafiles.BookIDKey + ":" + bid,
+			ID:           mediafiles.BookQualifiedID(src, bid),
 			BookID:       bid,
 			Title:        t.Name,
 			Authors:      authors,
@@ -188,7 +188,7 @@ func (h *TitleHandlers) exploreBooks(w http.ResponseWriter, r *http.Request) {
 				if b.TitleID > 0 || (v.Max != "" && b.Adult) {
 					continue
 				}
-				bid := strings.TrimPrefix(b.ID, mediafiles.BookIDKey+":")
+				_, bid := mediafiles.SplitBookRef(b.ID)
 				if bid == "" || seenBookIDs[bid] {
 					continue
 				}
@@ -232,7 +232,7 @@ func (h *TitleHandlers) exploreBooks(w http.ResponseWriter, r *http.Request) {
 				if b.TitleID > 0 || (v.Max != "" && b.Adult) {
 					continue
 				}
-				bid := strings.TrimPrefix(b.ID, mediafiles.BookIDKey+":")
+				_, bid := mediafiles.SplitBookRef(b.ID)
 				if bid == "" || seenBookIDs[bid] {
 					continue
 				}
@@ -295,5 +295,12 @@ func (h *TitleHandlers) exploreBooks(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"rows": rows})
+	resp := map[string]any{"rows": rows}
+	if h.Library != nil && h.Library.Books != nil {
+		if k, ok := h.Library.Books.(interface{ SourceKind() string }); ok && k.SourceKind() == metadata.OpenLibrarySource {
+			resp["source"] = metadata.OpenLibrarySource
+			resp["note"] = "openlibrary_explore"
+		}
+	}
+	webserver.WriteJSON(w, http.StatusOK, resp)
 }

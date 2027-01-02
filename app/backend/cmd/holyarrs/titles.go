@@ -33,6 +33,16 @@ func (a *handlers) tvdbArtwork(w http.ResponseWriter, r *http.Request) {
 	discover.TVDBArtwork(w, r, c, &a.artMisses)
 }
 
+// openLibraryArtwork serves an Open Library cover or author photo through the
+// artwork cache (discover.OpenLibraryArtwork). Held back while books is off.
+func (a *handlers) openLibraryArtwork(w http.ResponseWriter, r *http.Request) {
+	var c *library.ArtworkCache
+	if a.s.Library != nil {
+		c = a.s.Library.Artwork
+	}
+	discover.OpenLibraryArtwork(w, r, a.s.OpenLibraryCovers, c, &a.artMisses)
+}
+
 // serveRemoteArtwork is discover.ServeRemoteArtwork on the Library's cache.
 func (a *handlers) serveRemoteArtwork(w http.ResponseWriter, r *http.Request, src string, send func(http.ResponseWriter, *http.Request, string, string)) {
 	discover.ServeRemoteArtwork(w, r, a.s.Library.Artwork, &a.artMisses, src, send)

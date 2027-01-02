@@ -38,7 +38,7 @@ func (h *TitleHandlers) getBookPage(w http.ResponseWriter, r *http.Request) {
 		library.BookPage
 		Asks map[string]*requests.AskBrief `json:"asks,omitempty"`
 	}{BookPage: page}
-	if bid := t.SourceIDs[mediafiles.BookIDKey]; bid != "" {
+	if _, bid := mediafiles.TitleBookRef(t); bid != "" {
 		if asks, err := requests.OpenBookAsks(r.Context(), h.Store.Read(), bid, viewer(r.Context())); err == nil {
 			out.Asks = asks
 		}
@@ -57,12 +57,14 @@ func (h *TitleHandlers) getBookDetails(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	raw := strings.TrimSpace(r.PathValue("id"))
-	id := strings.TrimPrefix(raw, mediafiles.BookIDKey+":")
-	if !metadata.ValidBookID(id) {
+	site, id := mediafiles.SplitBookRef(raw)
+	valid := (site == mediafiles.BookIDKey && metadata.ValidBookID(id)) ||
+		(site == mediafiles.BookOpenLibraryKey && metadata.IsOpenLibraryWorkID(id))
+	if !valid {
 		webserver.Fail(w, http.StatusBadRequest, "invalid book id")
 		return
 	}
-	b, err := h.Library.LookupBook(r.Context(), mediafiles.BookIDKey+":"+id)
+	b, err := h.Library.LookupBook(r.Context(), site+":"+id)
 	if errors.Is(err, metadata.ErrNotFound) {
 		webserver.Fail(w, http.StatusNotFound, "no book with that id")
 		return
@@ -76,10 +78,31 @@ func (h *TitleHandlers) getBookDetails(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	db := h.Store.Read()
-	tid, err := mediafiles.BookByIDs(r.Context(), db, 0, append([]string{b.ID}, b.MergedFrom...), b.IDs)
+	sites := map[string]string{}
+	for k, val := range b.IDs {
+		sites[k] = val
+	}
+	var serverIDs []string
+	src := metadata.BookSourceKind(b.Source)
+	if src == metadata.OpenLibrarySource {
+		sites[mediafiles.BookOpenLibraryKey] = b.ID
+	} else {
+		serverIDs = append([]string{b.ID}, b.MergedFrom...)
+	}
+	tid, err := mediafiles.BookByIDs(r.Context(), db, 0, serverIDs, sites)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
+	}
+	if tid == 0 {
+		var isbns []string
+		for _, ed := range b.Editions {
+			isbns = append(isbns, ed.ISBNs...)
+		}
+		if tid, err = mediafiles.BookByISBNs(r.Context(), db, 0, isbns); err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
 	}
 	ownedForms := []string{}
 	if tid != 0 {
@@ -90,7 +113,7 @@ func (h *TitleHandlers) getBookDetails(w http.ResponseWriter, r *http.Request) {
 	asks, _ := requests.OpenBookAsks(r.Context(), db, b.ID, viewer(r.Context()))
 	cover := ""
 	if h.Library.Books != nil {
-		cover = h.Library.Books.Cover(b)
+		cover = library.CoverLink(h.Library.Books.Cover(b))
 	}
 	type authorRef struct {
 		ID   string `json:"id"`
@@ -98,7 +121,7 @@ func (h *TitleHandlers) getBookDetails(w http.ResponseWriter, r *http.Request) {
 	}
 	authors := make([]authorRef, 0, len(b.Authors))
 	for _, a := range b.Authors {
-		authors = append(authors, authorRef{ID: mediafiles.BookIDKey + ":" + a.ID, Name: a.Name})
+		authors = append(authors, authorRef{ID: mediafiles.BookQualifiedID(src, a.ID), Name: a.Name})
 	}
 	type seriesRef struct {
 		ID       string `json:"id"`
@@ -108,7 +131,7 @@ func (h *TitleHandlers) getBookDetails(w http.ResponseWriter, r *http.Request) {
 	}
 	series := make([]seriesRef, 0, len(b.Series))
 	for _, s := range b.Series {
-		series = append(series, seriesRef{ID: mediafiles.BookIDKey + ":" + s.ID, Name: s.Name, Position: s.Position, Main: s.Main})
+		series = append(series, seriesRef{ID: mediafiles.BookQualifiedID(src, s.ID), Name: s.Name, Position: s.Position, Main: s.Main})
 	}
 	hasEbook, hasAudio, audioMS := false, false, 0
 	var narrators []string
@@ -129,8 +152,9 @@ func (h *TitleHandlers) getBookDetails(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	out := map[string]any{
-		"id":            mediafiles.BookIDKey + ":" + b.ID,
+		"id":            mediafiles.BookQualifiedID(src, b.ID),
 		"book_id":       b.ID,
+		"source":        src,
 		"title":         b.Title,
 		"subtitle":      b.Subtitle,
 		"overview":      b.Overview,

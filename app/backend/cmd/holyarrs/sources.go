@@ -148,3 +148,40 @@ func musicSource(s *database.Store, version string) *metadata.MusicBrainz {
 		Cache:     metadata.LookupCache{Store: s},
 	}
 }
+
+// bookSource wires book metadata according to the active metadata mode:
+// HolyArrs metadata server in full mode (or in Your own keys when the books
+// extra is ticked), and Open Library directly in Your own keys otherwise.
+// HOLYARRS_OPENLIBRARY_URL points at a local stand-in in tests.
+func bookSource(s *database.Store, hosted *metadata.Hosted, version string) (metadata.ModeBooks, string) {
+	env := strings.TrimRight(strings.TrimSpace(os.Getenv(metadata.EnvOpenLibraryURL)), "/")
+	allowOwnBooks := func(m metadata.Mode) bool {
+		return m == metadata.ModeOwn && !hosted.Modes.ExtraOn(metadata.BooksExtra)
+	}
+	var baseTransport http.RoundTripper
+	if env != "" && env != "off" {
+		t := http.DefaultTransport.(*http.Transport).Clone()
+		t.Proxy = nil
+		t.DialContext = outbound.BuiltinDialer(outbound.NotMetadata)
+		baseTransport = t
+	} else {
+		t := http.DefaultTransport.(*http.Transport).Clone()
+		t.Proxy = nil
+		t.DialContext = outbound.BuiltinDialer(outbound.PublicOnly)
+		baseTransport = t
+	}
+	ol := &metadata.OpenLibrary{
+		HTTP:      &http.Client{Timeout: 20 * time.Second, Transport: hosted.Modes.Guard(baseTransport, allowOwnBooks)},
+		UserAgent: metadata.UserAgentFor(version),
+		Store:     s,
+	}
+	if env != "" && env != "off" {
+		ol.BaseURL = env
+		ol.CoversURL = env
+	}
+	return metadata.ModeBooks{
+		Modes:  hosted.Modes,
+		Server: metadata.Books{Service: hosted.Service, Store: s},
+		Direct: ol,
+	}, ol.CoversBase()
+}

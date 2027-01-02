@@ -30,9 +30,11 @@ type BookSet struct {
 	Groups []BookSetGroup `json:"groups"`
 	// More is how many books the metadata server lists beside those here.
 	More int `json:"more,omitempty"`
-	// LibraryOnly: the metadata server did not answer, so these are only the
-	// books in the Library.
+	// LibraryOnly: the metadata source did not answer (or lacks series lists),
+	// so these are only the books in the Library.
 	LibraryOnly bool `json:"library_only,omitempty"`
+	// SourceNote names a known source limitation (e.g. openlibrary_no_series).
+	SourceNote string `json:"source_note,omitempty"`
 }
 
 // BookSetName names an author or a series; ID opens its page.
@@ -69,30 +71,30 @@ type BookSetBook struct {
 	out   *time.Time
 }
 
-// serverSet is what the metadata server says of an author or a series.
+// serverSet is what the metadata source says of an author or a series.
 type serverSet struct {
-	id, name, overview, picture string
-	merged                      []string
-	authors                     []metadata.BookAuthorName
-	series                      []metadata.BookSeriesRow
-	books                       []metadata.BookRow
-	more                        int
+	source, id, name, overview, picture string
+	merged                              []string
+	authors                             []metadata.BookAuthorName
+	series                              []metadata.BookSeriesRow
+	books                               []metadata.BookRow
+	more                                int
 }
 
-// readSet asks the metadata server for an author, page by page, or a series.
+// readSet asks the metadata source for an author, page by page, or a series.
 func readSet(ctx context.Context, p BookSource, series bool, id string) (serverSet, error) {
 	if series {
 		s, err := p.Series(ctx, id)
 		if err != nil {
 			return serverSet{}, err
 		}
-		return serverSet{id: s.ID, name: s.Name, overview: s.Overview, merged: s.MergedFrom, authors: s.Authors, books: s.Books}, nil
+		return serverSet{source: s.Source, id: s.ID, name: s.Name, overview: s.Overview, merged: s.MergedFrom, authors: s.Authors, books: s.Books}, nil
 	}
 	a, err := p.Author(ctx, id, 1)
 	if err != nil {
 		return serverSet{}, err
 	}
-	out := serverSet{id: a.ID, name: a.Name, overview: a.Overview, picture: coverLink(p.Photo(a)), merged: a.MergedFrom, series: a.Series, books: a.Books}
+	out := serverSet{source: a.Source, id: a.ID, name: a.Name, overview: a.Overview, picture: coverLink(p.Photo(a)), merged: a.MergedFrom, series: a.Series, books: a.Books}
 	for page := 2; page <= min(a.TotalPages, bookSetPages); page++ {
 		next, err := p.Author(ctx, id, page)
 		if err != nil {
@@ -105,7 +107,7 @@ func readSet(ctx context.Context, p BookSource, series bool, id string) (serverS
 }
 
 // BookSetOf reads the page of an author or a series. id is its number in the
-// Library or holyarrs:<id>; art is a stored picture's link.
+// Library, holyarrs:<id>, or openlibrary:<OL...A>; art is a stored picture's link.
 func (s *Service) BookSetOf(ctx context.Context, series bool, id string, art func([]string) []string) (BookSet, error) {
 	p, err := s.books()
 	if err != nil {
@@ -113,10 +115,14 @@ func (s *Service) BookSetOf(ctx context.Context, series bool, id string, art fun
 	}
 	db := s.Store.Read()
 	row, _ := strconv.ParseInt(id, 10, 64)
-	server, named := strings.CutPrefix(id, mediafiles.BookIDKey+":")
-	if row <= 0 && (!named || !metadata.ValidBookID(server)) {
+	site, rawID := mediafiles.SplitBookRef(id)
+	validNamed := (site == mediafiles.BookIDKey && metadata.ValidBookID(rawID)) ||
+		(site == mediafiles.BookOpenLibraryKey && metadata.IsOpenLibraryID(rawID))
+	if row <= 0 && (!validNamed || (!strings.Contains(id, ":") && !metadata.IsOpenLibraryID(id))) {
 		return BookSet{}, metadata.ErrNotFound
 	}
+	server := rawID
+	serverQualified := site + ":" + rawID
 	if row > 0 {
 		rows, err := mediafiles.BookSetRows(ctx, db, series, row, nil)
 		if err != nil {
@@ -125,16 +131,17 @@ func (s *Service) BookSetOf(ctx context.Context, series bool, id string, art fun
 		if len(rows) == 0 {
 			return BookSet{}, metadata.ErrNotFound
 		}
-		server = rows[0].SourceID
+		serverQualified = rows[0].SourceID
+		_, server = mediafiles.SplitBookRef(rows[0].SourceID)
 	}
 	var known serverSet
 	asked := metadata.ErrNotFound // a row without an id is known here only
 	if server != "" {
 		known, asked = readSet(ctx, p, series, server)
 	}
-	sources := append([]string{server}, known.merged...)
+	sources := append([]string{serverQualified}, known.merged...)
 	if known.id != "" {
-		sources = append(sources, known.id)
+		sources = append(sources, mediafiles.BookQualifiedID(known.source, known.id))
 	}
 	rows, err := mediafiles.BookSetRows(ctx, db, series, row, slices.DeleteFunc(sources, func(s string) bool { return s == "" }))
 	if err != nil {
@@ -148,19 +155,24 @@ func (s *Service) BookSetOf(ctx context.Context, series bool, id string, art fun
 	if err != nil {
 		return BookSet{}, err
 	}
-	if asked != nil && len(have) == 0 {
+	noSeries := errors.Is(asked, metadata.ErrBookSeriesUnavailable)
+	if asked != nil && len(have) == 0 && !noSeries {
 		return BookSet{}, asked
 	}
 	out := BookSet{ID: id, Name: known.name, Overview: known.overview, Picture: known.picture, Authors: []BookSetName{}, More: known.more,
 		LibraryOnly: asked != nil && !errors.Is(asked, metadata.ErrNotFound)}
+	if noSeries {
+		out.LibraryOnly = true
+		out.SourceNote = "openlibrary_no_series"
+	}
 	if known.id != "" {
-		out.ID = bookSourceID(known.id)
+		out.ID = mediafiles.BookQualifiedID(known.source, known.id)
 	}
 	if out.Name == "" && len(rows) > 0 {
 		out.Name = rows[0].Name
 	}
 	for _, a := range known.authors {
-		out.Authors = append(out.Authors, BookSetName{ID: bookSourceID(a.ID), Name: a.Name})
+		out.Authors = append(out.Authors, BookSetName{ID: mediafiles.BookQualifiedID(known.source, a.ID), Name: a.Name})
 	}
 	if series && len(known.authors) == 0 {
 		for _, b := range have {
@@ -171,23 +183,32 @@ func (s *Service) BookSetOf(ctx context.Context, series bool, id string, art fun
 			}
 		}
 	}
-	g := setGroups{series: series, sets: rows, sources: sources, now: s.now()}
+	rawSources := make([]string, 0, len(sources))
+	for _, s := range sources {
+		_, raw := mediafiles.SplitBookRef(s)
+		if raw != "" {
+			rawSources = append(rawSources, raw)
+		}
+	}
+	g := setGroups{series: series, sets: rows, sources: rawSources, now: s.now()}
 	if series {
 		g.group(BookSetName{ID: out.ID, Name: out.Name})
 	}
 	for _, r := range known.series {
-		g.group(BookSetName{ID: bookSourceID(r.ID), Name: r.Name})
+		g.group(BookSetName{ID: mediafiles.BookQualifiedID(known.source, r.ID), Name: r.Name})
 	}
-	g.fill(known.books, have, func(b metadata.BookRow) string { return coverLink(p.Cover(metadata.Book{ID: b.ID, Cover: b.Cover})) }, art)
+	g.fill(known.books, have, func(b metadata.BookRow) string {
+		return coverLink(p.Cover(metadata.Book{ID: b.ID, Source: b.Source, Cover: b.Cover}))
+	}, art)
 	out.Groups = g.sorted()
 	return out, nil
 }
 
-// setName names a stored author or series by the metadata server's id when it
+// setName names a stored author or series by the metadata source's id when it
 // has one, so its page opens also when the Library holds no book of it.
 func setName(r mediafiles.BookSetRow) BookSetName {
 	if r.SourceID != "" {
-		return BookSetName{ID: bookSourceID(r.SourceID), Name: r.Name}
+		return BookSetName{ID: mediafiles.BookQualifiedID("", r.SourceID), Name: r.Name}
 	}
 	return BookSetName{ID: strconv.FormatInt(r.ID, 10), Name: r.Name}
 }
@@ -230,7 +251,7 @@ func (g *setGroups) fill(rows []metadata.BookRow, have []mediafiles.SetBook, cov
 		if mine != nil && shown[mine.ID] || mine == nil && r.Adult {
 			continue
 		}
-		b := BookSetBook{ID: bookSourceID(r.ID), Name: r.Title, Forms: []string{}, Copies: []mediafiles.SetCopy{}, Adult: r.Adult, out: musicDate(r.FirstPublished)}
+		b := BookSetBook{ID: mediafiles.BookQualifiedID(r.Source, r.ID), Name: r.Title, Forms: []string{}, Copies: []mediafiles.SetCopy{}, Adult: r.Adult, out: musicDate(r.FirstPublished)}
 		if r.HasEbook {
 			b.Forms = append(b.Forms, mediafiles.BookEbook)
 		}
@@ -264,8 +285,8 @@ func (g *setGroups) fill(rows []metadata.BookRow, have []mediafiles.SetBook, cov
 			continue
 		}
 		b := BookSetBook{Forms: []string{}, Copies: []mediafiles.SetCopy{}}
-		if id := m.SourceIDs[mediafiles.BookIDKey]; id != "" {
-			b.ID = bookSourceID(id)
+		if src, id := mediafiles.TitleBookRef(m.Title); id != "" {
+			b.ID = mediafiles.BookQualifiedID(src, id)
 		}
 		b.own(m, art)
 		n := BookSetName{}

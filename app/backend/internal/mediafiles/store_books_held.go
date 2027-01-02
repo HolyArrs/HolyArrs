@@ -212,14 +212,19 @@ func RemoveMovedVersionTx(ctx context.Context, tx *sql.Tx, titleID, versionID in
 
 // AddBookNeverAddTx records a deleted book on the Never-add list if not already there.
 func AddBookNeverAddTx(ctx context.Context, tx *sql.Tx, t Title, by domain.Actor) error {
-	id := t.SourceIDs[BookIDKey]
-	if id == "" {
+	var check []string
+	for _, k := range []string{BookIDKey, BookOpenLibraryKey, "goodreads", BookISBNKey} {
+		if v := strings.TrimSpace(t.SourceIDs[k]); v != "" {
+			check = append(check, v)
+		}
+	}
+	if len(check) == 0 {
 		return nil
 	}
-	if on, err := BookOnNeverAdd(ctx, tx, []string{id}); err != nil || on {
+	if on, err := BookOnNeverAdd(ctx, tx, check); err != nil || on {
 		return err
 	}
-	ids := map[string]string{BookIDKey: id}
+	ids := map[string]string{}
 	for k, v := range t.SourceIDs {
 		ids[k] = v
 	}
@@ -263,7 +268,7 @@ func BookTitleSourceIDs(ctx context.Context, db *sql.DB, titleID int64) (bookID,
 	if t.Kind != "book" || t.State == "removed" {
 		return "", "", "", nil, nil, database.ErrNotFound
 	}
-	bookID = t.SourceIDs[BookIDKey]
+	_, bookID = TitleBookRef(t)
 	name = t.Name
 	rating = t.Rating
 	aRows, err := db.QueryContext(ctx, `SELECT a.source_id FROM book_author_titles l
@@ -342,18 +347,19 @@ func BookAuthorSourceByName(ctx context.Context, db database.Querier, name strin
 	return strings.TrimPrefix(strings.TrimSpace(sourceID), BookIDKey+":"), storedName, sourceID != "", nil
 }
 
-// BookAlreadyOrSkipped reports whether a book with holyarrs id bookID is or
-// was ever in the Library (including removed titles) or is on Never-add.
+// BookAlreadyOrSkipped reports whether a book with id bookID (HolyArrs or
+// Open Library) is or was ever in the Library (including removed titles) or
+// is on Never-add.
 func BookAlreadyOrSkipped(ctx context.Context, db database.Querier, bookID string) (bool, error) {
-	bookID = strings.TrimSpace(bookID)
+	_, bookID = SplitBookRef(bookID)
 	if bookID == "" {
 		return false, nil
 	}
 	var n int
 	err := db.QueryRowContext(ctx, `SELECT
-		(SELECT count(*) FROM titles WHERE kind = 'book' AND json_extract(source_ids, '$.holyarrs') = ?) +
-		(SELECT count(*) FROM never_add WHERE kind = 'book' AND json_extract(source_ids, '$.holyarrs') = ?)`,
-		bookID, bookID).Scan(&n)
+		(SELECT count(*) FROM titles WHERE kind = 'book' AND (json_extract(source_ids, '$.holyarrs') = ?1 OR json_extract(source_ids, '$.openlibrary') = ?1)) +
+		(SELECT count(*) FROM never_add WHERE kind = 'book' AND (json_extract(source_ids, '$.holyarrs') = ?1 OR json_extract(source_ids, '$.openlibrary') = ?1))`,
+		bookID).Scan(&n)
 	return n > 0, err
 }
 

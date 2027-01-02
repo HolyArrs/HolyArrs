@@ -114,8 +114,10 @@ type services struct {
 	// ImageBase is the metadata server's picture origin ("<server>/metadata/v1/img");
 	// its sharp artist photo is the first choice for every artist picture.
 	// Empty skips it.
-	ImageBase    string
-	ExtraRatings func(ctx context.Context, kind, id string) (metadata.ServerRatings, error)
+	ImageBase string
+	// OpenLibraryCovers is the Open Library cover host (or local test stand-in).
+	OpenLibraryCovers string
+	ExtraRatings      func(ctx context.Context, kind, id string) (metadata.ServerRatings, error)
 	// PluginDetails asks the metadata plugins for a Library title's texts (nil: none).
 	PluginDetails func(ctx context.Context, kind string, ids map[string]string) (metadata.DetailsFallback, bool)
 	// WikiTitle and WikiPerson read awards and the Wikipedia bio from the

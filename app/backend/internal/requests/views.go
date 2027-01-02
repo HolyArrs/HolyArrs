@@ -206,7 +206,7 @@ func (s *Service) Views(ctx context.Context, where string, args ...any) ([]View,
 			v.BookFormat = a.BookFormat
 			v.BookID = a.SourceIDs["holyarrs"]
 			if v.BookID == "" {
-				v.BookID = strings.TrimPrefix(a.Ref, "holyarrs:")
+				_, v.BookID = mediafiles.SplitBookRef(a.Ref)
 			}
 			if a.State == domain.AskAvailable {
 				if a.BookFormat == "audiobook" {

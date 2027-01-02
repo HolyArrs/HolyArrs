@@ -44,7 +44,7 @@ func (s *Service) LookupBooks(ctx context.Context, term string) ([]BookFound, er
 			}
 		}
 		f := BookFound{
-			AdoptMatch:   bookMatch(b.ID, b.Title, authors, b.FirstPublished, 1),
+			AdoptMatch:   bookMatchFor(b.Source, b.ID, b.Title, authors, b.FirstPublished, 1),
 			Subtitle:     b.Subtitle,
 			Editions:     bookEditions(b),
 			Authors:      authors,
@@ -52,8 +52,8 @@ func (s *Service) LookupBooks(ctx context.Context, term string) ([]BookFound, er
 			HasAudiobook: hasAudio,
 			Adult:        b.Adult,
 		}
-		f.Poster = coverLink(p.Cover(b))
-		f.TitleID, err = mediafiles.BookByIDs(ctx, s.Store.Read(), 0, append([]string{b.ID}, b.MergedFrom...), b.IDs)
+		f.Poster = CoverLink(p.Cover(b))
+		f.TitleID, err = findBookInLibrary(ctx, s.Store.Read(), 0, b)
 		return append(out, f), err
 	}
 	q := metadata.BookQuery{Text: term, Language: bookLanguage}
@@ -67,14 +67,14 @@ func (s *Service) LookupBooks(ctx context.Context, term string) ([]BookFound, er
 	for _, r := range page.Books {
 		authors := rowAuthors(r.Authors)
 		f := BookFound{
-			AdoptMatch:   bookMatch(r.ID, r.Title, authors, r.FirstPublished, 0),
+			AdoptMatch:   bookMatchFor(r.Source, r.ID, r.Title, authors, r.FirstPublished, 0),
 			Subtitle:     r.Subtitle,
 			Authors:      authors,
 			HasEbook:     r.HasEbook,
 			HasAudiobook: r.HasAudiobook,
 			Adult:        r.Adult,
 		}
-		f.Poster = coverLink(p.Cover(metadata.Book{ID: r.ID, Cover: r.Cover}))
+		f.Poster = CoverLink(p.Cover(metadata.Book{ID: r.ID, Source: r.Source, Cover: r.Cover}))
 		if f.TitleID, err = mediafiles.BookByIDs(ctx, s.Store.Read(), 0, []string{r.ID}, nil); err != nil {
 			return nil, err
 		}

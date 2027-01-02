@@ -21,7 +21,7 @@ func (t *Title) ForgetMatch() {
 // they share an id, and no id they both have differs.
 func (t Title) SameMatch(ids map[string]string) bool {
 	same := false
-	for _, k := range []string{"tmdb", "tvdb", "tvmaze", "imdb", "musicbrainz", BookIDKey} {
+	for _, k := range []string{"tmdb", "tvdb", "tvmaze", "imdb", "musicbrainz", BookIDKey, BookOpenLibraryKey} {
 		if a, b := t.SourceIDs[k], ids[k]; a != "" && b != "" {
 			if a != b {
 				return false

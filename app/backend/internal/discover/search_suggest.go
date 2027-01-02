@@ -332,7 +332,7 @@ func (h *Suggest) suggestBooks(ctx context.Context, view metadata.View, q string
 		if view.Max != "" && b.Adult {
 			continue
 		}
-		bid := strings.TrimPrefix(b.ID, mediafiles.BookIDKey+":")
+		_, bid := mediafiles.SplitBookRef(b.ID)
 		sub := "Book"
 		if len(b.Authors) > 0 {
 			sub = "Book · " + b.Authors[0]
@@ -416,7 +416,7 @@ func (h *Suggest) suggestLocal(r *http.Request, q, kind string, withMusic bool) 
 					if t.Year != nil && *t.Year > 0 {
 						row.Sub += " · " + strconv.Itoa(*t.Year)
 					}
-					row.BookID = t.SourceIDs[mediafiles.BookIDKey]
+					_, row.BookID = mediafiles.TitleBookRef(t)
 				} else {
 					row.Sub = map[string]string{"movie": "Movie", "show": "Show"}[t.Kind]
 					if t.Year != nil && *t.Year > 0 {

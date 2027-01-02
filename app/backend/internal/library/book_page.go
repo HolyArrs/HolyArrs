@@ -3,6 +3,7 @@ package library
 import (
 	"cmp"
 	"context"
+	"errors"
 	"path"
 	"slices"
 	"time"
@@ -17,6 +18,9 @@ import (
 type BookPage struct {
 	Copies   []BookPageCopy    `json:"copies"`
 	Editions []BookPageEdition `json:"editions"`
+	// MatchNote is set when switching metadata sources could not match this
+	// saved book with certainty; every saved detail and file was left intact.
+	MatchNote string `json:"match_note,omitempty"`
 }
 
 // BookPageCopy is one Version of the book.
@@ -70,6 +74,9 @@ type BookPageEdition struct {
 // BookPageOf reads the BookPage of a book, with file names when names is true.
 func BookPageOf(ctx context.Context, q database.Lister, titleID int64, names bool) (BookPage, error) {
 	out := BookPage{Copies: []BookPageCopy{}, Editions: []BookPageEdition{}}
+	if ts, err := database.Select[mediafiles.Title](ctx, q, "titles", "id = ? LIMIT 1", titleID); err == nil && len(ts) > 0 {
+		out.MatchNote = ts[0].BookMatchNote
+	}
 	versions, err := database.Select[mediafiles.Version](ctx, q, "versions", "title_id = ? ORDER BY is_main DESC, id", titleID)
 	if err != nil {
 		return out, err
@@ -156,9 +163,11 @@ type ShelfBook struct {
 type BookShelves struct {
 	Set    *BookShelf `json:"series,omitempty"`
 	Author *BookShelf `json:"author,omitempty"`
-	// LibraryOnly: the metadata server did not answer, so a shelf holds only
-	// what the Library has.
+	// LibraryOnly: the metadata source did not answer (or lacks series lists),
+	// so a shelf holds only what the Library has.
 	LibraryOnly bool `json:"library_only,omitempty"`
+	// SourceNote names why a shelf is partial (for example openlibrary_no_series).
+	SourceNote string `json:"source_note,omitempty"`
 }
 
 // ShelvesOfBook reads the BookShelves of a book: what the metadata server
@@ -206,7 +215,7 @@ func (s *Service) ShelvesOfBook(ctx context.Context, titleID int64, art func([]s
 				continue
 			}
 			shown[r.ID] = true
-			row := ShelfBook{ID: bookSourceID(r.ID), Name: r.Title, Forms: []mediafiles.KinForm{}, Adult: r.Adult}
+			row := ShelfBook{ID: mediafiles.BookQualifiedID(r.Source, r.ID), Name: r.Title, Forms: []mediafiles.KinForm{}, Adult: r.Adult}
 			if d := musicDate(r.FirstPublished); d != nil {
 				row.Year = d.Year()
 			}
@@ -217,7 +226,7 @@ func (s *Service) ShelvesOfBook(ctx context.Context, titleID int64, art func([]s
 			}
 			row.Position = at(r)
 			if row.Poster == "" {
-				row.Poster = coverLink(p.Cover(metadata.Book{ID: r.ID, Cover: r.Cover}))
+				row.Poster = coverLink(p.Cover(metadata.Book{ID: r.ID, Source: r.Source, Cover: r.Cover}))
 			}
 			out.Books = append(out.Books, row)
 		}
@@ -236,15 +245,22 @@ func (s *Service) ShelvesOfBook(ctx context.Context, titleID int64, art func([]s
 	if kin.SetRow != 0 {
 		var rows []metadata.BookRow
 		if kin.SetSource != "" {
-			set, err := p.Series(ctx, kin.SetSource)
-			out.LibraryOnly = out.LibraryOnly || err != nil
+			_, rawSetID := mediafiles.SplitBookRef(kin.SetSource)
+			set, err := p.Series(ctx, rawSetID)
+			if errors.Is(err, metadata.ErrBookSeriesUnavailable) {
+				out.LibraryOnly = true
+				out.SourceNote = "openlibrary_no_series"
+			} else {
+				out.LibraryOnly = out.LibraryOnly || err != nil
+			}
 			rows = set.Books
 		}
 		mine := slices.DeleteFunc(slices.Clone(have), func(b mediafiles.KinBook) bool { return !b.InSet })
 		slices.SortStableFunc(mine, func(a, b mediafiles.KinBook) int { return cmp.Compare(orderOf(a), orderOf(b)) })
 		out.Set = shelf(kin.SetName, rows, func(r metadata.BookRow) string {
+			_, rawSetID := mediafiles.SplitBookRef(kin.SetSource)
 			for _, p := range r.Series {
-				if p.ID == kin.SetSource {
+				if p.ID == rawSetID {
 					return p.Position
 				}
 			}
@@ -254,7 +270,8 @@ func (s *Service) ShelvesOfBook(ctx context.Context, titleID int64, art func([]s
 	if kin.AuthorRow != 0 {
 		var rows []metadata.BookRow
 		if kin.AuthorSource != "" {
-			author, err := p.Author(ctx, kin.AuthorSource, 1)
+			_, rawAuthorID := mediafiles.SplitBookRef(kin.AuthorSource)
+			author, err := p.Author(ctx, rawAuthorID, 1)
 			out.LibraryOnly = out.LibraryOnly || err != nil
 			rows = author.Books
 		}

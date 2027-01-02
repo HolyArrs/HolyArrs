@@ -30,9 +30,13 @@ func setTables(series bool) (rows, links, key string) {
 // source's ids. More than one answers when the source merged them.
 func BookSetRows(ctx context.Context, q database.Lister, series bool, id int64, sources []string) ([]BookSetRow, error) {
 	table, _, _ := setTables(series)
-	named := make([]string, len(sources))
-	for i, s := range sources {
-		named[i] = BookIDKey + ":" + s
+	named := make([]string, 0, len(sources))
+	for _, s := range sources {
+		site, val := SplitBookRef(s)
+		if val == "" {
+			continue
+		}
+		named = append(named, site+":"+val)
 	}
 	raw, err := json.Marshal(named)
 	if err != nil {
@@ -110,6 +114,7 @@ func SetBooks(ctx context.Context, q database.Lister, series bool, sets []BookSe
 	was := "json_extract(source_ids, '$." + BookWasKey + "')"
 	titles, err := database.Select[Title](ctx, q, "titles", `kind = 'book' AND state != 'removed' AND (id IN (`+linked+`)
 		OR json_extract(source_ids, '$.`+BookIDKey+`') IN (SELECT value FROM json_each(?2))
+		OR json_extract(source_ids, '$.`+BookOpenLibraryKey+`') IN (SELECT value FROM json_each(?2))
 		OR `+was+` IS NOT NULL AND EXISTS (SELECT 1 FROM json_each(?2) j WHERE instr(',' || `+was+` || ',', ',' || j.value || ',') > 0)) ORDER BY id`, string(rawSets), string(rawServer))
 	if err != nil || len(titles) == 0 {
 		return nil, err
@@ -118,7 +123,11 @@ func SetBooks(ctx context.Context, q database.Lister, series bool, sets []BookSe
 	at := map[int64]*SetBook{}
 	titleIDs := make([]int64, len(titles))
 	for i, t := range titles {
-		out[i] = SetBook{Title: t, ServerIDs: append(bookWasIDs(t), t.SourceIDs[BookIDKey])}
+		sids := append(bookWasIDs(t), t.SourceIDs[BookIDKey])
+		if ol := t.SourceIDs[BookOpenLibraryKey]; ol != "" {
+			sids = append(sids, ol)
+		}
+		out[i] = SetBook{Title: t, ServerIDs: sids}
 		at[t.ID], titleIDs[i] = &out[i], t.ID
 	}
 	raw := idsJSON(titleIDs)

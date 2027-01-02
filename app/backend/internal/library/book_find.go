@@ -203,7 +203,11 @@ func bookNames(b metadata.Book) []string {
 
 // bookMatch is a found book as the import page shows it.
 func bookMatch(id, title string, authors []string, first string, score float64) AdoptMatch {
-	m := AdoptMatch{ID: mediafiles.BookIDKey + ":" + id, Name: title, Score: score, Disambiguation: strings.Join(authors, ", ")}
+	return bookMatchFor("", id, title, authors, first, score)
+}
+
+func bookMatchFor(source, id, title string, authors []string, first string, score float64) AdoptMatch {
+	m := AdoptMatch{ID: mediafiles.BookQualifiedID(source, id), Name: title, Score: score, Disambiguation: strings.Join(authors, ", ")}
 	if d := musicDate(first); d != nil {
 		m.Year = d.Year()
 	}
@@ -212,18 +216,35 @@ func bookMatch(id, title string, authors []string, first string, score float64) 
 
 func (b foundBook) match() AdoptMatch {
 	if b.book != nil {
-		m := bookMatch(b.book.ID, b.book.Title, authorNames(*b.book), b.book.FirstPublished, b.score)
-		m.Poster = coverLink(b.cover)
+		m := bookMatchFor(b.book.Source, b.book.ID, b.book.Title, authorNames(*b.book), b.book.FirstPublished, b.score)
+		m.Poster = CoverLink(b.cover)
 		return m
 	}
-	return bookMatch(b.row.ID, b.row.Title, rowAuthors(b.row.Authors), b.row.FirstPublished, b.score)
+	return bookMatchFor(b.row.Source, b.row.ID, b.row.Title, rowAuthors(b.row.Authors), b.row.FirstPublished, b.score)
 }
 
-// coverLink is where the app's own pages get a cover: its artwork cache, never
-// the metadata server.
-func coverLink(u string) string {
+// CoverLink turns a metadata cover address (HolyArrs server or Open Library)
+// into this app's artwork cache route, so the browser never calls external
+// picture hosts directly.
+func CoverLink(u string) string {
+	if strings.HasPrefix(u, "/api/v1/artwork/") {
+		return u
+	}
 	if _, rest, ok := strings.Cut(u, "/metadata/v1/img/"); ok {
 		return "/api/v1/artwork/img/" + rest
 	}
+	// Open Library cover URL: .../b/id/<num>-L.jpg?default=false or .../a/id/<num>-M.jpg?default=false
+	for _, kind := range []string{"b", "a"} {
+		if _, rest, ok := strings.Cut(u, "/"+kind+"/id/"); ok {
+			num, _, ok2 := strings.Cut(rest, "-")
+			if ok2 {
+				if _, valid := metadata.OpenLibraryCoverURL(metadata.OpenLibraryCovers, kind, num); valid {
+					return "/api/v1/artwork/openlibrary/" + kind + "/" + num
+				}
+			}
+		}
+	}
 	return ""
 }
+
+func coverLink(u string) string { return CoverLink(u) }

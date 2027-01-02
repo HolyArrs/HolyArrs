@@ -15,13 +15,14 @@ import (
 
 // outsideHosts are the sources only the metadata server may call: an
 // install asks the server, which asks once and keeps the answer.
-var outsideHosts = []string{"api.deezer.com", "wikipedia.org", "musicbrainz.org", "api.tvmaze.com", "coverartarchive.org"}
+var outsideHosts = []string{"api.deezer.com", "wikipedia.org", "musicbrainz.org", "api.tvmaze.com", "coverartarchive.org", "openlibrary.org", "covers.openlibrary.org"}
 
 // standInFiles are the direct clients, kept only as a developer stand-in
 // (HOLYARRS_DIRECT_SOURCES=1, or a stand-in address in tests) and off for
 // installs; TestDirectSourcesOffByDefault checks that they are off.
 var standInFiles = map[string]bool{
 	"internal/metadata/musicbrainz.go":   true, // MusicBrainz (stand-in, Settings > Music URL)
+	"internal/metadata/openlibrary.go":   true, // Open Library (Your own keys books)
 	"internal/metadata/tvmaze.go":        true, // TVmaze
 	"internal/metadata/artist_images.go": true, // Deezer
 	"internal/metadata/deezer_artist.go": true, // Deezer and Wikipedia bios

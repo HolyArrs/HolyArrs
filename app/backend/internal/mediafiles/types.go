@@ -73,6 +73,7 @@ type Title struct {
 	SearchAdded    []string          `db:"search_added,json"`
 	SourceIDs      map[string]string `db:"source_ids,json"`
 	MetadataSource string            `db:"metadata_source"` // tmdb, tvmaze, tvdb, musicbrainz, local, or a books source
+	BookMatchNote  string            `db:"book_match_note"` // plain notice when a book could not be matched after switching sources
 	EpisodeOrder   *string           `db:"episode_order"`
 	EpisodeGroupID *string           `db:"episode_group_id"` // the TMDB episode order followed; nil: TMDB's own
 	KeepUpToDate   bool              `db:"keep_up_to_date"`

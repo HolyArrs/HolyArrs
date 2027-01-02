@@ -1,8 +1,10 @@
 package discover
 
 import (
+	"errors"
 	"net/http"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
@@ -80,6 +82,44 @@ func TVDBArtwork(w http.ResponseWriter, r *http.Request, c *library.ArtworkCache
 		return
 	}
 	ServeRemoteArtwork(w, r, c, misses, src, library.ServeArtwork)
+}
+
+// OpenLibraryArtwork serves an Open Library cover or author photo through the
+// artwork cache, so the browser never calls covers.openlibrary.org directly.
+// Held back while the books switch is off.
+func OpenLibraryArtwork(w http.ResponseWriter, r *http.Request, coversBase string, c *library.ArtworkCache, misses *ArtworkBudget) {
+	if c == nil || !startup.FeatureOn(startup.Books) {
+		http.NotFound(w, r)
+		return
+	}
+	src, ok := metadata.OpenLibraryCoverURL(coversBase, r.PathValue("kind"), r.PathValue("id"))
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+	name := library.ArtworkName(src)
+	p, ok := c.Path(name)
+	if ok {
+		c.Recheck(src, nil)
+	} else {
+		if !misses.MissOK(w, r) {
+			return
+		}
+		if _, err := c.Fetch(r.Context(), src); err != nil {
+			var st *library.ArtworkStatusError
+			if errors.As(err, &st) && st.Code == http.StatusNotFound {
+				http.NotFound(w, r)
+				return
+			}
+			http.Error(w, "picture unavailable", http.StatusNotFound)
+			return
+		}
+		if p, ok = c.Path(name); !ok {
+			http.NotFound(w, r)
+			return
+		}
+	}
+	library.ServeArtwork(w, r, name, p)
 }
 
 // ServeRemoteArtwork sends the picture at src from the artwork cache with

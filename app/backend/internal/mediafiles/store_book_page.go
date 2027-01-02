@@ -89,7 +89,15 @@ func KinBooks(ctx context.Context, q database.Lister, k BookKin) ([]KinBook, err
 	out := make([]KinBook, len(titles))
 	at := map[int64]*KinBook{}
 	for i, t := range titles {
-		out[i] = KinBook{TitleID: t.ID, ServerID: t.SourceIDs[BookIDKey], WasIDs: bookWasIDs(t), Name: t.Name, Year: t.Year, Artwork: t.Artwork, Forms: []KinForm{}}
+		_, sid := TitleBookRef(t)
+		was := bookWasIDs(t)
+		if ol := t.SourceIDs[BookOpenLibraryKey]; ol != "" && ol != sid {
+			was = append(was, ol)
+		}
+		if h := t.SourceIDs[BookIDKey]; h != "" && h != sid {
+			was = append(was, h)
+		}
+		out[i] = KinBook{TitleID: t.ID, ServerID: sid, WasIDs: was, Name: t.Name, Year: t.Year, Artwork: t.Artwork, Forms: []KinForm{}}
 		at[t.ID] = &out[i]
 	}
 	rows, err := q.QueryContext(ctx, `SELECT title_id, 1, position, sort_position FROM book_series_titles WHERE series_id = ?1

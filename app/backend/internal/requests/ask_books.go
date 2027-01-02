@@ -92,7 +92,8 @@ func (s *Service) askBook(ctx context.Context, p Person, id, format string, retr
 		return Result{}, err
 	}
 	now := s.now()
-	sourceIDs := map[string]string{mediafiles.BookIDKey: b.ID}
+	src := metadata.BookSourceKind(b.Source)
+	sourceIDs := map[string]string{src: b.ID}
 	for k, v := range b.IDs {
 		if v != "" {
 			sourceIDs[k] = v
@@ -100,14 +101,14 @@ func (s *Service) askBook(ctx context.Context, p Person, id, format string, retr
 	}
 	a := domain.Ask{
 		Kind:       "book",
-		Ref:        mediafiles.BookIDKey + ":" + b.ID,
+		Ref:        mediafiles.BookQualifiedID(src, b.ID),
 		SourceIDs:  sourceIDs,
 		Seasons:    []int{},
 		Albums:     []domain.AskAlbum{},
 		Episodes:   []domain.AskEpisodes{},
 		BookFormat: format,
 		Name:       b.Title,
-		Poster:     s.Library.Books.Cover(b),
+		Poster:     library.CoverLink(s.Library.Books.Cover(b)),
 		State:      domain.AskAsked,
 		AskedBy:    p.UserID,
 		AskedAt:    now,
@@ -223,7 +224,15 @@ func (s *Service) addBookForAsk(ctx context.Context, a domain.Ask, set Settings,
 	}
 	bookID := a.SourceIDs[mediafiles.BookIDKey]
 	if bookID == "" {
-		bookID = strings.TrimPrefix(a.Ref, mediafiles.BookIDKey+":")
+		bookID = a.SourceIDs[mediafiles.BookOpenLibraryKey]
+	}
+	if bookID == "" {
+		_, bookID = mediafiles.SplitBookRef(a.Ref)
+	}
+	bookRef := a.Ref
+	if !strings.Contains(bookRef, ":") && bookID != "" {
+		site, id := mediafiles.SplitBookRef(bookID)
+		bookRef = site + ":" + id
 	}
 	tid, err := mediafiles.BookByIDs(ctx, db, 0, []string{bookID}, a.SourceIDs)
 	if err != nil {
@@ -231,7 +240,7 @@ func (s *Service) addBookForAsk(ctx context.Context, a domain.Ask, set Settings,
 	}
 	if tid == 0 {
 		keep := true
-		tid, _, err = s.Library.AddBook(ctx, a.Ref, library.BookAddOptions{
+		tid, _, err = s.Library.AddBook(ctx, bookRef, library.BookAddOptions{
 			Forms: []library.BookForm{{
 				Format:          format,
 				PickRulesID:     rulesID,
