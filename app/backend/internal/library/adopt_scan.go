@@ -667,10 +667,11 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 	return n, nil
 }
 
-// linkFoundMovie links the one found video, extras aside, in a movie Version's folder to
+// linkFoundMovie links the one found video in a movie Version's folder to
 // its slot when the slot has no file and no running download, as Radarr does
 // with a file another app placed: once the file is there the movie is no
-// longer wanted. A file that does not fit (edition, audio) stays a note.
+// longer wanted. Extras and files set to Leave alone are not counted. A file
+// that does not fit (edition, audio) stays a note.
 func (s *Service) linkFoundMovie(ctx context.Context, lf mediafiles.LibraryFolder, v mediafiles.Version, by domain.Actor) error {
 	notes, err := database.Select[mediafiles.File](ctx, s.Store.Read(), "files", "version_id = ? AND origin = 'found' AND state = 'present'", v.ID)
 	if err != nil || len(notes) == 0 {
@@ -678,10 +679,15 @@ func (s *Service) linkFoundMovie(ctx context.Context, lf mediafiles.LibraryFolde
 	}
 	var linked int
 	_ = s.Store.Read().QueryRowContext(ctx, "SELECT count(*) FROM files WHERE version_id = ? AND origin != 'found' AND state = 'present'", v.ID).Scan(&linked)
-	var only, extras, parts []mediafiles.File
+	var only, extras, parts, alone []mediafiles.File
 	names, minutes := s.namesAndMinutes(ctx, v.TitleID)
 	for _, f := range notes {
 		if len(f.SlotIDs) > 0 || f.Protected {
+			continue
+		}
+		// A file a person set to Leave alone is not tried again.
+		if f.LeftoverDismissed {
+			alone = append(alone, f)
 			continue
 		}
 		rel := strings.TrimPrefix(f.RelativePath, v.FolderName+"/")
@@ -714,6 +720,18 @@ func (s *Service) linkFoundMovie(ctx context.Context, lf mediafiles.LibraryFolde
 	}
 	if len(only) != 1 {
 		return nil
+	}
+	// One part of a split movie is no whole movie, also when a person set
+	// its other part to Leave alone: the folder on disk still holds both. A
+	// part noticed only now sends the movie to Review, as both would have.
+	// With part names this asks the metadata server at each scan.
+	if len(alone) > 0 && s.maybeSplitCopy(ctx, v.TitleID, v.ID, only[0].RelativePath) {
+		if linked == 0 {
+			if err := s.holdSplitMovie(ctx, lf, v, slices.Concat(only, alone), by); err != nil {
+				return err
+			}
+		}
+		return s.markLeftovers(ctx, only, "movie_more_than_one")
 	}
 	_, err = s.adoptMovieCopy(ctx, v.TitleID, v.ID, CopyAdoption{RelativePath: only[0].RelativePath}, true, by)
 	if errors.Is(err, ErrCopyChoice) {
@@ -750,50 +768,4 @@ func (s *Service) handleRescan(ctx context.Context, r *jobs.Run) error {
 	res, err := s.Rescan(ctx, JobActor(r))
 	r.SetResult(map[string]any{"folders": res.Folders, "unreachable": res.Unreachable, "missing": res.Missing, "back": res.Back, "found": res.Found})
 	return err
-}
-
-// ScanWants says whether a scan reads the Library folder entry e: a
-// folder, not hidden or kept by a NAS, sorting after after.
-func ScanWants(e os.DirEntry, after string) bool {
-	return e.IsDir() && !strings.HasPrefix(e.Name(), ".") && !NasSystemDir(e.Name()) && (after == "" || e.Name() > after)
-}
-
-// ScanTotal is how many folders one scan reads: those it wants, at most limit.
-func ScanTotal(ents []os.DirEntry, after string, limit int) int {
-	n := 0
-	for _, e := range ents {
-		if ScanWants(e, after) {
-			n++
-		}
-	}
-	return min(n, limit)
-}
-
-// ScanPlace is how many folders a scan from the start reads in all, and
-// how many of them sort at or before after.
-func ScanPlace(ents []os.DirEntry, after string) (before, total int) {
-	for _, e := range ents {
-		if ScanWants(e, "") {
-			total++
-			if after != "" && e.Name() <= after {
-				before++
-			}
-		}
-	}
-	return before, total
-}
-
-type scanProgressKey struct{}
-
-// WithScanProgress makes the folder scans run under ctx tell f how many
-// folders are read so far out of how many, so a long scan shows progress.
-func WithScanProgress(ctx context.Context, f func(done, total int)) context.Context {
-	return context.WithValue(ctx, scanProgressKey{}, f)
-}
-
-// ReportScan tells the scan's progress hook, if any, how far it is.
-func ReportScan(ctx context.Context, done, total int) {
-	if f, ok := ctx.Value(scanProgressKey{}).(func(done, total int)); ok {
-		f(done, total)
-	}
 }
