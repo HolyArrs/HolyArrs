@@ -171,7 +171,8 @@ test("an episode's History lists only that episode", async () => {
 	await titleAction(page, 'More actions', 'All history');
 	await expect(page).toHaveURL(/\/downloads\/history\?title=\d+/);
 	// History rows name the title, the episodes and a kind word; the kind is on data-kind.
-	await expect(page.locator('[data-testid="history-row"][data-kind="adopted"]').filter({ hasText: 'Quarry Bells' })).toBeVisible();
+	// Two of these: the import, and the episode's file matched back by hand.
+	await expect(page.locator('[data-testid="history-row"][data-kind="adopted"]').filter({ hasText: 'Quarry Bells' })).toHaveCount(2);
 	await expect(page.locator('[data-testid="history-row"][data-kind="episodes_removed"]').filter({ hasText: /3 episodes/ })).toBeVisible();
 });
 
