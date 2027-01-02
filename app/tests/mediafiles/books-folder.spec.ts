@@ -66,14 +66,13 @@ for (const [name, width] of [['desktop', 1280], ['phone', 390]] as const) {
 		await link.click();
 		await expect(page.getByTestId('folder-settings')).toBeVisible();
 
-		// Removing it leaves the folder on disk and removes its card (and the group when no other books folder stays).
+		// Removing it leaves the folder on disk and its group goes with it.
 		const call = await api(page);
-		const all = ((await (await call('GET', '/library-folders')).json()) as { library_folders: { id: number; kind: string; path: string }[] }).library_folders;
+		const all = ((await (await call('GET', '/library-folders')).json()) as { library_folders: { id: number; path: string }[] }).library_folders;
 		expect((await call('DELETE', `/library-folders/${all.find((f) => f.path === path)!.id}`)).status()).toBe(204);
 		await page.goto('/settings/library-folders');
 		await expect(page.locator('.fl-group').first()).toBeVisible();
-		await expect(card).toHaveCount(0);
-		if (all.filter((f) => f.kind === 'book' && f.path !== path).length === 0) await expect(group).toHaveCount(0);
+		await expect(group).toHaveCount(0);
 		await page.context().close();
 	});
 }

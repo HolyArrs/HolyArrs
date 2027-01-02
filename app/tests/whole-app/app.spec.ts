@@ -1,6 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { oldKey, oldRadarrPort } from '../fakes/index.mjs';
+import { api } from '../helpers/api.ts';
 import { axe } from '../helpers/axe.ts';
 import { finishFirstRun, moviesDir, newOwner, owner, plainForm, signIn, signOut, noSidewaysScroll, libraryStatus, libraryView, addFromSearch, reachSetupAccount } from '../helpers/helpers.ts';
 
@@ -277,6 +278,10 @@ test('first run makes the owner, adds the key and folder, then returns Home', as
 	await expect(gettingStarted.getByText(/TMDB/)).toHaveCount(0);
 	await expect(page.getByText('Metadata server is down')).toHaveCount(0);
 	await expect(gettingStarted.getByRole('link', { name: /Choose a Library folder.*\(done\)/ })).toBeVisible();
+	// Remove the empty setup Books folder so books specs start with their own folders while Books stays on.
+	const call = await api(page);
+	const lfs = ((await (await call('GET', '/library-folders')).json()) as { library_folders: { id: number; kind: string }[] }).library_folders;
+	for (const lf of lfs) if (lf.kind === 'book') expect((await call('DELETE', `/library-folders/${lf.id}`)).status()).toBe(204);
 });
 
 test('sign out, wrong password, then sign in', async () => {
