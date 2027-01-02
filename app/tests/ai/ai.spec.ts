@@ -198,6 +198,43 @@ test('a plugin tool that changes things shows its name and arguments to approve'
 	await page.unrouteAll();
 });
 
+test('a decision says what it does and what it covers', async () => {
+	const base = { tool: 'decide', client: 'Claude Desktop', approved: false, expires_in_s: 600, made: '2026-12-03T12:00:00Z' };
+	const items = [
+		{ ...base, token: 'd1', title: 'Copper Valley', action: 'stop', choice: 'S01E02' },
+		{ ...base, token: 'd2', title: 'Driftwood Moon', year: 2014, action: 'import' }
+	];
+	await page.route('**/api/v1/ai/approvals', (r) => r.fulfill({ json: { enabled: true, approvals: items } }));
+	await page.goto('/ai/approve');
+	const cards = page.getByTestId('ai-approve-item');
+	await expect(cards.nth(0).getByRole('heading')).toHaveText('Stop looking for Copper Valley');
+	await expect(cards.nth(0).getByTestId('ai-approve-choice')).toHaveText('S01E02');
+	await expect(cards.nth(0).getByTestId('ai-approve-replaces')).toHaveCount(0);
+	await expect(cards.nth(1).getByRole('heading')).toHaveText('Import the finished file for Driftwood Moon (2014)');
+	await expect(cards.nth(1).getByTestId('ai-approve-replaces')).toContainText('replaces the current file');
+	await page.unrouteAll();
+});
+
+test('matching leftover files lists each file with its episode', async () => {
+	const matches = [
+		{ file: 'Copper Valley/Extras/The.Runaway.Mine.1080p.WEB-DL.H264-GRP.mkv', to: 'S00E02 The Runaway Mine' },
+		{ file: 'Copper Valley/Copper.Valley.Behind.the.Valley.mkv', to: 'S01E02 Behind the Valley' }
+	];
+	const item = { token: 'm1', tool: 'match_leftovers', client: 'Claude Desktop', approved: false, expires_in_s: 600, made: '2026-12-03T12:00:00Z', title: 'Copper Valley', matches };
+	await page.route('**/api/v1/ai/approvals', (r) => r.fulfill({ json: { enabled: true, approvals: [item] } }));
+	await page.goto('/ai/approve');
+	const card = page.getByTestId('ai-approve-item');
+	await expect(card.getByRole('heading')).toHaveText('Match leftover files of Copper Valley');
+	const lines = card.getByTestId('ai-approve-matches').getByRole('listitem');
+	await expect(lines).toHaveCount(2);
+	await expect(lines.nth(0)).toContainText('The.Runaway.Mine.1080p');
+	await expect(lines.nth(0)).toContainText('S00E02 The Runaway Mine');
+	await page.setViewportSize({ width: 375, height: 800 });
+	await noSidewaysScroll(page);
+	await page.setViewportSize({ width: 1280, height: 720 });
+	await page.unrouteAll();
+});
+
 test('search in plain words shows what it understood', async () => {
 	await page.goto('/search?q=' + encodeURIComponent('driftwood moon movie'));
 	const plain = page.getByTestId('search-plain');

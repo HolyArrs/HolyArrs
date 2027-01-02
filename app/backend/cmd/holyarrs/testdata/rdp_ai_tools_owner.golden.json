@@ -451,6 +451,86 @@
       },
       "name": "list_episodes",
       "title": "List a show's episodes"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "description": "List the video files in a show's folder that fill no episode, why, and the episodes their names give, if any. Files the person chose to leave alone are not listed. The show's id comes from list_library. Read only.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "description": "Which page, from 1 (default 1). The answer says how many pages there are.",
+            "type": "integer"
+          },
+          "show_id": {
+            "description": "The show's id.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "show_id"
+        ],
+        "type": "object"
+      },
+      "name": "list_leftovers",
+      "title": "List a show's leftover files"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": false
+      },
+      "description": "Match a show's leftover files to its episodes. Compare the names from list_leftovers with list_episodes (missing true), and leave a file out when its name does not say which episode it is. Files stay where they are on disk, and an episode that has a file is refused. The first call returns a summary and a confirm_token; call again with the token after the person approves it at the approve_at link.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm_token": {
+            "description": "Leave out on the first call. Send the confirm_token from the first answer after the person approved it at the approve_at link.",
+            "type": "string"
+          },
+          "matches": {
+            "description": "The files to match, each one once.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "episodes": {
+                  "description": "The episodes the file holds, like [\"S01E01\"]. Season 0 is the specials.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 20,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "file_id": {
+                  "description": "The file_id from list_leftovers.",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "file_id",
+                "episodes"
+              ],
+              "type": "object"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "type": "array"
+          },
+          "show_id": {
+            "description": "The show's id.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "show_id",
+          "matches"
+        ],
+        "type": "object"
+      },
+      "name": "match_leftovers",
+      "title": "Match leftover files"
     }
   ]
 }

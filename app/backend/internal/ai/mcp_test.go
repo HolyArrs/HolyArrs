@@ -52,7 +52,10 @@ func newRig(t *testing.T) *rig {
 		case r.URL.Path == "/api/v1/needs-decision":
 			webserver.WriteJSON(w, http.StatusOK, map[string]any{"items": []any{
 				map[string]any{"slot_id": 5, "title": "Some Movie", "why": "ran_out"},
-				map[string]any{"slot_id": 6, "title": "Other Show", "why": "conflict"},
+				map[string]any{"slot_id": 6, "title": "Other Show", "why": "conflict", "kind": "show",
+					"episode":       map[string]any{"slot_id": 6, "label": "S01E02"},
+					"pack":          []any{map[string]any{"slot_id": 6, "label": "S01E02"}, map[string]any{"slot_id": 7, "label": "S01E03"}, map[string]any{"slot_id": 8, "label": "S01E04"}},
+					"pack_slot_ids": []any{6, 8}},
 			}, "count": 2})
 		case r.Method == http.MethodPost && strings.HasPrefix(r.URL.Path, "/api/v1/needs-decision/") && strings.HasSuffix(r.URL.Path, "/decide"):
 			var body struct {

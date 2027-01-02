@@ -158,7 +158,7 @@ func (h *Handlers) tools() []toolSpec {
 				"replace":       map[string]any{"type": "boolean", "description": "Import only: put the file in place of the one the title already has, deleting the old one. Asks the person first."},
 				"confirm_token": tokProp}, "slot_id", "action"),
 			off: needPerm(webserver.PermManageLibrary, always), run: toolDecide},
-	}, listTools()...)
+	}, append(listTools(), leftoverTools()...)...)
 }
 
 // callTool runs one tool; wait is set when the key is over its action limit.
@@ -695,6 +695,12 @@ func toolDecide(h *Handlers, r *http.Request, who webserver.Caller, args map[str
 			will = "Import the finished file for " + title + " and delete the file it has now."
 		}
 		summary := map[string]any{"slot_id": id, "action": action, "title": title, "why": slot["why"], "will_do": will}
+		if slot["year"] != nil {
+			summary["year"] = slot["year"]
+		}
+		if parts := decisionParts(slot, args["pack"] == true); parts != "" {
+			summary["choice"] = parts
+		}
 		out, goAhead, err := h.confirmStep(r, who, "decide", args, summary)
 		if err != nil || !goAhead {
 			return out, err

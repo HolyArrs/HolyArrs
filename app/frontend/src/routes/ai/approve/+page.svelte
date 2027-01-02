@@ -7,7 +7,7 @@
 	import { api, message } from '#lib/core/api.ts';
 
 	// An AI app asked to do something as this person; it waits here until they approve or deny it.
-	type Item = { token: string; tool: string; client: string; approved: boolean; expires_in_s: number; tmdb_id?: string; kind?: string; name?: string; year?: number; choice?: string; library_folder?: string; plugin_tool?: string; args?: string };
+	type Item = { token: string; tool: string; client: string; approved: boolean; expires_in_s: number; tmdb_id?: string; kind?: string; name?: string; year?: number; choice?: string; library_folder?: string; plugin_tool?: string; args?: string; title?: string; action?: string; matches?: { file: string; to: string }[] };
 
 	let items = $state<Item[] | null>(null);
 	let error = $state('');
@@ -39,6 +39,11 @@
 
 	const label = (it: Item) => {
 		if (it.plugin_tool) return t('arrapi.aiApprove.pluginTool', { tool: it.plugin_tool });
+		if (it.tool === 'decide') {
+			const name = it.year ? `${it.title} (${it.year})` : (it.title ?? '');
+			return it.action === 'import' ? t('arrapi.aiApprove.import', { name }) : t('arrapi.aiApprove.stop', { name });
+		}
+		if (it.tool === 'match_leftovers') return t('arrapi.aiApprove.match', { name: it.title ?? '' });
 		const name = it.name ? (it.year ? `${it.name} (${it.year})` : it.name) : `TMDB ${it.tmdb_id ?? ''}`;
 		return it.kind === 'show' ? t('arrapi.aiApprove.askShow', { name }) : t('arrapi.aiApprove.askMovie', { name });
 	};
@@ -60,6 +65,13 @@
 			<div class="card" data-testid="ai-approve-item">
 				<h2>{label(it)}</h2>
 				{#if it.choice}<p class="choice" data-testid="ai-approve-choice">{it.choice}</p>{/if}
+				{#if it.tool === 'decide' && it.action === 'import'}<p class="choice" data-testid="ai-approve-replaces">{t('arrapi.aiApprove.importReplaces')}</p>{/if}
+				{#if it.matches}
+					<p class="small muted">{t('arrapi.aiApprove.matchStays')}</p>
+					<ul class="matches" data-testid="ai-approve-matches">
+						{#each it.matches as m, i (i)}<li><span class="file"><bdi>{m.file}</bdi></span><strong>{m.to}</strong></li>{/each}
+					</ul>
+				{/if}
 				{#if it.library_folder}<p class="choice" data-testid="ai-approve-folder">{t('arrapi.aiApprove.folder', { name: it.library_folder })}</p>{/if}
 				{#if it.plugin_tool && it.args && it.args !== '{}'}<pre class="args" data-testid="ai-approve-args">{it.args}</pre>{/if}
 				<p class="small muted">
@@ -101,6 +113,22 @@
 	.choice {
 		margin: 0 0 var(--s-2);
 		overflow-wrap: anywhere;
+	}
+	.matches {
+		display: grid;
+		gap: var(--s-3);
+		margin: var(--s-3) 0;
+		padding: 0;
+		list-style: none;
+		overflow-wrap: anywhere;
+	}
+	.matches strong {
+		display: block;
+		font-weight: 500;
+	}
+	.matches .file {
+		color: var(--text-muted);
+		font-size: var(--text-sm, 13px);
 	}
 	.args {
 		margin: 0 0 var(--s-2);
