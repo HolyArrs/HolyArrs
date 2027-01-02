@@ -376,11 +376,12 @@ func (h *Handlers) streamFile(w http.ResponseWriter, r *http.Request) {
 }
 
 // widgets serves the Home cards, re-checking every row link against the
-// owner's current website list: a plugin's card is checked only when it
-// sends it, so a host the owner removes (or a plugin that waits on a new
-// host) must not keep its link on Home, the way title sections re-check
-// on every read.
+// pages the person may open and the owner's current website list: a plugin's
+// card is checked only when it sends it, so a host the owner removes (or a
+// plugin that waits on a new host) must not keep its link on Home, the way
+// title sections re-check on every read.
 func (h *Handlers) widgets(w http.ResponseWriter, r *http.Request) {
+	who, _ := webserver.From(r.Context())
 	ws := h.Reg.Widgets()
 	if ws == nil {
 		ws = []Widget{}
@@ -392,19 +393,26 @@ func (h *Handlers) widgets(w http.ResponseWriter, r *http.Request) {
 		rows := make([]CardRow, len(ws[i].Rows))
 		copy(rows, ws[i].Rows)
 		for j := range rows {
-			rows[j].Link = h.serveLink(ws[i].Plugin, rows[j].Link)
+			rows[j].Link = h.serveLink(who, ws[i].Plugin, rows[j].Link)
 		}
 		ws[i].Rows = rows
 	}
 	webserver.WriteJSONNoStore(w, http.StatusOK, map[string]any{"widgets": ws})
 }
 
-// serveLink is one stored row link as served: a page inside HolyArrs
-// passes as stored, and an outside link passes only when the owner still
-// approves its host. Anything else is blanked, keeping the row: a link
-// that no longer parses as a website could not have passed the check at
-// declare. A nil HostOK leaves links as stored.
-func (h *Handlers) serveLink(plugin, link string) string {
+// serveLink is one row link as served to who: a plugin's page passes only
+// when they may open it, any other page inside HolyArrs passes as stored, and
+// an outside link passes only when the owner still approves its host.
+// Anything else is blanked, keeping the row: a link that no longer parses as a
+// website could not have passed the check at declare. A nil HostOK leaves
+// outside links as stored.
+func (h *Handlers) serveLink(who webserver.Caller, plugin, link string) string {
+	if pl, pg, ok := pluginPageLink(link); ok {
+		if _, ok := h.pageFor(who, pl, pg); !ok {
+			return ""
+		}
+		return link
+	}
 	if link == "" || strings.HasPrefix(link, "/") || h.HostOK == nil {
 		return link
 	}
@@ -418,6 +426,20 @@ func (h *Handlers) serveLink(plugin, link string) string {
 	return link
 }
 
+// pluginPageLink is the plugin and page a link inside HolyArrs opens:
+// /add-ons/{plugin}/{page}, or /plugins/ as it was before 1.4.0.
+func pluginPageLink(link string) (plugin, page string, ok bool) {
+	p, _, _ := strings.Cut(link, "?")
+	rest, ok := strings.CutPrefix(p, "/add-ons/")
+	if !ok {
+		if rest, ok = strings.CutPrefix(p, "/plugins/"); !ok {
+			return "", "", false
+		}
+	}
+	plugin, page, ok = strings.Cut(strings.TrimSuffix(rest, "/"), "/")
+	return plugin, page, ok
+}
+
 // sections asks every section plugin about one title, briefly; a slow or
 // failing plugin is left out.
 func (h *Handlers) sections(w http.ResponseWriter, r *http.Request) {
@@ -426,6 +448,7 @@ func (h *Handlers) sections(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, "bad title id")
 		return
 	}
+	who, _ := webserver.From(r.Context())
 	out := []Widget{}
 	for _, p := range h.Reg.Broker.Providers(Sections) {
 		raw, err := h.Reg.Broker.Call(r.Context(), p, Sections, "section", map[string]int64{"title_id": tid}, 2*time.Second)
@@ -433,6 +456,9 @@ func (h *Handlers) sections(w http.ResponseWriter, r *http.Request) {
 			continue
 		}
 		if c, err := CheckCardHost(raw, func(host string) bool { return h.HostOK != nil && h.HostOK(p, host) }); err == nil {
+			for i := range c.Rows {
+				c.Rows[i].Link = h.serveLink(who, p, c.Rows[i].Link)
+			}
 			out = append(out, Widget{Plugin: p, Card: c})
 		}
 	}

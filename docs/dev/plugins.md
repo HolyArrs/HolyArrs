@@ -493,7 +493,7 @@ Topic `event` is a History entry, with `kind` and `summary`:
 {"title": "On your shelf", "rows": [{"value": "12", "text": "Copies", "sub": "since 2024", "title_id": 12, "link": "/library"}]}
 ```
 
-A card is plain data. `title` and each row's `text` are needed. Text is up to 200 characters with no `<` or `>`; `value` is one line of up to 12. Up to 20 rows, and unknown fields are refused. `link` is a HolyArrs page or a website the owner approved for your plugin. A slow or invalid answer is left out.
+A card is plain data. `title` and each row's `text` are needed. Text is up to 200 characters with no `<` or `>`; `value` is one line of up to 12. Up to 20 rows, and unknown fields are refused. `link` is a HolyArrs page or a website the owner approved for your plugin. A link to a [plugin page](#plugin-pages) shows only to people who may open that page; others see the row without it. A slow or invalid answer is left out.
 
 ### Home widget
 
