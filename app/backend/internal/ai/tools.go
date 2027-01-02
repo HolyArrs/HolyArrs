@@ -695,6 +695,12 @@ func toolDecide(h *Handlers, r *http.Request, who webserver.Caller, args map[str
 			will = "Import the finished file for " + title + " and delete the file it has now."
 		}
 		summary := map[string]any{"slot_id": id, "action": action, "title": title, "why": slot["why"], "will_do": will}
+		if slot["year"] != nil {
+			summary["year"] = slot["year"]
+		}
+		if parts := decisionParts(slot, args["pack"] == true); parts != "" {
+			summary["choice"] = parts
+		}
 		out, goAhead, err := h.confirmStep(r, who, "decide", args, summary)
 		if err != nil || !goAhead {
 			return out, err

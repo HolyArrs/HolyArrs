@@ -41,6 +41,22 @@ func (g *rig) approve(t *testing.T, tok string) {
 	}
 }
 
+// waiting is what the person's approve page lists.
+func (g *rig) waiting(t *testing.T) []map[string]any {
+	t.Helper()
+	r := httptest.NewRequest(http.MethodGet, "/api/v1/ai/approvals", nil)
+	r = r.WithContext(webserver.ContextWith(r.Context(), g.browser()))
+	w := httptest.NewRecorder()
+	g.h.listApprovals(w, r)
+	var body struct {
+		Approvals []map[string]any `json:"approvals"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil {
+		t.Fatal(err)
+	}
+	return body.Approvals
+}
+
 func (g *rig) firstStep(t *testing.T, args map[string]any) string {
 	t.Helper()
 	m, text, isErr := g.tool("ask_for_title", args)
