@@ -84,6 +84,7 @@ test('Choose a release shows every Release with its verdict and plain reasons; t
 
 	// The cam copy failed, so Pick asks once more before it is forced.
 	await cam.getByRole('button', { name: 'Pick', exact: true }).click();
+	await expect(cam.getByRole('alert')).toContainText('If you already have a copy, this one replaces it');
 	await cam.getByRole('button', { name: 'Pick anyway' }).click();
 	await expect(page.getByRole('status')).toContainText('Sent to Downloader');
 	await expect(sheet).toBeHidden();

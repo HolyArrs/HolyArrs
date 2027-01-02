@@ -3,7 +3,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { bitrateWords } from './title-page.ts';
-	import { allChosen, decidingReasons, verdict, verdictTone, sortReleases, releaseSorts, resolutionsOf, resolutionWord, nameMatches, sourcesOf, languagesOf, releaseAge, type ReleaseSort, withForced, overLimit } from './releases.ts';
+	import { allChosen, decidingReasons, verdict, verdictTone, sortReleases, releaseSorts, resolutionsOf, resolutionWord, nameMatches, sourcesOf, languagesOf, releaseAge, forcedTakesOne, type ReleaseSort, withForced, overLimit } from './releases.ts';
 	import ReleaseTags from './ReleaseTags.svelte';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { api, message, ApiError } from '#lib/core/api.ts';
@@ -22,6 +22,8 @@
 	let { open = $bindable(false), titleId, name, scope = null, show = false, words: wordsOn = true, onchosen, check, head }: { open?: boolean; titleId: number; name: string; scope?: { label: string; query: string; body: Record<string, unknown> } | null; show?: boolean; words?: boolean; onchosen?: () => void; check?: ReleaseCheck; head?: Snippet } = $props();
 	// A show is searched by season or episode: the whole-show sheet lists what was found and says where to search.
 	const partOnly = $derived(show && !scope);
+	// An album keeps its own lines, and a movie not in the Library yet has no copy to replace.
+	const saysReplaced = (r: ReleaseView) => wordsOn && !check && forcedTakesOne(r, show, typeof scope?.body.slot_id === 'number');
 
 	let releases = $state<ReleaseView[]>([]);
 	let total = $state(0);
@@ -376,7 +378,7 @@
 									{/if}
 								</div>
 							{/if}
-							{#if confirmId === r.id}<p class="rs-warn" role="alert">{t('mediafiles.releaseSheet.anywayWarn')}</p>{/if}
+							{#if confirmId === r.id}<p class="rs-warn" role="alert">{t('mediafiles.releaseSheet.anywayWarn')}{#if saysReplaced(r)}{' '}{t('mediafiles.release.copyReplaced')}{/if}</p>{/if}
 							{#if r.reasons.length > why.length && confirmId !== r.id}<button type="button" class="rs-link rs-whybtn" aria-expanded={whyId === r.id} onclick={() => (whyId = whyId === r.id ? 0 : r.id)}>{whyId === r.id ? t('mediafiles.releaseSheet.whyHide') : t('mediafiles.releaseSheet.whyAll', { n: r.reasons.length })}</button>{/if}
 						</div>
 						{#if r.state !== 'chosen'}

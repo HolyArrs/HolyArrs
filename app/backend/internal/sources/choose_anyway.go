@@ -73,6 +73,15 @@ func toldReplaced(rel domain.Release, confirmed bool) (out []int64) {
 	return out
 }
 
+// oneReplaced is the Slot of one movie or episode whose copy a confirmed pick
+// replaces, as the confirmation says. Music follows the normal rules.
+func oneReplaced(c slotCtx, ch Choice) []int64 {
+	if !ch.Forced || c.sl.FileID == nil || c.ti.Kind == "artist" {
+		return nil
+	}
+	return []int64{c.sl.ID}
+}
+
 // forOneEpisode fits a row to the list of one episode, where choosing takes
 // that episode only: it drops what a season's pick would replace.
 func forOneEpisode(v ReleaseView, slots []int64) ReleaseView {

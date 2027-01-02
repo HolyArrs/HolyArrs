@@ -108,6 +108,7 @@ test('saved choices stay visible alongside recommendations and hidden refusals',
 		await expect(notice).toHaveCount(0);
 		await release(panel, 'CAM').getByRole('button', { name: 'Pick', exact: true }).click();
 		await expect(panel.getByRole('button', { name: 'Pick anyway' })).toBeVisible();
+		await expect(panel.getByRole('alert')).not.toContainText('this one replaces it');
 		await page.keyboard.press('Escape');
 	} finally {
 		await page.unroute(path);

@@ -39,7 +39,7 @@ type upgrade struct {
 	copyWhy string
 }
 
-func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver mediafiles.Version, d domain.Download, dr domain.Downloader, root string, plan []mediafiles.PlanStep, cands []Candidate, fakes fakeRules, minutes int, original string, names ...string) (upgrade, error) {
+func (im *Importer) checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver mediafiles.Version, d domain.Download, dr domain.Downloader, root string, plan []mediafiles.PlanStep, cands []Candidate, fakes fakeRules, minutes int, original string, names ...string) (upgrade, error) {
 	u := upgrade{facts: map[string]map[string]any{}}
 	var pr mediafiles.PickRules
 	if err := database.Get(ctx, db, "pick_rules", ver.PickRulesID, &pr); err != nil {
@@ -133,7 +133,8 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			continue
 		}
 		name := strings.TrimSuffix(filepath.Base(plan[i].SourceFile), filepath.Ext(plan[i].SourceFile))
-		why = lieOf(name, u.relName, u.old != nil, u.oldName, u.rules, facts)
+		better := u.old != nil && !im.replacesAnyway(ctx, d, []int64{sl.ID}, name, u.relName, u.rules)
+		why = lieOf(name, u.relName, better, u.oldName, u.rules, facts)
 		if why != "" {
 			u.lie = why
 			plan[i].Method, plan[i].TargetPath = "refuse", ""

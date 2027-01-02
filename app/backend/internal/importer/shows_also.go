@@ -32,23 +32,21 @@ type showJoin struct {
 	by            domain.Actor
 }
 
-// ReplacesAnyway lists, on a pick by hand of a season pack, the Slots whose copy
-// the person was told it replaces, better ones too.
+// ReplacesAnyway lists, on a pick by hand, the Slots whose copy the person was
+// told it replaces, better ones too.
 const ReplacesAnyway = "replaces_anyway"
 
 // replacesAnyway says a person was told that this file replaces the copies of
 // these Slots, also better ones. Only the latest pick by hand of a Slot counts,
 // and only for a file at least as good as the Release's name says.
-func (im *Importer) replacesAnyway(ctx context.Context, d domain.Download, ids []int64, slots map[int64]*showSlot, name, relName string, rules mediafiles.PickRulesBody) bool {
+// withCopy are the Slots the file is for that have a copy.
+func (im *Importer) replacesAnyway(ctx context.Context, d domain.Download, withCopy []int64, name, relName string, rules mediafiles.PickRulesBody) bool {
 	_, file := mediafiles.StepOf(mediafiles.RemuxName(name, relName), rules)
 	_, said := mediafiles.StepOf(relName, rules)
 	if d.ReleaseID == nil || said < 0 || file >= 0 && mediafiles.RankStep(rules, file) < mediafiles.RankStep(rules, said) {
 		return false
 	}
-	for _, id := range ids {
-		if ss := slots[id]; ss == nil || ss.sl.FileID == nil {
-			continue // no copy to replace
-		}
+	for _, id := range withCopy {
 		last, _, err := im.Store.Events(ctx, database.EventFilter{Kinds: []string{"release_chosen_by_hand"}, SlotIDs: []int64{id}, Limit: 1})
 		if err != nil || len(last) == 0 || last[0].Data["release_id"] != float64(*d.ReleaseID) {
 			return false
@@ -58,6 +56,11 @@ func (im *Importer) replacesAnyway(ctx context.Context, d domain.Download, ids [
 		}
 	}
 	return true
+}
+
+// slotsWithCopy keeps the Slots that have a copy to replace.
+func slotsWithCopy(ids []int64, slots map[int64]*showSlot) []int64 {
+	return slices.DeleteFunc(slices.Clone(ids), func(id int64) bool { return slots[id] == nil || slots[id].sl.FileID == nil })
 }
 
 // mayJoin says other episodes may join this download: a person picked its
