@@ -143,7 +143,11 @@ func SetFileQualityTx(ctx context.Context, tx *sql.Tx, fileID int64, q Quality) 
 // UnlinkFileTx turns a File back into a found note with the reason: the
 // Slots it filled are empty again. Nothing on disk changes.
 func UnlinkFileTx(ctx context.Context, tx *sql.Tx, fileID int64, reason string, now time.Time, by database.Actor) error {
-	return unlinkFileTx(ctx, tx, fileID, "file matched by hand elsewhere", reason, now, by)
+	slotReason := "file matched by hand elsewhere"
+	if reason == ReasonTakenOff {
+		slotReason = "file taken off by hand"
+	}
+	return unlinkFileTx(ctx, tx, fileID, slotReason, reason, now, by)
 }
 
 // unlinkFileTx is UnlinkFileTx with the reason the freed Slots show.
@@ -200,6 +204,10 @@ func UnlinkVersionFilesTx(ctx context.Context, tx *sql.Tx, versionID, keep int64
 // ReasonNumberedOtherwise is the leftover reason of a file whose season is
 // numbered another way here than in its name: a rescan never links it.
 const ReasonNumberedOtherwise = "season_numbered_otherwise"
+
+// ReasonTakenOff is the leftover reason of a file a person took off its
+// episodes: a rescan never links it again.
+const ReasonTakenOff = "unmatched"
 
 // SetLeftoverReason stores why a found File fills no episode.
 func SetLeftoverReason(ctx context.Context, q database.Execer, fileID int64, reason string) error {

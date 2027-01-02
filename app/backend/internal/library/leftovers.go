@@ -374,7 +374,8 @@ func (s *Service) matchMovie(ctx context.Context, t mediafiles.Title, f mediafil
 }
 
 // UnmatchLeftovers turns files of the title back into found notes: the
-// undo of a wrong match by hand. Nothing on disk changes.
+// undo of a wrong match by hand, and taking a file off an episode. Nothing
+// on disk changes. A file whose episode has a download on its way stays.
 func (s *Service) UnmatchLeftovers(ctx context.Context, titleID int64, fileIDs []int64, by domain.Actor) (int, error) {
 	unlock := s.Store.LockFiles()
 	defer unlock()
@@ -385,7 +386,14 @@ func (s *Service) UnmatchLeftovers(ctx context.Context, titleID int64, fileIDs [
 			if err != nil || f.State != "present" || f.Role != "main" || f.Origin == "found" {
 				continue
 			}
-			if err := mediafiles.UnlinkFileTx(ctx, tx, id, "unmatched", s.now(), by); err != nil {
+			busy, err := s.fileBusyTx(ctx, tx, id)
+			if err != nil {
+				return err
+			}
+			if busy {
+				continue
+			}
+			if err := mediafiles.UnlinkFileTx(ctx, tx, id, mediafiles.ReasonTakenOff, s.now(), by); err != nil {
 				return err
 			}
 			n++
@@ -397,6 +405,33 @@ func (s *Service) UnmatchLeftovers(ctx context.Context, titleID int64, fileIDs [
 		s.Publish("title", map[string]any{"id": titleID})
 	}
 	return n, err
+}
+
+// fileBusyTx says a download is on its way for a Slot the file fills (an
+// upgrade): emptying the Slot now would leave that download nowhere to go.
+func (s *Service) fileBusyTx(ctx context.Context, tx *sql.Tx, fileID int64) (bool, error) {
+	slots, err := database.Select[mediafiles.Slot](ctx, tx, "slots", "file_id = ?", fileID)
+	if err != nil {
+		return false, err
+	}
+	for _, sl := range slots {
+		switch sl.State {
+		case mediafiles.SlotChosen, mediafiles.SlotDownloading, mediafiles.SlotStalled, mediafiles.SlotImporting:
+			return true, nil
+		}
+		if sl.ActiveDownloadID == nil {
+			continue
+		}
+		if sl.State == mediafiles.SlotNeedsADecision {
+			return true, nil
+		}
+		if s.DownloadRunning != nil {
+			if running, err := s.DownloadRunning(tx, *sl.ActiveDownloadID); err != nil || running {
+				return running, err
+			}
+		}
+	}
+	return false, nil
 }
 
 // DismissLeftover marks a leftover as left alone, or brings it back.

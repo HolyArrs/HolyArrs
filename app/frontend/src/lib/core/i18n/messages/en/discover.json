@@ -807,6 +807,8 @@
 	"discover.leftovers.matchedOther": "{n} files matched",
 	"discover.leftovers.notMatched": "{n} not matched",
 	"discover.leftovers.matchFailed": "Couldn't match",
+	"discover.leftovers.undoFailed": "Couldn't undo the match",
+	"discover.leftovers.undoBusy": "A download for it may still be on its way",
 	"discover.leftovers.undo": "Undo",
 	"discover.leftovers.bulkTitle": "Season {from} → Season {to}, +{shift}",
 	"discover.leftovers.bulkBody": "The episode list moved these {n} files. Check the preview first.",
