@@ -86,6 +86,8 @@ type Current struct {
 	Protocol string
 	// Edition is the cut of the existing file ("": not known, see CopyCut).
 	Edition string
+	// Damaged: another app reported the file as damaged, so a Release as good replaces it.
+	Damaged bool
 	// parse is the file's name as read, kept so Judge can score it again
 	// once it knows the title (its original language and year).
 	parse *releasename.Result

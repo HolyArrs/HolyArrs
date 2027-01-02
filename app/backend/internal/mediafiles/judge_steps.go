@@ -418,6 +418,12 @@ func (v *Verdict) betterStock(rel ReleaseFacts, rules PickRulesBody, cur *Curren
 		v.add("better", "preferred_protocol", "fail", "the current file came on the preferred protocol ("+pref+")", 0)
 		return
 	}
+	// A damaged file gives way to one as good, also when it is good enough. A
+	// lower step or fewer points are judged as always.
+	if cur.Damaged && (idx == curIdx && points >= cur.Points || idx > curIdx && (points >= cur.Points || rules.Order != "points_then_quality")) {
+		v.add("better", "damaged", "pass", "the current file was reported damaged, and this is at least as good", 0)
+		return
+	}
 	// Points first is a choice old apps do not have, so once it is set
 	// the rules are judged the way rules made here are.
 	if rules.Synced.OldApp() && rules.Order != "points_then_quality" {

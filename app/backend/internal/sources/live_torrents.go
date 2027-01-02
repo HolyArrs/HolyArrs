@@ -59,8 +59,13 @@ func (s *Searcher) restSlot(ctx context.Context, sl *mediafiles.Slot, from media
 	if sl.ActiveDownloadID != nil && s.DownloadLive != nil && s.DownloadLive(ctx, *sl.ActiveDownloadID) {
 		return mediafiles.SlotStalled
 	}
-	// Another search by hand had already taken it for its File gone from disk.
-	if from == mediafiles.SlotSearching && sl.LastReason != nil && *sl.LastReason == searchingGone {
+	// Another search had already taken it for its File gone from disk or damaged.
+	if from == mediafiles.SlotSearching && cutOffWhy(*sl) != "" {
+		from = mediafiles.SlotInLibrary
+	}
+	// The download that was to replace a damaged copy failed and nothing else
+	// was found: a copy that was good enough is back In library.
+	if hasFile && sl.GoodEnough && mediafiles.SlotDamaged(ctx, s.Store.Read(), sl.ID) {
 		from = mediafiles.SlotInLibrary
 	}
 	return restSlotState(from, hasFile)

@@ -344,14 +344,13 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			return nil
 		}
 	}
-	// A person's search for a copy whose file is gone from disk looks for a
-	// new one; searches HolyArrs runs on its own still leave it alone. A
-	// protected copy is skipped: no Release may replace it.
-	gone := false
-	if handSearch && !show && from == mediafiles.SlotInLibrary {
+	// A copy gone from disk or reported damaged is looked for anew (see
+	// copyToReplace). A protected one is skipped: no Release may replace it.
+	gone, anewWhy := false, ""
+	if !show && from == mediafiles.SlotInLibrary {
 		var protected bool
-		gone, protected = s.copyGone(ctx, c.sl)
-		if gone && protected {
+		anewWhy, protected = s.copyToReplace(ctx, c.sl, handSearch)
+		if gone = anewWhy != ""; gone && protected {
 			r.SetResult(map[string]any{"skipped": "the copy in this Slot is protected"})
 			return nil
 		}
@@ -359,7 +358,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	switch {
 	case show:
 	case gone:
-		if err := mediafiles.MoveSlot(ctx, s.Store, slotID, mediafiles.SlotSearching, searchingGone, by); err != nil {
+		if err := mediafiles.MoveSlot(ctx, s.Store, slotID, mediafiles.SlotSearching, anewWhy, by); err != nil {
 			return err
 		}
 		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotSearching})
@@ -785,10 +784,10 @@ func (s *Searcher) SweepSearching(ctx context.Context, olderThan time.Duration) 
 			continue
 		}
 		from, why := mediafiles.SlotSearching, "a search was cut off; looking again"
-		// A cut-off hand search for a copy gone from disk goes back In library,
-		// so automatic searches still leave it alone.
-		if c.sl.LastReason != nil && *c.sl.LastReason == searchingGone {
-			from, why = mediafiles.SlotInLibrary, "a search was cut off; its file is still gone from disk"
+		// A cut-off search for a copy gone from disk or damaged goes back In
+		// library, so automatic searches still leave it alone.
+		if back := cutOffWhy(c.sl); back != "" {
+			from, why = mediafiles.SlotInLibrary, back
 		}
 		to := s.restSlot(ctx, &c.sl, from, c.hasFile)
 		if mediafiles.MoveSlot(ctx, s.Store, sl.ID, to, why, domain.System) == nil {

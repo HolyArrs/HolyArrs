@@ -145,6 +145,10 @@ Tools that look up the download clients in Sonarr and Radarr can read your Downl
 
 When a file loses articles, InfiniDysk can find its import in History and mark the grab failed. HolyArrs turns down the release and searches again. Older season packs without a record of which episode went into each file may not match.
 
+When the grab brought in a single file, such as a movie or one episode, HolyArrs marks that file as damaged and looks for a release at least as good, even if the file already met your Pick rules. The damaged file stays where it is until the new one is imported. Protected files, look-only folders, your other Versions and files that were replaced since that grab are left alone.
+
+For a season pack HolyArrs cannot tell which file is damaged, so it searches for the episodes by the normal rules. A tool can name the file by sending `{"episodeFileId": 123}` as the JSON body of `POST /sonarr/api/v3/history/failed/{id}`, or `{"movieFileId": 123}` on the `/radarr` side. Then only that file is replaced. If the file did not come from that grab, was replaced since, is protected or is in a look-only folder, the answer is an error (409) and nothing changes.
+
 If you want InfiniDysk to delete a broken file when a replacement takes too long, enable **Let these apps delete files** in Settings > API. This permission applies to other connected apps too. Verification works with it off.
 
 When InfiniDysk removes a dead link, it asks HolyArrs to clear the file record before it searches for a replacement. With **Let these apps delete files** on, the Sonarr and Radarr APIs accept that request even if a rescan already marked the file missing. There is no copy to restore from Recently deleted. Protected files and look-only folders stay protected.

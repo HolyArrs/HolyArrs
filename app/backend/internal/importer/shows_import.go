@@ -686,7 +686,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 						return err
 					}
 				}
-				if ss.to != mediafiles.SlotInLibrary {
+				if ss.to != mediafiles.SlotInLibrary || mediafiles.SlotDamaged(ctx, tx, id) {
 					lookAgain = append(lookAgain, id)
 				}
 			case "gone":

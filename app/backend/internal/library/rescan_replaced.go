@@ -69,6 +69,7 @@ func (s *Service) updateReplacedFile(ctx context.Context, fileID int64, info map
 			return err
 		}
 		dropStaleRelease(&f, info)
+		delete(info, mediafiles.DamagedKey) // that was the file before this one
 		f.MediaInfo = info
 		if f.Languages = InspectedLanguages(info); f.Languages == nil {
 			f.Languages = []string{}
