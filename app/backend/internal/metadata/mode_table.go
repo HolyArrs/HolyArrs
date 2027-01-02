@@ -36,7 +36,14 @@ var ServerHosts = []string{"api.holyarrs.com"}
 // books while their switch is on.
 func SourceRows() []SourceRow {
 	if startup.FeatureOn(startup.Books) {
-		return append(slices.Clone(SourceTable), SourceRow{ID: BooksExtra, Name: "Book and author details and covers", Server: true, Extra: true})
+		return append(slices.Clone(SourceTable), SourceRow{
+			ID:     BooksExtra,
+			Name:   "Book and author details and covers",
+			Server: true,
+			Own:    true,
+			Extra:  true,
+			Hosts:  []string{"openlibrary.org", "covers.openlibrary.org"},
+		})
 	}
 	return SourceTable
 }
@@ -124,7 +131,12 @@ func ModeHosts(mode Mode, has func(string) bool, extras ...string) []string {
 		}
 	}
 	for _, r := range SourceRows() {
-		direct := r.Everywhere && (r.Key == "" || has(r.Key)) || mode == ModeOwn && r.Own || mode == ModeServer && r.ID == "trailers" || mode == ModeServer && r.ID == "tmdb"
+		// A source that has both Own (direct) and Extra (server opt-in) uses
+		// the HolyArrs server instead of its direct hosts when ticked as an extra.
+		direct := r.Everywhere && (r.Key == "" || has(r.Key)) ||
+			mode == ModeOwn && r.Own && !(r.Extra && slices.Contains(extras, r.ID)) ||
+			mode == ModeServer && r.ID == "trailers" ||
+			mode == ModeServer && r.ID == "tmdb"
 		if r.state(mode, has) != "on" || !direct {
 			continue
 		}

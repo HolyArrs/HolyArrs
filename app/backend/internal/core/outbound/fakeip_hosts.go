@@ -11,5 +11,6 @@ var fakeIPHosts = map[string]bool{
 	"webservice.fanart.tv": true, "assets.fanart.tv": true,
 	"api.mdblist.com": true, "www.omdbapi.com": true,
 	"musicbrainz.org": true, "api.deezer.com": true, "en.wikipedia.org": true,
+	"openlibrary.org": true, "covers.openlibrary.org": true,
 	"api.github.com": true, "github.com": true, "objects.githubusercontent.com": true, "release-assets.githubusercontent.com": true,
 }

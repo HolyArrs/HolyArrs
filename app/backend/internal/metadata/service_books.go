@@ -28,6 +28,22 @@ const (
 	BookPrint     = "print"
 )
 
+// Book metadata sources. Empty Source on a Book/BookRow/BookAuthor/BookSeries
+// means HolyArrsBookSource.
+const (
+	HolyArrsBookSource = "holyarrs"
+	OpenLibrarySource  = "openlibrary"
+)
+
+// BookSourceKind normalises a book source name to HolyArrsBookSource or
+// OpenLibrarySource.
+func BookSourceKind(source string) string {
+	if source == OpenLibrarySource {
+		return OpenLibrarySource
+	}
+	return HolyArrsBookSource
+}
+
 // How an audiobook was made. Empty means it is not stated.
 const (
 	BookOneReader  = "one_reader"
@@ -66,6 +82,7 @@ type BookPlace struct {
 // BookRow is a book as every list shows it: search, an author, a series.
 type BookRow struct {
 	ID             string           `json:"id"`
+	Source         string           `json:"source,omitempty"`
 	Title          string           `json:"title"`
 	Subtitle       string           `json:"subtitle,omitempty"`
 	Authors        []BookAuthorName `json:"authors"`
@@ -119,7 +136,8 @@ type BookRating struct {
 
 // Book is one book with its editions.
 type Book struct {
-	ID string `json:"id"`
+	ID     string `json:"id"`
+	Source string `json:"source,omitempty"`
 	// MergedFrom are older ids of the same book, and holds the id asked for
 	// when that is no longer the book's id.
 	MergedFrom     []string          `json:"merged_from,omitempty"`
@@ -164,6 +182,7 @@ type BookSeriesRow struct {
 // BookAuthor is one author with a page of the books.
 type BookAuthor struct {
 	ID         string            `json:"id"`
+	Source     string            `json:"source,omitempty"`
 	MergedFrom []string          `json:"merged_from,omitempty"`
 	Name       string            `json:"name"`
 	SortName   string            `json:"sort_name,omitempty"`
@@ -182,6 +201,7 @@ type BookAuthor struct {
 // BookSeries is one series with its books in order.
 type BookSeries struct {
 	ID         string            `json:"id"`
+	Source     string            `json:"source,omitempty"`
 	MergedFrom []string          `json:"merged_from,omitempty"`
 	Name       string            `json:"name"`
 	Overview   string            `json:"overview,omitempty"`

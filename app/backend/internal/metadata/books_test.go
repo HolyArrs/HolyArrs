@@ -159,10 +159,12 @@ func TestBooksExtraIsTickedByName(t *testing.T) {
 		}
 	}
 	h, srv := modeRig(t, nil)
-	if _, a := modeCall(t, srv, "PUT", "/api/v1/settings/metadata", `{"mode":"own","extras":true}`); sourceState(a, "books") != "off" || h.Modes.ExtraOn(BooksExtra) {
+	// Under Your own keys, books work directly via Open Library (without touching api.holyarrs.com)
+	// until the owner explicitly ticks the "books" extra to use the HolyArrs server instead.
+	if _, a := modeCall(t, srv, "PUT", "/api/v1/settings/metadata", `{"mode":"own","extras":true}`); sourceState(a, "books") != "on" || h.Modes.ExtraOn(BooksExtra) || !slices.Contains(a["hosts"].([]any), any("openlibrary.org")) || !slices.Contains(a["hosts"].([]any), any("covers.openlibrary.org")) {
 		t.Errorf("all: %v", a)
 	}
-	if _, a := modeCall(t, srv, "PUT", "/api/v1/settings/metadata", `{"extras":["books"]}`); sourceState(a, "books") != "on" || !slices.Contains(a["hosts"].([]any), any("api.holyarrs.com")) {
+	if _, a := modeCall(t, srv, "PUT", "/api/v1/settings/metadata", `{"extras":["books"]}`); sourceState(a, "books") != "on" || !slices.Contains(a["hosts"].([]any), any("api.holyarrs.com")) || slices.Contains(a["hosts"].([]any), any("openlibrary.org")) {
 		t.Errorf("ticked: %v", a)
 	}
 	again := NewModes(func(string) string { return "" })
