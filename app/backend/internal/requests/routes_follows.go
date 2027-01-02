@@ -242,7 +242,8 @@ func (h *FollowHandlers) bookFollowState(w http.ResponseWriter, r *http.Request,
 }
 
 func (h *FollowHandlers) getBookFollow(w http.ResponseWriter, r *http.Request) {
-	if partHidden(h.Person(r), "book") != nil {
+	p := h.Person(r)
+	if partHidden(p, "book") != nil || !h.Svc.BookAllowedFor(r.Context(), p, r.PathValue("id")) {
 		webserver.Fail(w, http.StatusNotFound, "not found")
 		return
 	}

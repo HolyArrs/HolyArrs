@@ -25,26 +25,28 @@ async function openOwner(browser: Browser, size: 'desktop' | 'phone' = 'desktop'
 	return page;
 }
 
-async function runMoveAndUndo(call: Awaited<ReturnType<typeof api>>, snapshotIDs: number[]) {
-	const planStart = await call('POST', '/migrate/plan', { snapshots: snapshotIDs, path_rules: [], skip: [] });
-	expect(planStart.status(), await planStart.text()).toBe(202);
-	const { check: planID } = (await planStart.json()) as { check: string };
-	let planHash = '';
-	await expect.poll(async () => {
-		const r = (await (await call('GET', `/migrate/checks/${planID}`)).json()) as { state: string; plan_hash?: string };
-		if (r.state === 'done') planHash = r.plan_hash ?? '';
-		return r.state;
-	}, { timeout: 60_000 }).toBe('done');
-	expect(planHash).toBeTruthy();
+async function runMigrateCheck<T>(call: Awaited<ReturnType<typeof api>>, path: string, body: unknown): Promise<T> {
+	const start = await call('POST', path, body);
+	expect([200, 202], await start.text()).toContain(start.status());
+	let cur = (await start.json()) as { state?: string; check_id?: string; error?: string } & T;
+	const deadline = Date.now() + 60_000;
+	while (cur.state === 'running') {
+		expect(Date.now(), `check ${path} timed out`).toBeLessThan(deadline);
+		await new Promise((r) => setTimeout(r, 300));
+		const poll = await call('GET', `/migrate/checks/${encodeURIComponent(cur.check_id ?? '')}`);
+		expect(poll.status(), await poll.text()).toBe(200);
+		cur = (await poll.json()) as { state?: string; check_id?: string; error?: string } & T;
+	}
+	expect(cur.error ?? '').toBe('');
+	return cur;
+}
 
-	const dryStart = await call('POST', '/migrate/dry-run', { snapshots: snapshotIDs, path_rules: [], skip: [] });
-	expect(dryStart.status(), await dryStart.text()).toBe(202);
-	const { check: dryID } = (await dryStart.json()) as { check: string };
-	await expect.poll(async () => {
-		const r = (await (await call('GET', `/migrate/checks/${dryID}`)).json()) as { state: string; report?: { counts: Record<string, number> } };
-		if (r.state === 'done') expect(r.report?.counts.failed ?? 0).toBe(0);
-		return r.state;
-	}, { timeout: 60_000 }).toBe('done');
+async function runMoveAndUndo(call: Awaited<ReturnType<typeof api>>, snapshotIDs: number[]) {
+	await runMigrateCheck<{ plan?: unknown }>(call, '/migrate/plan', { snapshots: snapshotIDs, path_rules: [], skip: [] });
+	const dry = await runMigrateCheck<{ plan_hash?: string; report?: { counts: Record<string, number> } }>(call, '/migrate/dry-run', { snapshots: snapshotIDs, path_rules: [], skip: [] });
+	expect(dry.report?.counts.failed ?? 0).toBe(0);
+	const planHash = dry.plan_hash ?? '';
+	expect(planHash).toBeTruthy();
 
 	const moveStart = await call('POST', '/migrate/moves', { snapshots: snapshotIDs, path_rules: [], skip: [], plan_hash: planHash });
 	expect(moveStart.status(), await moveStart.text()).toBe(202);
@@ -82,7 +84,7 @@ test('Readarr v1 API key and endpoints work and refuse wrong key with 401', asyn
 	expect(key.length).toBeGreaterThan(10);
 
 	// Settings > API Keys displays the Readarr address and Books side.
-	await page.goto('/settings/api-keys');
+	await page.goto('/settings/api');
 	await expect(page.locator('body')).toContainText('/readarr');
 
 	const hdr = { 'X-Api-Key': key };

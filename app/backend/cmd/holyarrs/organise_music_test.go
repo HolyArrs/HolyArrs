@@ -180,7 +180,7 @@ func TestMusicOrganiseAPI(t *testing.T) {
 	var cal struct {
 		Dates []library.CalendarEntry `json:"dates"`
 	}
-	do(t, "GET", u+"/calendar?titles=books", "", 400)
+	do(t, "GET", u+"/calendar?titles=podcasts", "", 400)
 	_ = json.Unmarshal(do(t, "GET", u+"/calendar?from=2020-03-01&to=2020-03-31&titles=music", "", 200), &cal)
 	if len(cal.Dates) != 1 || cal.Dates[0].Kind != "album" || cal.Dates[0].Album != "First Light" || cal.Dates[0].PartID != albumID || cal.Dates[0].Have != 2 {
 		t.Fatalf("calendar %+v", cal)

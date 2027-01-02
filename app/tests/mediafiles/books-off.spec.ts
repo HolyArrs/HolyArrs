@@ -78,7 +78,7 @@ test('without the books switch nothing of books shows on the folder screens', as
 	expect((await (await api(page))('POST', '/migrate/probe', { kind: 'lazylibrarian', url: 'http://127.0.0.1:5299', key: 'k' })).status()).toBe(400);
 	expect(await (await (await api(page))('GET', '/library/stats')).text()).not.toContain('"books"');
 
-	for (const route of ['/settings/parts', '/settings/search', '/settings/api-keys', '/settings/cleanup', '/library/stats']) {
+	for (const route of ['/settings/parts', '/settings/search', '/settings/api', '/settings/cleanup', '/library/stats']) {
 		await page.goto(route);
 		await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook|readarr|lazylibrarian/i);
 	}

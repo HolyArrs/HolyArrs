@@ -87,8 +87,8 @@ func TestMakeArrKeyReplacesAndDeleteReports(t *testing.T) {
 	}
 	r := httptest.NewRequest("POST", "/", nil)
 	r = r.WithContext(webserver.ContextWith(r.Context(), webserver.Caller{UserID: id, Name: "luis"}))
-	if _, err := f.a.MakeArrKey(r, "readarr"); !errors.Is(err, ErrNoArrSide) {
-		t.Fatalf("readarr: %v", err)
+	if _, err := f.a.MakeArrKey(r, "bazarr"); !errors.Is(err, ErrNoArrSide) {
+		t.Fatalf("bazarr: %v", err)
 	}
 	// The Lidarr side takes a key, for Prowlarr's music sync.
 	if _, err := f.a.MakeArrKey(r, "lidarr"); err != nil {

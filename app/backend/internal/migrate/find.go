@@ -39,7 +39,7 @@ type findTarget struct {
 const (
 	findTry      = 500 * time.Millisecond
 	findBudget   = 15 * time.Second
-	findParallel = 256
+	findParallel = 300
 	findMaxHits  = 50
 	// maxNets is how many /24s a search covers; three keep the worst case
 	// inside findBudget.

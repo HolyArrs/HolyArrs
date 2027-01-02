@@ -309,6 +309,9 @@ func TestLibraryStatFilesMatchBuckets(t *testing.T) {
 	}
 	// Every bucket lists as many files as it counts.
 	for _, k := range statKinds {
+		if !statKindEnabled(k.title) {
+			continue
+		}
 		for _, f := range statFacts {
 			for _, b := range kindOf(t, st, k.name).Facts[f.key] {
 				n, after := 0, int64(0)

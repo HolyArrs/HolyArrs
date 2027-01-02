@@ -185,6 +185,29 @@ func (s *Service) UnfollowBookID(ctx context.Context, userID int64, rawID string
 	})
 }
 
+// BookAllowedFor reports whether a viewer with an age-rating limit may view
+// the follow state of book rawID. Unknown or adult books are hidden.
+func (s *Service) BookAllowedFor(ctx context.Context, p Person, rawID string) bool {
+	if p.MaxRating == "" {
+		return true
+	}
+	bid := cleanBookID(rawID)
+	if !metadata.ValidBookID(bid) {
+		return false
+	}
+	if tid, err := mediafiles.BookByIDs(ctx, s.Store.Read(), 0, []string{bid}, nil); err == nil && tid > 0 {
+		var t mediafiles.Title
+		if database.Get(ctx, s.Store.Read(), "titles", tid, &t) == nil {
+			return metadata.RatingAllows(p.MaxRating, t.Kind, t.Rating)
+		}
+	}
+	if s.Library != nil && s.Library.Books != nil {
+		b, err := s.Library.LookupBook(ctx, mediafiles.BookIDKey+":"+bid)
+		return err == nil && !b.Adult
+	}
+	return false
+}
+
 // IsFollowingBookID reports whether userID follows the book (either in Library
 // or via book_follows).
 func (s *Service) IsFollowingBookID(ctx context.Context, userID int64, rawID string) (bool, error) {
