@@ -6,7 +6,10 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -98,4 +101,64 @@ func TestRecordStuckHoldUpdatesSizeAndHandlesMissingFile(t *testing.T) {
 	if gotSize != 42 {
 		t.Fatalf("missing held file changed size to %d, want 42", gotSize)
 	}
+}
+
+// A slow drive must not hold up other writes: the size is read before the write
+// waits its turn. The held file goes away while it waits, so only a size read
+// up front is stored.
+func TestRecordStuckHoldReadsSizeBeforeItsWrite(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	s, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = s.Close() })
+	libPath := t.TempDir()
+	held := filepath.Join(libPath, "held.mkv")
+	if err := os.WriteFile(held, []byte("0123456789"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	titleID, fileID := seedStuckHoldFile(t, s, "movie.mkv", 1)
+
+	busy, free := make(chan struct{}), make(chan struct{})
+	other, done := make(chan error, 1), make(chan error, 1)
+	go func() {
+		other <- s.Write(ctx, func(*sql.Tx) error { close(busy); <-free; return nil })
+	}()
+	<-busy
+	go func() {
+		done <- (&Importer{Store: s}).RecordStuckHold(ctx, libPath, titleID, mediafiles.File{ID: fileID, RelativePath: "movie.mkv"}, held, errors.New("place taken"), domain.Actor{})
+	}()
+	waitForQueuedStuckHold(t)
+	if err := os.Remove(held); err != nil {
+		t.Fatal(err)
+	}
+	close(free)
+	if err := errors.Join(<-other, <-done); err != nil {
+		t.Fatal(err)
+	}
+	var size int64
+	if err := s.Read().QueryRow("SELECT size FROM files WHERE id = ?", fileID).Scan(&size); err != nil {
+		t.Fatal(err)
+	}
+	if size != 10 {
+		t.Fatalf("size %d, want 10: the held file was read inside the write", size)
+	}
+}
+
+// waitForQueuedStuckHold waits until the test above has its RecordStuckHold in
+// line for the writer.
+func waitForQueuedStuckHold(t *testing.T) {
+	t.Helper()
+	buf := make([]byte, 1<<20)
+	for end := time.Now().Add(30 * time.Second); time.Now().Before(end); time.Sleep(time.Millisecond) {
+		for g := range strings.SplitSeq(string(buf[:runtime.Stack(buf, true)]), "\n\n") {
+			if strings.Contains(g, "(*Importer).RecordStuckHold(") && strings.Contains(g, "(*writer).send(") &&
+				strings.Contains(g, "TestRecordStuckHoldReadsSizeBeforeItsWrite") {
+				return
+			}
+		}
+	}
+	t.Fatal("RecordStuckHold never asked to write")
 }
