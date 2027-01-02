@@ -183,6 +183,7 @@ async function mockCommunity(page: Page) {
 			return json(route, { titles: [77, 78, 127].filter((id) => ids.includes(id)).map((id) => ({ id, kind: 'movie', name: `Title ${id}`, artwork: [`/e2e-art/${id}.png`], slots: [] })) });
 		}
 		if (path === '/subtitles/missing' && method === 'GET') {
+			if (url.searchParams.has('titles_only')) return json(route, { titles: [{ id: 77, name: 'Alpha', kind: 'movie', count: 2 }, { id: 78, name: 'Protected Beta', kind: 'movie', count: 1 }] });
 			const offset = Number(url.searchParams.get('offset') ?? 0);
 			const row = (file_id: number, title_id: number, title: string) => ({ file_id, item_id: file_id, title_id, title, kind: 'movie', language: 'en', forced: false, hearing_impaired: false, state: 'wanted', tries: 0 });
 			const missing = offset === 0 ? [row(1101, 77, 'Alpha'), row(1102, 77, 'Alpha'), row(1103, 78, 'Protected Beta')] : [row(1201, 127, 'Gamma')];
@@ -304,6 +305,7 @@ for (const viewport of viewports) {
 			await page.goto('/library/missing-subtitles');
 			await expect(page.locator('img[src*="/e2e-art/77.png"]').first()).toBeVisible();
 			expect(mocked.briefQueries.map((url) => url.searchParams.get('ids'))).toEqual(['77,78']);
+			if (viewport.width < 640) return; // A phone lists the movies and shows at once.
 			await page.getByRole('button', { name: 'More' }).click();
 			await expect(page.locator('img[src*="/e2e-art/127.png"]')).toBeVisible();
 			expect(mocked.briefQueries.map((url) => url.searchParams.get('ids'))).toEqual(['77,78', '127']);
