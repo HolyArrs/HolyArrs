@@ -61,6 +61,17 @@ test('Import a library scans the show folder, lists each file with its episodes,
 	await expect(page.getByRole('heading', { name: /Quarry Bells/ })).toBeVisible();
 });
 
+test('The Rename tab of a season lists its files, whatever they are called now', async () => {
+	await openSeasonNamed(page, 'Season 1');
+	await page.getByRole('button', { name: 'Season 1 tools' }).click();
+	const tools = page.getByTestId('season-tools');
+	await tools.getByRole('tab', { name: 'Rename' }).click();
+	await expect(tools.getByTestId('rename-step')).toHaveCount(2);
+	await expect(tools).toContainText('Quarry Bells - S01E01 - Echo 1080p WEB.mkv');
+	await page.keyboard.press('Escape');
+	await expect(tools).toBeHidden();
+});
+
 test('Rename files on the show page renames the adopted episodes to the episode pattern', async () => {
 	await titleAction(page, 'Library', 'Rename files');
 	const sheet = page.getByRole('dialog', { name: 'Rename files' });
