@@ -69,7 +69,7 @@
 		untrack(() => void loadPage());
 	});
 	// Another match is another book: its shelves too.
-	const match = $derived(o.ids?.holyarrs ?? '');
+	const match = $derived(o.ids?.holyarrs ?? o.ids?.openlibrary ?? '');
 	$effect(() => {
 		void match;
 		untrack(() => void loadShelves());
@@ -106,7 +106,8 @@
 	const facts = $derived([o.year ? String(o.year) : '', length].filter(Boolean));
 	// The day of the copy that came out first, as exact as it is known.
 	const first = $derived((page?.copies ?? []).filter((c) => c.out_at).sort((a, b) => Date.parse(a.out_at!) - Date.parse(b.out_at!))[0]);
-	const isbns = $derived([...new Set((page?.copies ?? []).flatMap((c) => page?.editions.find((e) => e.id === c.shown_id)?.isbns ?? []))]);
+	const editionIsbns = $derived([...new Set((page?.copies ?? []).flatMap((c) => page?.editions.find((e) => e.id === c.shown_id)?.isbns ?? []))]);
+	const isbns = $derived(editionIsbns.length ? editionIsbns : o.ids?.isbn ? [o.ids.isbn] : []);
 	const info = $derived(([
 		[t('books.published'), outWords(first?.out_at, first?.out_precision) || (o.year ? String(o.year) : '')],
 		[t('books.audiobookLength'), length],
@@ -116,14 +117,15 @@
 	const head = $derived(bookHead(o));
 	const rows = $derived(shelves ? ([['books.moreIn', shelves.series, bookset || undefined], ['books.moreBy', shelves.author, writers[0]?.href]] as [string, BookShelf | undefined, string | undefined][]).flatMap(([key, s, href]) => (s ? [{ key, href, title: t(key, { name: s.name }), books: s.books }] : [])) : []);
 	const back = $derived(backHref ?? to(crumbFor('book').path));
-	const mayAsk = $derived(!own.manage && session.can('ask') && !!o.ids?.holyarrs);
+	const bookRef = $derived(o.ids?.holyarrs ? `holyarrs:${o.ids.holyarrs}` : o.ids?.openlibrary ? `openlibrary:${o.ids.openlibrary}` : '');
+	const mayAsk = $derived(!own.manage && session.can('ask') && !!bookRef);
 	const ownedFormats = $derived<BookForm[]>([...new Set((page?.copies ?? []).map((c) => c.format))]);
 	const missingAskForm = $derived(mayAsk && (['ebook', 'audiobook'] as const).some((f) => !ownedFormats.includes(f) && !page?.asks?.[f]?.mine));
 	let askSheet: ReturnType<typeof AskBookDialog> | undefined = $state();
 	function openAsk() {
-		if (!o.ids?.holyarrs) return;
+		if (!bookRef) return;
 		askSheet?.open({
-			id: `holyarrs:${o.ids.holyarrs}`,
+			id: bookRef,
 			name: o.name,
 			year: o.year,
 			lengthMs: copyLength(page, audio) || o.book?.length_ms,
@@ -163,6 +165,9 @@
 	{#if own.ownedFailed}
 		<LoadError hasData={false} message={t('discover.titlePage.couldNotLoadThis2')} onretry={() => void own.loadOwned(id)} />
 	{/if}
+	{#if page?.match_note}
+		<p class="note match-note" role="status" data-testid="book-match-note">{page.match_note}</p>
+	{/if}
 	{#if own.owned}
 		<TitleTabs tabs={own.ownTabs} value={own.ownTab} onchange={(v) => own.setTab(v)} fallback={own.defaultTab} landing={land} />
 		<TitleLibrary {own} {folders} {rules} book={{ page, failed: pageFailed, reload: loadPage }} />
@@ -188,11 +193,11 @@
 		{:else if !shelves && o.book?.authors.length}
 			<Shelf title={t('books.moreBy', { name: o.book.authors[0].name })} item="clamp(128px, 12vw, 168px)" waiting />
 		{/if}
-		{#if shelves?.library_only}<p class="note" role="status" data-testid="shelves-library-only">{t('books.shelf.libraryOnly')}</p>{/if}
+		{#if shelves?.library_only}<p class="note" role="status" data-testid="shelves-library-only">{shelves.source_note === 'openlibrary_no_series' ? t('books.shelf.openlibraryNoSeries') : t('books.shelf.libraryOnly')}</p>{/if}
 		{#each rows as r (r.key)}
 			<Shelf title={r.title} href={r.href} item="clamp(128px, 12vw, 168px)" items={r.books} key={(b) => b.id}>
 				{#snippet card(b)}
-					<PosterCard title={b.name} href={b.title_id ? to(`/library/${b.title_id}`) : b.id ? to(`/title/book/${encodeURIComponent(b.id.replace(/^holyarrs:/, ''))}`) : undefined} image={b.poster} subtitle={shelfLine(b)} owned={shelfMark(b)} />
+					<PosterCard title={b.name} href={b.title_id ? to(`/library/${b.title_id}`) : b.id ? to(`/title/book/${encodeURIComponent(b.id.replace(/^(?:holyarrs|openlibrary):/, ''))}`) : undefined} image={b.poster} subtitle={shelfLine(b)} owned={shelfMark(b)} />
 				{/snippet}
 			</Shelf>
 		{/each}
@@ -228,6 +233,7 @@
 	.credits a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
 	.credits a:hover { text-decoration-color: currentColor; }
 	.note { margin: 16px 0 0; color: var(--text-muted); font: 500 14px/1.45 var(--font-ui); }
+	.match-note { margin: 0 0 12px; padding: 10px 14px; border-radius: var(--r-card); background: var(--surface-2); color: var(--text); }
 	.again { min-height: 32px; padding: 0 4px; border: 0; background: none; color: var(--accent-text); font: inherit; font-weight: 600; cursor: pointer; }
 	/* The About band, as on a movie's page. */
 	.atv { position: relative; margin-top: 32px; padding: 32px 0 40px; background: var(--atv-band); box-shadow: 0 0 0 100vmax var(--atv-band); clip-path: inset(0 -100vmax -100vmax -100vmax); --atv-band: color-mix(in srgb, var(--text) 7%, var(--bg)); --atv-card: rgb(255 255 255 / 10%); }

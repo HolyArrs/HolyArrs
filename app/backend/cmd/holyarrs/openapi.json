@@ -9288,6 +9288,54 @@
         "x-holyarrs-scope": "read"
       }
     },
+    "/api/v1/artwork/openlibrary/{kind}/{id}": {
+      "get": {
+        "description": "An Open Library book cover or author photo used in Your own keys mode, fetched once into the artwork cache so the browser never calls covers.openlibrary.org directly. Held back while the books switch is off.",
+        "operationId": "openLibraryArtwork",
+        "parameters": [
+          {
+            "description": "b for a book cover or a for an author photo.",
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "b",
+                "a"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numeric Open Library cover or photo id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/*": {}
+            },
+            "description": "The picture."
+          },
+          "404": {
+            "description": "Not a valid cover id, no cover on Open Library, or the books switch is off."
+          }
+        },
+        "summary": "An Open Library book cover or author photo",
+        "tags": [
+          "Books"
+        ],
+        "x-holyarrs-part": "",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      }
+    },
     "/api/v1/artwork/tmdb/{size}/{file}": {
       "get": {
         "description": "A TMDB picture at one of TMDB's own sizes (w185 to w500 posters, w780 backdrops, w1280 or original heroes), fetched once into the artwork cache (with no Referer; through the metadata server when TMDB cannot be reached) and served from there. Copies are kept at most six months.",

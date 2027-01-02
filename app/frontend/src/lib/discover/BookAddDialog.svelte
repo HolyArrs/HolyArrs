@@ -37,8 +37,8 @@
 	export async function open(list: BookSetBook[], single = false) {
 		one = single ? list[0] : null;
 		[books, error, failed, step, added] = [list, '', [], 0, []];
-		// One book starts with the forms there are, several with both.
-		picked = single && list[0].forms.length ? [...list[0].forms] : [...FORMS];
+		// One book starts with the forms there are (or both for Open Library / unknown forms); several start with both.
+		picked = single && list[0].forms.length && !list[0].id.startsWith('openlibrary:') ? [...list[0].forms] : [...FORMS];
 		dialog?.showModal();
 		await loadFolders();
 	}
@@ -76,7 +76,7 @@
 			try {
 				await api.post('/books', {
 					id: b.id,
-					forms: formsFor(b, picked).map((format) => {
+					forms: (one ? picked : formsFor(b, picked)).map((format) => {
 						const pick_rules_id = format === 'audiobook' ? audioRule : ebookRule;
 						return { format, library_folder_id: folder, ...(pick_rules_id ? { pick_rules_id } : {}) };
 					})

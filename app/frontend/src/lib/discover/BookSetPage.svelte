@@ -163,7 +163,7 @@
 	const picture = $derived(set?.picture ?? (author ? undefined : set?.groups[0]?.books.find((b) => b.poster)?.poster));
 	let broken = $state('');
 	const groupHref = (gid?: string) => (author && gid ? to(`/library/bookseries/${gid}`) : undefined);
-	const bookHref = (b: BookSetBook) => (b.title_id ? to(`/library/${b.title_id}`) : b.id ? to(`/title/book/${encodeURIComponent(b.id.replace(/^holyarrs:/, ''))}`) : undefined);
+	const bookHref = (b: BookSetBook) => (b.title_id ? to(`/library/${b.title_id}`) : b.id ? to(`/title/book/${encodeURIComponent(b.id.replace(/^(?:holyarrs|openlibrary):/, ''))}`) : undefined);
 
 	let saving = $state('');
 	async function keep(b: BookSetBook) {
@@ -228,7 +228,15 @@
 			</div>
 		</header>
 		{#if error}<LoadError hasData message={t('books.set.failed')} {busy} onretry={() => void load()} />{/if}
-		{#if s.library_only}<p class="note" role="status" data-testid="bookset-library-only">{t('books.set.libraryOnly')} <button type="button" class="again" disabled={busy} onclick={() => void load()}>{t('ui.loadError.tryAgain')}</button></p>{/if}
+		{#if s.library_only}
+			<p class="note" role="status" data-testid="bookset-library-only">
+				{#if s.source_note === 'openlibrary_no_series'}
+					{t('books.set.openlibraryNoSeries')}
+				{:else}
+					{t('books.set.libraryOnly')} <button type="button" class="again" disabled={busy} onclick={() => void load()}>{t('ui.loadError.tryAgain')}</button>
+				{/if}
+			</p>
+		{/if}
 		<TitleTabs {tabs} value={tab} onchange={(v) => (tab = v)} testid="bookset-tabs" label={t('books.set.tabs')} />
 		{#if tab === 'overview' && s.overview}<p class="about" dir="auto" data-testid="bookset-about">{s.overview}</p>{/if}
 		{#if !n.all}

@@ -206,6 +206,9 @@
 				{/each}
 			</fieldset>
 			<p class="notice own-note" role="note"><Icon name="info" size={18} /><span>{extras ? t('settings.tmdb.ownNoteExtras') : t('settings.tmdb.ownNote')}</span></p>
+			{#if answer.sources.some((s) => s.id === 'books') && !(answer.extras ?? []).includes('books')}
+				<p class="notice own-note" role="note" data-testid="books-own-note"><Icon name="info" size={18} /><span>{t('settings.tmdb.booksOwnNote')}</span></p>
+			{/if}
 		{/if}
 	</SettingsCard>
 

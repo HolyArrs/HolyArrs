@@ -21,7 +21,9 @@ If you saved a TMDB key in **Settings > Posters & Info**, movie and show searche
 
 If you choose **Your own keys** in **Settings > Posters & Info**, **Get these from the HolyArrs server** has a tick box for each extra, all off by default: **Top 10 on streaming services**, **Music charts and new music rows**, **Wikipedia facts and awards** and **Anime names and episode numbers**. HolyArrs asks the server only for the ones you tick, and the server then gets what is listed above for those lookups only. In Docker, `HOLYARRS_METADATA_MODE=own+extras` ticks all four and `own+wiki+anime` style lists tick just those.
 
-With the held-back `books` switch on (see [Held-back features](../run/updates.md#held-back-features)) there is a fifth box, **Book and author details and covers**. It is never ticked for you: `own+extras` and a choice of all extras leave it off, so tick it, or add `books` to the list, such as `own+extras+books`.
+With the held-back `books` switch on (see [Held-back features](../run/updates.md#held-back-features)), **Your own keys** uses Open Library (`openlibrary.org` and `covers.openlibrary.org`) directly for books and authors with no API key required. Requests carry a polite `User-Agent`, are limited to one request a second and cached on disk for 24 hours. Open Library provides book search, titles, authors, covers and ISBNs, but does not provide full book series lists or complete audiobook edition details; both ebooks and audiobooks can still be added and managed in your Library. If you prefer the HolyArrs server's richer book catalog while staying on **Your own keys** for everything else, tick **Book and author details and covers** (or add `books` in Docker, such as `own+extras+books`). It is never ticked for you automatically.
+
+Saved books keep their ISBNs (including print ISBNs) and external IDs from both sources. Switching between **HolyArrs server** and **Your own keys** matches saved books using their stored IDs and ISBNs without guessing: if a book cannot be matched with certainty on the new source, every saved detail, edition, file, history entry and edit is left unchanged and a plain notice appears on its page.
 
 ## IMDb, Rotten Tomatoes and Metacritic scores
 
@@ -123,6 +125,7 @@ Never sent: your files, folder paths or file names; your library, downloads or h
 | `HOLYARRS_TMDB_KEY` | Your own TMDB read token. Movie and show lookups go to TMDB directly | Empty |
 | `HOLYARRS_DEEZER_URL=off` | Turns off artist top songs | On |
 | `HOLYARRS_OMDB_URL` | A stand-in address for OMDb. For tests only | Empty |
+| `HOLYARRS_OPENLIBRARY_URL` | A stand-in address for Open Library. For tests only | Empty |
 
 </details>
 

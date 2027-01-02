@@ -144,12 +144,14 @@ export interface BookPageView {
 	copies: BookCopy[];
 	editions: BookEdition[];
 	asks?: Record<string, AskBrief>;
+	match_note?: string;
 }
 
 /** GET /books/details/{id}: one book from metadata with owned forms and open asks. */
 export interface BookDetailsView {
 	id: string;
 	book_id: string;
+	source?: string;
 	title: string;
 	subtitle?: string;
 	overview?: string;
@@ -204,6 +206,7 @@ export interface BookShelvesView {
 	series?: BookShelf;
 	author?: BookShelf;
 	library_only?: boolean;
+	source_note?: string;
 }
 
 export interface BookShelf {
@@ -225,6 +228,7 @@ export interface BookSetView {
 	/** Books the metadata server lists beside these. */
 	more?: number;
 	library_only?: boolean;
+	source_note?: string;
 }
 
 export interface BookSetBook {

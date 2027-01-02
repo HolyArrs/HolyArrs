@@ -52,6 +52,7 @@
 	} = $props();
 
 	let rows = $state<BookExploreRow[] | null>(null);
+	let sourceNote = $state('');
 	let error = $state('');
 	let busy = $state(false);
 	let addSheet: ReturnType<typeof BookAddDialog> | undefined = $state();
@@ -61,8 +62,9 @@
 		busy = true;
 		error = '';
 		try {
-			const r = await api.get<{ rows: BookExploreRow[] }>('/explore/books');
+			const r = await api.get<{ rows: BookExploreRow[]; note?: string }>('/explore/books');
 			rows = r.rows ?? [];
+			sourceNote = r.note ?? '';
 		} catch (e) {
 			error = message(e);
 			if (!rows) rows = null;
@@ -115,9 +117,11 @@
 		{/each}
 	</section>
 {:else if rows.length === 0}
+	{#if sourceNote === 'openlibrary_explore'}<p class="explore-note" role="status" data-testid="books-explore-openlibrary-note">{t('books.explore.openlibraryNote')}</p>{/if}
 	<EmptyState icon="book" title={t('books.explore.emptyTitle')} text={t('books.explore.emptyText')} action={{ label: t('discover.explore.search'), href: to('/search?kind=book'), icon: 'search' }} />
 {:else}
 	<section class="books-explore" data-testid="books-explore">
+		{#if sourceNote === 'openlibrary_explore'}<p class="explore-note" role="status" data-testid="books-explore-openlibrary-note">{t('books.explore.openlibraryNote')}</p>{/if}
 		{#each rows as row (row.id)}
 			<Shelf title={shelfTitle(row)} subtitle={shelfReason(row)} item="clamp(128px, 12vw, 168px)" items={row.items} key={(b) => b.book_id || b.id}>
 				{#snippet card(b: BookSearchHit)}
@@ -150,4 +154,5 @@
 
 <style>
 	.books-explore { display: flex; flex-direction: column; gap: 28px; }
+	.explore-note { margin: 0 0 12px; color: var(--text-muted); font: 500 14px/1.45 var(--font-ui); }
 </style>
