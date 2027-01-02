@@ -617,6 +617,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			if !music {
 				f.Languages = InspectedLanguages(inspected[step.SourceFile])
 				mediafiles.RecordReleaseQuality(f.MediaInfo, name, p)
+				stampFacts(f.MediaInfo, step.TargetPath) // a copy has a time of its own
 			}
 			if music {
 				f.Quality = mediafiles.Quality{Source: strings.TrimPrefix(strings.ToLower(filepath.Ext(step.SourceFile)), ".")}
@@ -686,7 +687,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 						return err
 					}
 				}
-				if ss.to != mediafiles.SlotInLibrary {
+				if ss.to != mediafiles.SlotInLibrary || mediafiles.SlotDamaged(ctx, tx, id) {
 					lookAgain = append(lookAgain, id)
 				}
 			case "gone":

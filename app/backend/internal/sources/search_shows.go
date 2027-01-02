@@ -506,7 +506,7 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 			continue
 		}
 		isTarget := set.target[e.sl.ID]
-		if !isTarget && !(e.kept && slices.Contains(lookingNow, e.sl.State)) {
+		if !isTarget && !(e.kept && (slices.Contains(lookingNow, e.sl.State) || holdsDamaged(e))) {
 			if e.kept && e.sl.State != mediafiles.SlotNotOutYet {
 				noGain = append(noGain, epWhy{e.ref, "is " + strings.ReplaceAll(string(e.sl.State), "_", " ")})
 			}

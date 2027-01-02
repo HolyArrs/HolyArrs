@@ -513,7 +513,9 @@ func (h *handler) episodeFiles(w http.ResponseWriter, r *http.Request) {
 // failed" on a grab row. A download still running fails the way the
 // Downloads page fails it. One already imported has its Release turned
 // down and what it was grabbed for searched again; tools that repair a
-// broken file (InfiniDysk) ask for that.
+// broken file (InfiniDysk) ask for that. The grab's one file is then replaced
+// by a Release as good, and stays until that is in. For a season pack the body
+// names the file, as episodeFileId or movieFileId.
 func (h *handler) failGrab(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	id, ok := pathID(w, r)
@@ -587,6 +589,18 @@ func (h *handler) failGrab(w http.ResponseWriter, r *http.Request) {
 		internalError(w, err)
 		return
 	}
+	reason := "marked failed"
+	if who != "" {
+		reason += " by " + who
+	}
+	broken, ok := h.brokenCopy(w, r, e, rel)
+	if !ok {
+		return
+	}
+	if broken != nil {
+		h.replaceBroken(w, r, relID, *broken, reason)
+		return
+	}
 	// The old apps search again at once; so does this, as the Jobs GET
 	// /command lists. What to search is known before anything changes.
 	in, name := commandIn{MovieIDs: []int64{*e.TitleID}}, "MoviesSearch"
@@ -608,10 +622,6 @@ func (h *handler) failGrab(w http.ResponseWriter, r *http.Request) {
 			message(w, http.StatusConflict, "HolyArrs does not know which episodes this grab was for")
 			return
 		}
-	}
-	reason := "marked failed"
-	if who != "" {
-		reason += " by " + who
 	}
 	if err := h.Search.TurnDown(ctx, relID, reason, actor(r)); err != nil {
 		internalError(w, err)
