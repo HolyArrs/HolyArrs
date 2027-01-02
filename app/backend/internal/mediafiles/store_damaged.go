@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -71,7 +72,8 @@ const recordGap = time.Second
 // CopiesOfDownload lists the Files the download's imports placed for a title
 // that are still in place. One that came later, from another download, a scan
 // or a restore, is not among them: its row was not written during the import.
-// Nor is one whose file on disk was replaced (see asImported).
+// Nor is one whose file on disk was replaced (see asImported). One a rescan
+// found missing is, as long as nothing else is in its place.
 func CopiesOfDownload(ctx context.Context, db *sql.DB, downloadID, titleID int64) ([]DownloadCopy, error) {
 	imps, err := database.Select[Import](ctx, db, "imports", "download_id = ? ORDER BY id", downloadID)
 	if err != nil {
@@ -104,10 +106,10 @@ func CopiesOfDownload(ctx context.Context, db *sql.DB, downloadID, titleID int64
 				if err := LoadFile(ctx, db, *sl.FileID, &f); err != nil {
 					return nil, err
 				}
-				if f.State != "present" || f.CreatedAt.Before(imp.CreatedAt.Add(-recordGap)) || f.CreatedAt.After(imp.UpdatedAt) {
+				if f.State != "present" && f.State != "missing" || f.CreatedAt.Before(imp.CreatedAt.Add(-recordGap)) || f.CreatedAt.After(imp.UpdatedAt) {
 					continue
 				}
-				if same, err := asImported(ctx, db, f.ID); err != nil {
+				if same, err := asImported(ctx, db, f.ID, f.State == "missing"); err != nil {
 					return nil, err
 				} else if !same {
 					continue
@@ -122,8 +124,9 @@ func CopiesOfDownload(ctx context.Context, db *sql.DB, downloadID, titleID int64
 // asImported says the file on disk is still the one the File's facts were read
 // from, and no rescan saw another one in its place before. Any change of its
 // size or time counts as another file, and so does a file that cannot be read
-// or has no stored time: a person's own copy must never be taken for it.
-func asImported(ctx context.Context, q database.Querier, fileID int64) (bool, error) {
+// or has no stored time: a person's own copy must never be taken for it. One
+// known to be missing may be gone from disk.
+func asImported(ctx context.Context, q database.Querier, fileID int64, missing bool) (bool, error) {
 	var root, rel, modified string
 	var size int64
 	var replaced bool
@@ -135,5 +138,8 @@ func asImported(ctx context.Context, q database.Querier, fileID int64) (bool, er
 		return false, err
 	}
 	fi, err := os.Stat(filepath.Join(root, filepath.FromSlash(rel)))
+	if missing && errors.Is(err, os.ErrNotExist) {
+		return true, nil
+	}
 	return err == nil && fi.Size() == size && strconv.FormatInt(fi.ModTime().UnixNano(), 10) == modified, nil
 }

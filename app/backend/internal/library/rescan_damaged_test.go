@@ -139,3 +139,34 @@ func TestProcessKeepsTheMarksMadeMeanwhile(t *testing.T) {
 		}
 	}
 }
+
+// An unchanged file whose release name says another resolution than its header
+// is judged anew, but it is still the same file: its mark stays.
+func TestUnchangedFileOfAnotherResolutionKeepsItsMark(t *testing.T) {
+	svc, s, lf, id := renameWorld(t)
+	ctx := context.Background()
+	f := putFile(t, s, lf, id, "Dune - Part Two (2024)/Dune.mkv", "Dune.Part.Two.2024.1080p.BluRay-GRP", "imported")
+	facts := func(size int) map[string]any {
+		return map[string]any{"resolution": "720p", "inspection_size": size, "inspection_modified": "5", mediafiles.DamagedKey: true}
+	}
+	f.MediaInfo = facts(10)
+	if err := s.Write(ctx, func(tx *sql.Tx) error { return mediafiles.SetFileFactsTx(ctx, tx, f, now, domain.System) }); err != nil {
+		t.Fatal(err)
+	}
+	if !namesOtherResolution(f, f.MediaInfo) {
+		t.Fatal("the name must say another resolution")
+	}
+	for _, replaced := range []bool{false, true} {
+		size := 10
+		if replaced {
+			size = 11
+		}
+		if err := svc.updateReplacedFile(ctx, f.ID, facts(size), domain.System); err != nil {
+			t.Fatal(err)
+		}
+		info := fileRow(t, s, f.ID).MediaInfo
+		if (info[mediafiles.DamagedKey] == true) == replaced || (info[mediafiles.ReplacedKey] == true) != replaced {
+			t.Errorf("replaced %v: %v", replaced, info)
+		}
+	}
+}

@@ -178,6 +178,7 @@ func TestFailingAnImportedGrabMarksItsFile(t *testing.T) {
 		{"another file on disk, named", "auto", pack, swapped, func(g placedGrab) string { return fmt.Sprintf(`{"episodeFileId":%d}`, g.files[0]) }, 409, nil, nil},
 		{"another file on disk, rescanned", "auto", one, rescanned, nil, 200, nil, []int{0}},
 		{"not there on disk", "auto", one, unreadable, nil, 200, nil, []int{0}},
+		{"a pack, the named file missing", "auto", pack, missing, func(g placedGrab) string { return fmt.Sprintf(`{"episodeFileId":%d}`, g.files[0]) }, 200, nil, []int{0}},
 		{"replaced since", "auto", one, replacedSince, nil, 200, nil, []int{0}},
 		{"protected", "auto", one, protectFirst, nil, 200, nil, []int{0}},
 		{"look-only", "auto", one, lookOnly, nil, 200, nil, []int{0}},
@@ -291,6 +292,12 @@ func unreadable(r *phoneRig, _ []int64, g placedGrab) {
 	if err := os.Remove(r.pathOf(g)); err != nil {
 		r.t.Fatal(err)
 	}
+}
+
+// missing is a file a rescan found gone.
+func missing(r *phoneRig, s []int64, g placedGrab) {
+	unreadable(r, s, g)
+	r.exec("UPDATE files SET state = 'missing' WHERE id = ?", g.files[0])
 }
 
 // moreMatched makes the release one of three episodes, of which one came in.

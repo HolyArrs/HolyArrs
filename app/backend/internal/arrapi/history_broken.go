@@ -68,7 +68,7 @@ func (h *handler) brokenCopy(w http.ResponseWriter, r *http.Request, e database.
 		if named != 0 {
 			return c.File.ID == named
 		}
-		return !pack && len(d.SlotIDs) > 0 && !slices.ContainsFunc(holds, func(id int64) bool {
+		return !pack && c.File.State == "present" && len(d.SlotIDs) > 0 && !slices.ContainsFunc(holds, func(id int64) bool {
 			return !slices.ContainsFunc(c.Placed, func(p int64) bool { return items[p] != 0 && items[p] == items[id] })
 		})
 	})
@@ -92,10 +92,14 @@ func (h *handler) brokenCopy(w http.ResponseWriter, r *http.Request, e database.
 }
 
 // replaceBroken turns the Release down, marks the file as damaged in the same
-// write, and searches the Slots that hold it, and no others.
+// write, and searches the Slots that hold it, and no others. A file gone from
+// disk needs no mark: a search by hand fills its Slots anyway.
 func (h *handler) replaceBroken(w http.ResponseWriter, r *http.Request, relID int64, c mediafiles.DownloadCopy, reason string) {
 	ctx, by := r.Context(), actor(r)
 	err := h.Search.TurnDownIf(ctx, relID, 0, reason, by, func(tx *sql.Tx) error {
+		if c.File.State == "missing" {
+			return nil
+		}
 		return mediafiles.MarkDamagedTx(ctx, tx, c.File.ID, time.Now(), by)
 	})
 	if errors.Is(err, database.ErrNotFound) {

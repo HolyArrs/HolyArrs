@@ -69,8 +69,12 @@ func (s *Service) updateReplacedFile(ctx context.Context, fileID int64, info map
 			return err
 		}
 		dropStaleRelease(&f, info)
-		delete(info, mediafiles.DamagedKey) // that was the file before this one
-		info[mediafiles.ReplacedKey] = true
+		// An unchanged file whose name says another resolution comes here too.
+		mediafiles.KeepMarks(info, f.MediaInfo)
+		if fileReplacedInPlace(f, info) {
+			delete(info, mediafiles.DamagedKey) // that was the file before this one
+			info[mediafiles.ReplacedKey] = true
+		}
 		f.MediaInfo = info
 		if f.Languages = InspectedLanguages(info); f.Languages == nil {
 			f.Languages = []string{}
