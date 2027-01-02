@@ -26,6 +26,11 @@ type builder struct {
 	// second Radarr's 4K copy of a movie merges into one title.
 	fourK    map[string]bool
 	titleSrc map[string]titleCopy
+	// bookByMatch maps normalized book match keys (ids or title+author) to
+	// the item index in GroupTitles, so ebook + audiobook copies merge.
+	bookByMatch map[string]int
+	// bookFollowByName maps lower-cased author name to its BookFollow item index.
+	bookFollowByName map[string]int
 	// unplaced keeps a movie copy that could not be placed, by title key.
 	unplaced map[string]unplacedCopy
 	// snapRules are the Pick rules made from the current Snapshot's
@@ -193,7 +198,8 @@ func BuildPlan(in []Input, ch Choices) *Plan {
 	p := &Plan{covered: map[string]bool{}, Snapshots: []int64{}, Apps: []string{}, NotMoved: []NotMoved{}, NeedsInput: []string{}, Paths: []string{}}
 	b := &builder{p: p, rules: ch.PathRules, skip: map[string]bool{}, items: map[string]*Group{}, keys: map[string]bool{},
 		presets: map[string]string{}, imported: map[string]bool{}, noFormats: ch.NoFormats, rename: ch.Names == NamesRename, titles: map[string]string{}, planned: map[string]bool{}, personRefs: map[string]string{}, choices: ch.People, limited: ch.Limited, grant: ch.Grant,
-		waits: map[string][]waitFrom{}, listNames: map[string]bool{}, fourK: map[string]bool{}, titleSrc: map[string]titleCopy{}, unplaced: map[string]unplacedCopy{}}
+		waits: map[string][]waitFrom{}, listNames: map[string]bool{}, fourK: map[string]bool{}, titleSrc: map[string]titleCopy{}, unplaced: map[string]unplacedCopy{},
+		bookByMatch: map[string]int{}, bookFollowByName: map[string]int{}}
 	for _, s := range ch.Skip {
 		b.skip[s] = true
 	}
@@ -345,6 +351,7 @@ func (b *builder) snapshot(s *Snapshot) {
 	b.folderList(s)
 	b.profiles(s)
 	b.titleList(s)
+	b.bookAuthors(s)
 	b.exclusions(s)
 	b.blocklist(s)
 	b.indexers(s)
@@ -376,6 +383,8 @@ func libraryKind(k Kind) string {
 		return "show"
 	case Lidarr:
 		return "music"
+	case Readarr, LazyLibrarian:
+		return "book"
 	}
 	return ""
 }

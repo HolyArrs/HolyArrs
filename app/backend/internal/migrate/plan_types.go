@@ -171,6 +171,7 @@ type Item struct {
 	Rules       *RulesPlan        `json:"rules,omitempty"`
 	Protocol    *ProtocolPlan     `json:"protocol,omitempty"`
 	Title       *TitlePlan        `json:"title,omitempty"`
+	BookFollow  *BookFollowPlan   `json:"book_follow,omitempty"`
 	NeverAdd    *NeverAddPlan     `json:"never_add,omitempty"`
 	OutsideList *OutsideListPlan  `json:"outside_list,omitempty"`
 	Collection  *CollectionPlan   `json:"collection,omitempty"`
@@ -341,6 +342,33 @@ type TitlePlan struct {
 	// the movie's folder with forward slashes (its base name when directly
 	// in it), with or without a quality: a merged movie's main copy adopts it.
 	File string `json:"file,omitempty"`
+	// Book carries a book's author and ebook/audiobook copies (Readarr and LazyLibrarian).
+	Book *BookTitlePlan `json:"book,omitempty"`
+}
+
+// BookTitlePlan holds the ebook and/or audiobook copies of one migrated book.
+type BookTitlePlan struct {
+	Author string         `json:"author,omitempty"`
+	Copies []BookCopyPlan `json:"copies"`
+}
+
+// BookCopyPlan is one ebook or audiobook copy of a migrated book.
+type BookCopyPlan struct {
+	Form         string   `json:"form"` // ebook or audiobook
+	Library      string   `json:"library"`
+	Folder       string   `json:"folder"`
+	Preset       string   `json:"pick_rules,omitempty"`
+	KeepUpToDate bool     `json:"keep_up_to_date"`
+	Files        []string `json:"files,omitempty"`
+	From         string   `json:"from,omitempty"`
+}
+
+// BookFollowPlan is a book author followed in Readarr or LazyLibrarian.
+type BookFollowPlan struct {
+	Name     string            `json:"name"`
+	SourceID string            `json:"source_id,omitempty"`
+	Formats  []string          `json:"formats"`
+	IDs      map[string]string `json:"ids,omitempty"`
 }
 
 // FourKPlan is the 4K copy of a merged movie: the second Radarr's folder,
@@ -479,6 +507,7 @@ type DownloaderPlan struct {
 	CategoryShows  string `json:"category_shows,omitempty"`
 	CategoryMovies string `json:"category_movies,omitempty"`
 	CategoryMusic  string `json:"category_music,omitempty"`
+	CategoryBooks  string `json:"category_books,omitempty"`
 	Priority       int    `json:"priority"`
 	NeedsInput     bool   `json:"needs_input"`
 	// PathMap is the old apps' path rewrites for this client's host.

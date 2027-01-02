@@ -4,6 +4,7 @@ import { api } from '#lib/core/api.ts';
 import { session } from '#lib/core/session.svelte.ts';
 import { to } from '#lib/core/paths.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { booksAvailable } from '#lib/mediafiles/index.ts';
 import { theme } from '#lib/accounts/index.ts';
 // The old app kinds (migrate's AppKind), and its helpers come in through ctx.
 type AppKind = string;
@@ -17,13 +18,18 @@ export function createWelcomeBring(ctx: any) {
 	let detected = $state<AppKind>('');
 	setContext('move-detected-kind', (k: AppKind) => (detected = k));
 	// Seerr first: its read brings the Radarr and Sonarr it keeps too.
-	const mainApps: { kind: AppKind; name: string; logos: string[] }[] = [
+	const baseApps: { kind: AppKind; name: string; logos: string[] }[] = [
 		{ kind: 'seerr', name: 'Seerr / Overseerr', logos: ['seerr'] },
 		{ kind: 'radarr', name: 'Radarr', logos: ['radarr'] },
 		{ kind: 'sonarr', name: 'Sonarr', logos: ['sonarr'] },
 		{ kind: 'lidarr', name: 'Lidarr', logos: ['lidarr'] },
 		{ kind: 'bazarr', name: 'Bazarr', logos: ['bazarr'] }
 	];
+	const mainApps = $derived(
+		booksAvailable()
+			? [...baseApps, { kind: 'readarr', name: 'Readarr', logos: ['readarr'] }, { kind: 'lazylibrarian', name: 'LazyLibrarian', logos: ['lazylibrarian'] }]
+			: baseApps
+	);
 	const appLogo = (k: string) => to(`/apps/${k === 'radarr' && theme.value === 'light' ? 'radarr-light' : k}.${k === 'bazarr' || k === 'jackett' ? 'png' : 'svg'}`);
 	function openImport(k: AppKind) {
 		ctx.error = '';
@@ -175,10 +181,17 @@ export function createWelcomeBring(ctx: any) {
 	async function continueApps() {
 		ctx.error = '';
 		const has = (...k: string[]) => k.some((x) => (reads[x] ?? []).length > 0);
-		if (has('radarr', 'sonarr', 'lidarr', 'bazarr', 'seerr', 'overseerr')) {
-			const media = has('radarr', 'sonarr', 'lidarr'); // only Seerr or Bazarr read: the media parts stay as they were
+		if (has('radarr', 'sonarr', 'lidarr', 'readarr', 'lazylibrarian', 'bazarr', 'seerr', 'overseerr')) {
+			const media = has('radarr', 'sonarr', 'lidarr', 'readarr', 'lazylibrarian'); // only Seerr or Bazarr read: the media parts stay as they were
 			const w = ctx.partsStep.want;
-			ctx.partsStep.want = { movies: media ? has('radarr') : w.movies, shows: media ? has('sonarr') : w.shows, music: media ? has('lidarr') : w.music, subtitles: has('bazarr'), wishlist: has('seerr', 'overseerr') };
+			ctx.partsStep.want = {
+				movies: media ? has('radarr') : w.movies,
+				shows: media ? has('sonarr') : w.shows,
+				music: media ? has('lidarr') : w.music,
+				books: booksAvailable() ? (media ? has('readarr', 'lazylibrarian') : w.books) : false,
+				subtitles: has('bazarr'),
+				wishlist: has('seerr', 'overseerr')
+			};
 		}
 		await ctx.partsStep.submitParts(new SubmitEvent('submit'));
 	}

@@ -130,7 +130,10 @@ func LookupKeyWith(ctx context.Context, kind Kind, address string, allowLocal bo
 		return KeyResult{}
 	}
 	switch kind {
-	case Radarr, Sonarr, Lidarr, Prowlarr:
+	case Radarr, Sonarr, Lidarr, Readarr, Prowlarr:
+		if kind == Readarr && !ValidKind(kind) {
+			return KeyResult{}
+		}
 		return k.arrKey(ctx, login)
 	case Bazarr:
 		return k.bazarrKey(ctx, login)

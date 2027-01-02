@@ -12,7 +12,7 @@ export function readSnapshots(r: { snapshot: Snapshot; linked?: { snapshot: Snap
 
 /** Adds the Downloaders of the apps a read gave (Sonarr, Radarr or Lidarr, or the ones Overseerr keeps). */
 export async function bringDownloaders(r: { snapshot: Snapshot; linked?: { snapshot: Snapshot }[] }, kind: AppKind): Promise<Brought[]> {
-	const ids = kind === 'sonarr' || kind === 'radarr' || kind === 'lidarr' ? [r.snapshot.id] : (r.linked ?? []).map((l) => l.snapshot.id);
+	const ids = kind === 'sonarr' || kind === 'radarr' || kind === 'lidarr' || kind === 'readarr' || kind === 'lazylibrarian' ? [r.snapshot.id] : (r.linked ?? []).map((l) => l.snapshot.id);
 	if (!ids.length) return [];
 	try {
 		return (await api.post<{ downloaders: Brought[] }>('/migrate/downloaders', { snapshots: ids })).downloaders?.filter((b) => b.id) ?? [];

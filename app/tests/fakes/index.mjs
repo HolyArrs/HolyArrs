@@ -7,7 +7,9 @@ import { startIndexerFake } from './indexer.mjs';
 import { startJellyfinFake } from './jellyfin.mjs';
 import { startMdblistFake } from './mdblist.mjs';
 import { startMusicBrainzFake } from './musicbrainz.mjs';
+import { startOldLazyLibrarianFake } from './old-lazylibrarian.mjs';
 import { startOldRadarrFake } from './old-radarr.mjs';
+import { startOldReadarrFakes } from './old-readarr.mjs';
 import { startOldSeerrFake } from './old-seerr.mjs';
 import { startPlexFake } from './plex.mjs';
 import { startQbittorrentFake } from './qbittorrent.mjs';
@@ -18,7 +20,7 @@ import { startTvmazeFake } from './tvmaze.mjs';
 
 export {
 	discordPort, embyUser, fakeInstallToken, indexerKey, indexerPort, jellyKey, jellyfinPort, mbPort, mdblistKey, mdblistPort, mediaUser,
-	oldKey, oldRadarrPort, oldSeerrPort, plexPort, plexServerToken, qbitPort, sabKey, sabPort, subsPort,
+	oldKey, oldLazyLibrarianPort, oldRadarrPort, oldReadarrAudioPort, oldReadarrEbookPort, oldSeerrPort, plexPort, plexServerToken, qbitPort, sabKey, sabPort, subsPort,
 	tmdbPort, traktKey, traktPort, tvmazePort, walkPort
 } from './ports.mjs';
 export { fakeArtists } from './artists.mjs';
@@ -44,9 +46,13 @@ export function startFakes() {
 	const qbit = startQbittorrentFake();
 	const sab = startSabnzbdFake();
 	const oldRadarr = startOldRadarrFake();
+	const oldReadarr = startOldReadarrFakes();
+	const oldLazy = startOldLazyLibrarianFake();
 	const oldSeerr = startOldSeerrFake();
 	return () => {
 		oldRadarr.close();
+		oldReadarr.close();
+		oldLazy.close();
 		oldSeerr.close();
 		qbit.close();
 		sab.close();

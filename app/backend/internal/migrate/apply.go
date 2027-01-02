@@ -769,6 +769,8 @@ func (r *run) one(group string, it Item) (string, string) {
 		return r.protocol(it)
 	case it.Title != nil:
 		return r.title(it)
+	case it.BookFollow != nil:
+		return r.bookFollow(it)
 	case it.NeverAdd != nil:
 		return r.neverAdd(it)
 	case it.OutsideList != nil:

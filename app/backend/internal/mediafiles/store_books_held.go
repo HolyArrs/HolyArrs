@@ -281,6 +281,24 @@ func BookSetSourceID(ctx context.Context, db database.Querier, isSeries bool, ro
 	return strings.TrimPrefix(strings.TrimSpace(sourceID), BookIDKey+":"), name, err
 }
 
+// BookAuthorSourceByName returns the canonical metadata source_id (without the
+// holyarrs: prefix) and stored name of a Library book author matching name.
+func BookAuthorSourceByName(ctx context.Context, db database.Querier, name string) (sourceID, storedName string, found bool, err error) {
+	name = strings.TrimSpace(name)
+	if name == "" {
+		return "", "", false, nil
+	}
+	err = db.QueryRowContext(ctx, `SELECT coalesce(source_id, ''), name FROM book_authors
+		WHERE lower(trim(name)) = lower(?) AND source_id != '' ORDER BY id LIMIT 1`, name).Scan(&sourceID, &storedName)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", "", false, nil
+	}
+	if err != nil {
+		return "", "", false, err
+	}
+	return strings.TrimPrefix(strings.TrimSpace(sourceID), BookIDKey+":"), storedName, sourceID != "", nil
+}
+
 // BookAlreadyOrSkipped reports whether a book with holyarrs id bookID is or
 // was ever in the Library (including removed titles) or is on Never-add.
 func BookAlreadyOrSkipped(ctx context.Context, db database.Querier, bookID string) (bool, error) {

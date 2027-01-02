@@ -178,6 +178,10 @@ func (r arrReader) build(in *arrRows) *Snapshot {
 	if r.kind == Prowlarr {
 		return s
 	}
+	if r.kind == Readarr {
+		r.buildReadarr(s, in, profileName, labels)
+		return s
+	}
 	files := filesByTitle(in.sets["filequalities"])
 	movieFiles := movieFileNames(in.sets["filequalities"])
 	past := pastByTitle(in.sets["past"])

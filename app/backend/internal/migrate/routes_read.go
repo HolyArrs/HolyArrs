@@ -74,7 +74,11 @@ func (h *Handlers) sourceFrom(w http.ResponseWriter, r *http.Request, in *Migrat
 	in.Key = strings.TrimSpace(in.Key)
 	in.Username = strings.TrimSpace(in.Username)
 	if !ValidKind(in.Kind) {
-		webserver.Fail(w, http.StatusBadRequest, "unknown app; pick one of radarr, sonarr, lidarr, prowlarr, bazarr, seerr, overseerr, qbittorrent, sabnzbd")
+		msg := "unknown app; pick one of radarr, sonarr, lidarr, prowlarr, bazarr, seerr, overseerr, qbittorrent, sabnzbd"
+		if ValidKind(Readarr) {
+			msg = "unknown app; pick one of radarr, sonarr, lidarr, readarr, lazylibrarian, prowlarr, bazarr, seerr, overseerr, qbittorrent, sabnzbd"
+		}
+		webserver.Fail(w, http.StatusBadRequest, msg)
 		return Source{}, secretsfile.MoveCredentialVersion{}, false
 	}
 	if in.UseSavedKey {

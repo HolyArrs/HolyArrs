@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/alerts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -317,6 +318,80 @@ func (s *Service) UnfollowBookSet(ctx context.Context, userID int64, kind, rawID
 		}
 		return nil
 	})
+}
+
+// FindBookAuthorFollow reports whether userID already follows an author by
+// sourceID or name, returning the row id and saved formats.
+func FindBookAuthorFollow(ctx context.Context, q database.Querier, userID int64, sourceID, name string) (id int64, formats []string, found bool, err error) {
+	src := cleanBookID(sourceID)
+	var rawForms string
+	if src != "" {
+		err = q.QueryRowContext(ctx, findBookAuthorFollowBySrcSQL, userID, src).Scan(&id, &rawForms)
+		if err == nil {
+			return id, decodeBookFormats(rawForms), true, nil
+		}
+		if !errors.Is(err, sql.ErrNoRows) {
+			return 0, nil, false, err
+		}
+	}
+	if name = strings.TrimSpace(name); name != "" {
+		err = q.QueryRowContext(ctx, findBookAuthorFollowByNameSQL, userID, name).Scan(&id, &rawForms)
+		if err == nil {
+			return id, decodeBookFormats(rawForms), true, nil
+		}
+		if !errors.Is(err, sql.ErrNoRows) {
+			return 0, nil, false, err
+		}
+	}
+	return 0, nil, false, nil
+}
+
+// AddBookAuthorFollowTx inserts an author follow row inside tx for an import
+// move and returns its id and created_at fingerprint.
+func AddBookAuthorFollowTx(tx *sql.Tx, userID int64, sourceID, name string, formats []string, autoAdd bool, now time.Time) (id int64, fp string, err error) {
+	src := cleanBookID(sourceID)
+	if src == "" {
+		return 0, "", ErrBadBookSetFollow
+	}
+	forms := cleanBookFormats(formats)
+	rawForms, _ := json.Marshal(forms)
+	autoInt := 0
+	if autoAdd {
+		autoInt = 1
+	}
+	ts := database.FormatTime(now)
+	res, err := tx.Exec(insertBookAuthorFollowMoveSQL, userID, src, strings.TrimSpace(name), autoInt, string(rawForms), ts)
+	if err != nil {
+		return 0, "", err
+	}
+	id, err = res.LastInsertId()
+	return id, ts + "\x1f" + src, err
+}
+
+// DeleteBookAuthorFollowByMark removes an imported author follow row when its
+// created_at + source_id fingerprint still matches.
+func DeleteBookAuthorFollowByMark(ctx context.Context, st *database.Store, id int64, fp string) (removed, gone, replaced bool, err error) {
+	var cur string
+	err = st.Read().QueryRowContext(ctx, bookAuthorFollowMarkSQL, id).Scan(&cur)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, true, false, nil
+	}
+	if err != nil {
+		return false, false, false, err
+	}
+	if cur != fp {
+		return false, false, true, nil
+	}
+	var n int64
+	err = st.Write(ctx, func(tx *sql.Tx) error {
+		res, e := tx.Exec(deleteBookAuthorFollowSQL, id, fp)
+		if e != nil {
+			return e
+		}
+		n, _ = res.RowsAffected()
+		return nil
+	})
+	return n > 0, false, n == 0 && err == nil, err
 }
 
 // SyncBookFollows checks every manager follow of an author or book series with

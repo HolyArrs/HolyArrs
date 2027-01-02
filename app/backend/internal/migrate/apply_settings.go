@@ -221,11 +221,14 @@ func (r *run) presetID(name, titleKind string) int64 {
 	if id := r.ruleIDs[name]; id != 0 {
 		return id
 	}
-	music := `kinds LIKE '%"music"%'`
-	if titleKind != "artist" {
-		music = `kinds NOT LIKE '%"music"%'`
+	filter := `kinds NOT LIKE '%"music"%' AND kinds NOT LIKE '%"ebook"%' AND kinds NOT LIKE '%"audiobook"%'`
+	switch titleKind {
+	case "artist":
+		filter = `kinds LIKE '%"music"%'`
+	case "book":
+		filter = `(kinds LIKE '%"ebook"%' OR kinds LIKE '%"audiobook"%')`
 	}
-	return r.id("SELECT id FROM pick_rules WHERE name = ? AND "+music, name)
+	return r.id("SELECT id FROM pick_rules WHERE name = ? AND "+filter, name)
 }
 
 func (r *run) rules(it Item) (string, string) {
@@ -233,8 +236,11 @@ func (r *run) rules(it Item) (string, string) {
 		return r.importRules(it)
 	}
 	kind := "movie"
-	if it.Rules.App == string(Lidarr) {
+	switch it.Rules.App {
+	case string(Lidarr):
 		kind = "artist"
+	case string(Readarr), string(LazyLibrarian):
+		kind = "book"
 	}
 	if r.presetID(it.Rules.Preset, kind) == 0 {
 		return ResNotFound, "the Pick rules " + it.Rules.Preset + " are not here any more; titles keep the default"

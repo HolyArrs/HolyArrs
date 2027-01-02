@@ -47,6 +47,8 @@ func partOf(it Item) string {
 		kind = it.Folder.Kind
 	case it.Title != nil:
 		kind = it.Title.Kind
+	case it.BookFollow != nil:
+		return "books"
 	case it.NeverAdd != nil:
 		kind = it.NeverAdd.Kind
 	case it.Collection != nil:
@@ -64,5 +66,5 @@ func partOf(it Item) string {
 	case it.Ask != nil:
 		return "wishlist"
 	}
-	return map[string]string{"movie": "movies", "show": "shows", "music": "music", "artist": "music"}[kind]
+	return map[string]string{"movie": "movies", "show": "shows", "music": "music", "artist": "music", "book": "books"}[kind]
 }

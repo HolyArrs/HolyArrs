@@ -26,6 +26,8 @@ func sourceKinds(k Kind) []string {
 		return []string{"tv"}
 	case Lidarr:
 		return []string{"music"}
+	case Readarr, LazyLibrarian:
+		return []string{"book"}
 	}
 	return []string{"movie", "tv", "music"}
 }
@@ -328,6 +330,8 @@ func (b *builder) downloaders(s *Snapshot) {
 			dp.CategoryMovies = clean64(setStr(d.Settings, "movieCategory"))
 		case Lidarr:
 			dp.CategoryMusic = clean64(setStr(d.Settings, "musicCategory"))
+		case Readarr, LazyLibrarian:
+			dp.CategoryBooks = clean64(setStr(d.Settings, "bookCategory", "category"))
 		}
 		b.mergeDownloader(dp) // a client another app brought keeps this app's category too
 		b.addDownloader(s.Kind, from, d.Name, dp, d.Tags)
@@ -370,7 +374,7 @@ func (b *builder) mergeDownloader(d *DownloaderPlan) {
 			continue
 		}
 		for _, f := range [][2]*string{{&have.CategoryShows, &d.CategoryShows}, {&have.CategoryMovies, &d.CategoryMovies},
-			{&have.CategoryMusic, &d.CategoryMusic}, {&have.Category, &d.Category}} {
+			{&have.CategoryMusic, &d.CategoryMusic}, {&have.CategoryBooks, &d.CategoryBooks}, {&have.Category, &d.Category}} {
 			if *f[0] == "" {
 				*f[0] = *f[1]
 			}
@@ -384,13 +388,13 @@ func (b *builder) mergeDownloader(d *DownloaderPlan) {
 // and is holyarrs only when the old apps used none.
 func importedCategories(d *DownloaderPlan) (main string, all []string) {
 	main = "holyarrs"
-	for _, c := range []string{d.CategoryShows, d.CategoryMovies, d.CategoryMusic, d.Category} {
+	for _, c := range []string{d.CategoryShows, d.CategoryMovies, d.CategoryMusic, d.CategoryBooks, d.Category} {
 		if c != "" {
 			main = c
 			break
 		}
 	}
-	for _, c := range []string{main, d.CategoryShows, d.CategoryMovies, d.CategoryMusic} {
+	for _, c := range []string{main, d.CategoryShows, d.CategoryMovies, d.CategoryMusic, d.CategoryBooks} {
 		if c != "" && !slices.ContainsFunc(all, func(x string) bool { return strings.EqualFold(x, c) }) {
 			all = append(all, c)
 		}

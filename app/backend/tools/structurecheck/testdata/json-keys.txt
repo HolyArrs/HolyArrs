@@ -380,11 +380,14 @@ book
 bookId
 bookIds
 book_author_folder_pattern
+book_authors
 book_colon
+book_copies
 book_count
 book_edition_id
 book_file_pattern
 book_folder_pattern
+book_follow
 book_format
 book_id
 book_illegal

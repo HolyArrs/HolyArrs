@@ -52,14 +52,15 @@ var defaultPorts = []struct {
 	port  int
 	kinds []Kind
 }{
-	{8989, []Kind{Sonarr}}, {7878, []Kind{Radarr}}, {8686, []Kind{Lidarr}}, {9696, []Kind{Prowlarr}},
-	{6767, []Kind{Bazarr}}, {5055, []Kind{Overseerr}}, {8080, []Kind{SABnzbd, QBittorrent}}, {9117, []Kind{Jackett}},
+	{8989, []Kind{Sonarr}}, {7878, []Kind{Radarr}}, {8686, []Kind{Lidarr}}, {8787, []Kind{Readarr}}, {5299, []Kind{LazyLibrarian}},
+	{9696, []Kind{Prowlarr}}, {6767, []Kind{Bazarr}}, {5055, []Kind{Overseerr}}, {8080, []Kind{SABnzbd, QBittorrent}}, {9117, []Kind{Jackett}},
 }
 
 // dockerNames are the container names the apps' own guides use.
 var dockerNames = map[Kind][]string{
-	Sonarr: {"sonarr"}, Radarr: {"radarr"}, Lidarr: {"lidarr"}, Prowlarr: {"prowlarr"}, Bazarr: {"bazarr"},
-	Overseerr: {"overseerr", "jellyseerr", "seerr"}, SABnzbd: {"sabnzbd"}, QBittorrent: {"qbittorrent"}, Jackett: {"jackett"},
+	Sonarr: {"sonarr"}, Radarr: {"radarr"}, Lidarr: {"lidarr"}, Readarr: {"readarr"}, LazyLibrarian: {"lazylibrarian"},
+	Prowlarr: {"prowlarr"}, Bazarr: {"bazarr"}, Overseerr: {"overseerr", "jellyseerr", "seerr"},
+	SABnzbd: {"sabnzbd"}, QBittorrent: {"qbittorrent"}, Jackett: {"jackett"},
 }
 
 // findTargets lists what a search tries: the Docker names on their app's
@@ -257,8 +258,11 @@ func identify(ctx context.Context, h *http.Client, t findTarget) (Found, bool) {
 		return resp.StatusCode, b
 	}
 	for _, k := range t.Kinds {
+		if k != Jackett && !ValidKind(k) {
+			continue
+		}
 		switch k {
-		case Sonarr, Radarr, Lidarr, Prowlarr:
+		case Sonarr, Radarr, Lidarr, Readarr, Prowlarr:
 			// Each arr app answers /ping without a key; the port says which.
 			st, b := get("/ping")
 			if st == 0 {
@@ -305,7 +309,7 @@ func identify(ctx context.Context, h *http.Client, t findTarget) (Found, bool) {
 			if st == http.StatusOK && strings.Contains(strings.ToLower(string(b)), "jackett") {
 				return Found{Kind: k, Address: base}, true
 			}
-		case QBittorrent, Bazarr:
+		case QBittorrent, Bazarr, LazyLibrarian:
 			// Only the page says which app this is.
 			st, b := get("/")
 			if st == 0 {

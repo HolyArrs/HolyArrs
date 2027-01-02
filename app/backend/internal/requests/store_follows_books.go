@@ -29,4 +29,11 @@ const (
 	insertBookReadyMsgSQL   = `INSERT INTO messages (created_at, user_id, kind, text, title_id) VALUES (?, ?, 'ready', ?, ?)`
 	promoteBookFollowSQL    = `INSERT OR IGNORE INTO follows (user_id, title_id, created_at) SELECT user_id, ?, created_at FROM book_follows WHERE book_id = ?`
 	clearPromotedBookSQL    = `DELETE FROM book_follows WHERE book_id = ?`
+
+	findBookAuthorFollowBySrcSQL  = `SELECT id, formats FROM book_set_follows WHERE user_id = ? AND kind = 'author' AND source_id = ? LIMIT 1`
+	findBookAuthorFollowByNameSQL = `SELECT id, formats FROM book_set_follows WHERE user_id = ? AND kind = 'author' AND lower(trim(name)) = lower(?) LIMIT 1`
+	insertBookAuthorFollowMoveSQL = `INSERT INTO book_set_follows (user_id, kind, source_id, name, auto_add, formats, library_folder_id, ebook_rules_id, audiobook_rules_id, created_at)
+		VALUES (?, 'author', ?, ?, ?, ?, 0, 0, 0, ?)`
+	bookAuthorFollowMarkSQL   = `SELECT created_at || char(31) || source_id FROM book_set_follows WHERE id = ?`
+	deleteBookAuthorFollowSQL = `DELETE FROM book_set_follows WHERE id = ? AND created_at || char(31) || source_id = ?`
 )

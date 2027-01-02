@@ -21,7 +21,7 @@ import (
 // each. They are kept for "Read again" until a move finishes.
 
 // MoveKinds are the old apps a credential may be saved for.
-var MoveKinds = []string{"radarr", "sonarr", "lidarr", "prowlarr", "bazarr", "seerr", "overseerr", "qbittorrent", "sabnzbd"}
+var MoveKinds = []string{"radarr", "sonarr", "lidarr", "readarr", "lazylibrarian", "prowlarr", "bazarr", "seerr", "overseerr", "qbittorrent", "sabnzbd"}
 
 // MoveCredential is one old app's address and key (or sign-in).
 type MoveCredential struct {

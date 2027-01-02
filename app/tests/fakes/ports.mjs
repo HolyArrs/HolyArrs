@@ -33,6 +33,10 @@ export const jellyKey = ['stand', 'in', 'jf'].join('-');
 /** A fake old Radarr and a fake old Seerr for the move tests (test-only key). */
 export const oldRadarrPort = Number(process.env.HOLYARRS_E2E_OLD_RADARR_PORT ?? 18736);
 export const oldSeerrPort = Number(process.env.HOLYARRS_E2E_OLD_SEERR_PORT ?? 18737);
+/** Two fake old Readarrs (ebook + audiobook) and a fake LazyLibrarian for books move tests. */
+export const oldReadarrEbookPort = Number(process.env.HOLYARRS_E2E_OLD_READARR_EBOOK_PORT ?? 18752);
+export const oldReadarrAudioPort = Number(process.env.HOLYARRS_E2E_OLD_READARR_AUDIO_PORT ?? 18753);
+export const oldLazyLibrarianPort = Number(process.env.HOLYARRS_E2E_OLD_LAZYLIBRARIAN_PORT ?? 18754);
 export const oldKey = ['stand', 'in', 'old', 'app'].join('-');
 /** The only token the fake Plex takes as a media server (test-only). */
 export const plexServerToken = ['stand', 'in', 'plex', 'server'].join('-');

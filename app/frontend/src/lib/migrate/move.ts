@@ -213,6 +213,8 @@ export const apps = [
 	{ kind: 'radarr', name: 'Radarr', what: 'movies', port: 7878 },
 	{ kind: 'sonarr', name: 'Sonarr', what: 'shows', port: 8989 },
 	{ kind: 'lidarr', name: 'Lidarr', what: 'music', port: 8686 },
+	{ kind: 'readarr', name: 'Readarr', what: 'books', port: 8787 },
+	{ kind: 'lazylibrarian', name: 'LazyLibrarian', what: 'books', port: 5299 },
 	{ kind: 'prowlarr', name: 'Prowlarr', what: 'Sources', port: 9696 },
 	{ kind: 'bazarr', name: 'Bazarr', what: 'subtitles', port: 6767 },
 	{ kind: 'seerr', name: 'Seerr', what: 'people and requests', port: 5055 },
@@ -285,6 +287,8 @@ const mainCount: Record<string, string> = {
 	radarr: 'titles',
 	sonarr: 'titles',
 	lidarr: 'titles',
+	readarr: 'titles',
+	lazylibrarian: 'titles',
 	prowlarr: 'indexers',
 	bazarr: 'subtitle_sites',
 	seerr: 'users',
@@ -297,6 +301,8 @@ const bestKeys: Record<string, string[]> = {
 	radarr: ['titles', 'indexers', 'download_clients'],
 	sonarr: ['titles', 'indexers', 'download_clients'],
 	lidarr: ['titles', 'indexers', 'download_clients'],
+	readarr: ['titles', 'indexers', 'download_clients'],
+	lazylibrarian: ['titles', 'download_clients'],
 	bazarr: ['subtitle_languages', 'subtitle_sites'],
 	seerr: ['users', 'requests'],
 	overseerr: ['users', 'requests'],
@@ -305,7 +311,13 @@ const bestKeys: Record<string, string[]> = {
 	sabnzbd: ['download_clients']
 };
 
-const titleWord: Record<string, [string, string]> = { radarr: ['migrate.movie', 'migrate.movies'], sonarr: ['migrate.show', 'migrate.shows'], lidarr: ['migrate.artist', 'migrate.artists'] };
+const titleWord: Record<string, [string, string]> = {
+	radarr: ['migrate.movie', 'migrate.movies'],
+	sonarr: ['migrate.show', 'migrate.shows'],
+	lidarr: ['migrate.artist', 'migrate.artists'],
+	readarr: ['migrate.book', 'migrate.books'],
+	lazylibrarian: ['migrate.book', 'migrate.books']
+};
 
 export const OTHER = '\u0000other';
 // "Don't bring them" on an old folder this server cannot see, where no pick
