@@ -14411,8 +14411,8 @@
           "Library"
         ],
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "manage_library",
-        "x-holyarrs-scope": "write"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/books/authors/{id}": {
@@ -14613,8 +14613,8 @@
         },
         "summary": "Get an author with the books",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "read"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/books/authors/{id}/follow": {
@@ -14640,8 +14640,8 @@
         },
         "summary": "Unfollow a book author",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "write"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       },
       "get": {
         "description": "Reports whether the signed-in user follows a book author, along with chosen forms and auto-add state.",
@@ -14665,8 +14665,8 @@
         },
         "summary": "Check if following a book author",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "read"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       },
       "put": {
         "description": "Starts or updates a follow on a book author. Managers may choose forms and auto-add new or upcoming books once; members only follow for Calendar and notices.",
@@ -14693,8 +14693,8 @@
         },
         "summary": "Follow a book author",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "write"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/books/details/{id}": {
@@ -14723,8 +14723,8 @@
         },
         "summary": "Get external book details",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "read"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/books/details/{id}/follow": {
@@ -14753,8 +14753,8 @@
         },
         "summary": "Unfollow a book",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "write"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       },
       "get": {
         "description": "Reports whether the signed-in user follows the book by its metadata id.",
@@ -14781,8 +14781,8 @@
         },
         "summary": "Check if following a book",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "read"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       },
       "put": {
         "description": "Starts following a book by its metadata id so its release dates appear on Calendar and release-open notices are sent once.",
@@ -14812,8 +14812,8 @@
         },
         "summary": "Follow a book",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "write"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/books/lookup": {
@@ -14930,8 +14930,8 @@
         },
         "summary": "Look up books",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "manage_library",
-        "x-holyarrs-scope": "read"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/books/search": {
@@ -14950,8 +14950,8 @@
         },
         "summary": "Search books",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "read"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/books/series/{id}": {
@@ -15159,8 +15159,8 @@
         },
         "summary": "Get a series with the books",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "read"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/books/series/{id}/follow": {
@@ -15186,8 +15186,8 @@
         },
         "summary": "Unfollow a book series",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "write"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       },
       "get": {
         "description": "Reports whether the signed-in user follows a book series, along with chosen forms and auto-add state.",
@@ -15211,8 +15211,8 @@
         },
         "summary": "Check if following a book series",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "read"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       },
       "put": {
         "description": "Starts or updates a follow on a book series. Managers may choose forms and auto-add new or upcoming books once; members only follow for Calendar and notices.",
@@ -15239,8 +15239,8 @@
         },
         "summary": "Follow a book series",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "write"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/bridges": {
@@ -19514,8 +19514,8 @@
         },
         "summary": "Explore books shelves",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "read"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/explore/browse": {
@@ -41233,8 +41233,8 @@
         },
         "summary": "Show a book's copies and editions",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "read"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/titles/{id}/book/shelves": {
@@ -41390,8 +41390,8 @@
         },
         "summary": "Show the other books of a book's series and author",
         "x-holyarrs-part": "books",
-        "x-holyarrs-permission": "signed_in",
-        "x-holyarrs-scope": "read"
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/titles/{id}/copies": {

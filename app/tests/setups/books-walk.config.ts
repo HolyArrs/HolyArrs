@@ -21,5 +21,8 @@ export default defineConfig({
 		stdout: 'ignore',
 		stderr: 'pipe'
 	},
-	projects: [{ name: 'server', testMatch: '**/books/walk-server.spec.ts', use: { ...devices['Desktop Chrome'] } }]
+	projects: [
+		{ name: 'server', testMatch: '**/books/walk-server.spec.ts', use: { ...devices['Desktop Chrome'] } },
+		{ name: 'books-walk-setup', testMatch: '**/books/books-walk-setup.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['server'] }
+	]
 });

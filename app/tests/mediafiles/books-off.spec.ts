@@ -72,6 +72,20 @@ test('without the books switch nothing of books shows on the folder screens', as
 		expect(res.status(), p).toBe(404);
 	}
 
+	// PR 9: /readarr is 404, Readarr/LazyLibrarian move apps refused, and Parts/Search/Cleanup/Stats/API Keys hide books.
+	expect((await page.request.get('/readarr/api/v1/system/status')).status()).toBe(404);
+	expect((await (await api(page))('POST', '/migrate/probe', { kind: 'readarr', url: 'http://127.0.0.1:8787', key: 'k' })).status()).toBe(400);
+	expect((await (await api(page))('POST', '/migrate/probe', { kind: 'lazylibrarian', url: 'http://127.0.0.1:5299', key: 'k' })).status()).toBe(400);
+	expect(await (await (await api(page))('GET', '/library/stats')).text()).not.toContain('"books"');
+
+	for (const route of ['/settings/parts', '/settings/search', '/settings/api-keys', '/settings/cleanup', '/library/stats']) {
+		await page.goto(route);
+		await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook|readarr|lazylibrarian/i);
+	}
+	await page.goto('/settings/move');
+	await page.getByRole('button', { name: 'Add an app' }).click();
+	await expect(page.locator('body')).not.toContainText(/readarr|lazylibrarian/i);
+
 	const path = join(tmp, 'books-off');
 	mkdirSync(path, { recursive: true });
 	const r = await (await api(page))('POST', '/library-folders', { path, kind: 'book' });
