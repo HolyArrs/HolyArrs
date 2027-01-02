@@ -537,10 +537,14 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		return ti.KeepUpToDate && mediafiles.SlotKept(ss.sl, ss.it.KeepUpToDate, ver.KeepUpToDate)
 	}
 	placed, failed := 0, 0
-	for _, r := range imp.Result {
+	sizes := make([]int64, len(plan)) // read before the write, so a slow drive holds up no other save
+	for i, r := range imp.Result {
 		switch r.Outcome {
 		case "placed":
 			placed++
+			if fi, err := os.Stat(plan[i].TargetPath); err == nil {
+				sizes[i] = fi.Size()
+			}
 		case "failed":
 			failed++
 		}
@@ -593,10 +597,6 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			if err != nil {
 				return err
 			}
-			var size int64
-			if fi, err := os.Stat(step.TargetPath); err == nil {
-				size = fi.Size()
-			}
 			p := releasename.Parse(filepath.Base(step.SourceFile), releasename.Hints{Show: !music})
 			name := strings.TrimSuffix(filepath.Base(step.SourceFile), filepath.Ext(step.SourceFile))
 			if music && relName != "" {
@@ -608,7 +608,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 					name, p.Resolution.Value = sizedName(name, real), real
 				}
 			}
-			f := &mediafiles.File{SlotIDs: plan[i].TargetSlotIDs, VersionID: ver.ID, RelativePath: filepath.ToSlash(rel), Size: size, AddedAt: now,
+			f := &mediafiles.File{SlotIDs: plan[i].TargetSlotIDs, VersionID: ver.ID, RelativePath: filepath.ToSlash(rel), Size: sizes[i], AddedAt: now,
 				Quality:   mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value},
 				Languages: p.Languages, MediaInfo: map[string]any{"step": mediafiles.StepFor(p), "torrent_name": t.ReleaseName, "protocol": t.Protocol}, ReleaseName: &name, Origin: "imported", PlacedBy: r.PlacedBy,
 				FellBack: r.FellBack, Role: "main", State: "present"}
