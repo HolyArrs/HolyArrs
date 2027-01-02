@@ -236,7 +236,7 @@ func MatchEpisodes(p releasename.Result, order string, eps []EpisodeRef) ([]Epis
 		// "Goodbye Toby Part 2" is not "Goodbye Toby" when its number is known
 		// to be one part of it.
 		if e, ok := byName(sh.Name, numbered, among); ok && (numbered != nil || !e.Alias.Has(sh.Seasons[0], sh.Episodes[0]) || e.Alias.heldBy(sh.Seasons[0], sh.Episodes)) &&
-			!(special && vagueSpecialName(sh.Name, numbered != nil, e.ItemID, among)) {
+			!(special && vagueSpecialName(sh.Name, e.ItemID, among)) {
 			return []EpisodeRef{e}, ""
 		}
 	}

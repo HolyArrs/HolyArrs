@@ -36,6 +36,8 @@ func TestSpecialNameTooLittle3631(t *testing.T) {
 		// A bare word against a number that names a special.
 		{plain, "X.S00E04.Special.1080p", "S00E04"},
 		{plain, "X.S00E04.Recap.1080p", "S00E04"},
+		// One word places nothing, also where the number names none.
+		{plain, "X.S02E00.Recap.1080p", ""},
 		{other, "X.S00E01.Confidential.1080p", "S00E01"},
 		// Two words and no other special holding them: the name decides, also
 		// where the number names none (it waited before).
