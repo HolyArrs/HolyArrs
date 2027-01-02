@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -179,5 +180,50 @@ func TestRefusedRetryBringsTheOldCopyBack(t *testing.T) {
 	}
 	if of.RelativePath != rel {
 		t.Fatalf("old copy at %s, want %s", of.RelativePath, rel)
+	}
+}
+
+// Shows and music read the sizes of the placed files before their write too.
+// The files go away as the write gets in line.
+func TestShowImportReadsSizesBeforeItsWrite(t *testing.T) {
+	w := showSetup(t, []int{1, 2}, ep(1), ep(2))
+	oldDouble(t, w, "Copper.Valley.S01E01E02.720p.HDTV.x264-OLD")
+	want := map[int]int64{}
+	for _, n := range []int{1, 2} {
+		fi, err := os.Stat(filepath.Join(w.dl, packName, ep(n)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		want[n] = fi.Size()
+	}
+	var last atomic.Bool // "held_late" is the last stop before the write
+	crashAt = func(stage string) error {
+		last.Store(last.Load() || stage == "held_late")
+		return nil
+	}
+	t.Cleanup(func() { crashAt = nil })
+	gone := 0
+	ctx := goneOnAsk{context.Background(), func() {
+		if !last.Load() {
+			return
+		}
+		found, _ := filepath.Glob(filepath.Join(w.lib, "*", "*", "*.mkv"))
+		for _, p := range found {
+			if !strings.Contains(p, HoldingDir) && os.Remove(p) == nil {
+				gone++
+			}
+		}
+	}}
+	if imp, err := (&Importer{Store: w.s}).Import(ctx, w.dlID, false, domain.System); err != nil {
+		t.Fatalf("import: %v %+v", err, imp)
+	}
+	if gone != 2 {
+		t.Fatalf("removed %d placed files, want 2", gone)
+	}
+	for n, size := range want {
+		sl := w.slot(t, n)
+		if sl.FileID == nil || w.file(t, *sl.FileID).Size != size {
+			t.Fatalf("episode %d: its size was read inside the write (want %d)", n, size)
+		}
 	}
 }
