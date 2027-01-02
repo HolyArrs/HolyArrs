@@ -112,7 +112,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	showNaming := ns.ForShow(ti)
 	t := ShowTarget{LibraryPath: lf.Path, Show: mediafiles.WithSeasonNames(ctx, db, mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Aliases: OtherNames(ti), Year: year, Kind: "show"}),
-		IDs: ti.SourceIDs, DetailsSource: ti.MetadataSource, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &showNaming, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", OriginalLanguage: ti.Original()}
+		IDs: ti.SourceIDs, DetailsSource: ti.MetadataSource, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &showNaming, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", OriginalLanguage: ti.Original(), minutes: ti.RuntimeMinutes, runs: map[string]int{}}
 	if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 		t.Order = *ti.EpisodeOrder
 	}
@@ -297,7 +297,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(olds, i)
 			continue
 		}
-		if fakes.holdSilent(&plan[i], inspected[plan[i].SourceFile]) {
+		if fakes.holdSilent(&plan[i], inspected[plan[i].SourceFile]) || t.holdRun(&plan[i]) {
 			delete(olds, i)
 			continue
 		}

@@ -1,6 +1,7 @@
 package importer
 
 import (
+	"cmp"
 	"fmt"
 	"os"
 	"path"
@@ -25,6 +26,8 @@ type Episode struct {
 	Wanted bool
 	// asked says the download was grabbed for it, placed already or not.
 	asked bool
+	// minutes is its own running time; 0: not known.
+	minutes int
 	// aired is the TMDB season and number of an episode NamedEpisodes renumbered.
 	aired *[2]int
 }
@@ -61,6 +64,11 @@ type ShowTarget struct {
 	videosComing int
 	// Others are the library's other shows (see Target.Others).
 	Others []mediafiles.TitleRef
+	// minutes is the show's running time, for an episode without its own.
+	minutes int
+	// runs is, by file, the minutes of the three or more episodes that only the
+	// release says it holds; 0: not known (holdRun).
+	runs map[string]int
 }
 
 // names are the show's own names and its episodes'.
@@ -322,6 +330,22 @@ func releaseLabel(p releasename.Result) string {
 	return sh.AirDate
 }
 
+// minutesOf adds up the running times of a release's n episodes: eps, and the
+// show's for one without its own or not among them. 0 when one is not known.
+func (t ShowTarget) minutesOf(n int, eps []Episode) (total int) {
+	for i := range n {
+		m := t.minutes
+		if i < len(eps) {
+			m = cmp.Or(eps[i].minutes, m)
+		}
+		if m == 0 {
+			return 0
+		}
+		total += m
+	}
+	return total
+}
+
 // PlanEpisodes turns candidate files into copy steps for a show.
 func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 	t.Show.Kind = "show"
@@ -445,6 +469,10 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 			s.Method = "hardlink"
 			for _, e := range want {
 				s.TargetSlotIDs = append(s.TargetSlotIDs, e.SlotID)
+			}
+			// A double episode often is one file, a longer run seldom (#3822).
+			if n := max(len(p.Show.Episodes), len(p.Show.Absolute)); t.runs != nil && named != filepath.Base(c.Path) && n > 2 {
+				t.runs[c.Path] = t.minutesOf(n, eps)
 			}
 			if t.spares != nil && ListsEpisodes(named, p) {
 				for _, e := range eps {
