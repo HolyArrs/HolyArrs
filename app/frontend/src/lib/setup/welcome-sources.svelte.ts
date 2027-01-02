@@ -79,7 +79,7 @@ export function createWelcomeSources(ctx: { busy: boolean; listDownloaders: () =
 		]);
 		// Imported Alerts come over off until their token is typed.
 		const keyless = (al ?? []).filter((a) => !a.enabled && alertMissing(a)).length;
-		const kindName: Record<string, string> = { movie: t('setup.movies'), show: t('setup.tvShows'), music: t('setup.music') };
+		const kindName: Record<string, string> = { movie: t('setup.movies'), show: t('setup.tvShows'), music: t('setup.music'), book: t('frame.nav.books') };
 		const bridgeName: Record<string, string> = { prowlarr: 'Prowlarr', jackett: 'Jackett' };
 		// A paused one (what an import brings) sends nothing yet: still to do, not set up.
 		const paused = (dl ?? []).filter((d) => d.health?.state === 'paused');

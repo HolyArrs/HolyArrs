@@ -5,7 +5,7 @@ level: Start
 sidebar: { order: 2 }
 ---
 
-Keep a copy of your setup to put back after a bad update, a broken disk or a move to a new machine.
+Keep a copy of your setup to put back after a bad update, a broken disk or a move to a new machine. Backups include all library records, settings, follows, requests and (when `books` is on) books, ebook and audiobook copies, multi-part files, authors, book series and book naming settings.
 
 ## Before you start
 

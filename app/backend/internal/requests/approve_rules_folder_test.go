@@ -19,7 +19,7 @@ func TestApproveUsesPickRulesFolder(t *testing.T) {
 	fourK := personFolder(t, r, "movie", "4K movies")
 	asked := personFolder(t, r, "movie", "Request movies")
 	var rules, rules4K int64
-	if err := r.st.Read().QueryRow("SELECT id FROM pick_rules WHERE name != '4K' ORDER BY id DESC LIMIT 1").Scan(&rules); err != nil {
+	if err := r.st.Read().QueryRow("SELECT id FROM pick_rules WHERE name != '4K' AND kinds LIKE '%movie%' ORDER BY id DESC LIMIT 1").Scan(&rules); err != nil {
 		t.Fatal(err)
 	}
 	if err := r.st.Read().QueryRow("SELECT id FROM pick_rules WHERE name = '4K'").Scan(&rules4K); err != nil {

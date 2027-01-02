@@ -1,6 +1,13 @@
 package subtitles
 
-import "context"
+import (
+	"context"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+)
+
+// OfBookSQL asks whether the subtitle with an id lies with a file of a book.
+var OfBookSQL = "SELECT EXISTS (SELECT 1 FROM subtitles s WHERE s.id = ? AND " + mediafiles.BookFileIDSQL("s.file_id") + ")"
 
 // cleanIDs lists the SRT subtitles HolyArrs saved beside the videos of one
 // File, or of every File when fileID is 0. With found, the ones another app

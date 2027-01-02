@@ -206,6 +206,9 @@
 		/* Buttons are a full tap wide; with the amber pair on a narrow phone they get narrower, never lower. */
 		.toolbar { --kb: 40px; --tb: min(var(--tap), calc((100vw - 160px) / 4)); position: relative; flex-wrap: nowrap; gap: 2px; margin: 0 -8px; padding: 8px; }
 		.toolbar:has(.t-fix > :global(*)) { --kb: 32px; --tb: min(var(--tap), calc((100vw - 224px) / 4)); }
+		/* Four kinds: the switch gives way first, then the buttons. */
+		.toolbar:has(.t-kinds :global(.seg:nth-child(4))) { --kb: clamp(32px, calc((100vw - 226px) / 4), 40px); --tb: min(var(--tap), calc((100vw - 178px) / 4)); }
+		.toolbar:has(.t-kinds :global(.seg:nth-child(4))):has(.t-fix > :global(*)) { --kb: 28px; --tb: min(var(--tap), calc((100vw - 242px) / 4)); }
 		.t-kinds { order: 0; flex: none; margin-inline-end: auto; }
 		.t-kinds :global(button) { min-width: var(--kb); min-height: calc(var(--tap) - 4px); padding: 0; }
 		.t-sel, .t-add, .filter-btn, .t-fix { display: inline-flex; }

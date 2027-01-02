@@ -76,7 +76,7 @@
 		}
 		return [...m.values()].sort((a, b) => b.n - a.n);
 	});
-	const kindWord = (k: string, n: number) => t(k === 'movie' || k === 'movies' ? (n === 1 ? 'migrate.parts.movie' : 'migrate.parts.movies') : k === 'show' ? (n === 1 ? 'migrate.parts.show' : 'migrate.parts.shows') : k === 'artist' || k === 'music' ? (n === 1 ? 'migrate.parts.artist' : 'migrate.parts.artists') : (n === 1 ? 'migrate.title2' : 'migrate.titles3'));
+	const kindWord = (k: string, n: number) => t(k === 'movie' || k === 'movies' ? (n === 1 ? 'migrate.parts.movie' : 'migrate.parts.movies') : k === 'show' ? (n === 1 ? 'migrate.parts.show' : 'migrate.parts.shows') : k === 'artist' || k === 'music' ? (n === 1 ? 'migrate.parts.artist' : 'migrate.parts.artists') : k === 'book' || k === 'books' ? (n === 1 ? 'migrate.parts.book' : 'migrate.parts.books') : (n === 1 ? 'migrate.title2' : 'migrate.titles3'));
 	/** How many of the folder's titles are really in the folder it now points at (none checked: nothing to say). */
 	function seen(p: string): { found: number; checked: number; missing: boolean; readOnly: boolean } | null {
 		const f = items.find((it) => it.folder?.old_path === p)?.folder;
@@ -122,7 +122,7 @@
 
 	function question(p: string): string {
 		const k = items.find((it) => it.folder?.old_path === p)?.folder?.kind;
-		return k === 'movie' ? t('migrate.whereMovies') : k === 'show' ? t('migrate.whereShows') : k === 'music' ? t('migrate.whereMusic') : t('migrate.whereFolder');
+		return k === 'movie' ? t('migrate.whereMovies') : k === 'show' ? t('migrate.whereShows') : k === 'music' ? t('migrate.whereMusic') : k === 'book' ? t('migrate.whereBooks') : t('migrate.whereFolder');
 	}
 	const appOf = (p: string) => appName(items.find((x) => x.folder?.old_path === p)?.from.split(' ')[0] ?? '');
 	/** The folder the last check looked in: a result shows only once it is for the folder on screen. */

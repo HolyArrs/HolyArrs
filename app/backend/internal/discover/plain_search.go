@@ -70,7 +70,7 @@ func (h *Handlers) plainLibrary(ctx context.Context, r *http.Request, q PlainQue
 		// A name too long or odd to match finds nothing; it is not an error.
 		ts = nil
 	}
-	want := map[string]string{"movie": "movie", "show": "show", "music": "artist"}[q.Kind]
+	want := map[string]string{"movie": "movie", "show": "show", "music": "artist", "book": "book"}[q.Kind]
 	type hit struct {
 		t     mediafiles.Title
 		about int

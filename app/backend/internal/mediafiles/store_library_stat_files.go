@@ -2,7 +2,9 @@ package mediafiles
 
 import (
 	"context"
+	"path"
 	"path/filepath"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
@@ -38,6 +40,9 @@ func libraryStatFiles(ctx context.Context, s *database.Store, kind string, fact 
 		var root, rel, raw, ext string
 		if err := rows.Scan(&file.ID, &file.TitleID, &file.Title, &file.Size, &root, &rel, &raw, &ext); err != nil {
 			return page, err
+		}
+		if ext == "" && kind == "book" {
+			ext = strings.TrimPrefix(strings.ToLower(path.Ext(strings.ReplaceAll(rel, `\`, "/"))), ".")
 		}
 		facts := decodeStatFacts(raw, 2)
 		if fact.bucket(kind, factText(facts[0]), ext, factText(facts[1])) != value {

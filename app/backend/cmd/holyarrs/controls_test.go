@@ -137,7 +137,7 @@ func TestPartSwitchesOverHTTP(t *testing.T) {
 		SafeMode bool                   `json:"safe_mode"`
 	}
 	decodeJSON(t, do(t, "GET", u+"parts", "", 200), &got)
-	if len(got.Parts) != 6 || got.Parts[5].Part != parts.Sources || !got.Parts[2].On || got.Parts[2].State != "running" || got.Screens["/settings/music"] != parts.Of(parts.Music) {
+	if len(got.Parts) != 7 || got.Parts[6].Part != parts.Sources || !got.Parts[2].On || got.Parts[2].State != "running" || got.Screens["/settings/music"] != parts.Of(parts.Music) {
 		t.Fatalf("parts: %+v", got)
 	}
 	do(t, "GET", u+"settings/music", "", 200)
@@ -182,7 +182,7 @@ func TestPartSwitchesOverHTTP(t *testing.T) {
 	if !strings.Contains(string(b), "Movies restarted") {
 		t.Fatalf("restart: %s", b)
 	}
-	do(t, "POST", u+"parts/books/on", "", 404)
+	do(t, "POST", u+"parts/podcasts/on", "", 404)
 
 	var kinds []string
 	for _, e := range f.events(t) {
@@ -385,7 +385,7 @@ func TestHealthStatesListParts(t *testing.T) {
 			seen[s.Key] = s.State
 		}
 	}
-	if len(seen) != 6 || seen["part:music"] != jobs.Off || seen["part:sources"] != jobs.Running || seen["part:movies"] != jobs.Running {
+	if len(seen) != 7 || seen["part:music"] != jobs.Off || seen["part:books"] != jobs.Running || seen["part:sources"] != jobs.Running || seen["part:movies"] != jobs.Running {
 		t.Fatalf("parts in health states: %v", seen)
 	}
 }

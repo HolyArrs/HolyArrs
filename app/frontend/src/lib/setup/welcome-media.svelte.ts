@@ -1,6 +1,6 @@
 // The welcome step for the media folders: which parts are on and where each keeps its files.
 import { type IconName } from '#lib/ui/Icon.svelte';
-import { partsNow, refreshParts } from '#lib/mediafiles/index.ts';
+import { booksAvailable, partsNow, refreshParts } from '#lib/mediafiles/index.ts';
 import { applyParts } from './controls.ts';
 import { tick } from 'svelte';
 import { api, message, ApiError } from '#lib/core/api.ts';
@@ -9,9 +9,9 @@ import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import type { Library } from './welcome-steps.ts';
 import { folderExample, guessFolder } from './folder-guess.ts';
 
-export type MediaPart = 'movies' | 'shows' | 'music';
+export type MediaPart = 'movies' | 'shows' | 'music' | 'books';
 
-export type Kind = 'movie' | 'show' | 'music';
+export type Kind = 'movie' | 'show' | 'music' | 'book';
 
 export type Row = { part: MediaPart; kind: Kind; label: string; icon: IconName; hint: string; path: string; saved: string; id: number | null; editing: boolean; error: string };
 
@@ -20,14 +20,15 @@ export function createWelcomeMedia(ctx: any) {
 	
 	// saved/id: the folder already made; editing reopens it to type a new path.
 	
-	const kindRows: Pick<Row, 'part' | 'kind' | 'label' | 'icon' | 'hint'>[] = [
+	const allKindRows: Pick<Row, 'part' | 'kind' | 'label' | 'icon' | 'hint'>[] = [
 		{ part: 'movies', kind: 'movie', get label() { return t('setup.movies'); }, icon: 'film', hint: folderExample.movie },
 		{ part: 'shows', kind: 'show', get label() { return t('setup.tvShows'); }, icon: 'tv', hint: folderExample.show },
-		{ part: 'music', kind: 'music', get label() { return t('setup.music'); }, icon: 'music', hint: folderExample.music }
+		{ part: 'music', kind: 'music', get label() { return t('setup.music'); }, icon: 'music', hint: folderExample.music },
+		{ part: 'books', kind: 'book', get label() { return t('frame.nav.books'); }, icon: 'book', hint: folderExample.book }
 	];
 	let rows = $state<Row[]>([]);
-	let media = $state<Record<MediaPart, boolean>>({ movies: true, shows: true, music: false });
-	const mediaOff = $derived(!media.movies && !media.shows && !media.music);
+	let media = $state<Record<MediaPart, boolean>>({ movies: true, shows: true, music: false, books: false });
+	const mediaOff = $derived(!media.movies && !media.shows && !media.music && !(booksAvailable() && media.books));
 	async function loadMedia() {
 		let have: LibraryFolder[] = [];
 		try {
@@ -38,8 +39,10 @@ export function createWelcomeMedia(ctx: any) {
 		// The parts picked on the choice screen: one folder row each.
 		await refreshParts().catch(() => {});
 		const on = ctx.partsOn();
-		if (partsNow.answer && (on.movies || on.shows || on.music)) media = { movies: on.movies, shows: on.shows, music: on.music };
+		const hasBooks = booksAvailable();
+		if (partsNow.answer && (on.movies || on.shows || on.music || on.books)) media = { movies: on.movies, shows: on.shows, music: on.music, books: hasBooks && on.books };
 		// Keep anything typed while the list was loading.
+		const kindRows = hasBooks ? allKindRows : allKindRows.filter((k) => k.part !== 'books');
 		rows = kindRows.map((k) => {
 			const f = have.find((x) => x.kind === k.kind);
 			const cur = rows.find((r) => r.kind === k.kind);
@@ -93,7 +96,10 @@ export function createWelcomeMedia(ctx: any) {
 		try {
 			await refreshParts();
 			// Subtitles and Requests stay as picked on the choice screen (Subtitles needs Movies or TV shows).
-			await applyParts({ ...media, subtitles: ctx.partsOn().subtitles && (media.movies || media.shows), wishlist: ctx.partsOn().wishlist });
+			const partsToSave = booksAvailable()
+				? { ...media, subtitles: ctx.partsOn().subtitles && (media.movies || media.shows), wishlist: ctx.partsOn().wishlist }
+				: { movies: media.movies, shows: media.shows, music: media.music, subtitles: ctx.partsOn().subtitles && (media.movies || media.shows), wishlist: ctx.partsOn().wishlist };
+			await applyParts(partsToSave);
 			await refreshParts();
 		} catch (err) {
 			ctx.busy = false;

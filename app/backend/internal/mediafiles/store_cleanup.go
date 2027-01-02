@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // CleanupCandidate is a movie or show with present files, as clean-up rules
@@ -38,14 +39,18 @@ type CleanupCandidate struct {
 // ErrNoTitle says the title does not exist or was deleted.
 var ErrNoTitle = errors.New("no such title in the Library")
 
-// CleanupCandidates lists every movie and show in the Library with present
-// files, biggest first, with what clean-up rules need to judge each.
+// CleanupCandidates lists every movie, show (and book when enabled) in the
+// Library with present files, biggest first, with what clean-up rules need.
 func CleanupCandidates(ctx context.Context, db database.Lister) ([]CleanupCandidate, error) {
+	kinds := "'movie', 'show'"
+	if startup.FeatureOn(startup.Books) {
+		kinds = "'movie', 'show', 'book'"
+	}
 	rows, err := db.QueryContext(ctx, `SELECT t.id, t.kind, t.name, COALESCE(t.year, 0), t.rating, t.created_at,
 		COALESCE(MAX(CASE WHEN f.role = 'main' AND f.leftover_reason IS NOT 'extra' THEN f.added_at END), MAX(f.added_at)), t.keep,
 		SUM(f.size), MAX(f.protected), group_concat(DISTINCT v.library_folder_id)
 		FROM titles t JOIN versions v ON v.title_id = t.id JOIN files f ON f.version_id = v.id AND f.state = 'present'
-		WHERE t.kind IN ('movie', 'show') AND t.state != 'removed'
+		WHERE t.kind IN (`+kinds+`) AND t.state != 'removed'
 		GROUP BY t.id ORDER BY SUM(f.size) DESC, t.id`)
 	if err != nil {
 		return nil, err
@@ -163,12 +168,16 @@ func CleanupEpisodes(ctx context.Context, db database.Lister) (map[int64][]Clean
 	return out, rows.Err()
 }
 
-// FolderTitleCounts is how many movies and shows have present files in
-// each Library folder.
+// FolderTitleCounts is how many movies, shows (and books when enabled) have
+// present files in each Library folder.
 func FolderTitleCounts(ctx context.Context, db database.Lister) (map[int64]int, error) {
+	kinds := "'movie', 'show'"
+	if startup.FeatureOn(startup.Books) {
+		kinds = "'movie', 'show', 'book'"
+	}
 	rows, err := db.QueryContext(ctx, `SELECT v.library_folder_id, count(DISTINCT t.id)
 		FROM titles t JOIN versions v ON v.title_id = t.id JOIN files f ON f.version_id = v.id AND f.state = 'present'
-		WHERE t.kind IN ('movie', 'show') AND t.state != 'removed' GROUP BY v.library_folder_id`)
+		WHERE t.kind IN (`+kinds+`) AND t.state != 'removed' GROUP BY v.library_folder_id`)
 	if err != nil {
 		return nil, err
 	}
@@ -195,9 +204,13 @@ func TitleKeep(ctx context.Context, db database.Querier, id int64) (bool, error)
 	return keep, err
 }
 
-// SetTitleKeep sets or clears the Keep mark of a movie or show.
+// SetTitleKeep sets or clears the Keep mark of a movie, show or book.
 func SetTitleKeep(ctx context.Context, tx *sql.Tx, id int64, keep bool, by database.Actor) error {
-	res, err := tx.ExecContext(ctx, "UPDATE titles SET keep = ?, updated_at = ?, updated_by = ? WHERE id = ? AND kind IN ('movie', 'show') AND state != 'removed'",
+	kinds := "'movie', 'show'"
+	if startup.FeatureOn(startup.Books) {
+		kinds = "'movie', 'show', 'book'"
+	}
+	res, err := tx.ExecContext(ctx, "UPDATE titles SET keep = ?, updated_at = ?, updated_by = ? WHERE id = ? AND kind IN ("+kinds+") AND state != 'removed'",
 		keep, database.FormatTime(time.Now().UTC()), actorJSON(by), id)
 	if err != nil {
 		return err
@@ -219,12 +232,16 @@ const TakenBackWhy = "its file was restored after a clean-up rule deleted it"
 // read; a rule for whole shows may still pick the show. What a person deleted is
 // left as it was. Call it before the rows say who restored them.
 func KeepRestoredTx(ctx context.Context, tx *sql.Tx, titleID, fileID int64) (kept, episode bool, err error) {
-	var whole, keep, show bool
-	err = tx.QueryRowContext(ctx, `SELECT title_job, keep, kind = 'show' FROM (SELECT t.keep, t.kind,
+	var whole, keep, partScoped bool
+	kinds := "'movie', 'show'"
+	if startup.FeatureOn(startup.Books) {
+		kinds = "'movie', 'show', 'book'"
+	}
+	err = tx.QueryRowContext(ctx, `SELECT title_job, keep, kind IN ('show', 'book') FROM (SELECT t.keep, t.kind,
 			t.state = 'removed' AND json_extract(t.updated_by, '$.kind') = 'job' AS title_job,
 			f.state = 'gone' AND json_extract(f.updated_by, '$.kind') = 'job' AS file_job
-			FROM titles t JOIN files f ON f.id = ? WHERE t.id = ? AND t.kind IN ('movie', 'show'))
-		WHERE title_job OR file_job`, fileID, titleID).Scan(&whole, &keep, &show)
+			FROM titles t JOIN files f ON f.id = ? WHERE t.id = ? AND t.kind IN (`+kinds+`))
+		WHERE title_job OR file_job`, fileID, titleID).Scan(&whole, &keep, &partScoped)
 	if errors.Is(err, sql.ErrNoRows) {
 		return false, false, nil
 	}
@@ -235,7 +252,7 @@ func KeepRestoredTx(ctx context.Context, tx *sql.Tx, titleID, fileID int64) (kep
 		_, err = tx.ExecContext(ctx, "UPDATE titles SET keep = 1 WHERE id = ?", titleID)
 		return err == nil, false, err
 	}
-	return keep, show && !keep, nil
+	return keep, partScoped && !keep, nil
 }
 
 // TitleBriefs is the kind, name, year and rating of each title asked for
@@ -280,6 +297,92 @@ func EpisodeNumbers(ctx context.Context, db database.Lister, ids []int64) (map[i
 			return nil, err
 		}
 		out[id] = n
+	}
+	return out, rows.Err()
+}
+
+// CleanupBookCopy is one ebook or audiobook Version of a book with present
+// files, as book clean-up rules judge it. Bytes and Parts include the parent
+// file and all child part files of an audiobook.
+type CleanupBookCopy struct {
+	TitleID    int64
+	VersionID  int64
+	Name       string
+	Year       int
+	Rating     string
+	BookFormat string // ebook or audiobook
+	Label      string
+	FolderID   int64
+	LookOnly   bool
+	Kept       bool
+	Keep       bool
+	TakenBack  bool
+	Protected  bool
+	Bytes      int64
+	Parts      int
+	AddedAt    time.Time
+}
+
+// CleanupBookCopies lists every present book copy (Version), biggest first,
+// counting all present files of each copy (including audiobook child parts).
+func CleanupBookCopies(ctx context.Context, db database.Lister) ([]CleanupBookCopy, error) {
+	if !startup.FeatureOn(startup.Books) {
+		return []CleanupBookCopy{}, nil
+	}
+	rows, err := db.QueryContext(ctx, `SELECT t.id, v.id, t.name, COALESCE(t.year, 0), t.rating,
+		COALESCE(v.book_format, ''), v.label, v.library_folder_id, lf.look_only,
+		MAX(f.origin NOT IN ('imported', 'adopted') OR lf.look_only), t.keep,
+		EXISTS (SELECT 1 FROM slots s WHERE s.version_id = v.id AND COALESCE(s.last_reason, '') = ?),
+		MAX(f.protected), SUM(f.size), SUM(CASE WHEN f.role = 'main' THEN 1 ELSE 0 END),
+		t.created_at, COALESCE(MAX(CASE WHEN f.role = 'main' THEN f.added_at END), MAX(f.added_at))
+		FROM titles t
+		JOIN versions v ON v.title_id = t.id
+		JOIN library_folders lf ON lf.id = v.library_folder_id
+		JOIN files f ON f.version_id = v.id AND f.state = 'present'
+		WHERE t.kind = 'book' AND t.state != 'removed' AND v.book_format IN ('ebook', 'audiobook')
+		GROUP BY v.id ORDER BY SUM(f.size) DESC, v.id`, TakenBackWhy)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []CleanupBookCopy{}
+	for rows.Next() {
+		var c CleanupBookCopy
+		var created, filed string
+		if err := rows.Scan(&c.TitleID, &c.VersionID, &c.Name, &c.Year, &c.Rating,
+			&c.BookFormat, &c.Label, &c.FolderID, &c.LookOnly, &c.Kept, &c.Keep, &c.TakenBack,
+			&c.Protected, &c.Bytes, &c.Parts, &created, &filed); err != nil {
+			return nil, err
+		}
+		tCreated, _ := time.Parse(time.RFC3339Nano, created)
+		c.AddedAt = laterOf(tCreated, filed)
+		out = append(out, c)
+	}
+	return out, rows.Err()
+}
+
+// BookVersionFormats returns the book_format and main part count of each
+// version id asked for that still has present files.
+func BookVersionFormats(ctx context.Context, db database.Lister, ids []int64) (map[int64]CleanupBookCopy, error) {
+	out := map[int64]CleanupBookCopy{}
+	if len(ids) == 0 || !startup.FeatureOn(startup.Books) {
+		return out, nil
+	}
+	rows, err := db.QueryContext(ctx, `SELECT v.id, v.title_id, COALESCE(v.book_format, ''), v.label,
+		COALESCE(SUM(CASE WHEN f.state = 'present' AND f.role = 'main' THEN 1 ELSE 0 END), 0)
+		FROM versions v LEFT JOIN files f ON f.version_id = v.id
+		WHERE v.id IN (SELECT value FROM json_each(?)) AND v.book_format IN ('ebook', 'audiobook')
+		GROUP BY v.id`, idsJSON(ids))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var c CleanupBookCopy
+		if err := rows.Scan(&c.VersionID, &c.TitleID, &c.BookFormat, &c.Label, &c.Parts); err != nil {
+			return nil, err
+		}
+		out[c.VersionID] = c
 	}
 	return out, rows.Err()
 }

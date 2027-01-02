@@ -1,15 +1,16 @@
 // First run: find the Library folder for each part among the folders HolyArrs can see,
 // so the owner of a usual layout (/data/media/movies, or a /movies mount) types nothing.
 
-export type GuessKind = 'movie' | 'show' | 'music';
+export type GuessKind = 'movie' | 'show' | 'music' | 'book';
 
 // The example shown in an empty box: the layout with one shared data folder that the Folders guide uses.
-export const folderExample: Record<GuessKind, string> = { movie: '/data/media/movies', show: '/data/media/tv', music: '/data/media/music' };
+export const folderExample: Record<GuessKind, string> = { movie: '/data/media/movies', show: '/data/media/tv', music: '/data/media/music', book: '/data/media/books' };
 
 const names: Record<GuessKind, string[]> = {
 	movie: ['movies', 'movie', 'films', 'film'],
 	show: ['tv', 'shows', 'tv shows', 'tvshows', 'series'],
-	music: ['music']
+	music: ['music'],
+	book: ['books', 'ebooks', 'audiobooks']
 };
 
 // Paths come back as the server writes them (C:\Media\Movies on Windows): kept as they are, split on either slash.

@@ -7,13 +7,14 @@
 
 	// Small 16:9 picture on a List row; an album cover fills it, cropped.
 	let { e, w = 160 }: { e: CalendarEntry; w?: number } = $props();
-	const src = $derived(e.kind === 'album' ? (e.poster ?? null) : entryArt(e));
+	const isPoster = $derived(e.kind === 'album' || e.kind === 'ebook' || e.kind === 'audiobook');
+	const src = $derived(isPoster ? (e.poster ?? null) : entryArt(e));
 	let failed = $state(false);
 </script>
 
 <span class="th" aria-hidden="true">
 	{#if src && !failed}
-		<img src={sized(src, e.kind === 'album' ? 'poster' : 'backdrop', w)} alt="" loading="lazy" decoding="async" onerror={() => (failed = true)} />
+		<img src={sized(src, isPoster ? 'poster' : 'backdrop', w)} alt="" loading="lazy" decoding="async" onerror={() => (failed = true)} />
 	{:else}
 		<ArtPlaceholder name={entryTitle(e)} shape="wide" />
 	{/if}

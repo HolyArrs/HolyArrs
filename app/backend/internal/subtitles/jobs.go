@@ -521,7 +521,7 @@ type MissingFilter struct {
 	TitleID  int64  // limits the list to one movie or show
 }
 
-const missingWhere = `s.place = 'wish' AND s.state IN ('wanted', 'none_good_enough') AND f.state = 'present' AND t.state != 'removed'`
+const missingWhere = `s.place = 'wish' AND s.state IN ('wanted', 'none_good_enough') AND f.state = 'present' AND t.state != 'removed' AND t.kind != 'book'`
 
 const missingFrom = ` FROM subtitles s JOIN files f ON f.id = s.file_id JOIN slots sl ON sl.id = json_extract(f.slot_ids, '$[0]')
 		JOIN items i ON i.id = sl.item_id JOIN titles t ON t.id = i.title_id WHERE ` + missingWhere

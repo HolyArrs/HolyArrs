@@ -269,10 +269,11 @@ func TestLinkedFromProwlarr(t *testing.T) {
 				map[string]any{"name": "baseUrl", "value": "http://sonarr:8989"},
 				map[string]any{"name": "apiKey", "value": "********"}}},
 			map[string]any{"name": "Readarr", "implementation": "Readarr", "fields": []any{map[string]any{"name": "baseUrl", "value": "http://readarr:8787"}}},
+			map[string]any{"name": "Whisparr", "implementation": "Whisparr", "fields": []any{map[string]any{"name": "baseUrl", "value": "http://whisparr:6969"}}},
 		},
 	})
 	got, err := ReadLinked(context.Background(), api(Prowlarr, srv.URL, key))
-	if err != nil || len(got) != 1 || got[0].Kind != Sonarr || got[0].Address != "http://sonarr:8989" || got[0].HasKey || got[0].key != "" {
+	if err != nil || len(got) != 2 || got[0].Kind != Sonarr || got[0].Address != "http://sonarr:8989" || got[0].HasKey || got[0].key != "" || got[1].Kind != Readarr || got[1].Address != "http://readarr:8787" {
 		t.Fatalf("%+v %v", got, err)
 	}
 }

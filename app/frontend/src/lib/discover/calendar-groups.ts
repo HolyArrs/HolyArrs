@@ -45,6 +45,8 @@ export function entryTag(e: CalendarEntry): string {
 		const k = (e.album_type ?? '').toLowerCase();
 		return k === 'single' ? t('discover.calendarGroups.newSingle') : k === 'ep' ? t('discover.calendarGroups.newEp') : t('discover.calendarGroups.newAlbum');
 	}
+	if (e.kind === 'ebook') return t('discover.calendar.ebook');
+	if (e.kind === 'audiobook') return t('discover.calendar.audiobook');
 	// A movie shows one date: the day it is out to watch, or its cinema date as a small tag.
 	return e.kind === 'cinema' ? kindWord.cinema : t('discover.calendarGroups.newMovie');
 }
@@ -79,7 +81,7 @@ export function groupDates(entries: CalendarEntry[]): CalGroup[] {
 	const out = new Map<string, CalGroup>();
 	for (const e of entries) {
 		const day = entryDay(e);
-		const who = e.kind === 'album' ? `al${e.part_id ?? e.album ?? e.name}` : e.kind === 'episode' ? `ep${e.title_id || 't' + e.tmdb}` : `mv${e.title_id}`;
+		const who = e.kind === 'album' ? `al${e.part_id ?? e.album ?? e.name}` : e.kind === 'episode' ? `ep${e.title_id || 't' + e.tmdb}` : e.kind === 'ebook' || e.kind === 'audiobook' ? `bk${e.title_id || e.book_id}:${e.kind}:${e.version_id ?? 0}` : `mv${e.title_id}`;
 		const key = `${day}:${who}`;
 		const g = out.get(key);
 		if (g) g.entries.push(e);

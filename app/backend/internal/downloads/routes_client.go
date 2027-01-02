@@ -11,6 +11,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -271,15 +272,16 @@ func (a *Web) knownTitles(ctx context.Context, downloaderID int64, rows []Downlo
 			gone[h] = true
 		}
 	}
+	booksOn := startup.FeatureOn(startup.Books)
 	first, relIDs := []int64{}, []int64{}
 	for _, d := range ds {
-		if !live[strings.ToLower(d.ExternalID)] {
+		if !live[strings.ToLower(d.ExternalID)] && booksOn {
 			continue
 		}
 		if len(d.SlotIDs) > 0 {
 			first = append(first, d.SlotIDs[0])
 		}
-		if d.ReleaseID != nil {
+		if live[strings.ToLower(d.ExternalID)] && d.ReleaseID != nil {
 			relIDs = append(relIDs, *d.ReleaseID)
 		}
 	}
@@ -287,6 +289,13 @@ func (a *Web) knownTitles(ctx context.Context, downloaderID int64, rows []Downlo
 	rels := releaseNames(ctx, db, relIDs)
 	for _, d := range ds {
 		h := strings.ToLower(d.ExternalID)
+		// With the books switch off, any book download still in the Downloader stays hidden.
+		if !booksOn && len(d.SlotIDs) > 0 {
+			if si, ok := slots[d.SlotIDs[0]]; ok && si.kind == "book" {
+				gone[h] = true
+				continue
+			}
+		}
 		// A cleaned-up download no longer claims a job the person added again.
 		if !live[h] {
 			continue
@@ -309,7 +318,7 @@ func (a *Web) knownTitles(ctx context.Context, downloaderID int64, rows []Downlo
 			continue
 		}
 		if si, ok := slots[d.SlotIDs[0]]; ok && si.full {
-			row.TitleID, row.Title, row.Kind, row.Version = si.titleID, si.title, si.kind, si.version
+			row.TitleID, row.Title, row.Kind, row.Version, row.BookFormat = si.titleID, si.title, si.kind, si.version, si.bookFormat
 		}
 	}
 	return gone

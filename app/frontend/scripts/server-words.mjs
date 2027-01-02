@@ -9,6 +9,7 @@
 // a run only adds keys for new lines. Reword an old line by editing its value by hand.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { bookLines } from './book-words.mjs';
 
 const root = new URL('../../backend/internal/', import.meta.url).pathname.replace(/^\/(\w:)/, '$1');
 const out = new URL('../src/lib/core/i18n/messages/en/server-lines.json', import.meta.url).pathname.replace(/^\/(\w:)/, '$1');
@@ -18,6 +19,8 @@ const banned = ['Monitored', 'Activity', 'Wanted', 'Cutoff', 'Quality Profile', 
 // Codes and names the scan picks up that no one reads as words (setting values,
 // ids, kinds); they stay out of the file and the check.
 const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 'key', 'movie', 'show', 'artist',
+	// File kinds of importer/books, never shown.
+	'book', 'unread', 'partial',
 	// The audio codec and HDR labels a file name carries (mediafiles/naming_media.go): names, not words to translate.
 	'AAC', 'AC3', 'EAC3', 'DTS', 'DTS-HD', 'TrueHD', 'FLAC', 'ALAC', 'MP3', 'Opus', 'Vorbis', 'PCM', 'DolbyVision', 'HDR10', 'HDR10+', 'HLG',
 	// Device families in a Pick rules points line (mediafiles/device_play.go): product names.
@@ -56,6 +59,7 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 // Lines the scan cannot put together: a control's Event starts with the person's name (setup ControlEvent)
 // and takes its verb from a map; a removal's reason may name who removed it.
 const handLines = { 'Because you have {name}': 'suggest', 
+	...bookLines,
 	// sources health.go HealthOf and health.go: why a Source rests ({d} is a line of its own), with its name in front in Alerts.
 	'{d} HolyArrs tries again on its own.': 'sources', 'Source {name}: {d}': 'health',
 	// health.go: a folder whose hardlink test could not run, with the reason.

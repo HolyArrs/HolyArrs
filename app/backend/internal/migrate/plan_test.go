@@ -85,7 +85,14 @@ func fullSnapshots() []Input {
 			{SourceID: 9, Kind: "movie", IDs: map[string]string{}, State: "pending", By: 9}},
 		Settings: map[string]any{"default_movie_limit": int64(5)},
 	}
-	return []Input{{1, radarr}, {2, sonarr}, {3, lidarr}, {4, prowlarr}, {5, bazarr}, {6, qbit}, {7, sab}, {8, seerr}}
+	readarr := &Snapshot{Kind: Readarr,
+		Folders:     []Folder{{Path: "/books"}},
+		BookAuthors: []BookAuthor{{SourceID: "au-mara-ellwood", Name: "Mara Ellwood", Monitored: true, Forms: []string{"ebook"}}},
+		Titles: []Title{{SourceID: 1, Kind: "book", Name: "The Salt Lantern", Author: "Mara Ellwood", IDs: map[string]string{"holyarrs": "bk-salt-lantern"},
+			Path: "/books/Mara Ellwood/The Salt Lantern", Folder: "/books", Monitored: true,
+			BookCopies: []BookCopySnap{{Form: "ebook", Path: "/books/Mara Ellwood/The Salt Lantern", Folder: "/books", Monitored: true}}}},
+	}
+	return []Input{{1, radarr}, {2, sonarr}, {3, lidarr}, {4, prowlarr}, {5, bazarr}, {6, qbit}, {7, sab}, {8, seerr}, {9, readarr}}
 }
 
 func planOf(t *testing.T, ch Choices) *Plan {
@@ -395,14 +402,14 @@ func TestPlanMapsEachGroup(t *testing.T) {
 	if n := item(t, p, GroupNeverAdd, "never_add:movie:tmdb:999").NeverAdd; n.Kind != "movie" {
 		t.Fatalf("never add %+v", n)
 	}
-	if len(p.NeedsInput) == 0 || len(p.Paths) != 3 {
+	if len(p.NeedsInput) == 0 || len(p.Paths) != 4 {
 		t.Fatalf("needs %v paths %v", p.NeedsInput, p.Paths)
 	}
 }
 
 func TestPlanSkipsGroupsAndDedupes(t *testing.T) {
 	in := fullSnapshots()
-	in = append(in, Input{ID: 9, Snap: in[0].Snap}) // the same Radarr twice
+	in = append(in, Input{ID: 10, Snap: in[0].Snap}) // the same Radarr twice
 	p := BuildPlan(in, Choices{Skip: []string{GroupAlerts}})
 	if !p.Group(GroupAlerts).Skipped || p.Group(GroupTitles).Skipped {
 		t.Fatal("skip flags")

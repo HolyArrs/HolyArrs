@@ -24,9 +24,10 @@ type Snapshot struct {
 	// backup); two reads of one kind at two addresses are two apps.
 	Address string `json:"address,omitempty"`
 
-	// Library (Radarr movies, Sonarr shows, Lidarr artists).
-	Titles []Title `json:"titles,omitempty"`
-	Tags   []Tag   `json:"tags,omitempty"`
+	// Library (Radarr movies, Sonarr shows, Lidarr artists, Readarr/LazyLibrarian books).
+	Titles      []Title      `json:"titles,omitempty"`
+	BookAuthors []BookAuthor `json:"book_authors,omitempty"`
+	Tags        []Tag        `json:"tags,omitempty"`
 	// Folders are the app's library folders.
 	Folders []Folder `json:"folders,omitempty"`
 
@@ -130,6 +131,10 @@ type Title struct {
 	// MusicAlbums keeps per-album monitoring and the selected pressing for
 	// Lidarr artists. It contains public MusicBrainz identifiers only.
 	MusicAlbums []MusicAlbum `json:"music_albums,omitempty"`
+	// Author is a book's main author name (Readarr and LazyLibrarian).
+	Author string `json:"author,omitempty"`
+	// BookCopies holds ebook and/or audiobook copies of a book title.
+	BookCopies []BookCopySnap `json:"book_copies,omitempty"`
 	// Extra holds app-specific plain settings (minimum availability,
 	// show type, new-item rule, metadata profile).
 	Extra map[string]any `json:"extra,omitempty"`
@@ -146,6 +151,28 @@ type MusicAlbum struct {
 	Monitored      bool   `json:"monitored"`
 	WatchedEdition string `json:"watched_edition,omitempty"`
 	Name           string `json:"name,omitempty"`
+}
+
+// BookCopySnap is one ebook or audiobook copy of a book read from Readarr or
+// LazyLibrarian.
+type BookCopySnap struct {
+	Form      string   `json:"form"` // ebook or audiobook
+	Path      string   `json:"path,omitempty"`
+	Folder    string   `json:"folder,omitempty"`
+	Monitored bool     `json:"monitored"`
+	Profile   string   `json:"profile,omitempty"`
+	ProfileID int64    `json:"profile_id,omitempty"`
+	EditionID string   `json:"edition_id,omitempty"`
+	Files     []string `json:"files,omitempty"`
+}
+
+// BookAuthor is one book author read from Readarr or LazyLibrarian.
+type BookAuthor struct {
+	SourceID  string            `json:"source_id,omitempty"`
+	Name      string            `json:"name"`
+	Monitored bool              `json:"monitored"`
+	Forms     []string          `json:"forms,omitempty"`
+	IDs       map[string]string `json:"ids,omitempty"`
 }
 
 // Season is one season of a show and whether it is watched.

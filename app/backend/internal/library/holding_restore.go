@@ -33,6 +33,9 @@ type HeldFile struct {
 	ExpiresAt    *time.Time `json:"expires_at,omitempty"`  // nil: kept until emptied by hand
 	Replaced     bool       `json:"replaced,omitempty"`    // an upgrade put a better copy in its place
 	ReplacedBy   string     `json:"replaced_by,omitempty"` // the better copy's path, when known
+	// Copy is the same for the files of one copy of a book that were deleted
+	// on one day; empty for the other kinds, where each file is a copy.
+	Copy string `json:"copy,omitempty"`
 }
 
 // RestoreResult says what a restore did with one File.
@@ -60,6 +63,8 @@ type heldRow struct {
 	HeldFile
 	root, state string
 	lfID        int64 // the Library folder it waits in
+	lfKind      string
+	versionID   int64
 	slots       []int64
 	kept        bool  // HolyArrs deleted it on its own, and its title has Keep
 	newID       int64 // the copy an upgrade put in its place (0: none known)
@@ -74,9 +79,9 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 		return nil, err
 	}
 	prefix := importer.HoldingDir + "/"
-	rows, err := db.QueryContext(ctx, `SELECT f.id, f.state, f.relative_path, f.size, f.updated_at, f.slot_ids, f.hold_unresolved, lf.path, lf.label, lf.id, t.id, t.name, t.kind, t.state
+	rows, err := db.QueryContext(ctx, `SELECT f.id, f.state, f.relative_path, f.size, f.updated_at, f.slot_ids, f.hold_unresolved, lf.path, lf.label, lf.id, lf.kind, t.id, t.name, t.kind, t.state, v.id
 		FROM files f JOIN versions v ON v.id = f.version_id JOIN library_folders lf ON lf.id = v.library_folder_id JOIN titles t ON t.id = v.title_id
-		WHERE f.state IN ('gone', 'replaced') AND substr(f.relative_path, 1, ?) = ? AND (? = 0 OR f.id = ?) AND (? = 0 OR t.id = ?) ORDER BY f.updated_at DESC, f.id DESC`,
+		WHERE f.state IN ('gone', 'replaced') AND substr(f.relative_path, 1, ?) = ? AND (? = 0 OR f.id = ?) AND (? = 0 OR t.id = ?) AND `+mediafiles.ShownTitlesSQL("t")+` ORDER BY f.updated_at DESC, f.id DESC`,
 		len(prefix), prefix, id, id, titleID, titleID)
 	if err != nil {
 		return nil, err
@@ -90,7 +95,7 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 		var h heldRow
 		var at, slots, fstate string
 		var unresolved bool
-		if err := rows.Scan(&h.ID, &fstate, &h.HeldPath, &h.Size, &at, &slots, &unresolved, &h.root, &h.Folder, &h.lfID, &h.TitleID, &h.Title, &h.Kind, &h.state); err != nil {
+		if err := rows.Scan(&h.ID, &fstate, &h.HeldPath, &h.Size, &at, &slots, &unresolved, &h.root, &h.Folder, &h.lfID, &h.lfKind, &h.TitleID, &h.Title, &h.Kind, &h.state, &h.versionID); err != nil {
 			return nil, err
 		}
 		day, rest, ok := strings.Cut(strings.TrimPrefix(h.HeldPath, prefix), "/")
@@ -109,6 +114,9 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 			continue // emptied already, or a folder
 		}
 		h.Path = rest
+		if h.Kind == "book" {
+			h.Copy = strconv.FormatInt(h.versionID, 10) + " " + day
+		}
 		h.Replaced = fstate == "replaced"
 		h.TitleDeleted = h.state == "removed"
 		h.DeletedAt, _ = time.Parse(database.TimeLayout, at)
@@ -174,7 +182,7 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 			var by, was sql.NullString
 			var newID sql.NullInt64
 			_ = s.Store.ReadEvents().QueryRowContext(ctx, `SELECT json_extract(data, '$.new_file_id'), json_extract(data, '$.from') FROM events
-				WHERE kind = 'file_replaced' AND json_extract(data, '$.old_file_id') = ? ORDER BY id DESC LIMIT 1`, out[i].ID).Scan(&newID, &was)
+				WHERE kind = 'file_replaced' AND (json_extract(data, '$.old_file_id') = ? OR EXISTS (SELECT 1 FROM json_each(data, '$.old_file_ids') WHERE value = ?)) ORDER BY id DESC LIMIT 1`, out[i].ID, out[i].ID).Scan(&newID, &was)
 			if newID.Valid {
 				_ = db.QueryRowContext(ctx, "SELECT relative_path FROM files WHERE id = ?", newID.Int64).Scan(&by)
 			}
@@ -188,9 +196,14 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 			}
 		}
 		var from sql.NullString
-		_ = s.Store.ReadEvents().QueryRowContext(ctx, `SELECT json_extract(data, '$.from') FROM events
+		err := s.Store.ReadEvents().QueryRowContext(ctx, `SELECT json_extract(data, '$.from') FROM events
 			WHERE kind = ? AND json_extract(data, '$.file_id') = ? AND json_extract(data, '$.to') = ? ORDER BY id DESC LIMIT 1`,
 			domain.EventFileHeld, out[i].ID, out[i].HeldPath).Scan(&from)
+		if errors.Is(err, sql.ErrNoRows) {
+			_ = s.Store.ReadEvents().QueryRowContext(ctx, `SELECT json_extract(j.value, '$.from') FROM events e, json_each(e.data, '$.files') j
+				WHERE e.kind = ? AND e.title_id = ? AND json_extract(j.value, '$.file_id') = ? AND json_extract(j.value, '$.to') = ? ORDER BY e.id DESC LIMIT 1`,
+				domain.EventFileHeld, out[i].TitleID, out[i].ID, out[i].HeldPath).Scan(&from)
+		}
 		if from.Valid && from.String != "" {
 			out[i].Path = from.String
 		}
@@ -228,7 +241,7 @@ func (s *Service) HeldCount(ctx context.Context, titleID int64) (int, error) {
 	rows, err := db.QueryContext(ctx, `SELECT lf.path, substr(f.relative_path, ?, 10), count(*) FROM files f JOIN versions v ON v.id = f.version_id
 		JOIN library_folders lf ON lf.id = v.library_folder_id
 		WHERE f.state IN ('gone', 'replaced') AND substr(f.relative_path, 1, ?) = ? AND substr(f.relative_path, ?, 10) >= ?
-		AND (? = 0 OR v.title_id = ?) GROUP BY lf.path, substr(f.relative_path, ?, 10)`,
+		AND (? = 0 OR v.title_id = ?) AND `+mediafiles.ShownVersionsSQL("v")+` GROUP BY lf.path, substr(f.relative_path, ?, 10)`,
 		len(prefix)+1, len(prefix), prefix, len(prefix)+1, cutoff, titleID, titleID, len(prefix)+1)
 	if err != nil {
 		return 0, err
@@ -552,6 +565,10 @@ func (s *Service) restoreFile(ctx context.Context, h *heldRow, how string, by do
 					return err
 				}
 			}
+		}
+		// One part of an audiobook is back: the Slot goes by the first there is.
+		if err := mediafiles.SetBookFirstFileTx(ctx, tx, h.versionID); err != nil {
+			return err
 		}
 		// A found file that fills a Slot now is no leftover any more.
 		return mediafiles.AdoptFilledNotesTx(ctx, tx, h.lfID, h.TitleID, s.now(), by)

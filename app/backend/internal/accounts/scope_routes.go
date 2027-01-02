@@ -115,6 +115,10 @@ var RouteScopes = map[string]string{
 	"POST /lidarr/":                                              webserver.ScopeCompat,
 	"PUT /lidarr/":                                               webserver.ScopeCompat,
 	"DELETE /lidarr/":                                            webserver.ScopeCompat,
+	"GET /readarr/":                                              webserver.ScopeCompat,
+	"POST /readarr/":                                             webserver.ScopeCompat,
+	"PUT /readarr/":                                              webserver.ScopeCompat,
+	"DELETE /readarr/":                                           webserver.ScopeCompat,
 	"GET /api/v1/settings/old-app-api":                           webserver.ScopeAdmin,
 	"POST /api/v1/settings/old-app-api/keys/{side}":              webserver.ScopeAdmin,
 	"DELETE /api/v1/settings/old-app-api/keys/{side}":            webserver.ScopeAdmin,
@@ -307,7 +311,7 @@ func init() {
 
 		"GET /", "GET /login", "GET /plex-done", "GET /live",
 		"GET /api/v1/albums/{id}", "GET /api/v1/albums/{id}/tracks", "GET /api/v1/albums/{id}/cover", "GET /api/v1/alerts",
-		"GET /api/v1/artists/lookup", "GET /api/v1/artwork/{name}", "GET /api/v1/artwork/tmdb/{size}/{file}", "GET /api/v1/artwork/tvdb", "GET /api/v1/artwork/img/{kind}/{id}/{file}", "GET /api/v1/asks",
+		"GET /api/v1/artists/lookup", "GET /api/v1/books/lookup", "GET /api/v1/books/search", "GET /api/v1/books/details/{id}", "GET /api/v1/books/authors/{id}", "GET /api/v1/books/series/{id}", "GET /api/v1/books/details/{id}/follow", "GET /api/v1/books/authors/{id}/follow", "GET /api/v1/books/series/{id}/follow", "GET /api/v1/explore/books", "GET /api/v1/artwork/{name}", "GET /api/v1/artwork/tmdb/{size}/{file}", "GET /api/v1/artwork/tvdb", "GET /api/v1/artwork/img/{kind}/{id}/{file}", "GET /api/v1/asks",
 		"GET /api/v1/asks/limit", "GET /api/v1/asks/{id}", "GET /api/v1/asks/{id}/parts", "GET /api/v1/auth/me", "GET /api/v1/auth/sso/links", "GET /api/v1/auth/plex/my-link", "GET /api/v1/auth/media-link",
 		"GET /api/v1/calendar", "GET /api/v1/downloaders", "GET /api/v1/tags",
 		"GET /api/v1/downloads", "GET /api/v1/downloads/view", "GET /api/v1/downloads/matches", "GET /api/v1/downloads/clients", "GET /api/v1/events",
@@ -324,7 +328,7 @@ func init() {
 		"GET /api/v1/sources", "GET /api/v1/sources/sites", "GET /api/v1/sources/{id}/stats", "GET /api/v1/subtitle-sites",
 		"GET /api/v1/subtitle-sites/kinds", "GET /api/v1/subtitles/languages", "GET /api/v1/subtitles/missing",
 		"GET /api/v1/titles", "GET /api/v1/titles/owned", "GET /api/v1/library/grid", "GET /api/v1/library/search", "GET /api/v1/search/suggest", "GET /api/v1/search", "GET /api/v1/titles/lookup", "GET /api/v1/titles/{id}",
-		"GET /api/v1/titles/{id}/albums", "GET /api/v1/titles/{id}/episodes", "GET /api/v1/titles/{id}/releases", "GET /api/v1/titles/{id}/held-better",
+		"GET /api/v1/titles/{id}/albums", "GET /api/v1/titles/{id}/book", "GET /api/v1/titles/{id}/book/shelves", "GET /api/v1/titles/{id}/episodes", "GET /api/v1/titles/{id}/releases", "GET /api/v1/titles/{id}/held-better",
 		"GET /api/v1/titles/{id}/rename", "GET /api/v1/titles/{id}/leftovers", "GET /api/v1/titles/{id}/versions/{vid}/relink", "GET /api/v1/titles/{id}/episode-groups", "GET /api/v1/titles/{id}/seasons", "GET /api/v1/titles/{id}/subtitles", "GET /api/v1/titles/{id}/search-outcome", "GET /api/v1/titles/{id}/points",
 		"GET /api/v1/turned-down", "GET /api/v1/users/{id}/avatar", "GET /api/v1/schedules", "GET /api/v1/app/update",
 	} {

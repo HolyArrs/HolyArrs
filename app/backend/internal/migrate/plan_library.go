@@ -70,6 +70,9 @@ func matchPreset(k Kind, p Profile) (string, string) {
 	if len(p.Scores) > 0 {
 		scores = fmt.Sprintf("; its %d custom format scores are not imported (Pick rules score releases their own way)", len(p.Scores))
 	}
+	if k == Readarr || k == LazyLibrarian {
+		return matchBookPreset(p, scores)
+	}
 	if k == Lidarr {
 		lossless := strings.Contains(all, "flac") || strings.Contains(all, "alac") || strings.Contains(all, "wav") || strings.Contains(all, "lossless")
 		lossy := strings.Contains(all, "mp3") || strings.Contains(all, "aac") || strings.Contains(all, "ogg") || strings.Contains(all, "v0") || strings.Contains(all, "320")
@@ -357,7 +360,7 @@ func (b *builder) waitItems() {
 			}
 			// The part the change belongs to, when every app that set it
 			// has the same one; "" (always moved) when they differ.
-			part := map[Kind]string{Radarr: "movies", Sonarr: "shows", Lidarr: "music"}[w.app]
+			part := map[Kind]string{Radarr: "movies", Sonarr: "shows", Lidarr: "music", Readarr: "books", LazyLibrarian: "books"}[w.app]
 			if i == 0 {
 				p.Part = part
 			} else if p.Part != part {
@@ -397,7 +400,7 @@ func wordList(v any) string {
 
 // mediaWord is the kind of title an app's links served ("" for the others).
 func mediaWord(k Kind) string {
-	return map[Kind]string{Radarr: "movie", Sonarr: "show", Lidarr: "music"}[k]
+	return map[Kind]string{Radarr: "movie", Sonarr: "show", Lidarr: "music", Readarr: "book", LazyLibrarian: "book"}[k]
 }
 
 // tagNote is the Detail words for a moved Source, Downloader or Alert of
@@ -601,6 +604,10 @@ func (b *builder) titleList(s *Snapshot) {
 	}
 	gated := 0
 	for i, t := range s.Titles {
+		if s.Kind == Readarr || s.Kind == LazyLibrarian {
+			b.bookTitle(s, i, t)
+			continue
+		}
 		from := b.from("titles", i)
 		kind, id := idFor(s.Kind, t)
 		if kind == "" {

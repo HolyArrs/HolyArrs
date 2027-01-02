@@ -51,7 +51,7 @@ type TitleRef struct {
 	Year             int
 	OriginalLanguage string
 	Runtime          int    // minutes
-	Kind             string // "show" for a show, "artist" for an artist; "" or "movie" for a movie
+	Kind             string // "show" for a show, "artist" for an artist, "book" for a book; "" or "movie" for a movie
 	// Tags are the title's, with those of its copies' Library folders that ask only tagged Sources; a feed matches a tagged Source's releases only to titles sharing one.
 	Tags     []string
 	TagsOnly bool // an untagged Source serves no copy of the title (already checked against the Sources there are)
@@ -215,8 +215,8 @@ func MatchTitle(p releasename.Result, lib []TitleRef) Match {
 	var cands []*TitleRef
 	for i := range lib {
 		t := &lib[i]
-		if (t.Kind == "show") != p.IsShow() || t.Kind == "artist" {
-			continue // an episode name never matches a movie, nor a movie name a show; artists only music names
+		if (t.Kind == "show") != p.IsShow() || t.Kind == "artist" || t.Kind == "book" {
+			continue // an episode name never matches a movie, nor a movie name a show; artists only music names; books none of these
 		}
 		if yearInName(p, t) {
 			return Match{Title: t, Conf: releasename.Sure, Detail: t.Name + " by clean name"}
@@ -346,6 +346,9 @@ func traitMatches(trait string, p releasename.Result) (bool, string) {
 	if id, ok := OwnTraitID(trait); ok {
 		return ownMatches(id, p)
 	}
+	if p.Book != nil {
+		return bookTrait(trait, p)
+	}
 	if p.Music != nil {
 		return musicTrait(trait, p)
 	}
@@ -407,6 +410,9 @@ func traitMatches(trait string, p releasename.Result) (bool, string) {
 
 // StepFor maps a parse to its ladder step name, or "" when there is none.
 func StepFor(p releasename.Result) string {
+	if p.Book != nil {
+		return bookStep(p.Book)
+	}
 	if p.Music != nil {
 		return musicStep(p.Music)
 	}
@@ -604,6 +610,10 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	v.size(rel, rules, step, set.RuntimeMinutes)
 	if p.Music != nil {
 		v.add("hard", "language", "pass", "music: the language is not checked", 0)
+	} else if p.Book != nil && p.Book.PickedLanguage != "" {
+		v.bookPickedLanguage(p, p.Book.PickedLanguage)
+	} else if p.Book != nil && len(rules.Language.Wanted) == 0 && (len(p.Languages) == 0 || title.OriginalLanguage == "") {
+		v.add("hard", "language", "pass", "book: the language is not checked", 0)
 	} else {
 		v.language(p, rules, title)
 		v.frenchVersion(p, rules)
@@ -658,6 +668,10 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	// 3. Step on the ladder.
 	idx := stepIndex(rules, step)
 	switch {
+	case step == "" && p.Book != nil:
+		v.add("step", "none", "fail", "no ladder step: the name gives no book or audiobook format", 0)
+	case idx < 0 && p.Book != nil:
+		v.add("step", "none", "fail", "these Pick rules have no steps for this book form", 0)
 	case step == "" && p.Music != nil:
 		v.add("step", "none", "fail", "no ladder step: the name gives no audio format or bit rate", 0)
 	case idx < 0 && p.Music != nil:

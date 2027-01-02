@@ -36,7 +36,7 @@ func (e NeedsError) Error() string { return e.Text }
 // OffError is a stage that cannot start because its part is off.
 type OffError struct{ Part Part }
 
-func (e OffError) Error() string { return e.Part.Label() + " is off; turn it on first" }
+func (e OffError) Error() string { return PartLabel(e.Part) + " is off; turn it on first" }
 
 // Running lists the Jobs the queue's workers run now (jobs.Queue does).
 type Running interface {
@@ -74,7 +74,13 @@ type Control struct {
 	// handsOff: hands-off mode is on, so Subtitles is off whatever the
 	// part switches say (not saved as a switch).
 	handsOff bool
-	imp      importCache
+	// booksLeft: the books switch is off, and was on before, so Jobs of books
+	// may wait in the queue.
+	booksLeft bool
+	// hiddenOff keeps held-back parts that were saved off so saving other part
+	// switches while their switch is off never drops them.
+	hiddenOff []Part
+	imp       importCache
 }
 
 // entry is one stage this Control starts and stops.
@@ -117,6 +123,12 @@ func (c *Control) Load(ctx context.Context) error {
 	}
 	// Read first: an install with no saved part switches still keeps hands-off mode.
 	c.handsOff = HandsOff(ctx, c.Store.Read())
+	// The books schedule is added when the switch is first on.
+	if HeldBack(Of(Books)) {
+		if err := c.Store.Read().QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM schedules WHERE kind = 'refresh_books')").Scan(&c.booksLeft); err != nil {
+			return err
+		}
+	}
 	var raw string
 	err := c.Store.Read().QueryRowContext(ctx, "SELECT value FROM settings WHERE grp = ? AND key = ?", settingGroup, settingKey).Scan(&raw)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -130,16 +142,21 @@ func (c *Control) Load(ctx context.Context) error {
 	if err := json.Unmarshal([]byte(raw), &saved); err != nil {
 		c.logf("parts: saved part switches unreadable; every part stays on")
 	}
+	c.hiddenOff = nil
 	for _, p := range saved {
 		if Valid(p) {
 			c.off[p] = "Turned off in the part switches."
+		} else if p == Books {
+			c.hiddenOff = append(c.hiddenOff, p)
 		}
 	}
 	c.flag()
 	return nil
 }
 
-func (c *Control) flag() { c.active.Store(len(c.off) > 0 || len(c.hold) > 0 || c.handsOff) }
+func (c *Control) flag() {
+	c.active.Store(len(c.off) > 0 || len(c.hold) > 0 || c.handsOff || c.booksLeft)
+}
 
 // Add registers a background loop of owner (from Loops) for Start. An
 // optional loop is not started in safe mode.
@@ -175,13 +192,13 @@ func (c *Control) ownerOnLocked(o Owner) bool {
 	case Core, ByTitle, "":
 		return true
 	case Media:
-		return c.onLocked(Movies) || c.onLocked(Shows) || c.onLocked(Music)
+		return c.onLocked(Movies) || c.onLocked(Shows) || c.onLocked(Music) || c.onLocked(Books)
 	}
 	return c.onLocked(Part(o))
 }
 
 func (c *Control) onLocked(p Part) bool {
-	if p == Subtitles && c.handsOff {
+	if p == Subtitles && c.handsOff || p == Books && (c.SafeMode || HeldBack(Of(p))) {
 		return false
 	}
 	_, off := c.off[p]
@@ -225,9 +242,12 @@ func (c *Control) startLocked(e *entry) error {
 
 func offReason(o Owner) string {
 	if o == Media {
+		if startup.FeatureOn(startup.Books) {
+			return "Movies, TV shows, Music and Books are all off."
+		}
 		return "Movies, TV shows and Music are all off."
 	}
-	return Part(o).Label() + " is off."
+	return PartLabel(Part(o)) + " is off."
 }
 
 // stop cancels e and waits for it to return (at most wait). It runs
@@ -295,7 +315,11 @@ func (c *Control) Off() []Part {
 
 // needsLocked says why the set of on parts in want breaks a dependency.
 func needsLocked(on map[Part]bool, changed Part, turnOn bool) error {
-	media := on[Movies] || on[Shows] || on[Music]
+	media := on[Movies] || on[Shows] || on[Music] || on[Books]
+	mediaWords := "Movies, TV shows or Music"
+	if startup.FeatureOn(startup.Books) {
+		mediaWords = "Movies, TV shows, Music or Books"
+	}
 	if turnOn {
 		switch changed {
 		case Subtitles:
@@ -304,16 +328,16 @@ func needsLocked(on map[Part]bool, changed Part, turnOn bool) error {
 			}
 		case Wishlist:
 			if !media {
-				return NeedsError{"Requests needs Movies, TV shows or Music. Turn one of them on first."}
+				return NeedsError{"Requests needs " + mediaWords + ". Turn one of them on first."}
 			}
 		}
 		return nil
 	}
 	if on[Subtitles] && !on[Movies] && !on[Shows] {
-		return NeedsError{"Subtitles need Movies or TV shows, and " + changed.Label() + " is the last of them that is on. Turn Subtitles off first."}
+		return NeedsError{"Subtitles need Movies or TV shows, and " + PartLabel(changed) + " is the last of them that is on. Turn Subtitles off first."}
 	}
 	if on[Wishlist] && !media {
-		return NeedsError{"Requests needs Movies, TV shows or Music, and " + changed.Label() + " is the last of them that is on. Turn Requests off first."}
+		return NeedsError{"Requests needs " + mediaWords + ", and " + PartLabel(changed) + " is the last of them that is on. Turn Requests off first."}
 	}
 	return nil
 }
@@ -379,6 +403,11 @@ func (c *Control) savedLocked() []Part {
 	var out []Part
 	for _, q := range All() {
 		if _, off := c.off[q]; off {
+			out = append(out, q)
+		}
+	}
+	for _, q := range c.hiddenOff {
+		if !slices.Contains(out, q) {
 			out = append(out, q)
 		}
 	}
@@ -471,7 +500,7 @@ func (c *Control) waitJobs(ctx context.Context, p Part) int {
 	for {
 		n := 0
 		for _, j := range c.Jobs.Running() {
-			if c.jobPart(ctx, c.Store.Read(), j.Kind, j.Subject) == Of(p) {
+			if jobPart(ctx, c.Store.Read(), j.Kind, j.Subject) == Of(p) {
 				n++
 			}
 		}
@@ -561,6 +590,9 @@ func (c *Control) resumeLocked(e *entry) error {
 	}
 	if !c.ownerOnLocked(e.owner) {
 		if e.owner == Media {
+			if startup.FeatureOn(startup.Books) {
+				return NeedsError{"Movies, TV shows, Music and Books are all off; turn one on first."}
+			}
 			return NeedsError{"Movies, TV shows and Music are all off; turn one on first."}
 		}
 		return OffError{Part(e.owner)}
@@ -590,6 +622,9 @@ func (c *Control) RestartStage(name string) error {
 	if !c.ownerOnLocked(e.owner) {
 		c.mu.Unlock()
 		if e.owner == Media {
+			if startup.FeatureOn(startup.Books) {
+				return NeedsError{"Movies, TV shows, Music and Books are all off; turn one on first."}
+			}
 			return NeedsError{"Movies, TV shows and Music are all off; turn one on first."}
 		}
 		return OffError{Part(e.owner)}
@@ -632,7 +667,7 @@ func (c *Control) Statuses() []jobs.Status {
 	c.mu.Unlock()
 	out := make([]jobs.Status, 0, len(rows))
 	for _, r := range rows {
-		st := jobs.Status{Key: "part:" + string(r.p), Kind: "part", Name: r.p.Label(), State: jobs.Running}
+		st := jobs.Status{Key: "part:" + string(r.p), Kind: "part", Name: PartLabel(r.p), State: jobs.Running}
 		switch {
 		case r.off != "":
 			st.State, st.Reason = jobs.Off, r.off
@@ -697,12 +732,18 @@ func (c *Control) Held(ctx context.Context, db database.Querier, kind string, su
 	if HandsOffKinds[kind] && c.HandsOffOn() {
 		return true
 	}
-	return !c.OwnerOn(c.jobPart(ctx, db, kind, subject))
+	return !c.OwnerOn(jobPart(ctx, db, kind, subject))
+}
+
+// JobHeldBack says the Job is about a part behind a held-back switch that is
+// off, so no list shows it.
+func JobHeldBack(ctx context.Context, db database.Querier, j domain.Job) bool {
+	return HeldBack(Of(Books)) && HeldBack(jobPart(ctx, db, j.Kind, j.Subject))
 }
 
 // jobPart resolves a Job's owner; a title-decided Job whose title cannot
 // be found counts as shared media work.
-func (c *Control) jobPart(ctx context.Context, db database.Querier, kind string, subject *domain.Subject) Owner {
+func jobPart(ctx context.Context, db database.Querier, kind string, subject *domain.Subject) Owner {
 	o, ok := startup.OwnerOf(startup.JobOwners, kind)
 	if !ok {
 		return Core

@@ -47,8 +47,9 @@ export function createAskCards(ctx: { approver: boolean; titleLive: Map<number, 
 		return a.year ? ` (${a.year})` : '';
 	}
 
-	/** What a show or artist ask is for; '' for movies. */
+	/** What a show, artist or book ask is for; '' for movies. */
 	function what(a: Ask) {
+		if (a.kind === 'book') return a.book_format === 'audiobook' ? t('books.form.audiobook') : a.book_format === 'ebook' ? t('books.form.ebook') : '';
 		if (a.kind === 'artist') return a.album_words ?? albumWords(a.albums);
 		return a.kind === 'show' ? (a.season_words ?? seasonWords(a.seasons)) : '';
 	}

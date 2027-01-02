@@ -57,6 +57,8 @@ func (h *handler) sourceKind() string {
 		return "tv"
 	case "lidarr":
 		return "music"
+	case "readarr":
+		return "book"
 	}
 	return "movie"
 }
@@ -517,7 +519,7 @@ func cutName(s string, n int) string {
 // pickName returns the Source name for an indexer. It is the name sent,
 // unless another Source has it, such as one made by hand. Then this side's word goes after it.
 func (h *handler) pickName(ctx context.Context, want string, own int64) (string, bool) {
-	word := map[string]string{"sonarr": " (shows)", "radarr": " (movies)", "lidarr": " (music)"}[h.side]
+	word := map[string]string{"sonarr": " (shows)", "radarr": " (movies)", "lidarr": " (music)", "readarr": " (books)"}[h.side]
 	// Each side keeps one indexer per name, as the old apps do: a second one
 	// is refused, never kept beside the first under another name. Prowlarr
 	// sends a site twice when two of its runs overlap (#1689).

@@ -13,6 +13,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // Move credentials live in the move_credentials table: an old app's
@@ -21,7 +22,7 @@ import (
 // each. They are kept for "Read again" until a move finishes.
 
 // MoveKinds are the old apps a credential may be saved for.
-var MoveKinds = []string{"radarr", "sonarr", "lidarr", "prowlarr", "bazarr", "seerr", "overseerr", "qbittorrent", "sabnzbd"}
+var MoveKinds = []string{"radarr", "sonarr", "lidarr", "readarr", "lazylibrarian", "prowlarr", "bazarr", "seerr", "overseerr", "qbittorrent", "sabnzbd"}
 
 // MoveCredential is one old app's address and key (or sign-in).
 type MoveCredential struct {
@@ -188,6 +189,9 @@ func ListMoveCredentials(ctx context.Context, st *database.Store, v *secrets.Vau
 		return out, nil
 	}
 	for _, k := range MoveKinds {
+		if (k == "readarr" || k == "lazylibrarian") && !startup.FeatureOn(startup.Books) {
+			continue
+		}
 		rows, err := moveRows(ctx, st.Read(), k)
 		if err != nil {
 			return out, err

@@ -26,6 +26,7 @@
 	import { rowGlide } from '../core/transitions.ts';
 	import { to } from '../core/paths.ts';
 	import { proxied } from '../core/tmdb-image.ts';
+	import { session } from '../core/session.svelte.ts';
 	import type { Ask } from '../core/types.ts';
 
 	let { ctx }: { ctx: BoardCtx } = $props();
@@ -44,12 +45,13 @@
 		for (const a of list.slice(0, 4)) storedParts(a);
 	});
 
-	const types: { k: 'all' | 'movie' | 'show' | 'artist'; label: string; icon: IconName }[] = [
-		{ k: 'all', get label() { return t('requests.board.kindAll'); }, icon: 'library' },
-		{ k: 'movie', get label() { return t('requests.cards.kind.movie'); }, icon: 'film' },
-		{ k: 'show', get label() { return t('requests.cards.kind.show'); }, icon: 'tv' },
-		{ k: 'artist', get label() { return t('requests.cards.kind.artist'); }, icon: 'music' }
-	];
+	const types = $derived<{ k: 'all' | 'movie' | 'show' | 'artist' | 'book'; label: string; icon: IconName }[]>([
+		{ k: 'all', label: t('requests.board.kindAll'), icon: 'library' },
+		{ k: 'movie', label: t('requests.cards.kind.movie'), icon: 'film' },
+		{ k: 'show', label: t('requests.cards.kind.show'), icon: 'tv' },
+		{ k: 'artist', label: t('requests.cards.kind.artist'), icon: 'music' },
+		...(!session.held('books') ? [{ k: 'book' as const, label: t('books.sources.books'), icon: 'book' as IconName }] : [])
+	]);
 
 	// What an empty tab says.
 	const calm = (tab: string): { title: string; text: string } | undefined =>
@@ -64,7 +66,7 @@
 	const lifeNow = (a: Ask): Life => {
 		if (a.state !== 'approved' || !a.title_id) return lifecycle(a);
 		const live = ctx.live(a);
-		if (live.phase || a.kind === 'artist') return lifecycle(a, live);
+		if (live.phase || a.kind === 'artist' || a.kind === 'book') return lifecycle(a, live);
 		const out = upcoming(a, ctx.info(a), firstAir(a));
 		// A known date first; else the server's "not out yet".
 		return lifecycle(a, out ? { upcoming: shortDate(out) } : live.upcoming !== undefined ? { upcoming: live.upcoming } : {});
@@ -186,7 +188,7 @@
 	};
 
 	// What the ask is for, in words that fit a card.
-	const kindOf = (a: Ask) => t(a.kind === 'show' ? 'requests.kind.show' : a.kind === 'artist' ? 'requests.kind.artist' : 'requests.kind.movie');
+	const kindOf = (a: Ask) => t(a.kind === 'show' ? 'requests.kind.show' : a.kind === 'artist' ? 'requests.kind.artist' : a.kind === 'book' ? 'books.sources.book' : 'requests.kind.movie');
 	const wants = (a: Ask) => askedFor(a, { seasons: ctx.info(a)?.seasons.length });
 	// The Library folder chosen when asking, while the request waits; approving uses it unless another is picked.
 	const folderWord = (a: Ask) => {
@@ -410,7 +412,7 @@
 				<li class="bc" data-ask={a.id} class:music={a.kind === 'artist'} class:answered={!waiting(a)} class:st-row={!waiting(a) && !ctx.isPending(a.id)} animate:rowGlide={{ duration: ms(340) }} in:fade={{ duration: ms(150) }} out:fade={{ duration: ms(220) }}>
 					<!-- The whole card opens the window; the answers sit above this layer. -->
 					<button type="button" class="open" aria-label={t('requests.board.open', { name: a.name, who: personText(w.name) })} aria-haspopup="dialog" onclick={(e) => void show(a, e.currentTarget)}></button>
-					{#if askHref(a)}<a class="cl-go" href={to(askHref(a))} aria-label={t(a.kind === 'artist' ? 'requests.board.pageForArtist' : a.kind === 'show' ? 'requests.board.pageForShow' : 'requests.board.pageForMovie', { name: a.name })} title={t(a.kind === 'artist' ? 'requests.window.pageArtist' : a.kind === 'show' ? 'requests.window.pageShow' : 'requests.window.pageMovie')}><Icon name="arrowUpRight" size={16} /></a>{/if}
+					{#if askHref(a)}<a class="cl-go" href={to(askHref(a))} aria-label={t(a.kind === 'artist' ? 'requests.board.pageForArtist' : a.kind === 'book' ? 'requests.board.pageForBook' : a.kind === 'show' ? 'requests.board.pageForShow' : 'requests.board.pageForMovie', { name: a.name })} title={t(a.kind === 'artist' ? 'requests.window.pageArtist' : a.kind === 'book' ? 'requests.window.pageBook' : a.kind === 'show' ? 'requests.window.pageShow' : 'requests.window.pageMovie')}><Icon name="arrowUpRight" size={16} /></a>{/if}
 					<div class="ban" class:noart={!wide && !photo && !a.poster}>
 						{#if wide}{#key wide}<img class="ban-img" src={wide} alt="" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).hidden = true)} />{/key}{:else if photo}<span class="ban-img" aria-hidden="true" style:background-image={`url("${photo}")`}></span>{:else if a.poster}<span class="ban-img soft" aria-hidden="true" style:background-image={`url("${proxied(a.poster)}")`}></span>{/if}
 					</div>

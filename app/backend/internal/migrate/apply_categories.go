@@ -12,7 +12,7 @@ import (
 // categoryWords says which categories a new Downloader downloads into.
 func categoryWords(d *DownloaderPlan, main string) string {
 	var parts []string
-	for _, k := range [][2]string{{"shows", d.CategoryShows}, {"movies", d.CategoryMovies}, {"music", d.CategoryMusic}} {
+	for _, k := range [][2]string{{"shows", d.CategoryShows}, {"movies", d.CategoryMovies}, {"music", d.CategoryMusic}, {"books", d.CategoryBooks}} {
 		if k[1] != "" {
 			parts = append(parts, k[0]+" in "+k[1])
 		}
@@ -34,7 +34,7 @@ func (r *run) addKindCategories(d *DownloaderPlan, name string) string {
 // 1.2.0 import left the main category at "holyarrs", which the old apps never
 // had; it moves to the old app's own one.
 func (r *run) addKindCategoriesTo(d *DownloaderPlan, id int64) string {
-	if d.CategoryShows == "" && d.CategoryMovies == "" && d.CategoryMusic == "" {
+	if d.CategoryShows == "" && d.CategoryMovies == "" && d.CategoryMusic == "" && d.CategoryBooks == "" {
 		return ""
 	}
 	var have domain.Downloader
@@ -45,7 +45,7 @@ func (r *run) addKindCategoriesTo(d *DownloaderPlan, id int64) string {
 	for _, f := range []struct {
 		word      string
 		cur, from *string
-	}{{"shows", &have.CategoryShows, &d.CategoryShows}, {"movies", &have.CategoryMovies, &d.CategoryMovies}, {"music", &have.CategoryMusic, &d.CategoryMusic}} {
+	}{{"shows", &have.CategoryShows, &d.CategoryShows}, {"movies", &have.CategoryMovies, &d.CategoryMovies}, {"music", &have.CategoryMusic, &d.CategoryMusic}, {"books", &have.CategoryBooks, &d.CategoryBooks}} {
 		if *f.cur == "" && *f.from != "" {
 			*f.cur = *f.from
 			set = append(set, f.word+" in "+*f.from)

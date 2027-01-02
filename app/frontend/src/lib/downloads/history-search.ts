@@ -120,18 +120,20 @@ export function stepKinds(steps: string[]): string[] {
 	return picked.length ? [...new Set(picked.flatMap((s) => s.kinds))] : [...nonRoutineKinds, 'search_done:noted', 'feed_checked:noted'];
 }
 
-export type MediaType = '' | 'movies' | 'shows' | 'music';
+export type MediaType = '' | 'movies' | 'shows' | 'music' | 'books';
 export const typeLabels: Record<Exclude<MediaType, ''>, string> = {
 	get movies() { return say('downloads.kind.movies'); },
 	get shows() { return say('downloads.hs.shows'); },
-	get music() { return say('downloads.kind.music'); }
+	get music() { return say('downloads.kind.music'); },
+	get books() { return say('downloads.kind.books'); }
 };
 
-/** Keeps an Event about a title of the picked type (movie, show, artist or album). */
+/** Keeps an Event about a title of the picked type (movie, show, artist, album or book). */
 export function typeMatches(kind: string | undefined, type: MediaType): boolean {
 	if (!type) return true;
 	if (type === 'movies') return kind === 'movie';
 	if (type === 'shows') return kind === 'show';
+	if (type === 'books') return kind === 'book';
 	return kind === 'artist' || kind === 'album' || kind === 'music';
 }
 
@@ -154,11 +156,11 @@ export interface SearchState {
 	to?: string;
 }
 
-export function readSearch(params: Params): SearchState {
+export function readSearch(params: Params, booksOn = true): SearchState {
 	const f = readFilter(params);
 	const steps = [...new Set((params.get('step') ?? '').split(',').map((k) => mergedSteps[k] ?? k))].filter((k) => searchSteps.some((s) => s.key === k));
 	const t = params.get('type');
-	const type: MediaType = t === 'movies' || t === 'shows' || t === 'music' ? t : '';
+	const type: MediaType = t === 'movies' || t === 'shows' || t === 'music' || (booksOn && t === 'books') ? t : '';
 	return { q: params.get('q') ?? '', steps, type, who: whoOf(params.get('who')), from: f.from, to: f.to };
 }
 
@@ -344,6 +346,11 @@ function extraOf(row: HistoryRow, step: RowStep, who: (e: EventRecord) => string
 			const d = row.head.Data ?? {};
 			const files = num(d.files), albums = num(d.albums);
 			return row.head.Kind === 'adopted' && files ? [say(`downloads.hl.pl.${albums ? 'track' : 'file'}.${files === 1 ? 'one' : 'other'}`, { count: files }), albums && say(`downloads.hl.pl.album.${albums === 1 ? 'one' : 'other'}`, { count: albums })].filter(Boolean).join(' · ') : '';
+		}
+		case W('Deleted'): {
+			const d = row.head.Data ?? {};
+			const n = num(d.held) || num(d.count) || (row.head.Kind === 'file_held' && row.events.length > 1 ? row.events.reduce((s, e) => s + (num(e.Data?.count) || 1), 0) : 0);
+			return n > 1 ? say('downloads.hl.pl.file.other', { count: n }) : '';
 		}
 		case W('Subtitles'): return first(row, (d) => str(d.language));
 		case W('Reported'): return row.head.Kind === 'report_reopened' ? say('downloads.hp.openedAgain') : '';

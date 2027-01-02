@@ -55,7 +55,7 @@ type arrSet struct {
 }
 
 func (r arrReader) apiBase() string {
-	if r.kind == Lidarr || r.kind == Prowlarr {
+	if r.kind == Lidarr || r.kind == Prowlarr || r.kind == Readarr {
 		return "/api/v1"
 	}
 	return "/api/v3"
@@ -100,6 +100,8 @@ func (r arrReader) titleSet() arrSet {
 		return arrSet{name: "titles", api: []string{"/movie"}, table: "Movies", needed: true}
 	case Sonarr:
 		return arrSet{name: "titles", api: []string{"/series"}, table: "Series", needed: true}
+	case Readarr:
+		return arrSet{name: "titles", api: []string{"/author"}, table: "Authors", needed: true}
 	case Prowlarr:
 		return arrSet{name: "indexers", api: []string{"/indexer"}, table: "Indexers", needed: true}
 	}
@@ -149,9 +151,12 @@ func (r arrReader) sets() []arrSet {
 		{name: "collections", api: []string{"/collection"}, table: "Collections", only: []Kind{Radarr}, soft: true},
 		{name: "notifications", api: []string{"/notification", "/connection"}, table: "Notifications"},
 		{name: "metadata", api: []string{"/metadata"}, table: "Metadata"},
-		{name: "metaprofiles", api: []string{"/metadataprofile"}, table: "MetadataProfiles", only: []Kind{Lidarr}},
+		{name: "metaprofiles", api: []string{"/metadataprofile"}, table: "MetadataProfiles", only: []Kind{Lidarr, Readarr}},
 		{name: "albums", api: []string{"/album"}, table: "Albums", only: []Kind{Lidarr}},
 		{name: "albumreleases", table: "AlbumReleases", only: []Kind{Lidarr}},
+		{name: "books", api: []string{"/book"}, table: "Books", only: []Kind{Readarr}, needed: true},
+		{name: "bookfiles", api: []string{"/bookfile"}, table: "BookFiles", only: []Kind{Readarr}, soft: true},
+		{name: "editions", table: "Editions", only: []Kind{Readarr}},
 		{name: "langprofiles", api: []string{"/languageprofile"}, table: "LanguageProfiles", only: []Kind{Sonarr}},
 	}
 }
@@ -251,7 +256,7 @@ func (r arrReader) fromAPI(ctx context.Context, src Source) (*arrRows, error) {
 		var used string
 		// The title list can be very large and has no paging: read it entry by
 		// entry, keeping only what the import uses.
-		if s.name == "titles" && r.kind != Prowlarr {
+		if s.name == "titles" && r.kind != Prowlarr && r.kind != Readarr {
 			if out.titles, err = c.getTitles(ctx, r.apiBase()+s.api[0]); err != nil {
 				return nil, err
 			}
@@ -430,11 +435,10 @@ func (r arrReader) fromBackup(ctx context.Context, src Source) (*arrRows, error)
 }
 
 // joinTitles fills title, year and ids from the metadata tables (Radarr's
-// MovieMetadata, Lidarr's ArtistMetadata). An older Radarr keeps them on
-// the Movies row itself, which is used as it is.
+// MovieMetadata, Lidarr's ArtistMetadata, Readarr's AuthorMetadata).
 func (r arrReader) joinTitles(ctx context.Context, t table, out *arrRows) error {
-	meta := map[Kind]string{Radarr: "MovieMetadata", Lidarr: "ArtistMetadata"}[r.kind]
-	link := map[Kind]string{Radarr: "moviemetadataid", Lidarr: "artistmetadataid"}[r.kind]
+	meta := map[Kind]string{Radarr: "MovieMetadata", Lidarr: "ArtistMetadata", Readarr: "AuthorMetadata"}[r.kind]
+	link := map[Kind]string{Radarr: "moviemetadataid", Lidarr: "artistmetadataid", Readarr: "authormetadataid"}[r.kind]
 	if meta == "" || !t.exists(ctx, meta) {
 		return nil
 	}
@@ -461,6 +465,9 @@ func (r arrReader) joinTitles(ctx context.Context, t table, out *arrRows) error 
 		}
 		if r.kind == Lidarr {
 			tr["artistname"] = md["name"]
+		}
+		if r.kind == Readarr {
+			tr["authorname"] = md["name"]
 		}
 	}
 	return nil

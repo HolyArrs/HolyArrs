@@ -6,7 +6,9 @@
     "themes/",
     "plugins/",
     "why/",
-    "favicon.ico"
+    "favicon.ico",
+    "apps/readarr.svg",
+    "apps/lazylibrarian.svg"
   ],
   "covered_by": [
     {

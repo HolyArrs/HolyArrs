@@ -57,9 +57,12 @@ func (s *Sender) MessageFor(ctx context.Context, e domain.Event) (Message, bool)
 	if moment == "" {
 		return Message{}, false
 	}
+	if s.isHiddenBook(ctx, e) {
+		return Message{}, false
+	}
 	m := Message{Moment: moment, Event: &e, Text: e.Summary, lang: s.lang(ctx)}
 	s.titleInto(ctx, e, &m)
-	name := ""
+	name := bookSubjectName(m.Book)
 	switch {
 	case m.Movie != nil:
 		name = m.Movie.Name
@@ -137,6 +140,8 @@ func (s *Sender) titleInto(ctx context.Context, e domain.Event, m *Message) {
 		}
 		switch {
 		case err != nil:
+		case kind == "book":
+			m.Book = bookOf(ctx, db, mv.ID, mv.Name, year, e)
 		case kind == "artist":
 			m.Artist = &Artist{ID: mv.ID, Name: mv.Name, MusicBrainz: str(mb)}
 			if e.Kind != domain.EventEpisodesRemoved && e.Kind != domain.EventTitleRemoved {

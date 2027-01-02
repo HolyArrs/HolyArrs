@@ -251,7 +251,28 @@
                 "": null
               }
             },
-            "file": "s"
+            "file": "s",
+            "book": {
+              "author": "s",
+              "copies": [
+                {
+                  "form": "",
+                  "library": "",
+                  "folder": "",
+                  "keep_up_to_date": false
+                }
+              ]
+            }
+          },
+          "book_follow": {
+            "name": "s",
+            "source_id": "s",
+            "formats": [
+              "s"
+            ],
+            "ids": {
+              "s": "s"
+            }
           },
           "never_add": {
             "kind": "s",
@@ -339,6 +360,7 @@
             "category_shows": "s",
             "category_movies": "s",
             "category_music": "s",
+            "category_books": "s",
             "priority": 7,
             "needs_input": true,
             "path_map": [

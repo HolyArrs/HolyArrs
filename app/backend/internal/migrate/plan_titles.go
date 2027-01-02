@@ -340,6 +340,13 @@ func titlePlaces(t *TitlePlan) [][2]string {
 	if t.FourK != nil && t.FourK.Folder != "" {
 		out = append(out, [2]string{t.FourK.Library, t.FourK.Folder})
 	}
+	if t.Book != nil {
+		for _, c := range t.Book.Copies {
+			if c.Library != "" && c.Folder != "" {
+				out = append(out, [2]string{c.Library, c.Folder})
+			}
+		}
+	}
 	return out
 }
 

@@ -8,8 +8,12 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
+
+// SettingMissingBooks controls whether daily and bulk missing searches include books.
+const SettingMissingBooks = "missing_search_books"
 
 // SearchSettings are the search choices a person can change.
 type SearchSettings struct {
@@ -28,6 +32,8 @@ type SearchSettings struct {
 	AlbumTrackTolerance   int  `json:"album_track_tolerance"`   // files a Release may lack against the album's tracks; -1 off
 	AlbumExtraFiles       int  `json:"album_extra_files"`       // files a bare file count is taken to hold besides tracks; 0 to 20
 	ArtistSearchCap       int  `json:"artist_search_cap"`       // most album searches one Search now on an artist queues; 1 to 2000
+	// Books (only present when the books switch is on).
+	MissingSearchBooks *bool `json:"missing_search_books,omitempty"` // the daily and bulk searches cover books
 	// Early and fake Releases.
 	RefuseEarlyReleases    bool `json:"refuse_early_releases"`     // a Release posted before its movie, episode or album came out is refused
 	EarlyReleaseGraceHours int  `json:"early_release_grace_hours"` // 0 to 720
@@ -80,6 +86,10 @@ func (h *Handlers) readSearchSettings(ctx context.Context) (SearchSettings, erro
 	}
 	st.AlbumExtraFiles, _ = strconv.Atoi(Setting(ctx, db, SettingExtraFiles))
 	st.ArtistSearchCap = ArtistSearchCap(ctx, db)
+	if startup.FeatureOn(startup.Books) {
+		v := Setting(ctx, db, SettingMissingBooks) != "false"
+		st.MissingSearchBooks = &v
+	}
 	ch := Checks(ctx, db)
 	st.RefuseEarlyReleases, st.EarlyReleaseGraceHours, st.RefuseTinyReleases = ch.Early, int(ch.Grace.Hours()), ch.Tiny
 	st.TurnDownWrongAudio = Setting(ctx, db, SettingTurnDownAudio) == "true"
@@ -111,6 +121,9 @@ func (h *Handlers) putSearchSettings(w http.ResponseWriter, r *http.Request) {
 	}
 	if !webserver.Decode(w, r, &in, "body is the search settings") {
 		return
+	}
+	if !startup.FeatureOn(startup.Books) {
+		in.MissingSearchBooks = nil
 	}
 	if in.SeasonPackUpgrade != "all" && in.SeasonPackUpgrade != "any" {
 		webserver.Fail(w, http.StatusBadRequest, "season_pack_upgrade is all or any")

@@ -1,5 +1,6 @@
 // Downloader helpers, kept apart from the pages so they can be tested.
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { session } from '#lib/core/session.svelte.ts';
 import type { DownloadRow, Decision } from '../core/types.ts';
 import type { Tone } from '../core/format.ts';
 import { hidesOnly } from './rowmenu.ts';
@@ -46,6 +47,7 @@ export interface DownloaderView {
 	category_movies?: string;
 	category_shows?: string;
 	category_music?: string;
+	category_books?: string;
 	priority: number;
 	path_map: PathMap[];
 	allow_local_network: boolean;
@@ -63,6 +65,7 @@ export interface DownloaderView {
 	category_after_import_movies?: string;
 	category_after_import_shows?: string;
 	category_after_import_music?: string;
+	category_after_import_books?: string;
 	/** qBittorrent only: a torrent moves here once every Library file it gave was replaced; empty keeps it. */
 	category_after_replace?: string;
 	/** Usenet only: an imported job and its files leave the Downloader. On by default. */
@@ -148,6 +151,7 @@ export interface DownloaderForm {
 	category_movies: string;
 	category_shows: string;
 	category_music: string;
+	category_books?: string;
 	priority: number;
 	path_map: PathMap[];
 	allow_local_network: boolean;
@@ -165,6 +169,7 @@ export interface DownloaderForm {
 	category_after_import_shows: string;
 	category_after_replace: string;
 	category_after_import_music: string;
+	category_after_import_books?: string;
 	own_only: boolean;
 	clear_finished: boolean;
 }
@@ -278,6 +283,7 @@ export function emptyForm(kind: DownloaderView['kind'] = 'qbittorrent'): Downloa
 		category_movies: '',
 		category_shows: '',
 		category_music: '',
+		category_books: '',
 		priority: 1,
 		path_map: [],
 		allow_local_network: true,
@@ -293,6 +299,7 @@ export function emptyForm(kind: DownloaderView['kind'] = 'qbittorrent'): Downloa
 		category_after_import_movies: '',
 		category_after_import_shows: '',
 		category_after_import_music: '',
+		category_after_import_books: '',
 		category_after_replace: '',
 		own_only: false,
 		clear_finished: true
@@ -311,6 +318,7 @@ export function formFrom(d: DownloaderView): DownloaderForm {
 		category_movies: d.category_movies ?? '',
 		category_shows: d.category_shows ?? '',
 		category_music: d.category_music ?? '',
+		category_books: d.category_books ?? '',
 		priority: d.priority,
 		path_map: d.path_map.map((p) => ({ ...p })),
 		allow_local_network: d.allow_local_network,
@@ -325,6 +333,7 @@ export function formFrom(d: DownloaderView): DownloaderForm {
 		category_after_import_movies: d.category_after_import_movies ?? '',
 		category_after_import_shows: d.category_after_import_shows ?? '',
 		category_after_import_music: d.category_after_import_music ?? '',
+		category_after_import_books: d.category_after_import_books ?? '',
 		category_after_replace: d.category_after_replace ?? '',
 		own_only: !!d.own_only,
 		clear_finished: d.clear_finished !== false
@@ -353,6 +362,7 @@ export function formBody(f: DownloaderForm): Record<string, unknown> {
 		category_movies: f.category_movies.trim(),
 		category_shows: f.category_shows.trim(),
 		category_music: f.category_music.trim(),
+		...(!session.held('books') && f.category_books !== undefined ? { category_books: f.category_books.trim() } : {}),
 		priority: Number(f.priority) || 1,
 		path_map: f.path_map.map((p) => ({ theirs: p.theirs.trim(), ours: p.ours.trim(), ...(p.link ? { link: true } : {}) })).filter((p) => p.theirs || p.ours),
 		allow_local_network: f.allow_local_network,
@@ -364,6 +374,7 @@ export function formBody(f: DownloaderForm): Record<string, unknown> {
 			category_after_import_movies: f.after_import_mode === 'off' ? '' : f.category_after_import_movies.trim(),
 			category_after_import_shows: f.after_import_mode === 'off' ? '' : f.category_after_import_shows.trim(),
 			category_after_import_music: f.after_import_mode === 'off' ? '' : f.category_after_import_music.trim(),
+			...(!session.held('books') && f.category_after_import_books !== undefined ? { category_after_import_books: f.after_import_mode === 'off' ? '' : f.category_after_import_books.trim() } : {}),
 			category_after_replace: f.category_after_replace.trim()
 		} : {}),
 		...(f.kind === 'sabnzbd' || f.kind === 'nzbget' ? {} : { own_only: f.own_only }),
@@ -387,10 +398,10 @@ export function clearsAfterImport(kind: DownloaderView['kind']): boolean {
 export type Completed = 'remove' | 'hide' | 'keep';
 
 /** completedOf reads the choice from the older switches: remove after seeding wins, then a category after import. */
-export function completedOf(f: Pick<DownloaderForm, 'seed_remove' | 'after_import_mode' | 'category_after_import' | 'category_after_import_movies' | 'category_after_import_shows' | 'category_after_import_music'>): Completed {
+export function completedOf(f: Pick<DownloaderForm, 'seed_remove' | 'after_import_mode' | 'category_after_import' | 'category_after_import_movies' | 'category_after_import_shows' | 'category_after_import_music' | 'category_after_import_books'>): Completed {
 	if (f.seed_remove) return 'remove';
 	if (f.after_import_mode === 'single' && f.category_after_import.trim()) return 'hide';
-	if (f.after_import_mode === 'type' && [f.category_after_import_movies, f.category_after_import_shows, f.category_after_import_music].some((c) => c.trim())) return 'hide';
+	if (f.after_import_mode === 'type' && [f.category_after_import_movies, f.category_after_import_shows, f.category_after_import_music, f.category_after_import_books ?? ''].some((c) => c.trim())) return 'hide';
 	return 'keep';
 }
 
@@ -451,7 +462,7 @@ export function rowPath(r: Pick<DownloadRow, 'id' | 'client_item' | 'downloader_
 }
 
 /** A row's library type; a client item HolyArrs does not know has none. */
-export function kindOf(r: Pick<DownloadRow, 'kind' | 'client_item'>): 'movie' | 'show' | 'artist' | '' {
+export function kindOf(r: Pick<DownloadRow, 'kind' | 'client_item'>): 'movie' | 'show' | 'artist' | 'book' | '' {
 	return r.kind || (r.client_item ? '' : 'movie');
 }
 
@@ -462,11 +473,12 @@ export function manyWords(kind: string | undefined): { one: string; many: string
 	return null;
 }
 
-/** rowName names a Downloads row: the movie with its year, the show, or
+/** rowName names a Downloads row: the movie with its year, the show, a book with its author, or
  *  artist and album joined by an en dash, then the year in brackets. */
-export function rowName(r: Pick<DownloadRow, 'title' | 'year' | 'name' | 'kind' | 'album'>): string {
+export function rowName(r: Pick<DownloadRow, 'title' | 'year' | 'name' | 'kind' | 'album' | 'author'>): string {
 	if (!r.title) return r.name;
 	if (r.kind === 'show') return r.title;
+	if (r.kind === 'book') return r.author ? `${r.title} – ${r.author}` : r.title;
 	if (r.kind === 'artist') return r.album ? `${r.title} – ${r.album}${r.year ? ` (${r.year})` : ''}` : r.title;
 	return `${r.title}${r.year ? ` (${r.year})` : ''}`;
 }

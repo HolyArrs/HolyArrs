@@ -3,6 +3,7 @@ package mediafiles
 import (
 	"context"
 	"encoding/json"
+	"path"
 	"regexp"
 	"slices"
 	"sort"
@@ -10,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // LibraryStatBucket is one value of a file fact: how many titles and files
@@ -50,7 +52,7 @@ var statFacts = []statFact{
 	{key: "video_codec", missing: "unknown", video: true, allowed: []string{"h264", "hevc", "av1", "vp9", "mpeg2", "xvid", "vc1"}},
 	{key: "resolution", missing: "unknown", video: true, allowed: []string{"2160p", "1080p", "720p", "576p", "480p"}},
 	{key: "hdr", missing: "sdr", video: true, allowed: []string{"hdr10", "hlg", "dv", "dv+hdr10"}},
-	{key: "container", missing: "unknown", allowed: []string{"matroska", "webm", "mp4"}, fromExt: []string{"flac", "mp3", "m4a", "ogg", "opus", "wav"}},
+	{key: "container", missing: "unknown", allowed: []string{"matroska", "webm", "mp4"}, fromExt: []string{"flac", "mp3", "m4a", "ogg", "opus", "wav", "aac", "wma", "epub", "pdf", "mobi", "azw3", "azw", "kf8", "m4b"}},
 	{key: "audio_codec", missing: "unknown", allowed: []string{"aac", "ac3", "eac3", "dts", "truehd", "flac", "alac", "mp3", "mp2", "opus", "vorbis", "pcm", "wavpack", "tta"},
 		fromExt: []string{"flac", "mp3", "opus"}},
 	{key: "audio_channels", missing: "unknown", allowed: []string{"1.0", "2.0", "3.0", "4.0", "5.0", "5.1", "6.1", "7.1"}},
@@ -60,7 +62,22 @@ var statFacts = []statFact{
 var statValue = regexp.MustCompile(`^[a-z0-9.+]+$`)
 
 // statKinds are the title kinds in page order and their names.
-var statKinds = []struct{ title, name string }{{"movie", "movies"}, {"show", "shows"}, {"artist", "music"}}
+var statKinds = []struct{ title, name string }{{"movie", "movies"}, {"show", "shows"}, {"artist", "music"}, {"book", "books"}}
+
+func statKindEnabled(title string) bool {
+	return title != "book" || startup.FeatureOn(startup.Books)
+}
+
+func statHasFact(title string, sf statFact) bool {
+	switch title {
+	case "book":
+		return sf.key == "container"
+	case "artist":
+		return !sf.video
+	default:
+		return true
+	}
+}
 
 func sqlList(vals []string) string {
 	q := make([]string, len(vals))
@@ -80,14 +97,14 @@ func (sf statFact) bucket(kind, status, ext, val string) string {
 	if status == "complete" || status == "partial" {
 		val = strings.ToLower(strings.TrimSpace(val))
 		switch {
-		case slices.Contains(sf.allowed, val), kind == "artist" && slices.Contains(sf.fromExt, val):
+		case slices.Contains(sf.allowed, val), (kind == "artist" || kind == "book") && slices.Contains(sf.fromExt, val):
 			return val
 		case val == "":
 			return sf.missing
 		}
 		return "other"
 	}
-	if ext = strings.ToLower(ext); kind == "artist" && slices.Contains(sf.fromExt, ext) {
+	if ext = strings.ToLower(ext); (kind == "artist" || kind == "book") && slices.Contains(sf.fromExt, ext) {
 		return ext
 	}
 	if status == "" {
@@ -105,9 +122,10 @@ const statsWhere = ` WHERE f.state = 'present' AND ` + MainMediaSQL + ` AND t.st
 // MainMediaSQL keeps a main file only when it is the Library's own media: a
 // movie or episode file some Slot holds. A trailer or another extra is stored
 // as a main file no Slot points at, so counts, sizes and copy lists written
-// with this leave it out. Music files are kept as they are. Needs the files
-// table as f and the titles table as t.
-const MainMediaSQL = `f.role = 'main' AND (t.kind = 'artist' OR EXISTS (SELECT 1 FROM slots sl WHERE sl.file_id = f.id))`
+// with this leave it out. Music files are kept as they are, and every part of
+// an audiobook counts with its first. Needs the files table as f and the
+// titles table as t.
+const MainMediaSQL = `f.role = 'main' AND (t.kind = 'artist' OR EXISTS (SELECT 1 FROM slots sl WHERE sl.file_id IN (f.id, f.parent_file_id)))`
 
 // factText is one fact as read from media_info: text as itself, a number
 // as its digits, anything else (an object, a list, true) as a word no
@@ -147,12 +165,12 @@ func LibraryStatsOf(ctx context.Context, s *database.Store, shown func(kind stri
 	out := LibraryStats{Kinds: []LibraryKindStats{}}
 	var kinds []string
 	for _, k := range statKinds {
-		if shown != nil && !shown(k.title) {
+		if !statKindEnabled(k.title) || (shown != nil && !shown(k.title)) {
 			continue
 		}
 		ks := LibraryKindStats{Kind: k.name, Facts: map[string][]LibraryStatBucket{}}
 		for _, sf := range statFacts {
-			if !sf.video || k.title != "artist" { // music files have no picture
+			if statHasFact(k.title, sf) {
 				ks.Facts[sf.key] = []LibraryStatBucket{}
 			}
 		}
@@ -167,7 +185,7 @@ func LibraryStatsOf(ctx context.Context, s *database.Store, shown func(kind stri
 		paths += `, '$.` + sf.key + `'`
 	}
 	rows, err := s.Read().QueryContext(ctx, `SELECT t.kind, t.id, f.size, coalesce(json_extract(f.media_info, `+paths+`), '[]'),
-		coalesce(json_extract(f.quality, '$.source'), '')`+statsFrom+statsWhere+` AND t.kind IN (`+sqlList(kinds)+`)`)
+		coalesce(json_extract(f.quality, '$.source'), ''), f.relative_path`+statsFrom+statsWhere+` AND t.kind IN (`+sqlList(kinds)+`)`)
 	if err != nil {
 		return out, err
 	}
@@ -175,11 +193,14 @@ func LibraryStatsOf(ctx context.Context, s *database.Store, shown func(kind stri
 	perKind := map[string]*statTally{}
 	buckets := map[statKey]*statTally{}
 	var order []statKey
-	var kind, raw, ext string
+	var kind, raw, ext, rel string
 	var title, size int64
 	for rows.Next() {
-		if err := rows.Scan(&kind, &title, &size, &raw, &ext); err != nil {
+		if err := rows.Scan(&kind, &title, &size, &raw, &ext, &rel); err != nil {
 			return out, err
+		}
+		if ext == "" && kind == "book" {
+			ext = strings.TrimPrefix(strings.ToLower(path.Ext(strings.ReplaceAll(rel, `\`, "/"))), ".")
 		}
 		facts := decodeStatFacts(raw, len(statFacts)+1)
 		status := factText(facts[0])
@@ -188,7 +209,7 @@ func LibraryStatsOf(ctx context.Context, s *database.Store, shown func(kind stri
 		}
 		perKind[kind].add(title, size)
 		for i, sf := range statFacts {
-			if sf.video && kind == "artist" {
+			if !statHasFact(kind, sf) {
 				continue
 			}
 			key := statKey{kind, sf.key, sf.bucket(kind, status, ext, factText(facts[i+1]))}

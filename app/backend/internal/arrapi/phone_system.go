@@ -36,7 +36,7 @@ func (h *handler) downloadOnSide(ctx context.Context, id int64) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	want := map[string]string{"sonarr": "episode", "radarr": "movie"}[h.side]
+	want := map[string]string{"sonarr": "episode", "radarr": "movie", "readarr": "book"}[h.side]
 	if len(rows) == 0 {
 		return false, nil
 	}

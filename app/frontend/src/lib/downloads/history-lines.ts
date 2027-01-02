@@ -108,7 +108,8 @@ export function episodeBits(ep: string | undefined): string[] {
 const kindWord: Record<string, string> = {
 	get movie() { return say('downloads.hl.kind.movie'); },
 	get show() { return say('downloads.hl.kind.show'); },
-	get artist() { return say('downloads.hl.kind.artist'); }
+	get artist() { return say('downloads.hl.kind.artist'); },
+	get book() { return say('downloads.hl.kind.book'); }
 };
 
 /** When, in a sentence: "today", "yesterday", "on Oct 25". */
@@ -334,7 +335,11 @@ export function eventText(e: EventRecord, ctx: LineContext = {}): RowText {
 		}
 		case 'file_missing': return t(TAG.failed, missingLine(e));
 		case 'file_back': return t(TAG.fixed, say('downloads.hl.fileBack'));
-		case 'file_held': return t(TAG.changed, say(d.deleted === true ? 'mediafiles.delete.goneForGood' : 'downloads.hl.fileHeld'));
+		case 'file_held': {
+			const n = num(d.count);
+			if (n > 1) return t(TAG.changed, say(d.deleted === true ? 'downloads.hl.filesGoneForGood' : 'downloads.hl.filesHeld', { count: count(n) }));
+			return t(TAG.changed, say(d.deleted === true ? 'mediafiles.delete.goneForGood' : 'downloads.hl.fileHeld'));
+		}
 		case 'file_hold_failed': return t(TAG.failed, say('downloads.hl.holdFailed'));
 		case 'holding_cleaned': return t(TAG.changed, say('downloads.hl.holdingCleaned'));
 		case 'free_space_low': return t(TAG.warning, join(say('downloads.hl.lowSpace'), plainWhy(str(d.reason) || str(d.message)).replace(/\s*\([^)]*\)$/, '')));
@@ -410,7 +415,13 @@ export function withNote(line: string, row: HistoryRow): string {
 
 function foldedText(row: HistoryRow, ctx: LineContext): RowText {
 	const head = eventText(row.head, ctx);
-	if (!row.steps.length) return head;
+	if (!row.steps.length) {
+		if (row.head.Kind === 'file_held' && row.events.length > 1) {
+			const n = row.events.reduce((s, e) => s + (num(e.Data?.count) || 1), 0);
+			return { ...head, line: say(row.head.Data?.deleted === true ? 'downloads.hl.filesGoneForGood' : 'downloads.hl.filesHeld', { count: count(n) }) };
+		}
+		return head;
+	}
 	const release = releaseOf(row.events);
 	const res = resolutionOf(release);
 	const size = row.events.map((e) => sizeOf(e.Data ?? {})).find(Boolean) ?? '';

@@ -20,6 +20,7 @@
 		movies_per_week: 10,
 		shows_per_week: 10,
 		music_per_week: 10,
+		books_per_week: 10,
 		library_folder_id: 0,
 		pick_rules_id: 0,
 		search_on_approve: true,
@@ -27,6 +28,9 @@
 		show_pick_rules_id: 0,
 		music_library_folder_id: 0,
 		music_pick_rules_id: 0,
+		book_library_folder_id: 0,
+		ebook_pick_rules_id: 0,
+		audiobook_pick_rules_id: 0,
 		four_k_library_folder_id: 0,
 		four_k_pick_rules_id: 0,
 		show_four_k_library_folder_id: 0,
@@ -77,16 +81,21 @@
 	const showRules = $derived(rules.filter((r) => !r.kinds.length || r.kinds.includes('show')));
 	const musicFolders = $derived(folders.filter((f) => f.kind === 'music'));
 	const musicRules = $derived(rules.filter((r) => !r.kinds.length || r.kinds.includes('music')));
+	const booksOn = $derived(!session.held('books'));
+	const bookFolders = $derived(folders.filter((f) => f.kind === 'book'));
+	const ebookRules = $derived(rules.filter((r) => !r.kinds.length || r.kinds.includes('ebook')));
+	const audioRules = $derived(rules.filter((r) => !r.kinds.length || r.kinds.includes('audiobook')));
 	// Anime movies and anime shows each have their own folder, quality and 4K choice.
 	const animeKinds = $derived([
 		{ id: 'ask-anime', title: t('settings.requests.animeMovies'), folders: movieFolders, rules: movieRules, folder: 'anime_library_folder_id', quality: 'anime_pick_rules_id', fourK: 'anime_four_k', fourKFolder: 'anime_four_k_library_folder_id', fourKQuality: 'anime_four_k_pick_rules_id' },
 		{ id: 'ask-show-anime', title: t('settings.requests.animeShows'), folders: showFolders, rules: showRules, folder: 'show_anime_library_folder_id', quality: 'show_anime_pick_rules_id', fourK: 'show_anime_four_k', fourKFolder: 'show_anime_four_k_library_folder_id', fourKQuality: 'show_anime_four_k_pick_rules_id' }
 	] as const);
 	const kinds = $derived([
-		{ key: 'movies_per_week', id: 'per-week-movies', label: t('settings.requests.movieReq'), hint: '' },
-		{ key: 'shows_per_week', id: 'per-week-shows', label: t('settings.requests.showReq'), hint: t('settings.requests.showReqHint') },
-		{ key: 'music_per_week', id: 'per-week-music', label: t('settings.requests.musicReq'), hint: t('settings.requests.musicReqHint') }
-	] as const);
+		{ key: 'movies_per_week' as const, id: 'per-week-movies', label: t('settings.requests.movieReq'), hint: '' },
+		{ key: 'shows_per_week' as const, id: 'per-week-shows', label: t('settings.requests.showReq'), hint: t('settings.requests.showReqHint') },
+		{ key: 'music_per_week' as const, id: 'per-week-music', label: t('settings.requests.musicReq'), hint: t('settings.requests.musicReqHint') },
+		...(booksOn ? [{ key: 'books_per_week' as const, id: 'per-week-books', label: t('books.ask.booksReq'), hint: t('books.ask.booksReqHint') }] : [])
+	]);
 
 	// What people can ask for: each line's name, whether it is shown and its place. Standard and 4K take their Pick rules from the settings above; a line the owner added has its own.
 	const lineKinds = $derived([
@@ -156,7 +165,8 @@
 				...settings,
 				movies_per_week: Number(settings.movies_per_week),
 				shows_per_week: Number(settings.shows_per_week),
-				music_per_week: Number(settings.music_per_week)
+				music_per_week: Number(settings.music_per_week),
+				...(booksOn ? { books_per_week: Number(settings.books_per_week ?? 10) } : {})
 			});
 			saved = JSON.stringify(settings);
 			try {
@@ -228,6 +238,16 @@
 					{/each}
 				</select>
 			</Field>
+			{#if booksOn}
+				<Field id="ask-book-folder" label={t('books.ask.bookFolder')}>
+					<select id="ask-book-folder" class="input" bind:value={settings.book_library_folder_id}>
+						<option value={0}>{t('books.ask.firstBook')}</option>
+						{#each bookFolders as f (f.id)}
+							<option value={f.id}>{f.label || f.path} ({f.path})</option>
+						{/each}
+					</select>
+				</Field>
+			{/if}
 			<label class="checkline">
 				<input id="search-approved" type="checkbox" bind:checked={settings.search_on_approve} />
 				<span><b>{t('settings.requests.search')}</b><br /><span class="hint">{t('settings.requests.searchHint')}</span></span>
@@ -257,6 +277,24 @@
 						{/each}
 					</select>
 				</Field>
+				{#if booksOn}
+					<Field id="ask-ebook-rules" label={t('books.ask.ebookQuality')}>
+						<select id="ask-ebook-rules" class="input" bind:value={settings.ebook_pick_rules_id}>
+							<option value={0}>{t('settings.requests.folderQuality')}</option>
+							{#each ebookRules as r (r.id)}
+								<option value={r.id}>{r.name}</option>
+							{/each}
+						</select>
+					</Field>
+					<Field id="ask-audiobook-rules" label={t('books.ask.audioQuality')}>
+						<select id="ask-audiobook-rules" class="input" bind:value={settings.audiobook_pick_rules_id}>
+							<option value={0}>{t('settings.requests.folderQuality')}</option>
+							{#each audioRules as r (r.id)}
+								<option value={r.id}>{r.name}</option>
+							{/each}
+						</select>
+					</Field>
+				{/if}
 			{/snippet}
 		</SettingsCard>
 		<SettingsCard id="approvals" title={t('settings.requests.approvals')}>

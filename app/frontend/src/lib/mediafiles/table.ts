@@ -2,14 +2,16 @@
 import type { ShowInfo, TitleView } from '../core/types.ts';
 import { filters, filterStatuses, matches, ofKind, type Filter, type Kind } from './library.ts';
 import { airedEpisodes, allEpisodes, keepLook, libraryState } from './library-state.ts';
+import { hasForms, sortBooks, type FormFilter } from './book-shelf.ts';
 import { shownScore } from '../core/rating.ts';
 import { t as tr } from '../core/i18n/i18n.svelte.ts';
 
-export type LibKind = 'movie' | 'show' | 'artist';
+export type LibKind = 'movie' | 'show' | 'artist' | 'book';
 
 export type ColumnId =
 	| 'status' | 'network' | 'rules' | 'next' | 'last' | 'seasons' | 'episodes' | 'added' | 'year' | 'size' | 'genres' | 'rating' | 'score' | 'path'
-	| 'release' | 'cinema' | 'digital' | 'physical' | 'runtime' | 'series' | 'albums' | 'tracks' | 'latest' | 'requested' | 'quality' | 'showstate' | 'activity' | 'codec' | 'audio';
+	| 'release' | 'cinema' | 'digital' | 'physical' | 'runtime' | 'series' | 'albums' | 'tracks' | 'latest' | 'requested' | 'quality' | 'showstate' | 'activity' | 'codec' | 'audio'
+	| 'author' | 'forms' | 'bookset' | 'narrator' | 'length';
 
 export interface Column {
 	id: ColumnId;
@@ -23,7 +25,7 @@ export interface Column {
 
 export type ColumnLayout = { id: ColumnId; on: boolean }[];
 
-export type SortKey = 'status' | 'name' | 'year' | 'added' | 'size' | 'next' | 'last' | 'progress' | 'release' | 'cinema' | 'digital' | 'physical' | 'runtime' | 'network' | 'rules' | 'score';
+export type SortKey = 'status' | 'name' | 'year' | 'added' | 'size' | 'next' | 'last' | 'progress' | 'release' | 'cinema' | 'digital' | 'physical' | 'runtime' | 'network' | 'rules' | 'score' | 'author' | 'bookset' | 'length';
 export type SortDir = 'asc' | 'desc';
 
 // later: added for later (#1527), not kept up to date and nothing in the Library yet.
@@ -55,6 +57,10 @@ export interface FilterState {
 	copies: boolean;
 	// Only movies with a file whose play length is far from the movie's run time (see playsFarOff).
 	length: boolean;
+	// Books: only those with these forms in the Library.
+	forms?: FormFilter;
+	// Books: author id, 0 for any.
+	author?: number;
 }
 
 export interface FilterContext {
@@ -82,6 +88,8 @@ export interface FilterCounts {
 	mine: number;
 	copies: number;
 	length: number;
+	forms: Record<FormFilter, number>;
+	authors: Map<number, number>;
 }
 
 export interface SavedFilter {
@@ -93,7 +101,7 @@ export interface SavedFilter {
 
 // Each label reads its words when used, so it follows the language.
 export const sortLabels = {} as Record<SortKey, string>;
-for (const k of ['status', 'name', 'year', 'added', 'size', 'next', 'last', 'progress', 'release', 'cinema', 'digital', 'physical', 'runtime', 'network', 'rules', 'score'] as SortKey[]) {
+for (const k of ['status', 'name', 'year', 'added', 'size', 'next', 'last', 'progress', 'release', 'cinema', 'digital', 'physical', 'runtime', 'network', 'rules', 'score', 'author', 'bookset', 'length'] as SortKey[]) {
 	Object.defineProperty(sortLabels, k, { get: () => tr(`mediafiles.sort.${k}`), enumerable: true });
 }
 
@@ -101,13 +109,14 @@ for (const k of ['status', 'name', 'year', 'added', 'size', 'next', 'last', 'pro
 export const columnSort: Partial<Record<ColumnId, SortKey>> = {
 	status: 'status',
 	year: 'year', added: 'added', size: 'size', next: 'next', last: 'last', episodes: 'progress', tracks: 'progress',
-	release: 'release', cinema: 'cinema', digital: 'digital', physical: 'physical', runtime: 'runtime', network: 'network', rules: 'rules', latest: 'next', score: 'score'
+	release: 'release', cinema: 'cinema', digital: 'digital', physical: 'physical', runtime: 'runtime', network: 'network', rules: 'rules', latest: 'next', score: 'score',
+	author: 'author', bookset: 'bookset', length: 'length'
 };
 
 // Sorts whose own column joins the view right after the status while they are picked.
 const sortShowsColumn: SortKey[] = ['score', 'cinema', 'digital', 'physical'];
 
-export const noFilter: FilterState = { status: 'all', kept: 'any', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false, copies: false, length: false };
+export const noFilter: FilterState = { status: 'all', kept: 'any', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false, copies: false, length: false, forms: 'any', author: 0 };
 
 // The label is the column's words in the current language at the time the columns are built.
 const col = (id: ColumnId, width: string, on: boolean, numeric = false): Column => ({ id, label: tr(`mediafiles.col.${id}`), width, on, numeric });
@@ -147,6 +156,21 @@ export function columnsFor(kind: LibKind): Column[] {
 			col('albums', '84px', false, true),
 			col('requested', '130px', false),
 			col('activity', '110px', false, true),
+			col('path', 'minmax(160px, 1fr)', false)
+		];
+	if (kind === 'book')
+		return [
+			col('status', '170px', true),
+			col('forms', '130px', true),
+			col('author', '160px', true),
+			col('bookset', '210px', true),
+			col('length', '84px', true, true),
+			col('size', '84px', true, true),
+			col('added', '104px', true, true),
+			col('year', '64px', false, true),
+			col('narrator', '160px', false),
+			col('genres', '160px', false),
+			col('requested', '130px', false),
 			col('path', 'minmax(160px, 1fr)', false)
 		];
 	return [
@@ -259,6 +283,7 @@ export function sortLabel(k: SortKey, kind: LibKind | 'all'): string {
 export function sortsFor(kind: LibKind | 'all'): SortKey[] {
 	if (kind === 'show') return ['status', 'name', 'next', 'last', 'progress', 'added', 'year', 'score', 'size', 'network', 'rules'];
 	if (kind === 'artist') return ['status', 'name', 'progress', 'added', 'size', 'next'];
+	if (kind === 'book') return ['status', 'name', 'author', 'bookset', 'year', 'added', 'size', 'length'];
 	if (kind === 'movie') return ['status', 'name', 'year', 'score', 'release', 'cinema', 'digital', 'physical', 'added', 'size', 'runtime', 'rules'];
 	return ['name', 'year', 'score', 'added', 'size'];
 }
@@ -289,6 +314,7 @@ export function releaseDate(t: TitleView): string | undefined {
 
 // Titles with no value always sink to the bottom, whichever way the sort goes; ties fall back to name, then id.
 export function sortTitles(ts: TitleView[], key: SortKey, dir: SortDir = 'asc'): TitleView[] {
+	if (key === 'author' || key === 'bookset') return sortBooks(ts, key, dir);
 	const sign = dir === 'asc' ? 1 : -1;
 	return ts
 		.map((t) => ({ t, v: sortValue(t, key), n: sortName(t.name) }))
@@ -303,7 +329,7 @@ export function sortTitles(ts: TitleView[], key: SortKey, dir: SortDir = 'asc'):
 
 // Text sorts start A to Z; dates, sizes and counts start with the biggest or newest.
 export function startDir(key: SortKey): SortDir {
-	return key === 'status' || key === 'name' || key === 'next' || key === 'network' || key === 'rules' || key === 'progress' ? 'asc' : 'desc';
+	return key === 'status' || key === 'name' || key === 'next' || key === 'network' || key === 'rules' || key === 'progress' || key === 'author' || key === 'bookset' ? 'asc' : 'desc';
 }
 
 export function defaultSort(kind: LibKind | 'all'): { key: SortKey; dir: SortDir } {
@@ -354,10 +380,14 @@ function fits(key: OtherFilter, t: TitleView, f: FilterState, ctx: FilterContext
 			return !f.copies || moreThanOneCopy(t);
 		case 'length':
 			return !f.length || playsFarOff(t);
+		case 'forms':
+			return hasForms(t, f.forms ?? 'any');
+		case 'author':
+			return !f.author || !!t.book?.authors.some((a) => a.id === f.author);
 	}
 }
 
-const otherFilters = ['kept', 'asker', 'series', 'folder', 'codec', 'resolution', 'subs', 'watched', 'mine', 'copies', 'length'] as const;
+const otherFilters = ['kept', 'asker', 'series', 'folder', 'codec', 'resolution', 'subs', 'watched', 'mine', 'copies', 'length', 'forms', 'author'] as const;
 type OtherFilter = (typeof otherFilters)[number];
 
 function passesOtherFilters(t: TitleView, f: FilterState, ctx: FilterContext, skip?: keyof FilterState): boolean {
@@ -437,7 +467,9 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		watched: 0,
 		mine: 0,
 		copies: 0,
-		length: 0
+		length: 0,
+		forms: { any: 0, ebook: 0, audiobook: 0, both: 0 },
+		authors: new Map()
 	};
 	ctx = { ...ctx, askers: once(ctx.askers), seriesOf: once(ctx.seriesOf), subsMissing: ctx.subsMissing && once(ctx.subsMissing), watchedAnyone: ctx.watchedAnyone && once(ctx.watchedAnyone), mine: ctx.mine && once(ctx.mine) };
 	for (const t of ts) {
@@ -467,16 +499,19 @@ export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext
 		if (counts('mine') && ctx.mine?.(t)) out.mine++;
 		if (counts('copies') && moreThanOneCopy(t)) out.copies++;
 		if (counts('length') && playsFarOff(t)) out.length++;
+		if (t.kind !== 'book') continue;
+		if (counts('forms')) for (const k of ['any', 'ebook', 'audiobook', 'both'] as const) if (hasForms(t, k)) out.forms[k]++;
+		if (counts('author')) for (const a of t.book?.authors ?? []) out.authors.set(a.id, (out.authors.get(a.id) ?? 0) + 1);
 	}
 	return out;
 }
 
 // Whether two filters pick the same titles: marks the saved filter that is on.
 export const sameFilter = (a: FilterState, b: FilterState): boolean =>
-	a.status === b.status && a.kept === b.kept && a.asker === b.asker && a.series === b.series && (a.folder ?? 0) === (b.folder ?? 0) && (a.codec ?? '') === (b.codec ?? '') && (a.resolution ?? 0) === (b.resolution ?? 0) && !!a.subs === !!b.subs && !!a.watched === !!b.watched && !!a.mine === !!b.mine && !!a.copies === !!b.copies && !!a.length === !!b.length;
+	a.status === b.status && a.kept === b.kept && a.asker === b.asker && a.series === b.series && (a.folder ?? 0) === (b.folder ?? 0) && (a.codec ?? '') === (b.codec ?? '') && (a.resolution ?? 0) === (b.resolution ?? 0) && !!a.subs === !!b.subs && !!a.watched === !!b.watched && !!a.mine === !!b.mine && !!a.copies === !!b.copies && !!a.length === !!b.length && (a.forms ?? 'any') === (b.forms ?? 'any') && (a.author ?? 0) === (b.author ?? 0);
 
 export function activeCount(f: FilterState): number {
-	return Number(f.status !== 'all') + Number(f.kept !== 'any') + Number(f.asker !== 'anyone') + Number(!!f.series) + Number(!!f.codec) + Number(!!f.resolution) + Number(!!f.subs) + Number(!!f.watched) + Number(!!f.mine) + Number(!!f.copies) + Number(!!f.length) + Number(!!f.folder);
+	return Number(f.status !== 'all') + Number(f.kept !== 'any') + Number(f.asker !== 'anyone') + Number(!!f.series) + Number(!!f.codec) + Number(!!f.resolution) + Number(!!f.subs) + Number(!!f.watched) + Number(!!f.mine) + Number(!!f.copies) + Number(!!f.length) + Number(!!f.folder) + Number(!!f.forms && f.forms !== 'any') + Number(!!f.author);
 }
 
 export function savedKey(member: number | undefined, kind: string): string {
@@ -551,6 +586,8 @@ function sortValue(t: TitleView, key: SortKey): number | string | null {
 		case 'runtime': return t.runtime_minutes || null;
 		case 'network': return t.show?.network?.toLocaleLowerCase() || null;
 		case 'rules': return t.pick_rules_name?.toLocaleLowerCase() || null;
+		case 'author': case 'bookset': return null;
+		case 'length': return t.book?.length_ms || null;
 		case 'score': return shownScore(t.score, t.votes) ?? null;
 		case 'progress': {
 			const p = progressOf(t);

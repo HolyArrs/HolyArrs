@@ -38,7 +38,7 @@
 	import { SubtitlePanel } from '#lib/subtitles/index.ts';
 	import { ShowPage } from '#lib/shows/index.ts';
 	import { ArtistPage } from '#lib/music/index.ts';
-	import { TitlePage } from '#lib/discover/index.ts';
+	import { BookPage, TitlePage } from '#lib/discover/index.ts';
 	import { page } from '$app/state';
 	import { peopleNames } from '#lib/core/plain.ts';
 	import { to } from '#lib/core/paths.ts';
@@ -140,7 +140,7 @@
 		try {
 			if (which !== 'releases') title = await api.get<TitleView>(`/titles/${id}`);
 			// The shared title page, a show's or an artist's page reads its own parts and history.
-			if (shared(title) || title?.kind === 'show' || title?.kind === 'artist') {
+			if (shared(title) || title?.kind === 'show' || title?.kind === 'artist' || title?.kind === 'book') {
 				error = '';
 				return;
 			}
@@ -318,6 +318,8 @@
 	{#key title.id}<TitlePage kind={title.kind} tmdb={extrasIdOf(title)} libraryId={title.id} backHref={page.url.searchParams.has('returnTo') ? libraryBack : undefined} />{/key}
 {:else if title.kind === 'show'}
 	<ShowPage askSheet={askShowSheet} quickAsk={quickAskSheet} {title} onchange={(t) => (title = t)} {error} onretry={() => load('title')} />
+{:else if title.kind === 'book'}
+	{#key title.id}<BookPage {title} backHref={libraryBack} />{/key}
 {:else if title.kind === 'artist'}
 	<ArtistPage sheets={artistSheets} {title} onchange={(t) => (title = t)} {error} onretry={() => load('title')} />
 {:else}

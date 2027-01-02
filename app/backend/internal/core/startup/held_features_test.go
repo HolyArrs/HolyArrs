@@ -32,6 +32,19 @@ func TestSwitchTurnsOneFeatureOn(t *testing.T) {
 	}
 }
 
+// Books stay off until their switch is named, and the web app is told so.
+func TestBooksAreHeldBack(t *testing.T) {
+	RegisterHeldFeatures()
+	t.Setenv("HOLYARRS_FLAGS", "")
+	if FeatureOn(Books) || !slices.Contains(FeaturesOff(), "books") {
+		t.Fatal("books are not held back")
+	}
+	t.Setenv("HOLYARRS_FLAGS", "books")
+	if !FeatureOn(Books) || slices.Contains(FeaturesOff(), "books") {
+		t.Fatal("the books switch does not turn books on")
+	}
+}
+
 // Subtitle sites and subtitle searching ship on in 1.1.1, so they are no
 // longer held back.
 func TestSubtitleSitesAreNotHeld(t *testing.T) {

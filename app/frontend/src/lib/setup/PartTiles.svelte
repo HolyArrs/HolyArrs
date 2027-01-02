@@ -8,7 +8,7 @@
 </script>
 
 <!-- Big tiles, each a real checkbox (it covers the tile, so a tap anywhere toggles it). -->
-<div class="tiles five" role="group" aria-label={t('welcome.parts')}>
+<div class="tiles" class:five={partsStep.choices.length === 5} class:six={partsStep.choices.length === 6} role="group" aria-label={t('welcome.parts')}>
 	{#each partsStep.choices as c (c.part)}
 		<label class="tile" class:on={partsStep.want[c.part]}>
 			<input type="checkbox" bind:checked={partsStep.want[c.part]} aria-label={c.label} />
@@ -24,6 +24,7 @@
 	/* Tiles: an icon and a word; picked tiles take the accent, with a tick. */
 	.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 	.tiles.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+	.tiles.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	.tile {
 		position: relative;
 		display: flex;
@@ -69,6 +70,7 @@
 	@media (max-width: 520px) {
 		.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.tiles.five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.tiles.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.tile-desc { display: none; }
 		.tile { min-height: 96px; }
 	}

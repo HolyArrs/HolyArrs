@@ -5,7 +5,7 @@ import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { views } from '#lib/core/views.svelte.ts';
 
 /** Which titles the calendar shows. */
-export type TitlesShown = 'all' | 'movies' | 'shows' | 'music';
+export type TitlesShown = 'all' | 'movies' | 'shows' | 'music' | 'books';
 
 export interface GridDay {
 	day: string;
@@ -58,10 +58,16 @@ export const kindWord: Record<CalendarEntry['kind'], string> = {
 	},
 	get album() {
 		return t('discover.calendar.albumRelease');
+	},
+	get ebook() {
+		return t('discover.calendar.ebook');
+	},
+	get audiobook() {
+		return t('discover.calendar.audiobook');
 	}
 };
 
-/** Whether an entry shows for the movies, shows or music choice. */
+/** Whether an entry shows for the movies, shows, music or books choice. */
 export function shows(e: Pick<CalendarEntry, 'kind'>, which: TitlesShown): boolean {
 	switch (which) {
 		case 'all':
@@ -70,12 +76,15 @@ export function shows(e: Pick<CalendarEntry, 'kind'>, which: TitlesShown): boole
 			return e.kind === 'episode';
 		case 'music':
 			return e.kind === 'album';
+		case 'books':
+			return e.kind === 'ebook' || e.kind === 'audiobook';
 	}
-	return e.kind !== 'episode' && e.kind !== 'album';
+	return e.kind !== 'episode' && e.kind !== 'album' && e.kind !== 'ebook' && e.kind !== 'audiobook';
 }
 
-/** Where an entry leads: an album's own page, else the title. */
-export function entryHref(e: Pick<CalendarEntry, 'kind' | 'title_id' | 'part_id'> & { tmdb?: string }): string {
+/** Where an entry leads: an album's own page, an unowned book/show page, else the title. */
+export function entryHref(e: Pick<CalendarEntry, 'kind' | 'title_id' | 'part_id'> & { tmdb?: string; book_id?: string }): string {
+	if (!e.title_id && e.book_id) return `/title/book/${encodeURIComponent(e.book_id)}`;
 	if (!e.title_id && e.tmdb) return `/title/show/${encodeURIComponent(e.tmdb)}`; // a followed show not in the Library yet
 	return e.kind === 'album' && e.part_id ? `/library/${e.title_id}/albums/${e.part_id}` : `/library/${e.title_id}`;
 }
@@ -98,6 +107,7 @@ export function episodeCode(e: Pick<CalendarEntry, 'season' | 'episode'>): strin
 export function entryKey(e: CalendarEntry): string {
 	if (e.kind === 'album') return `a${e.part_id}`;
 	if (e.kind === 'episode') return e.item_id ? `e${e.item_id}` : `t${e.tmdb}s${e.season}e${e.episode}`;
+	if (e.kind === 'ebook' || e.kind === 'audiobook') return `b${e.title_id || e.book_id}:${e.kind}:${e.version_id ?? 0}`;
 	return `${e.title_id}${e.kind}`;
 }
 
@@ -149,9 +159,9 @@ export function monthGrid(year: number, month: number, entries: CalendarEntry[],
 	return out;
 }
 
-/** The colours a day's dots can take: one per movie date type, one for shows, one for music. */
-export type DayMark = 'cinema' | 'digital' | 'physical' | 'episode' | 'album';
-const markOrder: DayMark[] = ['cinema', 'digital', 'physical', 'episode', 'album'];
+/** The colours a day's dots can take: one per movie date type, one for shows, one for music, one per book form. */
+export type DayMark = 'cinema' | 'digital' | 'physical' | 'episode' | 'album' | 'ebook' | 'audiobook';
+const markOrder: DayMark[] = ['cinema', 'digital', 'physical', 'episode', 'album', 'ebook', 'audiobook'];
 
 /** Which dot colours a set of dates needs, each once, in a fixed order. */
 export function dayMarks(entries: Pick<CalendarEntry, 'kind'>[]): DayMark[] {
@@ -159,8 +169,8 @@ export function dayMarks(entries: Pick<CalendarEntry, 'kind'>[]): DayMark[] {
 }
 
 /** Groups dates by calendar day for the list, in day order. */
-// One order inside every day: movies (In theaters, then Streaming), then TV (All day, then by air time), then music; the name breaks ties.
-const kindRank: Record<string, number> = { cinema: 0, digital: 1, physical: 1, episode: 2, album: 3 };
+// One order inside every day: movies (In theaters, then Streaming), then TV (All day, then by air time), then music, then books; the name breaks ties.
+const kindRank: Record<string, number> = { cinema: 0, digital: 1, physical: 1, episode: 2, album: 3, ebook: 4, audiobook: 5 };
 
 export function byDay(entries: CalendarEntry[]): { day: string; items: CalendarEntry[] }[] {
 	const out: { day: string; items: CalendarEntry[] }[] = [];
@@ -292,7 +302,7 @@ export function missingToSearch(es: CalendarEntry[], today = ymd(new Date())): C
 	const seen = new Set<string>();
 	return es.filter((e) => {
 		if (itemDot(e, today) !== 'missing') return false;
-		const k = e.kind === 'episode' ? `e${e.item_id}` : e.kind === 'album' ? `a${e.part_id}` : `m${e.title_id}`;
+		const k = e.kind === 'episode' ? `e${e.item_id}` : e.kind === 'album' ? `a${e.part_id}` : e.kind === 'ebook' || e.kind === 'audiobook' ? `b${e.title_id}:${e.kind}:${e.version_id ?? 0}` : `m${e.title_id}`;
 		return !seen.has(k) && !!seen.add(k);
 	});
 }
@@ -442,14 +452,14 @@ export function rangeChunks(from: string, to: string, max = 360): { from: string
 	return out;
 }
 
-/** Reads ?titles=: all (once called everything), movies, shows or music. */
+/** Reads ?titles=: all (once called everything), movies, shows, music or books. */
 export function titlesFromAddress(v: string | null | undefined): TitlesShown {
-	return v === 'movies' || v === 'shows' || v === 'music' ? v : 'all';
+	return v === 'movies' || v === 'shows' || v === 'music' || v === 'books' ? v : 'all';
 }
 
 /** A List row's wide picture, best first (the row moves to the next when one fails to load), and the logo over it. Movies and shows use the textless banner under the logo, else the title backdrop, else an episode still. */
 export function bannerArt(e: BannerEntry): { images: string[]; logo: string | null } {
-	const list = e.kind === 'album' ? [e.banner, e.backdrop, e.poster] : [e.banner, e.backdrop, e.still, e.poster];
+	const list = e.kind === 'album' || e.kind === 'ebook' || e.kind === 'audiobook' ? [e.banner, e.backdrop, e.poster] : [e.banner, e.backdrop, e.still, e.poster];
 	return { images: [...new Set(list.filter((x): x is string => !!x))], logo: e.logo || null };
 }
 

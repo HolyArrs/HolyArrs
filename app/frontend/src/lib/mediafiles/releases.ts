@@ -130,7 +130,13 @@ export function readTags(r: Pick<ReleaseView, 'read'>): string[] {
 		out.push(x.format.toUpperCase());
 		if (x.bit_depth) out.push(`${x.bit_depth}-bit`);
 		else if (x.bitrate) out.push(`${x.bitrate} kbps`);
+		else if (x.lossless) out.push('Lossless');
 	}
+	if (x.dual_form) out.push('Ebook + Audiobook');
+	if (x.abridged === true) out.push('Abridged');
+	else if (x.abridged === false) out.push('Unabridged');
+	if (x.production === 'dramatized') out.push('Dramatized');
+	else if (x.production === 'full_cast') out.push('Full cast');
 	if (x.resolution) out.push(resolutionWord(x.resolution));
 	if (x.source && sourceWord[x.source]) out.push(sourceWord[x.source]);
 	for (const h of x.hdr ?? []) if (hdrWord[h]) out.push(hdrWord[h]);

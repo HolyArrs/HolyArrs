@@ -29,7 +29,7 @@ type ModeHandlers struct {
 // ModeAnswer is the answer of GET /settings/metadata.
 type ModeAnswer struct {
 	Mode Mode `json:"mode"`
-	// Extras: under Your own keys, the server-only extras ticked (ExtraIDs).
+	// Extras: under Your own keys, the server-only extras ticked (ExtraIDs and BooksExtra).
 	Extras []string `json:"extras"`
 	// Locked: the Docker settings set the mode; LockedNote says so.
 	Locked     bool   `json:"locked"`
@@ -104,8 +104,9 @@ func (h *ModeHandlers) Answer(ctx context.Context) ModeAnswer {
 		a.Keys[k] = has(k)
 	}
 	// TheTVDB is an extra the owner adds, not a row that is off.
+	rows := SourceRows()
 	for i, s := range a.Sources {
-		if s.State == "off" || s.State == "needs_key" && !SourceTable[i].Everywhere {
+		if s.State == "off" || s.State == "needs_key" && !rows[i].Everywhere {
 			a.Note = OffNote
 			break
 		}

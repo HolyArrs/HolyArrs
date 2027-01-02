@@ -9,7 +9,7 @@
 	import { partsNow } from './parts.svelte.ts';
 
 	let { kind, kinds }: { kind: Kind; kinds: ShelfKind[] } = $props();
-	const icons = { movie: 'film', show: 'tv', artist: 'music' } as const;
+	const icons = { movie: 'film', show: 'tv', artist: 'music', book: 'book' } as const;
 	const options = $derived(kinds.map((k) => ({ value: k as Kind, label: t(`mediafiles.kinds.${k}`), icon: icons[k] })));
 </script>
 

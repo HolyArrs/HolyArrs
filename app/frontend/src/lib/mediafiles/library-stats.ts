@@ -28,7 +28,7 @@ export const factOrder = ['resolution', 'video_codec', 'hdr', 'audio_codec', 'au
 const names: Record<string, Record<string, string>> = {
 	video_codec: { h264: 'AVC (H.264)', hevc: 'HEVC (H.265)', av1: 'AV1', vp9: 'VP9', mpeg2: 'MPEG-2', xvid: 'Xvid', vc1: 'VC-1' },
 	hdr: { hdr10: 'HDR10', hlg: 'HLG', dv: 'Dolby Vision', 'dv+hdr10': 'Dolby Vision + HDR10', sdr: 'SDR' },
-	container: { matroska: 'MKV', webm: 'WebM', mp4: 'MP4', flac: 'FLAC', mp3: 'MP3', m4a: 'M4A', ogg: 'OGG', opus: 'Opus', wav: 'WAV' },
+	container: { matroska: 'MKV', webm: 'WebM', mp4: 'MP4', flac: 'FLAC', mp3: 'MP3', m4a: 'M4A', ogg: 'OGG', opus: 'Opus', wav: 'WAV', epub: 'EPUB', pdf: 'PDF', mobi: 'MOBI', azw3: 'AZW3', m4b: 'M4B' },
 	audio_codec: { aac: 'AAC', ac3: 'AC3', eac3: 'EAC3', dts: 'DTS', truehd: 'TrueHD', flac: 'FLAC', alac: 'ALAC', mp3: 'MP3', mp2: 'MP2', opus: 'Opus', vorbis: 'Vorbis', pcm: 'PCM', wavpack: 'WavPack', tta: 'TTA' }
 };
 

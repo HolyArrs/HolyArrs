@@ -323,6 +323,7 @@ func TestDependencies(t *testing.T) {
 	refused(parts.Shows, false, "Turn Subtitles off first")
 	must(parts.Subtitles, false)
 	must(parts.Shows, false)
+	must(parts.Books, false)
 	refused(parts.Subtitles, true, "Turn Movies or TV shows on first")
 	refused(parts.Music, false, "Turn Requests off first")
 	must(parts.Wishlist, false)
@@ -333,7 +334,7 @@ func TestDependencies(t *testing.T) {
 	if f.c.On(parts.Subtitles) || !f.c.On(parts.Wishlist) || !f.c.On(parts.Music) {
 		t.Fatalf("off now: %v", f.c.Off())
 	}
-	if err := f.c.Set(ctx, "books", false, owner); !errors.Is(err, parts.ErrNoPart) {
+	if err := f.c.Set(ctx, "podcasts", false, owner); !errors.Is(err, parts.ErrNoPart) {
 		t.Fatalf("unknown part: %v", err)
 	}
 }

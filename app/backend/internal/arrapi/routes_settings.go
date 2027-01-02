@@ -4,10 +4,13 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"slices"
 	"sort"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -51,7 +54,7 @@ func (h *Handlers) Wait() {
 // maySend reports whether a side may tell its hooks: the arr API is on
 // and the side still has a key. Taking a side's key away stops its hooks.
 func (h *Handlers) maySend(ctx context.Context, side string) bool {
-	if h.Auth == nil || !h.On(ctx) {
+	if h.Auth == nil || !h.On(ctx) || !slices.Contains(accounts.ActiveArrSides(), side) {
 		return false
 	}
 	keys, err := h.Auth.ArrKeys(ctx)
@@ -84,6 +87,11 @@ func (h *Handlers) Routes(m *webserver.Router) {
 	m.Handle("POST /lidarr/", webserver.PermManageLibrary, lid)
 	m.Handle("PUT /lidarr/", webserver.PermManageLibrary, lid)
 	m.Handle("DELETE /lidarr/", webserver.PermManageLibrary, lid)
+	read := Readarr(h.deps())
+	m.Handle("GET /readarr/", webserver.PermManageLibrary, read)
+	m.Handle("POST /readarr/", webserver.PermManageLibrary, read)
+	m.Handle("PUT /readarr/", webserver.PermManageLibrary, read)
+	m.Handle("DELETE /readarr/", webserver.PermManageLibrary, read)
 	m.Handle("GET /api/v1/settings/old-app-api", webserver.PermSettings, http.HandlerFunc(h.getSettings))
 	m.Handle("PUT /api/v1/settings/old-app-api", webserver.PermSettings, http.HandlerFunc(h.putSettings))
 	m.Handle("POST /api/v1/settings/old-app-api/keys/{side}", webserver.PermSettings, http.HandlerFunc(h.makeKey))
@@ -112,9 +120,14 @@ func (h *Handlers) deleteFilesOn(ctx context.Context) bool {
 	return h.switchOn(ctx, settingDeleteFile)
 }
 
-// Gate answers 404 for both prefixes while the arr API is off.
+// Gate answers 404 for arr prefixes while the arr API is off, and for /readarr/
+// while the books switch is off.
 func (h *Handlers) Gate(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasPrefix(r.URL.Path, "/readarr/") && !startup.FeatureOn(startup.Books) {
+			http.NotFound(w, r)
+			return
+		}
 		if accounts.ArrSide(r.URL.Path) != "" && !h.On(r.Context()) {
 			http.NotFound(w, r)
 			return
@@ -147,7 +160,7 @@ func (h *Handlers) answer(r *http.Request) (map[string]any, error) {
 		scheme = "https"
 	}
 	sides := []Side{}
-	for _, s := range accounts.ArrSides {
+	for _, s := range accounts.ActiveArrSides() {
 		v := Side{Side: s, Path: webserver.URLBaseFrom(r.Context()) + "/" + s}
 		v.URL = scheme + "://" + r.Host + v.Path
 		for i := range keys {
@@ -161,8 +174,12 @@ func (h *Handlers) answer(r *http.Request) (map[string]any, error) {
 	if err != nil {
 		return nil, err
 	}
+	versions := map[string]string{"sonarr": SonarrVersion, "radarr": RadarrVersion, "lidarr": LidarrVersion}
+	if startup.FeatureOn(startup.Books) {
+		versions["readarr"] = ReadarrVersion
+	}
 	return map[string]any{"enabled": h.On(r.Context()), "delete_files": h.deleteFilesOn(r.Context()), "sides": sides,
-		"versions": map[string]string{"sonarr": SonarrVersion, "radarr": RadarrVersion, "lidarr": LidarrVersion}, "pushed": pushed}, nil
+		"versions": versions, "pushed": pushed}, nil
 }
 
 // PushedFormat is a format an app sent to a side: whether it became a
@@ -188,7 +205,7 @@ type PushedProfile struct {
 // pushed lists what apps such as Profilarr sent to both sides.
 func (h *Handlers) pushed(ctx context.Context) (map[string]any, error) {
 	formats := []PushedFormat{}
-	for _, side := range accounts.ArrSides {
+	for _, side := range accounts.ActiveArrSides() {
 		fs, err := listFormatRows(ctx, h.Store.Read(), side)
 		if err != nil {
 			return nil, err
@@ -201,8 +218,12 @@ func (h *Handlers) pushed(ctx context.Context) (map[string]any, error) {
 	if err != nil {
 		return nil, err
 	}
+	active := accounts.ActiveArrSides()
 	profiles := []PushedProfile{}
 	for _, p := range rows {
+		if !slices.Contains(active, p.Side) {
+			continue
+		}
 		profiles = append(profiles, PushedProfile{Side: p.Side, Name: p.Name, PickRulesID: p.PickRulesID, Notes: append([]string{}, p.Notes...), UpdatedAt: p.Updated})
 	}
 	sort.Slice(profiles, func(i, j int) bool { return profiles[i].PickRulesID < profiles[j].PickRulesID })
@@ -246,7 +267,11 @@ func (h *Handlers) SaveSwitches(ctx context.Context, who domain.Actor, enabled, 
 func (h *Handlers) makeKey(w http.ResponseWriter, r *http.Request) {
 	side := r.PathValue("side")
 	if !sideAllowed(side) {
-		webserver.Fail(w, http.StatusNotFound, "the side is sonarr, radarr or lidarr")
+		msg := "the side is sonarr, radarr or lidarr"
+		if startup.FeatureOn(startup.Books) {
+			msg = "the side is sonarr, radarr, lidarr or readarr"
+		}
+		webserver.Fail(w, http.StatusNotFound, msg)
 		return
 	}
 	if h.Auth == nil {

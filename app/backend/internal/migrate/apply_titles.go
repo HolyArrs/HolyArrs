@@ -60,12 +60,17 @@ func (r *run) titleHere(t *TitlePlan) int64 {
 				}
 			}
 		}
+	case "book":
+		id = r.bookTitleHere(t)
 	}
 	return id
 }
 
 func (r *run) title(it Item) (string, string) {
 	t := it.Title
+	if t.Kind == "book" {
+		return r.bookTitle(it)
+	}
 	if id := r.titleHere(t); id != 0 {
 		// Added while this import ran (a list sync, downloads auto-add) and
 		// still empty: it takes the old app's files where they are, so they

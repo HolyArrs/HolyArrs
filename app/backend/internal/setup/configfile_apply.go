@@ -16,6 +16,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 )
 
@@ -49,6 +50,7 @@ type Memory interface {
 // apply. api must serve the app's routes with the owner on ctx.
 func (c *ConfigFile) Apply(ctx context.Context, api http.Handler, mem Memory) ConfigResult {
 	a := &applier{file: c, api: api, mem: mem}
+	a.applyParts(ctx)
 	for _, s := range settingsList {
 		// Asks and title defaults point at folders and Pick rules.
 		if s.name == "metadata" {
@@ -106,6 +108,69 @@ func (c *ConfigFile) AddSources(ctx context.Context, api http.Handler, mem Memor
 func (a *applier) fail(what string, err error) {
 	a.res.Failed++
 	log.Printf("config file: %s: %s", a.file.Redact(what), a.file.Redact(err.Error()))
+}
+
+func (a *applier) applyParts(ctx context.Context) {
+	if len(a.file.parts) == 0 {
+		return
+	}
+	var out struct {
+		Parts []struct {
+			Part string `json:"part"`
+			On   bool   `json:"on"`
+		} `json:"parts"`
+	}
+	if err := a.call(ctx, http.MethodGet, "/api/v1/parts", nil, &out); err != nil {
+		a.fail("parts", err)
+		return
+	}
+	cur := map[string]bool{}
+	for _, p := range out.Parts {
+		cur[p.Part] = p.On
+	}
+	order := parts.All()
+	// Turn parts on in dependency order first, then turn off in reverse order.
+	for _, p := range order {
+		name := string(p)
+		want, ok := a.file.parts[name]
+		if !ok || !want {
+			continue
+		}
+		if cur[name] {
+			a.res.Unchanged++
+			continue
+		}
+		if err := a.call(ctx, http.MethodPost, "/api/v1/parts/"+name+"/on", map[string]any{}, nil); err != nil {
+			a.fail("parts."+name, err)
+			continue
+		}
+		a.res.Changed++
+		log.Printf("config file: parts.%s turned on", name)
+	}
+	for i := len(order) - 1; i >= 0; i-- {
+		name := string(order[i])
+		want, ok := a.file.parts[name]
+		if !ok || want {
+			continue
+		}
+		if !cur[name] {
+			a.res.Unchanged++
+			continue
+		}
+		var ans map[string]any
+		if err := a.call(ctx, http.MethodPost, "/api/v1/parts/"+name+"/off", map[string]any{}, &ans); err != nil {
+			a.fail("parts."+name, err)
+			continue
+		}
+		if tok, _ := ans["confirm"].(string); tok != "" {
+			if err := a.call(ctx, http.MethodPost, "/api/v1/parts/"+name+"/off", map[string]any{"confirm": tok}, nil); err != nil {
+				a.fail("parts."+name, err)
+				continue
+			}
+		}
+		a.res.Changed++
+		log.Printf("config file: parts.%s turned off", name)
+	}
 }
 
 func (a *applier) setting(ctx context.Context, s setting) {

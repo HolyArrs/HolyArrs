@@ -129,6 +129,12 @@ var tableOwner = map[string]string{
 	"pick_rules":              "mediafiles",
 	"movie_collections":       "mediafiles",
 	"movie_collection_titles": "mediafiles",
+	"book_editions":           "mediafiles",
+	"book_authors":            "mediafiles",
+	"book_author_titles":      "mediafiles",
+	"book_series":             "mediafiles",
+	"book_series_titles":      "mediafiles",
+	"gone_book_slots":         "mediafiles",
 	"pressings":               "mediafiles",
 	"imports":                 "mediafiles",
 	"rename_steps":            "mediafiles",
@@ -174,6 +180,7 @@ var tableOwner = map[string]string{
 	"cleanup_rules":         "mediaservers",
 	"cleanup_marks":         "mediaservers",
 	"cleanup_episode_marks": "mediaservers",
+	"cleanup_version_marks": "mediaservers",
 
 	// alerts
 	"alerts": "alerts",

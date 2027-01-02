@@ -71,7 +71,7 @@
 		progress?: number;
 		vtName?: string;
 		width?: string;
-		kind?: 'movie' | 'show' | 'artist' | 'episode';
+		kind?: 'movie' | 'show' | 'artist' | 'episode' | 'book';
 		action?: Snippet;
 		statusTestid?: string;
 		badgesAt?: 'top' | 'bottom';
@@ -111,7 +111,7 @@
 	// Smaller logo file for the card itself; the full size is kept for the grow preview.
 	const cardLogo = $derived(tpl?.variant === 'logo' && tpl.logo && cw ? sized(tpl.logo, 'poster', cw * 0.4) || null : null);
 	const growLogo = $derived(tpl ? (coverLogo ?? (tpl.variant === 'titled' && pick?.logo && !logoFailed ? sized(pick.logo, 'poster') || null : null)) : shownLogo);
-	const kindIcon = $derived<IconName>(kind === 'show' || kind === 'episode' ? 'tv' : kind === 'artist' ? 'music' : 'film');
+	const kindIcon = $derived<IconName>(kind === 'show' || kind === 'episode' ? 'tv' : kind === 'artist' ? 'music' : kind === 'book' ? 'book' : 'film');
 	const pct = $derived(progress === undefined ? undefined : Math.max(0, Math.min(100, progress)));
 	const typedWord = $derived(typed ? typeWord(kind) : '');
 	const sub = $derived(typedWord && subtitle === typedWord ? undefined : subtitle);

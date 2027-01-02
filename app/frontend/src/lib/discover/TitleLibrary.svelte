@@ -39,7 +39,12 @@
 	import { EpisodeOrder } from './episode-order.svelte.ts';
 	import { belowGoodEnough, onlyVersion, pointsOf, seasonOf, versionRows, versionScope } from './episode-points.ts';
 	import { deriveSeasonPick, type SeasonPick } from './season-pick.ts';
-	let { own, folders, rules }: { own: OwnedTitle; folders: LibraryFolder[]; rules: PickRulesView[] } = $props();
+	import BookCopies from './BookCopies.svelte';
+	import BookVersions from './BookVersions.svelte';
+	import { bookHead } from './book-page.ts';
+	import type { BookPageView } from '#lib/core/types-system.ts';
+	// book: a book's copies and editions, and how to read them again.
+	let { own, folders, rules, book }: { own: OwnedTitle; folders: LibraryFolder[]; rules: PickRulesView[]; book?: { page: BookPageView | null; failed: boolean; reload: () => Promise<void> } } = $props();
 	const manage = $derived(own.manage);
 	const owned = $derived(own.owned); let ticks = ''; $effect(() => { const now = ticksKey(owned), was = ticks; ticks = now; if (owned && ticksMoved(now, was)) for (const n of Object.keys(sl.eps)) void sl.load(owned.id, Number(n)); }); // loaded episode ticks follow the show's (show-keep.ts)
 	const ownTab = $derived(own.ownTab);
@@ -287,6 +292,7 @@
 		const o = owned;
 		if (!o) return null;
 		const k = ownState.kind;
+		if (book && (k === 'have' || k === 'missing')) return { kind: k, pct: null, action: null, ...(bookHead(o) ?? { title: ownState.label, sub: '' }) };
 		const pct = !o.show && ownDownload?.download ? Math.round(Math.min(Math.max(ownDownload.download.progress, 0), 1) * 100) : null;
 		// Hands-off: nothing comes into the Library; a finished download stays in the Downloader.
 		const handsOff = session.s.handsOff || standInFolder(o.folder_path), leftThere = !o.show && !ownFiles.length && (o.slots ?? []).some(leftInDownloader);
@@ -299,13 +305,13 @@
 			: k === 'failed' ? (ownState.reason ?? t('discover.titleLibrary.lastTryFailed'))
 			: ownState.reason ? ownState.reason
 			: o.keep_up_to_date ? t('discover.titleLibrary.downloadsWhenGood') : t('discover.titleLibrary.notKeptNothing');
-		const action = !manage ? null : k === 'failed' ? { label: t('discover.titleLibrary.tryAgain'), icon: 'refresh' as const } : ownState.gone && !ownState.guarded ? { label: t('discover.titleLibrary.lookForItNow'), icon: 'search' as const } : null;
+		const action = !manage || book ? null : k === 'failed' ? { label: t('discover.titleLibrary.tryAgain'), icon: 'refresh' as const } : ownState.gone && !ownState.guarded ? { label: t('discover.titleLibrary.lookForItNow'), icon: 'search' as const } : null;
 		return { kind: k, title: k === 'have' ? (o.show || leftThere ? ownState.label : t('discover.titleLibrary.inYourLibrary')) : ownState.label, sub, pct, action };
 	});
 
 	// Folder (none for the stand-in folder of a hands-off title), size, quality, keep, status, network and language.
 	// The pick rules show in the Versions row; the card keeps them only when there is no Versions section.
-	const libFacts = $derived(owned ? titleFacts(owned, qSet).filter((f) => f.k !== 'rules' || !manage || !owned.versions?.length) : []);
+	const libFacts = $derived(owned ? titleFacts(owned, qSet).filter((f) => f.k !== 'rules' || !book && (!manage || !owned.versions?.length)) : []);
 
 	const libFiles = $derived((owned?.kind === 'show' ? ownFiles : (owned?.slots ?? [])).map((x) => {
 		const f = x.file as Record<string, any>;
@@ -328,7 +334,7 @@
 
 	$effect(() => {
 		const id = owned?.id;
-		if (id && manage && ownTab === 'settings' && !subsOpen) void loadSubs(id);
+		if (id && manage && !book && ownTab === 'settings' && !subsOpen) void loadSubs(id);
 	});
 
 	const subsOwn = $derived(subsData?.wishes.find((w) => !w.item_id && !w.version_id));
@@ -394,6 +400,7 @@
 			<StatusCard kind={libHead.kind} title={libHead.title} sub={libHead.sub} pct={libHead.pct} facts={libFacts} warn={lengthOff ? serverWords(lengthOff) : undefined}>
 				{#snippet actions()}
 					{#if libHead.action}<PillButton primary icon={libHead.action.icon} disabled={busyAction === 'search'} onclick={() => own.ownRun('search')}>{libHead.action.label}</PillButton>{/if}
+					{#if manage && book}<PillButton icon="search" disabled={busyAction === 'search'} onclick={() => own.ownRun('search')}>{t('discover.titleOwned.searchNow')}</PillButton>{/if}
 					{#if manage}<PillButton icon="grid" onclick={() => own.openPick(null)}>{t('discover.titleLibrary.chooseARelease')}</PillButton>{/if}
 				{/snippet}
 			</StatusCard>
@@ -470,6 +477,8 @@
 						</LibraryRow>
 					{/if}
 				</div>
+			{:else if book}
+				<BookCopies title={o} page={book.page} failed={book.failed} {manage} busy={busyAction} onretry={() => void book.reload()} onsearch={(slotId, label) => epSearch({ slot_id: slotId }, `b${slotId}`, t('discover.titleOwned.searchingFor', { name: `${o.name} · ${label}` }))} onpick={(slotId, label) => own.openPick({ label, query: `slot_id=${slotId}`, body: { slot_id: slotId } })} />
 			{:else if libFiles.some((f) => f.has)}
 				<div class="sect-head">
 					<h3 class="section-head">{libFiles.length > 1 ? t('discover.titleLibrary.files') : t('discover.titleLibrary.file')}</h3>
@@ -511,6 +520,7 @@
 						</TitleSection>
 					{/if}
 					{#if o.kind === 'show'}<ShowVersions bind:this={own.showVersions} title={o} staff onchange={() => own.loadOwned(o.id, true)} />
+					{:else if book}<BookVersions bind:this={own.bookVersions} title={o} page={book.page} {folders} {rules} onchange={async () => { await Promise.all([own.loadOwned(o.id, true), book.reload()]); }} />
 					{:else}<MovieVersions bind:this={own.movieVersions} list={o.versions.length > 1 || libFiles.some((f) => f.has)} title={o} onchange={() => own.loadOwned(o.id)} />{/if}
 				</div>
 			{/if}
@@ -525,7 +535,7 @@
 							{#if o.gate_opens_at && !o.gate_open}<span class="val">{date(o.gate_opens_at)}</span>{/if}
 						</SettingRow>
 					{/if}
-					<SettingRow label={t('discover.titleLibrary.quality')} tip={qHint || undefined} tipWrap={!!qSet?.steps_edited} stack testid="quality-row">
+					{#if !book}<SettingRow label={t('discover.titleLibrary.quality')} tip={qHint || undefined} tipWrap={!!qSet?.steps_edited} stack testid="quality-row">
 						<ChoiceBar label={t('discover.titleLibrary.quality')} options={qPresets.map((r) => ({ value: r.id, label: r.name }))} value={o.pick_rules_id} disabled={busyAction === 'rules'} onpick={setRules} moreOn={!!qCustom}>
 							{#snippet more()}
 								<Menu label={qCustom ? t('discover.titleLibrary.qualityOtherSets', { name: qCustom.name }) : t('discover.titleLibrary.customQualitySets')} variant="button" width={230} items={qMenu}>
@@ -533,38 +543,38 @@
 								</Menu>
 							{/snippet}
 						</ChoiceBar>
-					</SettingRow>
+					</SettingRow>{/if}
 					{#if o.show}
 						<SettingRow label={t('discover.titleLibrary.seasons')} testid="seasons-row"><SettingPick label={t('discover.titleLibrary.seasons')} text={busyAction === 'seasons' ? t('discover.titleLibrary.saving') : seasonPickWords[seasonPick]} items={seasonMenu} width={220} /></SettingRow>
 						<SettingRow label={t('discover.titleLibrary.episodeOrder')} tip={eo.hint || undefined} tipWrap><SettingPick label={t('discover.titleLibrary.episodeOrder')} text={busyAction === 'order' ? t('discover.titleLibrary.saving') : orderLabel(chosenGroup, orders.find(([v]) => v === o.show?.episode_order)?.[1] ?? t('discover.titleLibrary.orderAired'), t('discover.titleLibrary.orderUnavailable'))} items={eo.menu} width={eo.groupList?.groups.length ? 300 : 200} /></SettingRow>
 						<SeasonPacksRow value={o.show?.pack_window ?? 0} busy={busyAction === 'pack'} onpick={(n) => void putTitle({ pack_window: n }, 'pack')} />
 					{/if}
-					<SettingRow label={t('discover.titleLibrary.subtitles')} tip={subsData ? subsHint : ' '} stack testid="subtitles-row">
+					{#if !book}<SettingRow label={t('discover.titleLibrary.subtitles')} tip={subsData ? subsHint : ' '} stack testid="subtitles-row">
 						<ChoiceBar label={t('discover.titleLibrary.subtitles')} options={[{ value: 'default', label: t('discover.titleLibrary.default') }, { value: 'off', label: t('discover.titleLibrary.off') }]} value={subsMode === 'custom' ? null : subsMode} disabled={busyAction === 'subs'} onpick={(m) => void setSubs(m)} moreOn={subsMode === 'custom'}>
 							{#snippet more()}
 								<Menu label={t('discover.titleLibrary.subtitleOptions')} variant="button" width={230} items={subsMenu}>{#snippet trigger()}<i title={subsMode === 'custom' ? subsCodes(subsOwn?.languages ?? []) : undefined}>{subsMode === 'custom' ? subsCodes(subsOwn?.languages ?? []) : t('discover.titleLibrary.pickCustom')}</i><Icon name="chevronDown" size={13} />{/snippet}</Menu>
 							{/snippet}
 						</ChoiceBar>
-					</SettingRow>
+					</SettingRow>{/if}
 				</SettingsGroup>
-				<SettingsGroup title={t('ui.settingsGroups.naming')}>
+				{#if !book || kindFolders.length > 1}<SettingsGroup title={t('ui.settingsGroups.naming')}>
 					<!-- Only when there is another folder of this kind to move to. -->
 					{#if kindFolders.length > 1}
 						<SettingRow label={t('discover.titleLibrary.folder')} title={o.folder_path ?? ''} testid="folder-row"><SettingPick label={t('discover.titleLibrary.folder')} text={curFolder ? folderName(curFolder) : t('discover.titleLibrary.folderWord')} items={folderMenu} width={340} /></SettingRow>
 					{/if}
 					{#if o.kind === 'movie' || o.kind === 'show'}<OwnTitleRow title={o} busy={busyAction === 'name'} onsave={(n) => putTitle({ custom_name: n }, 'name')} /><SearchWordsRow title={o} busy={busyAction === 'words'} onsave={(w) => putTitle({ search_words: w }, 'words')} />{/if}
 					{#if o.show}<SeasonFoldersRow show={o.show} folder={pathEnd(o.versions.find((v) => v.main)?.folder_path ?? '') || o.name} busy={busyAction === 'folders'} onpick={(v) => void putTitle({ season_folders: v }, 'folders')} />{/if}
-					<TitleLeftovers {own} />
+					{#if !book}<TitleLeftovers {own} />{/if}
 					{#if renameCount}
 						<SettingRow label={t('discover.titleLibrary.renameFiles')} tip={renameCount === 1 ? t('discover.titleLibrary.renameOne') : t('discover.titleLibrary.renameOther', { n: renameCount })} onclick={() => (own.renameOpen = true)} testid="rename-row"><Icon name="chevronRight" size={16} /></SettingRow>
 					{/if}
-				</SettingsGroup>
+				</SettingsGroup>{/if}
 				<SettingsGroup title={t('ui.settingsGroups.metadata')}>
 					{#if o.show}<DetailsSourceRow value={o.show.details_source} busy={busyAction === 'source'} onpick={(v) => void putTitle({ details_source: v }, 'source')} />{/if}
 					<SettingRow label={t('discover.titleLibrary.tags')} testid="tags-row"><TitleTags title={o} onchange={(x) => (own.owned = x)} /></SettingRow>
 				</SettingsGroup>
 				<SettingsGroup danger>
-					<SettingRow danger label={o.kind === 'show' ? t('discover.titleLibrary.deleteShow') : t('discover.titleLibrary.deleteMovie')} onclick={() => (own.deleteOpen = true)}><Icon name="trash" size={16} /></SettingRow>
+					<SettingRow danger label={t(book ? 'books.delete' : o.kind === 'show' ? 'discover.titleLibrary.deleteShow' : 'discover.titleLibrary.deleteMovie')} onclick={() => (own.deleteOpen = true)}><Icon name="trash" size={16} /></SettingRow>
 				</SettingsGroup>
 			</div>
 		{/if}
@@ -574,9 +584,9 @@
 
 {#if owned && manage}
 	{@const o = owned}
-		<Sheet bind:open={subsOpen} title={t('discover.titleLibrary.subtitles')} description={o.name} size="lg">
+		{#if !book}<Sheet bind:open={subsOpen} title={t('discover.titleLibrary.subtitles')} description={o.name} size="lg">
 			{#if subsOpen}<SubtitlePanel titleId={o.id} movie={o.kind !== 'show'} files={o.kind !== 'show'} bare />{/if}
-		</Sheet>
+		</Sheet>{/if}
 		<Sheet open={!!moveTo} onclose={() => (moveTo = null)} title={t('discover.titleLibrary.moveTo', { folder: moveTo ? folderName(moveTo) : '' })} description={t('discover.titleLibrary.itsFilesMoveTo')} size="sm">
 			<p class="move-path">{moveTo?.path}</p>
 			<div class="move-actions">

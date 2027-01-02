@@ -7,7 +7,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import SaveBar from '#lib/ui/SaveBar.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { feedMinutesOk } from '#lib/mediafiles/index.ts';
+	import { feedMinutesOk, partOff } from '#lib/mediafiles/index.ts';
 	import { FollowedGroups, type SearchSettings } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
@@ -257,6 +257,14 @@
 						</Field>
 			{/snippet}
 		</SettingsCard>
+		{#if !partOff('books') && settings.missing_search_books !== undefined}
+			<SettingsCard id="books-search" title={t('books.sources.books')}>
+				<label class="checkline">
+					<input id="missing-books" type="checkbox" bind:checked={settings.missing_search_books} data-testid="missing-books" />
+					<span><b>{t('books.search.missing')}</b><br /><span class="hint">{t('books.search.missingHint')}</span></span>
+				</label>
+			</SettingsCard>
+		{/if}
 		{#if error}<p class="form-error" role="alert">{error}</p>{/if}
 	</form>
 	<SettingsCard id="followed-groups" title={t('settings.search.groups')} description={t('settings.search.groupsHint', { tab: t('downloads.hpage.groups') })}>

@@ -125,6 +125,9 @@ func planRemove(ctx context.Context, db Reader, titleID int64, c RemoveChoice, n
 	if t.State == "removed" {
 		return RemovePlan{}, t, ErrAlreadyRemoved
 	}
+	if t.Kind == "book" {
+		c.NeverAdd = false // the Never-add list holds no books, and the plan says so
+	}
 	rules, err := importer.ReadFileRules(ctx, db)
 	if err != nil {
 		return RemovePlan{}, t, err
@@ -259,6 +262,7 @@ func (s *Service) RemoveLocked(ctx context.Context, titleID int64, c RemoveChoic
 	if p, err = s.planWithAside(ctx, p, c, by); err != nil {
 		return p, err
 	}
+	c = p.Choice
 	holdErr := s.holdFiles(ctx, &p, t.ID, by)
 	ctx = context.WithoutCancel(ctx) // files may have gone by now
 	if holdErr != nil {
@@ -270,6 +274,8 @@ func (s *Service) RemoveLocked(ctx context.Context, titleID int64, c RemoveChoic
 		what = "show"
 	case "artist":
 		what = "artist"
+	case "book":
+		what = "book"
 	}
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		ts, who := database.FormatTime(s.now()), ActorText(by)
@@ -287,38 +293,38 @@ func (s *Service) RemoveLocked(ctx context.Context, titleID int64, c RemoveChoic
 		if err := s.unlinkDownloads(tx, t.ID); err != nil {
 			return err
 		}
-		if c.NeverAdd && t.Kind == "show" {
-			if on, err := showOnNeverAdd(ctx, tx, t.SourceIDs); err != nil {
-				return err
-			} else if !on {
-				ids := map[string]string{}
-				for k, v := range t.SourceIDs {
-					ids[k] = v
-				}
-				n := mediafiles.NeverAdd{Kind: "show", SourceIDs: ids, Name: t.Name, Reason: "deleted from the Library"}
-				if _, err := database.Insert(tx, "never_add", &n, by); err != nil {
+		if c.NeverAdd {
+			switch {
+			case t.Kind == "show":
+				if on, err := showOnNeverAdd(ctx, tx, t.SourceIDs); err != nil {
 					return err
+				} else if !on {
+					ids := map[string]string{}
+					for k, v := range t.SourceIDs {
+						ids[k] = v
+					}
+					if _, err := database.Insert(tx, "never_add", &mediafiles.NeverAdd{Kind: "show", SourceIDs: ids, Name: t.Name, Reason: "deleted from the Library"}, by); err != nil {
+						return err
+					}
 				}
-			}
-		}
-		if c.NeverAdd && t.Kind == "artist" && t.SourceIDs["musicbrainz"] != "" {
-			if on, err := ArtistOnNeverAdd(ctx, tx, t.SourceIDs["musicbrainz"]); err != nil {
-				return err
-			} else if !on {
-				n := mediafiles.NeverAdd{Kind: "artist", SourceIDs: map[string]string{"musicbrainz": t.SourceIDs["musicbrainz"]}, Name: t.Name, Reason: "deleted from the Library"}
-				if _, err := database.Insert(tx, "never_add", &n, by); err != nil {
+			case t.Kind == "artist" && t.SourceIDs["musicbrainz"] != "":
+				if on, err := ArtistOnNeverAdd(ctx, tx, t.SourceIDs["musicbrainz"]); err != nil {
 					return err
+				} else if !on {
+					if _, err := database.Insert(tx, "never_add", &mediafiles.NeverAdd{Kind: "artist", SourceIDs: map[string]string{"musicbrainz": t.SourceIDs["musicbrainz"]}, Name: t.Name, Reason: "deleted from the Library"}, by); err != nil {
+						return err
+					}
 				}
-			}
-		}
-		if c.NeverAdd && t.Kind == "movie" && t.SourceIDs["tmdb"] != "" {
-			if on, err := OnNeverAdd(ctx, tx, t.SourceIDs["tmdb"]); err != nil {
-				return err
-			} else if !on {
-				n := mediafiles.NeverAdd{Kind: "movie", SourceIDs: map[string]string{"tmdb": t.SourceIDs["tmdb"]}, Name: t.Name, Reason: "deleted from the Library"}
-				if _, err := database.Insert(tx, "never_add", &n, by); err != nil {
+			case t.Kind == "movie" && t.SourceIDs["tmdb"] != "":
+				if on, err := OnNeverAdd(ctx, tx, t.SourceIDs["tmdb"]); err != nil {
 					return err
+				} else if !on {
+					if _, err := database.Insert(tx, "never_add", &mediafiles.NeverAdd{Kind: "movie", SourceIDs: map[string]string{"tmdb": t.SourceIDs["tmdb"]}, Name: t.Name, Reason: "deleted from the Library"}, by); err != nil {
+						return err
+					}
 				}
+			case t.Kind == "book":
+				return mediafiles.AddBookNeverAddTx(ctx, tx, t, by)
 			}
 		}
 		return nil
@@ -451,6 +457,11 @@ func (s *Service) markRemovedTx(ctx context.Context, tx *sql.Tx, fileID int64, r
 // and are listed as kept, so Held names only the files that really went.
 func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, by domain.Actor) error {
 	atOnce := p.DeleteAtOnce
+	var bookBatch []map[string]any
+	groupBook := len(p.Held) > 1 && mediafiles.IsBookTitle(ctx, s.Store.Read(), titleID)
+	if groupBook {
+		defer func() { s.emitBookHeldEvent(context.WithoutCancel(ctx), titleID, bookBatch, atOnce, by) }()
+	}
 	for i, h := range p.Held {
 		targetRel := h.To
 		if atOnce {
@@ -487,6 +498,10 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 				return fmt.Errorf("deleting %s: %w", filepath.Base(h.Path), diskErr)
 			}
 			return fmt.Errorf("moving %s to the holding folder: %w", filepath.Base(h.Path), diskErr)
+		}
+		if groupBook {
+			p.Held[i].Deleted = atOnce
+			bookBatch = append(bookBatch, map[string]any{"file_id": h.FileID, "from": h.Path, "to": h.To})
 		}
 		// Only a successfully held or removed, explicitly acknowledged copy loses
 		// its protection, so the holding retention policy can eventually clear it.
@@ -571,13 +586,9 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 			}
 			return nil
 		})
-		e := &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID, Summary: "Moved " + filepath.Base(h.Path) + " to the holding folder",
-			Data: map[string]any{"file_id": h.FileID, "from": h.Path, "to": h.To, "episodes": h.Episodes, "subtitles": subs}, GroupKey: GroupKey(titleID)}
-		if atOnce {
-			e.Summary, e.Data["deleted"] = "Deleted "+filepath.Base(h.Path)+" for good", true
-			p.Held[i].Deleted = true
+		if !groupBook {
+			s.emitOneHeldEvent(ctx, titleID, &p.Held[i], subs, atOnce, by)
 		}
-		s.Emit(ctx, e)
 	}
 	return nil
 }
@@ -606,7 +617,7 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 	now := s.now()
 	cutoff := now.AddDate(0, 0, -rules.HoldingDays)
 	dayCutoff := now.Truncate(24*time.Hour).AddDate(0, 0, -rules.HoldingDays)
-	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", "1=1 ORDER BY id")
+	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", mediafiles.ShownFoldersSQL()+" ORDER BY id")
 	if err != nil {
 		return 0, err
 	}
@@ -662,7 +673,7 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 				}
 				s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventHoldingCleaned,
 					Summary: fmt.Sprintf("Emptied %s from the holding folder of %s", e.Name(), lf.Label),
-					Data:    map[string]any{"library_folder_id": lf.ID, "day": e.Name(), "kept_days": rules.HoldingDays}})
+					Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "day": e.Name(), "kept_days": rules.HoldingDays}})
 				continue
 			}
 			// Part of the day may be old enough: each File by its own time.
@@ -674,7 +685,7 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 			if removed > 0 {
 				s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventHoldingCleaned,
 					Summary: fmt.Sprintf("Emptied %d from %s in the holding folder of %s", removed, e.Name(), lf.Label),
-					Data:    map[string]any{"library_folder_id": lf.ID, "day": e.Name(), "files": removed, "kept_days": rules.HoldingDays}})
+					Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "day": e.Name(), "files": removed, "kept_days": rules.HoldingDays}})
 			}
 		}
 	}

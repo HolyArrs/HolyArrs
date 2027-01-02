@@ -41,6 +41,8 @@ func (m *Manager) MoveAfterImport(ctx context.Context, downloadID int64) {
 			cat = dr.CategoryAfterImportShows
 		case "artist":
 			cat = dr.CategoryAfterImportMusic
+		case "book":
+			cat = dr.CategoryAfterImportBooks
 		}
 	}
 	if d.State != "finished" && d.State != "seeding" {

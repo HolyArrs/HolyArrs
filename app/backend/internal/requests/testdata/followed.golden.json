@@ -7,5 +7,11 @@
   "tmdb_id": "s",
   "mbid": "s",
   "artist": "s",
+  "book_id": "s",
+  "book_set_id": "s",
+  "formats": [
+    "s"
+  ],
+  "auto_add": true,
   "unfollow": "s"
 }

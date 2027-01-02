@@ -8,6 +8,8 @@
 	import { appPath, to } from '../core/paths.ts';
 	import { dlScope, pluginScope, registerField, rememberReturn, searchField, searchHooks } from '../core/search-field.svelte.ts';
 	import { api } from '../core/api.ts';
+	import { session } from '../core/session.svelte.ts';
+	import { partOn } from '../mediafiles/index.ts';
 	import { inSettings, settingsFind } from '../core/settings-find.svelte.ts';
 
 	// The one search field in the top bar. Typing or Enter opens the Search page with the words; clicking an empty field opens it on Browse. Focus alone never moves the page (WCAG 3.2.1), so Tab passes through. Escape clears the words; a second Escape closes Search.
@@ -79,9 +81,10 @@
 			active = -1;
 		}
 	);
+	const booksOn = $derived(!session.held('books') && partOn('books'));
 	function kindParam() {
 		const k = page.url.searchParams.get('kind');
-		return appPath(page.url.pathname).startsWith('/search') && k && ['movie', 'show', 'music', 'people'].includes(k) ? `&kind=${k}` : '';
+		return appPath(page.url.pathname).startsWith('/search') && k && ['movie', 'show', 'music', 'people', ...(booksOn ? ['book'] : [])].includes(k) ? `&kind=${k}` : '';
 	}
 	const count = $derived(answer ? answer.completions.length + answer.items.length : 0);
 	function close() {
@@ -179,7 +182,7 @@
 	<input {id} bind:this={el} type="search" value={shown} oninput={(e) => settingsTyped(e.currentTarget.value)} onkeydown={settingsKey} placeholder={t('discover.searchField.searchSettings')} autocomplete="off" spellcheck="false" enterkeyhint="search" data-testid={testid} />
 	{#if shown}<button type="button" class="clear" tabindex="-1" aria-label={t('discover.searchField.clearTheSearch')} onclick={() => { settingsFind.term = ''; el?.focus(); }}><Icon name="x" size={14} /></button>{:else}<kbd class="hint" aria-hidden="true" data-testid="slash-hint">/</kbd>{/if}
 	{:else}
-	<input {id} class:dlscoped={dlScoped} bind:this={el} type="search" value={shown} oninput={(e) => { if (scoped) scope.term = e.currentTarget.value; else { searchField.term = e.currentTarget.value; typed(); } }} onclick={focused} onblur={() => { close(); searchHooks.blur?.(); }} role="combobox" aria-expanded={!!answer} aria-controls={answer ? listId : undefined} aria-autocomplete="list" aria-activedescendant={answer && active >= 0 ? `${listId}-${active}` : undefined} onkeydown={keyed} placeholder={plScoped ? pluginScope.placeholder || t('plugins.search') : scoped ? t('discover.searchField.searchDownloads') : t('discover.searchField.showsMoviesPeople')} autocomplete="off" spellcheck="false" enterkeyhint="search" data-testid={testid} />
+	<input {id} class:dlscoped={dlScoped} bind:this={el} type="search" value={shown} oninput={(e) => { if (scoped) scope.term = e.currentTarget.value; else { searchField.term = e.currentTarget.value; typed(); } }} onclick={focused} onblur={() => { close(); searchHooks.blur?.(); }} role="combobox" aria-expanded={!!answer} aria-controls={answer ? listId : undefined} aria-autocomplete="list" aria-activedescendant={answer && active >= 0 ? `${listId}-${active}` : undefined} onkeydown={keyed} placeholder={plScoped ? pluginScope.placeholder || t('plugins.search') : scoped ? t('discover.searchField.searchDownloads') : booksOn ? t('discover.searchField.showsMoviesBooksPeople') : t('discover.searchField.showsMoviesPeople')} autocomplete="off" spellcheck="false" enterkeyhint="search" data-testid={testid} />
 	{#if dlScoped}<span class="scope" data-testid="dl-scope-chip">{t('discover.searchField.downloads')}<button type="button" aria-label={t('discover.searchField.searchAllOfHolyArrs')} title={t('discover.searchField.searchAllOfHolyArrs2')} onclick={leaveScope} data-testid="dl-scope-chip-x"><Icon name="x" size={11} /></button></span>{/if}
 	{#if shown && !one}
 		<button type="button" class="clear" aria-label={t('discover.searchField.clearTheSearch')} onclick={() => { if (scoped) scope.term = ''; else searchField.term = ''; close(); el?.focus(); }}><Icon name="x" size={14} /></button>

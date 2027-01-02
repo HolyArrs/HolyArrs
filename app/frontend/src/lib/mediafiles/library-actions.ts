@@ -46,3 +46,13 @@ export function relinkReport(rs: RelinkResult[] | null) {
 		else toasts.push(tr('mediafiles.bulk.relinkDone', { n: ok.toLocaleString(appLocale()) }), 'ok');
 	}
 }
+
+/** The artists get the saved music defaults; monitor false includes the albums the new kinds bring in without wanting them. */
+export async function applyMusicDefaults(ids: number[], monitor: boolean): Promise<void> {
+	try {
+		const r = await api.post<{ artists: number }>('/settings/music/apply', { title_ids: ids, monitor });
+		toasts.push(r.artists === 1 ? tr('settings.music.appliedOne') : tr('settings.music.applied', { n: r.artists }), 'ok');
+	} catch (e) {
+		toasts.push(message(e), 'fail');
+	}
+}

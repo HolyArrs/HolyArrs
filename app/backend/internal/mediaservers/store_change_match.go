@@ -17,7 +17,7 @@ import (
 // whole again, so the new one's earlier plays are found.
 func ForgetMatchTx(ctx context.Context, tx *sql.Tx, titleID int64) error {
 	for _, table := range []string{"media_artwork", "media_favourites", "watch_state", "trakt_watch_state",
-		"simkl_watch_state", "watched_local", "cleanup_marks", "cleanup_episode_marks", "server_upgrades"} {
+		"simkl_watch_state", "watched_local", "cleanup_marks", "cleanup_episode_marks", "cleanup_version_marks", "server_upgrades"} {
 		if _, err := tx.ExecContext(ctx, "DELETE FROM "+table+" WHERE title_id = ?", titleID); err != nil {
 			return err
 		}

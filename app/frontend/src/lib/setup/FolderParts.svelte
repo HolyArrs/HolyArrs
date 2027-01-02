@@ -105,7 +105,10 @@
 		const { [id]: _, ...rest } = editing;
 		editing = rest;
 	}
-	const word = (k: string, n: number) => t(k === 'movie' ? (n === 1 ? 'migrate.parts.movie' : 'migrate.parts.movies') : k === 'show' ? (n === 1 ? 'migrate.parts.show' : 'migrate.parts.shows') : n === 1 ? 'migrate.parts.artist' : 'migrate.parts.artists');
+	const word = (k: string, n: number) =>
+		k === 'book'
+			? t(n === 1 ? 'migrate.parts.book' : 'migrate.parts.books')
+			: t(k === 'movie' ? (n === 1 ? 'migrate.parts.movie' : 'migrate.parts.movies') : k === 'show' ? (n === 1 ? 'migrate.parts.show' : 'migrate.parts.shows') : n === 1 ? 'migrate.parts.artist' : 'migrate.parts.artists');
 	const listOf = (k: string) => saved.filter((f) => f.kind === k);
 	const total = (k: string) => listOf(k).reduce((a, f) => a + Math.max(0, counts[f.path] ?? 0), 0);
 </script>

@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // Kind names an old app.
@@ -13,15 +15,17 @@ type Kind string
 
 // The apps a reader exists for.
 const (
-	Radarr      Kind = "radarr"
-	Sonarr      Kind = "sonarr"
-	Lidarr      Kind = "lidarr"
-	Prowlarr    Kind = "prowlarr"
-	Bazarr      Kind = "bazarr"
-	Seerr       Kind = "seerr"
-	Overseerr   Kind = "overseerr"
-	QBittorrent Kind = "qbittorrent"
-	SABnzbd     Kind = "sabnzbd"
+	Radarr        Kind = "radarr"
+	Sonarr        Kind = "sonarr"
+	Lidarr        Kind = "lidarr"
+	Readarr       Kind = "readarr"
+	LazyLibrarian Kind = "lazylibrarian"
+	Prowlarr      Kind = "prowlarr"
+	Bazarr        Kind = "bazarr"
+	Seerr         Kind = "seerr"
+	Overseerr     Kind = "overseerr"
+	QBittorrent   Kind = "qbittorrent"
+	SABnzbd       Kind = "sabnzbd"
 	// Jackett has no reader: only a network search and Fetch key know it (the Sources step links it).
 	Jackett Kind = "jackett"
 )
@@ -30,8 +34,8 @@ const (
 var Kinds = []Kind{Radarr, Sonarr, Lidarr, Prowlarr, Bazarr, Seerr, Overseerr, QBittorrent, SABnzbd}
 
 // kindNames are the apps' own names, for text shown to the owner.
-var kindNames = map[Kind]string{Radarr: "Radarr", Sonarr: "Sonarr", Lidarr: "Lidarr", Prowlarr: "Prowlarr", Bazarr: "Bazarr",
-	Seerr: "Seerr", Overseerr: "Overseerr", QBittorrent: "qBittorrent", SABnzbd: "SABnzbd", Jackett: "Jackett"}
+var kindNames = map[Kind]string{Radarr: "Radarr", Sonarr: "Sonarr", Lidarr: "Lidarr", Readarr: "Readarr", LazyLibrarian: "LazyLibrarian",
+	Prowlarr: "Prowlarr", Bazarr: "Bazarr", Seerr: "Seerr", Overseerr: "Overseerr", QBittorrent: "qBittorrent", SABnzbd: "SABnzbd", Jackett: "Jackett"}
 
 // kindName names k as the app does, or k itself.
 func kindName(k Kind) string {
@@ -41,8 +45,11 @@ func kindName(k Kind) string {
 	return string(k)
 }
 
-// ValidKind reports whether k has a reader.
+// ValidKind reports whether k has an active reader.
 func ValidKind(k Kind) bool {
+	if k == Readarr || k == LazyLibrarian {
+		return startup.FeatureOn(startup.Books)
+	}
 	for _, x := range Kinds {
 		if x == k {
 			return true
@@ -124,8 +131,16 @@ var (
 // For returns the reader for a kind.
 func For(k Kind) (Reader, error) {
 	switch k {
-	case Radarr, Sonarr, Lidarr, Prowlarr:
+	case Radarr, Sonarr, Lidarr, Readarr, Prowlarr:
+		if k == Readarr && !startup.FeatureOn(startup.Books) {
+			return nil, fmt.Errorf("unknown app %q", k)
+		}
 		return arrReader{kind: k}, nil
+	case LazyLibrarian:
+		if !startup.FeatureOn(startup.Books) {
+			return nil, fmt.Errorf("unknown app %q", k)
+		}
+		return lazyLibrarianReader{}, nil
 	case Bazarr:
 		return bazarrReader{}, nil
 	case Seerr, Overseerr:

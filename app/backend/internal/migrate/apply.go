@@ -15,6 +15,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/migrate/secretsfile"
 )
 
@@ -195,7 +196,7 @@ func SuggestRules(ctx context.Context, st *database.Store, p *Plan) []PathRule {
 func suggestUnseen(ctx context.Context, st *database.Store, p *Plan) []PathRule {
 	var here []string
 	kindOf := map[string]string{}
-	rows, err := st.Read().QueryContext(ctx, "SELECT path, kind FROM library_folders ORDER BY id")
+	rows, err := st.Read().QueryContext(ctx, "SELECT path, kind FROM library_folders WHERE "+mediafiles.ShownFoldersSQL()+" ORDER BY id")
 	if err == nil {
 		for rows.Next() {
 			var s, k string
@@ -736,7 +737,7 @@ func (r *run) one(group string, it Item) (string, string) {
 	if it.Collection != nil {
 		return r.collection(it)
 	}
-	if id, ok := r.madeItem(it); ok && group != GroupRules && it.Ask == nil &&
+	if id, ok := r.madeItem(it); ok && group != GroupRules && it.Ask == nil && (it.Title == nil || it.Title.Book == nil) && it.BookFollow == nil &&
 		(it.Person == nil || it.Person.StableIdentity && it.Person.Choice != PersonSkip && it.Person.Choice != PersonMerge && it.Person.Role != "owner") {
 		if it.Person != nil {
 			r.people[it.Key] = id
@@ -768,6 +769,8 @@ func (r *run) one(group string, it Item) (string, string) {
 		return r.protocol(it)
 	case it.Title != nil:
 		return r.title(it)
+	case it.BookFollow != nil:
+		return r.bookFollow(it)
 	case it.NeverAdd != nil:
 		return r.neverAdd(it)
 	case it.OutsideList != nil:

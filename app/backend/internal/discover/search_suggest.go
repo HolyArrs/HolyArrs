@@ -18,6 +18,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/music"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
@@ -45,7 +46,7 @@ const (
 
 // SuggestRow is one rich row of the dropdown.
 type SuggestRow struct {
-	Kind     string `json:"kind"` // movie, show, person, artist, album, song
+	Kind     string `json:"kind"` // movie, show, person, artist, album, song, book
 	Name     string `json:"name"`
 	Sub      string `json:"sub,omitempty"`
 	Art      string `json:"art,omitempty"`
@@ -55,6 +56,7 @@ type SuggestRow struct {
 	PersonID string `json:"person_id,omitempty"`
 	MBID     string `json:"mbid,omitempty"`
 	Artist   string `json:"artist_mbid,omitempty"`
+	BookID   string `json:"book_id,omitempty"`
 	score    float64
 }
 
@@ -155,6 +157,7 @@ type Suggest struct {
 	OpenShowAsk   func(ctx context.Context, ids map[string]string, me int64) (*requests.AskBrief, error)
 	// LookupShow finds one show by "<kind>:<id>" for a details source.
 	LookupShow func(ctx context.Context, id, source string) (metadata.Show, error)
+	Library    func() *library.Service
 	limit      suggestLimit
 }
 
@@ -179,7 +182,11 @@ func (h *Suggest) searchSuggest(w http.ResponseWriter, r *http.Request) {
 	if kind == "" {
 		kind = "all"
 	}
-	if !slices.Contains([]string{"all", "movie", "show", "music", "people"}, kind) || len(q) > 100 {
+	validKinds := []string{"all", "movie", "show", "music", "people"}
+	if startup.FeatureOn(startup.Books) {
+		validKinds = append(validKinds, "book")
+	}
+	if !slices.Contains(validKinds, kind) || len(q) > 100 {
 		webserver.Fail(w, http.StatusBadRequest, "send ?q=<2 to 100 characters>&kind=all, movie, show, music or people")
 		return
 	}
@@ -191,6 +198,9 @@ func (h *Suggest) searchSuggest(w http.ResponseWriter, r *http.Request) {
 	want := func(k string) bool { return kind == "all" || kind == k }
 	on := func(k string) bool {
 		p, ok := parts.ForTitleKind(k)
+		if k == "book" {
+			return ok && h.PartOn(p)
+		}
 		return !ok || h.PartOn(p) || h.SafeMode()
 	}
 	view := h.KidMax(r)
@@ -199,9 +209,10 @@ func (h *Suggest) searchSuggest(w http.ResponseWriter, r *http.Request) {
 	// An id names a movie or show, never an artist or a person.
 	_, _, byID := mediafiles.IDTerm(q)
 	withMusic := want("music") && h.Music().MusicOn() && !view.NoMusic() && !byID
+	withBooks := startup.FeatureOn(startup.Books) && want("book") && on("book") && !view.NoBooks() && !byID
 	ctx, cancel := context.WithTimeout(r.Context(), suggestWait)
 	defer cancel()
-	results := make(chan []SuggestRow, 4)
+	results := make(chan []SuggestRow, 5)
 	jobs := 0
 	run := func(f func(context.Context) []SuggestRow) {
 		jobs++
@@ -218,6 +229,9 @@ func (h *Suggest) searchSuggest(w http.ResponseWriter, r *http.Request) {
 	}
 	if outside && withMusic && h.MusicSuggest() != nil {
 		run(func(ctx context.Context) []SuggestRow { return h.suggestMusicServer(ctx, r, q) })
+	}
+	if outside && withBooks && h.Library != nil && h.Library() != nil {
+		run(func(ctx context.Context) []SuggestRow { return h.suggestBooks(ctx, view, q) })
 	}
 	// TMDB is the existing search's source. A Kid's lookups stay on the full
 	// results page, where their rating checks and lookup limit run.
@@ -287,6 +301,12 @@ func mergeSuggest(rows []SuggestRow) []SuggestRow {
 			} else {
 				k = r.Kind + "@" + r.TMDB
 			}
+		} else if r.Kind == "book" {
+			if r.TitleID > 0 {
+				k = "book#" + strconv.FormatInt(r.TitleID, 10)
+			} else if r.BookID != "" {
+				k = "book@" + r.BookID
+			}
 		} else if r.TitleID == 0 && named[k] {
 			continue
 		}
@@ -299,18 +319,66 @@ func mergeSuggest(rows []SuggestRow) []SuggestRow {
 	return out
 }
 
+func (h *Suggest) suggestBooks(ctx context.Context, view metadata.View, q string) []SuggestRow {
+	found, err := h.Library().LookupBooks(ctx, q)
+	if err != nil {
+		return nil
+	}
+	out := make([]SuggestRow, 0, min(len(found), suggestFromEach))
+	for _, b := range found {
+		if len(out) == suggestFromEach {
+			break
+		}
+		if view.Max != "" && b.Adult {
+			continue
+		}
+		bid := strings.TrimPrefix(b.ID, mediafiles.BookIDKey+":")
+		sub := "Book"
+		if len(b.Authors) > 0 {
+			sub = "Book · " + b.Authors[0]
+		} else if b.Year > 0 {
+			sub = "Book · " + strconv.Itoa(b.Year)
+		}
+		state := ""
+		if b.TitleID > 0 {
+			state = "have"
+		}
+		row := SuggestRow{
+			Kind:    "book",
+			Name:    b.Name,
+			Sub:     sub,
+			Art:     b.Poster,
+			State:   state,
+			TitleID: b.TitleID,
+			BookID:  bid,
+			score:   suggestScore(suggestText(b.Name, q), 0.45, state),
+		}
+		out = append(out, row)
+	}
+	return out
+}
+
 // suggestLocal reads the Library: titles (Kid limits and parts apply),
 // album parts of Library artists, people credited in Library titles.
 func (h *Suggest) suggestLocal(r *http.Request, q, kind string, withMusic bool) []SuggestRow {
 	ctx := WithLookupMemo(r.Context())
 	out := []SuggestRow{}
 	visible := func(t mediafiles.Title) bool {
-		if p, ok := parts.ForTitleKind(t.Kind); ok && !h.PartOn(p) && !h.SafeMode() {
-			return false
+		if p, ok := parts.ForTitleKind(t.Kind); ok {
+			if t.Kind == "book" {
+				if !h.PartOn(p) {
+					return false
+				}
+			} else if !h.PartOn(p) && !h.SafeMode() {
+				return false
+			}
 		}
 		return t.State != "removed" && h.TitleAllowed(r, t)
 	}
 	scopeOf := map[string]string{"movie": "movie", "show": "show", "artist": "music"}
+	if startup.FeatureOn(startup.Books) {
+		scopeOf["book"] = "book"
+	}
 	if kind != "people" {
 		if ts, err := mediafiles.SearchTitles(ctx, h.Store(), q); err == nil {
 			picked := make([]mediafiles.Title, 0, min(len(ts), 3*suggestFromEach))
@@ -343,6 +411,12 @@ func (h *Suggest) suggestLocal(r *http.Request, q, kind string, withMusic bool) 
 				if t.Kind == "artist" {
 					row.Sub = "Artist"
 					row.MBID = strings.ToLower(t.SourceIDs["musicbrainz"])
+				} else if t.Kind == "book" {
+					row.Sub = "Book"
+					if t.Year != nil && *t.Year > 0 {
+						row.Sub += " · " + strconv.Itoa(*t.Year)
+					}
+					row.BookID = t.SourceIDs[mediafiles.BookIDKey]
 				} else {
 					row.Sub = map[string]string{"movie": "Movie", "show": "Show"}[t.Kind]
 					if t.Year != nil && *t.Year > 0 {

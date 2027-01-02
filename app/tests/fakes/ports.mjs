@@ -23,6 +23,8 @@ export const sabPort = Number(process.env.HOLYARRS_E2E_SAB_PORT ?? 18749);
 export const sabKey = ['stand', 'in', 'sab', 'key'].join('-');
 // The lab's fake Subtitle site (cmd/holyarrs-fakesubs), started by server.mjs.
 export const subsPort = Number(process.env.HOLYARRS_E2E_SUBS_PORT ?? 18738);
+/** The control port of the books walk's server (setups/books-walk-server.mjs). */
+export const walkPort = Number(process.env.HOLYARRS_E2E_WALK_PORT ?? 18751);
 export const mediaUser = { name: 'mum', password: ['e2e', 'media', 'pw'].join('-') };
 /** The fake Emby lives under /emby on the fake Jellyfin's port, with its own person. */
 export const embyUser = { name: 'gran', password: ['e2e', 'emby', 'pw'].join('-') };
@@ -31,6 +33,10 @@ export const jellyKey = ['stand', 'in', 'jf'].join('-');
 /** A fake old Radarr and a fake old Seerr for the move tests (test-only key). */
 export const oldRadarrPort = Number(process.env.HOLYARRS_E2E_OLD_RADARR_PORT ?? 18736);
 export const oldSeerrPort = Number(process.env.HOLYARRS_E2E_OLD_SEERR_PORT ?? 18737);
+/** Two fake old Readarrs (ebook + audiobook) and a fake LazyLibrarian for books move tests. */
+export const oldReadarrEbookPort = Number(process.env.HOLYARRS_E2E_OLD_READARR_EBOOK_PORT ?? 18752);
+export const oldReadarrAudioPort = Number(process.env.HOLYARRS_E2E_OLD_READARR_AUDIO_PORT ?? 18753);
+export const oldLazyLibrarianPort = Number(process.env.HOLYARRS_E2E_OLD_LAZYLIBRARIAN_PORT ?? 18754);
 export const oldKey = ['stand', 'in', 'old', 'app'].join('-');
 /** The only token the fake Plex takes as a media server (test-only). */
 export const plexServerToken = ['stand', 'in', 'plex', 'server'].join('-');

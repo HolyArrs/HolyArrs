@@ -10,7 +10,7 @@ Open **Calendar** in the menu (`http://your-server:6262/calendar`).
 
 ## See what is coming
 
-1. Pick **Movies**, **TV shows**, **Music** or **All** at the top.
+1. Pick **Movies**, **TV shows**, **Music**, **Books** or **All** at the top. Each form of a book (ebook and audiobook) shows on its own release day.
 2. Move through the weeks with the arrows. Press **Today** to come back.
 3. Press a title to open its page.
 
@@ -30,7 +30,7 @@ Google Calendar, Apple Calendar and Thunderbird can show your Calendar and keep 
 
 Events cover 30 days back to 90 days ahead. An episode with a known air time shows at that time in your own time zone; everything else is an all-day event. A movie with only a cinema date is marked 🎟️. Your age limit applies to the feed too.
 
-The link needs no password, so anyone who has it can read it. It reaches nothing else. **Make a new link** stops the old one, and **Remove link** ends it. To show one kind only, add `&titles=movies`, `&titles=shows` or `&titles=music`.
+The link needs no password, so anyone who has it can read it. It reaches nothing else. **Make a new link** stops the old one, and **Remove link** ends it. To show one kind only, add `&titles=movies`, `&titles=shows`, `&titles=music` or `&titles=books`.
 
 The calendar app must be able to reach your server. Google Calendar reads the link from Google's servers, so it only works with a server that is reachable from the internet.
 

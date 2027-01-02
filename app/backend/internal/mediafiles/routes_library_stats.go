@@ -61,7 +61,7 @@ func (h *Handlers) keptLibraryStats(ctx context.Context) (LibraryStats, error) {
 	c := &h.stats
 	var shown []string
 	for _, k := range statKinds {
-		if h.KindShown == nil || h.KindShown(k.title) {
+		if statKindEnabled(k.title) && (h.KindShown == nil || h.KindShown(k.title)) {
 			shown = append(shown, k.title)
 		}
 	}
@@ -150,7 +150,7 @@ func (h *Handlers) libraryStatFiles(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	kind, fact := statKinds[kindIndex].title, statFacts[factIndex]
-	if (h.KindShown != nil && !h.KindShown(kind)) || (fact.video && kind == "artist") {
+	if !statKindEnabled(kind) || (h.KindShown != nil && !h.KindShown(kind)) || !statHasFact(kind, fact) {
 		webserver.Fail(w, http.StatusBadRequest, "that part is off")
 		return
 	}

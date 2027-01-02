@@ -16,7 +16,7 @@ func TestApproveFallsBackToAddDefaultFolder(t *testing.T) {
 	movies, shows := personFolder(t, r, "movie", "Default movies"), personFolder(t, r, "show", "Default shows")
 	asked := personFolder(t, r, "movie", "Request movies")
 	var rules int64
-	if err := r.st.Read().QueryRow("SELECT id FROM pick_rules WHERE name != '4K' ORDER BY id DESC LIMIT 1").Scan(&rules); err != nil {
+	if err := r.st.Read().QueryRow("SELECT id FROM pick_rules WHERE name != '4K' AND kinds LIKE '%movie%' ORDER BY id DESC LIMIT 1").Scan(&rules); err != nil {
 		t.Fatal(err)
 	}
 	defs := library.TitleDefaults{Movie: library.KindDefaults{LibraryFolderID: movies, PickRulesID: rules}, Show: library.KindDefaults{LibraryFolderID: shows}}

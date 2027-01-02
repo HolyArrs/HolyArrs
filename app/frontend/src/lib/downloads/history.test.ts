@@ -159,4 +159,35 @@ describe('history download rows', () => {
 		expect(rows.map((r) => [r.key, r.events.length])).toEqual([['d4', 4], ['e2', 1]]);
 		expect(rows[0].head.Kind).toBe('needs_decision');
 	});
+
+	it('folds file_held events from a multi-file book delete into one Deleted row', () => {
+		const delEv = (ID: number, Kind: string, sec: number, Data?: Record<string, unknown>): EventRecord => ({
+			ID, At: `2026-10-12T10:00:0${sec}Z`, Kind, Summary: Kind, TitleID: 7, Actor: { kind: 'user', id: 1 }, Data
+		});
+		const withParent = groupDownloads([
+			delEv(12, 'movie_file_removed', 3, { held: 80 }),
+			delEv(11, 'file_held', 2, { count: 80 })
+		]);
+		expect(withParent).toHaveLength(1);
+		expect(withParent[0].head.Kind).toBe('movie_file_removed');
+		expect(withParent[0].events).toHaveLength(2);
+
+		const multiHeld = groupDownloads([
+			delEv(23, 'file_held', 4, { from: 'Part 3.mp3' }),
+			delEv(22, 'file_held', 3, { from: 'Part 2.mp3' }),
+			delEv(21, 'file_held', 2, { from: 'Part 1.mp3' })
+		]);
+		expect(multiHeld).toHaveLength(1);
+		expect(multiHeld[0].events).toHaveLength(3);
+
+		// StopVersion emits file_held -> version_changed -> movie_file_removed (newest first).
+		const stopVer = groupDownloads([
+			delEv(33, 'movie_file_removed', 4, { held: 80 }),
+			delEv(32, 'version_changed', 3),
+			delEv(31, 'file_held', 2, { count: 80 })
+		]);
+		expect(stopVer).toHaveLength(2);
+		expect(stopVer[0].head.Kind).toBe('movie_file_removed');
+		expect(stopVer[0].events.map((e) => e.Kind)).toEqual(['movie_file_removed', 'file_held']);
+	});
 });

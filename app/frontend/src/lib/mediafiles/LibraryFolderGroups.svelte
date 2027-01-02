@@ -1,12 +1,12 @@
 <script lang="ts">
-	// The Library folders, grouped under Movies, Shows and Music: each folder is a card that opens its settings.
+	// The Library folders, grouped under Movies, Shows, Music and Books: each folder is a card that opens its settings.
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { dateTime } from '#lib/core/format.ts';
 	import type { LibraryFolder, PickRulesView } from '#lib/core/types.ts';
 	import { qualityValue } from './folder-quality.ts';
 	import FolderFacts from './FolderFacts.svelte';
-	import { kindIcon, kindWord } from './folder-card.ts';
+	import { forKind, kindIcon, kindWord } from './folder-card.ts';
 	import type { TitleDefaults } from './types.ts';
 
 	let {
@@ -25,7 +25,7 @@
 		onopen: (f: LibraryFolder) => void;
 	} = $props();
 
-	const byKind = $derived(['movie', 'show', 'music'].map((k) => ({ k, items: folders.filter((f) => (f.kind || 'movie') === k) })).filter((g) => g.items.length));
+	const byKind = $derived(['movie', 'show', 'music', 'book'].map((k) => ({ k, items: folders.filter((f) => (f.kind || 'movie') === k) })).filter((g) => g.items.length));
 </script>
 
 {#snippet card(f: LibraryFolder)}
@@ -34,13 +34,13 @@
 		<button type="button" class="open" onclick={() => onopen(f)} aria-haspopup="dialog" aria-labelledby="fn-{f.id}" aria-describedby="fd-{f.id}" title="{f.path}{f.health_checked_at ? ` · ${t('settings.libraryFolders.checkedAt', { when: dateTime(f.health_checked_at) })}` : ''}" data-testid="folder-open">
 			<span class="top">
 				<span class="ic" aria-hidden="true"><Icon name={kindIcon(f.kind || 'movie')} size={18} /></span>
-				<span class="name" id="fn-{f.id}">{f.label || f.path}</span><span class="kind" data-testid="folder-kind">{f.kind === 'show' ? t('settings.libraryFolders.forShows') : f.kind === 'music' ? t('settings.libraryFolders.forMusic') : t('settings.libraryFolders.forMovies')}</span>
+				<span class="name" id="fn-{f.id}">{f.label || f.path}</span><span class="kind" data-testid="folder-kind">{forKind(f.kind)}</span>
 				<span class="go" aria-hidden="true"><Icon name="chevronRight" size={16} /></span>
 			</span>
 			<span class="desc" id="fd-{f.id}">
 				<FolderFacts folder={f} tone={tone(f)} health={health(f)} />
 				{#if f.other_drive}<span class="why">{t('settings.libraryFolders.otherDrive')}</span>{/if}
-				{#if rules.length}{@const q = qualityValue(f, rules, titleDefaults)}<span class="qline"><span class="ql">{t('settings.libraryFolders.quality')}</span> <span class="qv" class:own={q.own}>{q.text}</span></span>{/if}
+				{#if rules.length && f.kind !== 'book'}{@const q = qualityValue(f, rules, titleDefaults)}<span class="qline"><span class="ql">{t('settings.libraryFolders.quality')}</span> <span class="qv" class:own={q.own}>{q.text}</span></span>{/if}
 			</span>
 		</button>
 	</li>
@@ -55,7 +55,7 @@
 </div>
 
 <style>
-	/* Movies, Shows and Music: a heading over its grid of cards; as many cards to a row as fit. */
+	/* Movies, Shows, Music and Books: a heading over its grid of cards; as many cards to a row as fit. */
 	.fl-groups { display: flex; flex-direction: column; gap: 24px; }
 	.fl-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font: 600 15px/1.3 var(--font-ui); color: var(--text); }
 	.gi { display: inline-grid; color: var(--text-muted); }
@@ -66,6 +66,7 @@
 	.folder { --kc: #1ea9be; }
 	.k-show { --kc: #8b5cf6; }
 	.k-music { --kc: #e0890b; }
+	.k-book { --kc: #3f9142; }
 	.folder { display: flex; min-width: 0; scroll-margin-top: calc(var(--topbar, 56px) + 16px); }
 	.open {
 		display: flex; flex-direction: column; width: 100%; min-width: 0; padding: 16px 18px; margin: 0;

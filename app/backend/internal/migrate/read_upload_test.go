@@ -76,7 +76,7 @@ func TestReadUpload(t *testing.T) {
 		want        int
 	}{
 		{"no kind", "?name=a.zip", zipBytes, 400},
-		{"unknown kind", "?kind=readarr&name=a.zip", zipBytes, 400},
+		{"unknown kind", "?kind=whisparr&name=a.zip", zipBytes, 400},
 		{"no name", "?kind=radarr", zipBytes, 400},
 		{"dots", "?kind=radarr&name=..", zipBytes, 400},
 		{"not a backup", "?kind=radarr&name=notes.txt", []byte("hello"), 422},

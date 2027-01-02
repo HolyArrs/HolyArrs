@@ -19,7 +19,7 @@ func MatchPresentMainFile(ctx context.Context, q database.Lister, titleID *int64
 	query := `SELECT f.id, v.title_id, v.id, lf.path, f.relative_path
 		FROM versions v JOIN files f ON f.version_id = v.id
 		JOIN library_folders lf ON lf.id = v.library_folder_id
-		WHERE f.state = 'present' AND f.role = 'main'`
+		WHERE f.state = 'present' AND f.role = 'main' AND ` + ShownVersionsSQL("v")
 	var args []any
 	if titleID != nil {
 		query += ` AND v.title_id = ?`

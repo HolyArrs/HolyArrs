@@ -87,10 +87,13 @@ type DownloadRow struct {
 	// Shows: the kind of Title, the episodes the download covers and a
 	// short line naming them ("S01E01-E03, 3 episodes").
 	// Artists: Episodes lists the tracks and Album names the album.
-	Kind     string        `json:"kind,omitempty"` // movie, show, artist
-	Episodes []EpisodeLine `json:"episodes,omitempty"`
-	Covers   string        `json:"covers,omitempty"`
-	Album    string        `json:"album,omitempty"`
+	// Books: Author names the book's author(s) and BookFormat names the form (ebook or audiobook).
+	Kind       string        `json:"kind,omitempty"` // movie, show, artist, book
+	Episodes   []EpisodeLine `json:"episodes,omitempty"`
+	Covers     string        `json:"covers,omitempty"`
+	Album      string        `json:"album,omitempty"`
+	Author     string        `json:"author,omitempty"`
+	BookFormat string        `json:"book_format,omitempty"`
 	// Client items: a torrent read straight from the client's own list.
 	// ClientItem rows have no HolyArrs download id (ID 0) and are addressed
 	// by DownloaderID and Hash; Outside says HolyArrs never sent it.
@@ -261,7 +264,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	// Its Downloader's copy is kept off the client rows below while the removal
 	// is pending or new, and after that shows as an outside row (see
 	// knownTitles).
-	where, args := "state NOT IN ('cleaned', 'vanished')", []any{}
+	where, args := "state NOT IN ('cleaned', 'vanished') AND "+mediafiles.ShownSlotListSQL("downloads.slot_ids"), []any{}
 	// People who approve read the downloads of every approved ask on the
 	// Requests page (?asked=1), as they read everyone's asks there;
 	// the rows stay the plain ones members get.
@@ -432,7 +435,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		}
 		if len(d.SlotIDs) > 0 {
 			if si, ok := slots[d.SlotIDs[0]]; ok && si.full {
-				row.SlotState, row.TitleID, row.Title, row.Version, row.Kind = si.line.State, si.titleID, cmp.Or(local[si.titleID], si.title), si.version, si.kind
+				row.SlotState, row.TitleID, row.Title, row.Version, row.Kind, row.BookFormat = si.line.State, si.titleID, cmp.Or(local[si.titleID], si.title), si.version, si.kind, si.bookFormat
 				if si.year.Valid {
 					y := int(si.year.Int64)
 					row.Year = &y
@@ -540,6 +543,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	if manage {
 		a.rowOwners(ctx, rows)
 	}
+	fillBookAuthors(ctx, db, rows)
 	// Managers see everything in their torrent clients, as the client's own
 	// screen does: the torrents HolyArrs did not send come after its own.
 	// Rows come from the background reader's snapshots: a client that is
@@ -548,6 +552,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	health := []ClientHealth{}
 	if manage {
 		outside, health = a.clientRows(ctx, names, shown)
+		fillBookAuthors(ctx, db, outside)
 		// HolyArrs' own torrents take the ratio and the real size the reader's
 		// snapshot saw (the pane shows that size too).
 		if a.DLSync != nil {
@@ -768,7 +773,7 @@ func slotInfos(ctx context.Context, db *sql.DB, ids []int64) map[int64]slotInfo 
 	inChunks(ids, func(part []any, marks string) {
 		rs, err := db.QueryContext(ctx, `SELECT s.id, s.state, i.kind, CASE i.kind WHEN 'track' THEN COALESCE(json_extract(i.numbers, '$.disc'), 1) ELSE json_extract(i.numbers, '$.season') END,
 			CASE i.kind WHEN 'track' THEN json_extract(i.numbers, '$.track') ELSE json_extract(i.numbers, '$.episode') END, i.name,
-			t.id, t.name, t.year, t.kind, v.label, p.name, substr(p.release_date, 1, 4), s.active_download_id, COALESCE(s.last_reason, '')
+			t.id, t.name, t.year, t.kind, v.label, COALESCE(v.book_format, ''), p.name, substr(p.release_date, 1, 4), s.active_download_id, COALESCE(s.last_reason, '')
 			FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
 			LEFT JOIN versions v ON v.id = s.version_id LEFT JOIN parts p ON p.id = i.part_id WHERE s.id IN (`+marks+`)`, part...)
 		if err != nil {
@@ -780,7 +785,7 @@ func slotInfos(ctx context.Context, db *sql.DB, ids []int64) map[int64]slotInfo 
 			var season, episode sql.NullInt64
 			var name, version sql.NullString
 			var kind string
-			if rs.Scan(&si.line.SlotID, &si.line.State, &kind, &season, &episode, &name, &si.titleID, &si.title, &si.year, &si.kind, &version, &si.album, &si.albumYear, &si.active, &si.lastReason) != nil {
+			if rs.Scan(&si.line.SlotID, &si.line.State, &kind, &season, &episode, &name, &si.titleID, &si.title, &si.year, &si.kind, &version, &si.bookFormat, &si.album, &si.albumYear, &si.active, &si.lastReason) != nil {
 				continue
 			}
 			si.line.Season, si.line.Episode, si.line.Name = int(season.Int64), int(episode.Int64), name.String

@@ -6,13 +6,13 @@
 	import { api, message } from '../core/api.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 
-	let { titleId, tmdb, kind }: { titleId?: number; tmdb?: string; kind: 'movie' | 'show' | 'artist' } = $props();
+	let { titleId, tmdb, bookId, kind }: { titleId?: number; tmdb?: string; bookId?: string; kind: 'movie' | 'show' | 'artist' | 'book' } = $props();
 
 	let on = $state(false);
 	let busy = $state(false);
 
-	// A local title id wins; otherwise the tmdb id is used, and artists have no target.
-	const target = $derived<FollowTarget | null>(titleId ? { titleId } : tmdb ? { tmdb, kind: kind === 'movie' ? 'movie' : 'show' } : null);
+	// A local title id wins; otherwise a book id or tmdb id is used, and artists have no target.
+	const target = $derived<FollowTarget | null>(titleId ? { titleId } : bookId ? { bookId } : tmdb ? { tmdb, kind: kind === 'movie' ? 'movie' : 'show' } : null);
 
 	// Another title starts off until its real state is in; a live update asks again for the same one, and the bell stays as it is until then.
 	let shownFor = '';

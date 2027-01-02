@@ -10,7 +10,9 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 )
 
@@ -59,6 +61,9 @@ type View struct {
 	// ArtistID is an artist ask's MusicBrainz id, for its page and picture.
 	ArtistID   string     `json:"artist_id,omitempty"`
 	AlbumWords string     `json:"album_words,omitempty"`
+	// BookID and BookFormat identify a book ask and its requested copy form.
+	BookID     string     `json:"book_id,omitempty"`
+	BookFormat string     `json:"book_format,omitempty"`
 	Name       string     `json:"name"`
 	Year       *int       `json:"year,omitempty"`
 	Poster     string     `json:"poster,omitempty"`
@@ -195,6 +200,20 @@ func (s *Service) Views(ctx context.Context, where string, args ...any) ([]View,
 			}
 			if a.State == domain.AskAvailable {
 				v.StateLabel = "Ready to listen"
+			}
+		}
+		if a.Kind == "book" {
+			v.BookFormat = a.BookFormat
+			v.BookID = a.SourceIDs["holyarrs"]
+			if v.BookID == "" {
+				v.BookID = strings.TrimPrefix(a.Ref, "holyarrs:")
+			}
+			if a.State == domain.AskAvailable {
+				if a.BookFormat == "audiobook" {
+					v.StateLabel = "Ready to listen"
+				} else {
+					v.StateLabel = "Ready to read"
+				}
 			}
 		}
 		v.OwnedOn = ownedOn[i]
@@ -433,14 +452,23 @@ type Message struct {
 	ReportID  *int64     `json:"report_id,omitempty"`
 }
 
+func shownMessageSQL() string {
+	sql := mediafiles.ShownTitleIDSQL("messages.title_id")
+	if !startup.FeatureOn(startup.Books) {
+		sql += shownMessageNoBooksSQL
+	}
+	return sql
+}
+
 // Messages reads a person's newest messages and how many are unread.
 func Messages(ctx context.Context, db *sql.DB, userID int64, limit int) ([]Message, int, error) {
 	out := []Message{}
 	var unread int
-	if err := db.QueryRowContext(ctx, messagesSQL, userID).Scan(&unread); err != nil {
+	shown := shownMessageSQL()
+	if err := db.QueryRowContext(ctx, messagesSQL+shown, userID).Scan(&unread); err != nil {
 		return out, 0, err
 	}
-	rows, err := db.QueryContext(ctx, messagesSQL2, userID, limit)
+	rows, err := db.QueryContext(ctx, messagesSQL2+shown+" ORDER BY id DESC LIMIT ?", userID, limit)
 	if err != nil {
 		return out, 0, err
 	}
@@ -465,7 +493,7 @@ func Messages(ctx context.Context, db *sql.DB, userID int64, limit int) ([]Messa
 // MarkRead marks all of a person's messages as read.
 func MarkRead(ctx context.Context, st *database.Store, userID int64) error {
 	return st.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec(markReadSQL, database.FormatTime(time.Now()), userID)
+		_, err := tx.Exec(markReadSQL+shownMessageSQL(), database.FormatTime(time.Now()), userID)
 		return err
 	})
 }

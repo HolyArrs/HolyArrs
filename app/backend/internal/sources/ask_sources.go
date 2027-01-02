@@ -43,7 +43,7 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 	every := slices.Clone(srcs)
 	srcs = slices.DeleteFunc(srcs, func(src domain.Source) bool {
 		// Untagged Sources are no part of a search kept to tagged ones; nothing is said about them.
-		return src.State == "disabled" || cp.only && len(src.Tags) == 0 || src.Format == "rss" || hand && !src.UseFor.HandSearch || !hand && !src.UseFor.AutoSearch || tv && !handlesTV(src) || q.Music && !handlesMusic(src) || !tv && !q.Music && !handlesMovies(src)
+		return src.State == "disabled" || cp.only && len(src.Tags) == 0 || src.Format == "rss" || hand && !src.UseFor.HandSearch || !hand && !src.UseFor.AutoSearch || tv && !handlesTV(src) || q.Music && !handlesMusic(src) || q.Book && !handlesBooks(src) || !tv && !q.Music && !q.Book && !handlesMovies(src)
 	})
 	if cp.only && len(lost) == 0 && !slices.ContainsFunc(srcs, func(src domain.Source) bool {
 		return cp.takes(src.Tags, ruleTags) && mediafiles.RulesTakeSource(src.Tags, ruleTags) && !pausedNow(src, now)
@@ -91,7 +91,9 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 			s.onAsk(src.Name)
 		}
 		qq := q
-		if q.Music {
+		if q.Book {
+			qq.Categories = bookCategories(src, q.BookFormat)
+		} else if q.Music {
 			qq.Categories = musicCategories(src)
 		} else if tv {
 			qq.Categories = tvCategories(src)

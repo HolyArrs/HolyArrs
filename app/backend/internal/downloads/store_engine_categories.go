@@ -24,9 +24,9 @@ func (m *Manager) savedCategories(ctx context.Context, d domain.Downloader) (dom
 		return d, err
 	}
 	d.Category, d.VersionCategories = now.Category, now.VersionCategories
-	d.CategoryMovies, d.CategoryShows, d.CategoryMusic = now.CategoryMovies, now.CategoryShows, now.CategoryMusic
+	d.CategoryMovies, d.CategoryShows, d.CategoryMusic, d.CategoryBooks = now.CategoryMovies, now.CategoryShows, now.CategoryMusic, now.CategoryBooks
 	d.CategoryAfterImport, d.CategoryAfterReplace = now.CategoryAfterImport, now.CategoryAfterReplace
-	d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic = now.CategoryAfterImportMovies, now.CategoryAfterImportShows, now.CategoryAfterImportMusic
+	d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterImportBooks = now.CategoryAfterImportMovies, now.CategoryAfterImportShows, now.CategoryAfterImportMusic, now.CategoryAfterImportBooks
 	return d, nil
 }
 
