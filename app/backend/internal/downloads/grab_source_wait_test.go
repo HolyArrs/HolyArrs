@@ -160,6 +160,24 @@ func TestGrabWaitsWhenTheLinkLookupIsSlowedDown(t *testing.T) {
 	}
 }
 
+// At the hour, a slow-down on the link lookup ends the grab with the same plain
+// reason as one on the Release file, not the Source client's own error text.
+func TestALinkLookupWaitPastTheHourEndsWithThePlainReason(t *testing.T) {
+	w, m := setup(t)
+	m.Link = func(context.Context, domain.Release) (string, error) {
+		return "", &sources.Error{Kind: sources.KindRateLimited, Msg: "the Source asked us to slow down", RetryAfter: 2 * time.Hour}
+	}
+	run := grabRun(w, 5)
+	run.Job.CreatedAt = time.Now()
+	if err := m.HandleGrab(context.Background(), run); err != nil {
+		t.Fatalf("a try was used up: %v", err)
+	}
+	got, _ := run.Result()["not_sent"].(string)
+	if run.Again() != 0 || !strings.Contains(got, sourceWaitMsg) || strings.Contains(got, "rate_limited") {
+		t.Fatalf("waits %v, not sent %q", run.Again(), got)
+	}
+}
+
 // A Downloader that reads the Release file through HolyArrs after its own read
 // failed (Transmission, Deluge, rTorrent, aria2) waits on a 429 there too.
 func TestFetchReleaseWaitsWhenTheSourceAsks(t *testing.T) {

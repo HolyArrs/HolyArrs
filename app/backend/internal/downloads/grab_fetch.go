@@ -224,22 +224,27 @@ type sourceWait struct {
 
 func (e sourceWait) Error() string { return e.msg }
 
+// sourceWaitMsg is the reason a grab shows when its Source asked to wait, also
+// when the wait would end past the hour and the grab ends.
+const sourceWaitMsg = "the Source asked to wait before it hands out the Release file"
+
 // sourceWaitFor reads a Source's answer that asks to come back later.
 func sourceWaitFor(resp *http.Response) (sourceWait, bool) {
 	after := sources.RetryAfter(resp.Header.Get("Retry-After"), time.Now())
 	if resp.StatusCode != http.StatusTooManyRequests && (resp.StatusCode != http.StatusServiceUnavailable || after == 0) {
 		return sourceWait{}, false
 	}
-	return sourceWait{"the Source asked to wait before it hands out the Release file", after}, true
+	return sourceWait{sourceWaitMsg, after}, true
 }
 
-// linkWait is a slow-down met while HolyArrs reads the Release link itself (a
-// site's Release page, a UNIT3D link lookup), as the same wait as a 429 on the
-// Release file: asking the next Downloader would read the link again.
+// linkWait is a 429 met while HolyArrs reads the Release link itself (a site's
+// Release page, a UNIT3D link lookup), as the same wait as a 429 on the Release
+// file: asking the next Downloader would read the link again. A 503 there stays
+// a Source that is down, as everywhere else the Source client reads.
 func linkWait(err error) error {
 	var se *sources.Error
 	if errors.As(err, &se) && se.Kind == sources.KindRateLimited {
-		return sourceWait{err.Error(), se.RetryAfter}
+		return sourceWait{sourceWaitMsg, se.RetryAfter}
 	}
 	return err
 }
