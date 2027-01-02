@@ -16,6 +16,12 @@ describe('Clean-up rules in Settings search', () => {
 	});
 });
 
+describe('Scan limits in Settings search', () => {
+	it.each([['library scan', 'scan-limit'], ['music scan', 'music-scan-limit']])('finds the field for "%s"', (query, anchor) => {
+		expect(searchSettings(query, () => true, () => '', index)).toContainEqual(expect.objectContaining({ href: '/settings/naming', anchor }));
+	});
+});
+
 describe('Settings search result keys (#268)', () => {
 	it('gives every entry its own key', () => {
 		const keys = index.map(resultKey);

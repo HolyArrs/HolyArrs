@@ -198,8 +198,18 @@ test('settings: patterns show a live example, a bad word is caught, and the choi
 	await page.reload();
 	await expect(page.getByLabel('Keep deleted files for')).toHaveValue('14');
 	await expect(page.getByLabel('Always leave this much free space')).toHaveValue('250');
-	// The folders a library scan reads is a fixed default now, not a setting.
-	await expect(page.getByLabel('Folders read per library scan')).toHaveCount(0);
+	// Both scan limits show the number in use, and a new one is still there after a reload.
+	const scanLimit = page.getByLabel('Folders read per library scan');
+	const musicScanLimit = page.getByLabel('Artist folders read per music scan');
+	await expect(scanLimit).toHaveValue('5000');
+	await expect(musicScanLimit).toHaveValue('50');
+	await scanLimit.fill('6000');
+	await musicScanLimit.fill('400');
+	await page.getByRole('button', { name: 'Save' }).click();
+	await expect(page.getByRole('button', { name: 'Save' })).toHaveCount(0);
+	await page.reload();
+	await expect(scanLimit).toHaveValue('6000');
+	await expect(musicScanLimit).toHaveValue('400');
 	await page.getByRole('button', { name: 'Clear', exact: true }).click();
 	await expect(page.getByText('Clearing old files')).toBeVisible();
 });

@@ -158,6 +158,13 @@ Fix: add it again. If you deleted its files, take them back from `.holyarrs-repl
 | Other characters a disk cannot hold | Swap them for safe ones, or drop them. | Swap | Same. |
 | Rename files when they are imported | Off keeps the name the download came with. | On | You rename files yourself. |
 
+**Importing files**
+
+| Setting | What it does | Default | Change it when |
+| --- | --- | --- | --- |
+| Folders read per library scan | How many movie or show folders **Import a library** reads in one scan. **Scan the rest** reads the next ones. 10 to 100000. | 5000 | You have more folders and want fewer scans. |
+| Artist folders read per music scan | The same for artist folders. Lower, because MusicBrainz allows one lookup a second. 10 to 100000. | 50 | You have many artists and can leave a longer scan running. |
+
 **Words for names**
 
 | Word | Gives | Example |
