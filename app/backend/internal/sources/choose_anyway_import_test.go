@@ -249,8 +249,8 @@ func TestChooseAnyway_TwelveEpisodesReachTheLibrary(t *testing.T) {
 		{name: "better files than the name says", force: true, replaced: 12, files: "Copper.Valley.S01E%02d.1080p.BluRay.x265-T3KASHi.mkv", prep: allBetter},
 		{name: "a Version that only allows 2160p", force: true, replaced: 12, prep: only4K},
 		{name: "files that say no quality, same Version", force: true, replaced: 12, files: "Copper.Valley.S01E%02d.mkv", prep: only4K},
-		// The latest pick of an episode counts: E03 picked again from its own list is not that confirmation.
-		{name: "one episode picked again on its own", force: true, keeps: 3, replaced: 11, prep: allBetter, then: func(t *testing.T, w twelve, rel domain.Release) {
+		// The latest pick of an episode counts: E03 picked anyway from its own list is confirmed there.
+		{name: "one episode picked again on its own", force: true, replaced: 12, prep: allBetter, then: func(t *testing.T, w twelve, rel domain.Release) {
 			id := w.slots["S01E03"]
 			exec(t, w.fixture, "UPDATE slots SET state = 'in_library' WHERE id = ?", id)
 			if _, err := w.sr.Choose(context.Background(), rel.ID, id, true, domain.System); err != nil {

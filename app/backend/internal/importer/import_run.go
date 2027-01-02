@@ -262,7 +262,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if ti.OriginalLanguage != nil {
 		original = *ti.OriginalLanguage
 	}
-	up, err := checkUpgrade(ctx, db, sl, ver, d, dr, root, plan, cands, im.refuseFakes(ctx, db).sparingHandPicks(ctx, im.Store, d.ReleaseID, by), minutes, original, t.names()...)
+	up, err := im.checkUpgrade(ctx, db, sl, ver, d, dr, root, plan, cands, im.refuseFakes(ctx, db).sparingHandPicks(ctx, im.Store, d.ReleaseID, by), minutes, original, t.names()...)
 	if err != nil {
 		return nil, err
 	}

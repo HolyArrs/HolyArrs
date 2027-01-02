@@ -79,10 +79,18 @@ export function decidingReasons(reasons: Reason[]): Reason[] {
 	return also ? [key[0], also] : key.slice(0, 2);
 }
 
+// Whether picking this release anyway fills one movie or one episode, so it replaces the copy in place.
+// oneSlot: the list is for one episode or Version. On a season's list a pack names the copies it replaces itself.
+export function forcedTakesOne(r: ReleaseView, show: boolean, oneSlot: boolean): boolean {
+	return !show || oneSlot || (!!r.slot_id && (r.slot_ids?.length ?? 0) < 2);
+}
+
 // Tells the user what choosing this release overrides, worded for a movie, show or album.
 export function chooseWarnings(r: ReleaseView, slotState?: string, show = false, music = false): string[] {
 	const out: string[] = [];
 	const replaces = r.reasons.some((x) => x.code === 'match.replaces_too');
+	// These states have no copy to replace, or a line of their own about it.
+	const mayReplace = r.needs_force && !['in_library', 'wanted', 'not_out_yet'].includes(slotState ?? '');
 	const fails = r.reasons.filter((x) => x.effect === 'fail' && !(replaces && saidByIt.includes(x.code))).map((x) => x.text);
 	if (r.needs_force && (fails.length || !replaces)) {
 		out.push(t('mediafiles.release.didNotPass', { why: fails.length ? fails.join('; ') : t('mediafiles.release.wasRefused') }));
@@ -98,11 +106,13 @@ export function chooseWarnings(r: ReleaseView, slotState?: string, show = false,
 	if (show) {
 		if (r.gate_skipped || slotState === 'not_out_yet') out.push(t('mediafiles.release.episodeNotAired'));
 		if (slotState === 'in_library') out.push(t('mediafiles.release.episodeHasCopy'));
+		if (mayReplace && forcedTakesOne(r, true, !!slotState)) out.push(t('mediafiles.release.copyReplaced'));
 		if (!replaces && (r.slot_ids?.length ?? 0) > 1 && r.episode) out.push(t('mediafiles.release.fillsEpisode', { episode: r.episode }));
 		return out;
 	}
 	if (r.gate_skipped || slotState === 'not_out_yet') out.push(t('mediafiles.release.gateSkipped'));
 	if (slotState === 'in_library') out.push(t('mediafiles.release.versionHasCopy'));
+	if (mayReplace && forcedTakesOne(r, false, !!slotState)) out.push(t('mediafiles.release.copyReplaced'));
 	return out;
 }
 

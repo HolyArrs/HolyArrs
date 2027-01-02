@@ -68,6 +68,8 @@ If the release failed the Quality Rules or was turned down, **Pick** shows the r
 
 In the **Choose** dialog, the override button says **Choose anyway**. The dialog also warns when the movie is not out yet or the Version already has a good enough copy that this one would replace.
 
+A release you pick anyway replaces the copy you have, even a better one. A protected copy stays. A file that is worse than the release's name says never replaces a better copy, nor does a release whose name says no quality.
+
 ### Turn down a release
 
 Press **Turn down** on a release so HolyArrs never picks it for this movie. You can add a reason.

@@ -63,6 +63,21 @@ describe('choosing', () => {
 		expect(chooseWarnings(rel(), 'not_out_yet')[0]).toContain('Release gate is skipped');
 		expect(chooseWarnings(rel(), 'in_library')[0]).toContain('replace');
 	});
+	it('says a forced pick replaces a copy that is below good enough too', () => {
+		for (const show of [false, true]) {
+			const lines = chooseWarnings(rel({ needs_force: true }), 'better_wanted', show);
+			expect(lines.at(-1)).toBe('If you already have a copy, this one replaces it, even a better one. A protected copy stays.');
+			expect(chooseWarnings(rel(), 'better_wanted', show)).toEqual([]);
+		}
+		expect(chooseWarnings(rel({ needs_force: true }), 'better_wanted', true, true).join()).not.toContain('replaces it');
+		expect(chooseWarnings(rel({ needs_force: true }), 'wanted').join()).not.toContain('replaces it');
+	});
+	it('says it on a season list only for a release of one episode', () => {
+		const says = (o: Partial<ReleaseView>) => chooseWarnings(rel({ needs_force: true, ...o }), undefined, true).join().includes('replaces it');
+		expect(says({ slot_id: 4 })).toBe(true);
+		expect(says({ slot_id: 4, slot_ids: [4, 5] })).toBe(false);
+		expect(says({ slot_id: undefined })).toBe(false);
+	});
 	it('says before a forced pick what a season pack takes besides', () => {
 		const no = { code: 'match.pack_share', effect: 'fail', text: 'not every episode would gain: S01E01-E11 already have a copy as good' };
 		const size = { code: 'size.too_small', effect: 'fail', text: 'too small' };

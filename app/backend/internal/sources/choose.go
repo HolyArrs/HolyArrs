@@ -243,7 +243,7 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 	if err != nil {
 		return Choice{}, err
 	}
-	data := map[string]any{"release_id": rel.ID, "forced": ch.Forced, "warnings": ch.Warnings}
+	data := map[string]any{"release_id": rel.ID, "forced": ch.Forced, "warnings": ch.Warnings, importer.ReplacesAnyway: oneReplaced(c, ch)}
 	if len(overridden) > 0 {
 		data["reasons_overridden"] = overridden
 	}

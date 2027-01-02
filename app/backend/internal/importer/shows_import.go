@@ -279,7 +279,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		if len(olds[i]) > 0 {
 			oldName = fileName(olds[i][0])
 		}
-		why, smaller := lieWhy(name, relName, len(olds[i]) > 0 && !im.replacesAnyway(ctx, d, plan[i].TargetSlotIDs, slots, name, relName, pr.Body), oldName, pr.Body, inspected[plan[i].SourceFile])
+		why, smaller := lieWhy(name, relName, len(olds[i]) > 0 && !im.replacesAnyway(ctx, d, slotsWithCopy(plan[i].TargetSlotIDs, slots), name, relName, pr.Body), oldName, pr.Body, inspected[plan[i].SourceFile])
 		if why != "" && pack && !fakes.silent(inspected[plan[i].SourceFile]) {
 			_, p := t.episodeName(plan[i].SourceFile, releasename.Parse(filepath.Base(plan[i].SourceFile), releasename.Hints{Show: true}))
 			if lower[i], why = packSmaller(why, smaller, p, pr, inspected[plan[i].SourceFile], olds[i]); lower[i] > 0 {

@@ -532,6 +532,7 @@
 	"mediafiles.releaseSheet.filesNone.unreadable": "The torrent file could not be read from the source.",
 	"mediafiles.releaseSheet.filesNone.not_torrent": "The source sent something that isn't a torrent file.",
 	"mediafiles.releaseSheet.anywayWarn": "This one broke the rules above. Tap Pick anyway to send it.",
+	"mediafiles.release.copyReplaced": "If you already have a copy, this one replaces it, even a better one. A protected copy stays.",
 	"mediafiles.releaseSheet.showMore": "Show more ({shown} of {total})",
 	"mediafiles.rename.renamedOne": "1 file renamed",
 	"mediafiles.rename.renamedMany": "{n} files renamed",
