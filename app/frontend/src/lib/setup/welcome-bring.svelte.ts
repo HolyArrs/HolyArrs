@@ -337,7 +337,7 @@ export function createWelcomeBring(ctx: any) {
 		// Reads still waiting to move: Skip for now must move them too, like Continue.
 		get pending() { return pending; },
 		get pendingIds() { return pendingIds; },
-		mainApps,
+		get mainApps() { return mainApps; },
 		appLogo,
 		openImport,
 		onread,

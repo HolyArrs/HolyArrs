@@ -256,6 +256,7 @@ test('first run makes the owner, adds the key and folder, then returns Home', as
 	await finishFirstRun(page, moviesDir, {
 		tv: true,
 		music: true,
+		books: true,
 		invite: true,
 		onSubtitles: async () => {
 			await readableOnCard('.wants .none');

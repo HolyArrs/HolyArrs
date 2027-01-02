@@ -17,7 +17,7 @@ test('books backup restore and switch-off round trip keep books, follows and nam
 	mkdirSync(cfg, { recursive: true });
 	await walk.restart({ config: cfg, flags: 'books' });
 
-	await setUpFresh(page, owner, join(tmp, 'movies-setup'));
+	await setUpFresh(page, owner, join(tmp, 'movies-setup'), { books: true });
 	const call = await api(page);
 
 	// Add books folder, add a book (both forms), follow its author, and customize book naming.
