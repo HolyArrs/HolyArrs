@@ -507,12 +507,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		}
 		return nil
 	})
-	refused := 0
-	for _, v := range vs {
-		if v.Outcome == "refused" {
-			refused++
-		}
-	}
+	refused := refusedOf(vs)
 	result["releases"], result["refused"], result["sources_answered"] = len(all), refused, answered
 	if err := s.storeLeftOut(ctx, by, &jobID, targets, set.pr.Body.BlockedGroups, ti, all, sq.drops, result); err != nil {
 		return err
@@ -653,4 +648,15 @@ func itemIDs(eps []*epSlot) []int64 {
 		out[i] = e.it.ID
 	}
 	return out
+}
+
+// refusedOf counts the verdicts that turned a Release away.
+func refusedOf(vs []mediafiles.Verdict) int {
+	n := 0
+	for _, v := range vs {
+		if v.Outcome == "refused" {
+			n++
+		}
+	}
+	return n
 }

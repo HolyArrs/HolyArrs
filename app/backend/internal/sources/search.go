@@ -612,12 +612,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	}
 	_ = s.Store.Write(ctx, func(tx *sql.Tx) error { return mediafiles.TouchItemSearchedTx(tx, c.it.ID, now) })
 
-	refused := 0
-	for _, v := range vs {
-		if v.Outcome == "refused" {
-			refused++
-		}
-	}
+	refused := refusedOf(vs)
 	result := map[string]any{"releases": len(all), "refused": refused, "sources_answered": answered, "version_id": c.ver.ID, "pick_rules_id": c.ver.PickRulesID}
 	if dropped > 0 {
 		result["dropped"], result["dropped_sources"] = dropped, droppedBy
