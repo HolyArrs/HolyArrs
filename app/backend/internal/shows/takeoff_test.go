@@ -235,6 +235,20 @@ func TestTakeOffRefusedDuringUpgrade(t *testing.T) {
 	fid := fileOn(t, svc, eps["S01E01"].SlotID)
 	running := false
 	svc.DownloadRunning = func(*sql.Tx, int64) (bool, error) { return running, nil }
+	var dlID int64
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		dr := &domain.Downloader{Name: "Lab", Adapter: "qbittorrent", Protocol: "torrent", URL: "http://127.0.0.1:1", Category: "holyarrs", Priority: 1,
+			PathMap: []domain.PathMap{}, AfterImport: "leave", State: "ok"}
+		if _, err := database.Insert(tx, "downloaders", dr, domain.System); err != nil {
+			return err
+		}
+		d := &domain.Download{DownloaderID: dr.ID, SlotIDs: []int64{eps["S01E02"].SlotID}, ExternalID: "x", State: "downloading", FilesSeen: []domain.SeenFile{}, StartedBy: domain.System}
+		_, err := database.Insert(tx, "downloads", d, domain.System)
+		dlID = d.ID
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
 	// Only the second episode's Slot is busy.
 	set := func(state string, download any) {
 		t.Helper()
@@ -248,11 +262,11 @@ func TestTakeOffRefusedDuringUpgrade(t *testing.T) {
 		running  bool
 	}{
 		{"chosen", nil, false},
-		{"downloading", 900, true},
-		{"stalled", 900, true},
-		{"importing", 900, false},
-		{"needs_a_decision", 900, false},
-		{"searching", 900, true},
+		{"downloading", dlID, true},
+		{"stalled", dlID, true},
+		{"importing", dlID, false},
+		{"needs_a_decision", dlID, false},
+		{"searching", dlID, true},
 	} {
 		set(c.state, c.download)
 		running = c.running
@@ -263,7 +277,7 @@ func TestTakeOffRefusedDuringUpgrade(t *testing.T) {
 			t.Fatalf("%s: a Slot was emptied", c.state)
 		}
 	}
-	set("better_wanted", 900)
+	set("better_wanted", dlID)
 	running = false
 	takeOff(t, svc, id, fid)
 }
