@@ -96,6 +96,14 @@
       },
       "AddShow": {
         "properties": {
+          "audio_languages": {
+            "description": "The audio languages the main Version needs, such as [\"es\"]. Left out, it takes the Library folder's Audio for new titles; an empty list takes any audio.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 16,
+            "type": "array"
+          },
           "details_source": {
             "description": "Where the show's details come from.",
             "enum": [
@@ -173,6 +181,14 @@
       },
       "AddTitle": {
         "properties": {
+          "audio_languages": {
+            "description": "The audio languages the main Version needs, such as [\"es\"]. Left out, it takes the Library folder's Audio for new titles; an empty list takes any audio.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 16,
+            "type": "array"
+          },
           "gate_delay_days": {
             "type": "integer"
           },
