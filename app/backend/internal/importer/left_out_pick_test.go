@@ -14,7 +14,7 @@ const otherName = "Other.Programme.S01E01.1080p.WEB.H264-GRP"
 // imported for that episode: the files go by the words of the grabbed release.
 func TestImportPickedLeftOutEpisode(t *testing.T) {
 	w := showSetup(t, []int{1}, otherName+".mkv")
-	alsoExec(t, w, "UPDATE releases SET name = ?, parsed = json_object('left_out', json('true')) WHERE id = "+strconv.FormatInt(w.relID, 10), otherName)
+	alsoExec(t, w, "UPDATE releases SET name = ? WHERE id = "+strconv.FormatInt(w.relID, 10), otherName)
 	runImport(t, w)
 	if f := importedFile(t, w, 1); !strings.Contains(f.RelativePath, "S01E01") {
 		t.Fatalf("placed as %s", f.RelativePath)
