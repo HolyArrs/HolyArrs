@@ -497,6 +497,12 @@
 				<label class="checkline"><input id="music-rename-on-import" type="checkbox" bind:checked={ns.music_rename_on_import} /><span>{t('settings.naming.renameMusic')}</span></label>
 				<span class="hint">{t('settings.naming.renameHint')}</span>
 			</fieldset>
+			<Field id="scan-limit" label={t('settings.naming.scanLimit')} hint={t('settings.naming.scanLimitHint')}>
+				<input id="scan-limit" class="input narrow" type="number" min="10" max="100000" bind:value={ns.adopt_scan_limit} />
+			</Field>
+			<Field id="music-scan-limit" label={t('settings.naming.musicScanLimit')} hint={t('settings.naming.musicScanLimitHint')}>
+				<input id="music-scan-limit" class="input narrow" type="number" min="10" max="100000" bind:value={ns.music_adopt_scan_limit} />
+			</Field>
 		</SettingsCard>
 
 		{#if error}<p class="form-error" role="alert">{error}</p>{/if}

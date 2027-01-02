@@ -20,7 +20,7 @@ Lab Lanterns/Lab Lanterns - Night Ferry (2022)/01 - Fog.mp3
 ```
 
 1. Open **Library > Import a library** and pick a music Library folder (listed as "Music: ...").
-2. Press **Scan**.
+2. Press **Scan**. One scan reads 50 artist folders; **Scan the rest** reads the next ones. Change the number with **Artist folders read per music scan** in **Settings > Naming > Importing files**.
    You should see each artist with a confidence score and a summary, such as "12 tracks in 2 albums; 1 file left alone".
 3. Open an artist's summary to check each album folder, the pressing it fits, and each file's track. Anything left alone shows the reason and is never touched.
 4. For an artist under Unsure or Not matched, press **Look up** and search by name or by `mbid:<MusicBrainz id>`.

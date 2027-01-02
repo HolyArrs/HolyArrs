@@ -156,6 +156,8 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/naming', 'disc-folder-pattern', 'Disc folder pattern', 'disc folder cd naming', true),
 	e('/settings/naming', 'read-tags', "Read a track's own tags", 'tags id3 metadata music files', true),
 	e('/settings/naming', 'rename-on-import', 'Rename files when they are imported', 'rename import'),
+	e('/settings/naming', 'scan-limit', 'Folders read per library scan', 'import a library scan limit'),
+	e('/settings/naming', 'music-scan-limit', 'Artist folders read per music scan', 'music scan limit'),
 	e('/settings/naming', 'holding-days', 'Keep deleted files for', 'holding folder recycle bin trash deleted days'),
 	e('/settings/naming', 'min-free', 'Always leave this much free space', 'free space disk minimum MB GB', true),
 	e('/settings/naming', 'holding-card', 'Empty the holding folder now', 'holding folder clean recycle bin trash'),
