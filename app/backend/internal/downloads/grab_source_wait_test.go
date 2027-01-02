@@ -79,8 +79,8 @@ func TestGrabWaitsWhenTheSourceAsks(t *testing.T) {
 	}
 }
 
-// Each wait in a row is at least twice the last, from a minute, and ends at
-// most an hour after the first wait began. A wait that would end later is not
+// The least a wait lasts doubles each time, from a minute, and a wait ends at
+// most an hour after the first one began. A wait that would end later is not
 // started: the grab ends at once with the Slot wanted again, the Release not
 // turned down and no try left to read the link again. An old grab still waits
 // the first time.
