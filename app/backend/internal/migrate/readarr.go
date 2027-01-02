@@ -67,11 +67,11 @@ func yearFromDate(raw string) int {
 	if len(raw) < 4 {
 		return 0
 	}
-	y := int(num(raw[:4]))
-	if y < 1000 || y > 2200 {
+	n := num(raw[:4])
+	if n < 1000 || n > 2200 {
 		return 0
 	}
-	return y
+	return int(n)
 }
 
 // buildReadarr populates s.BookAuthors, s.Titles and s.Exclusions from Readarr v1 rows.
