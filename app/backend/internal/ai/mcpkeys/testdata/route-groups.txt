@@ -61,6 +61,7 @@ DELETE /api/v1/users/{id}/media-link/{kind} admin
 DELETE /api/v1/users/{id}/sessions/{sid} admin
 DELETE /blocklist/bulk delete
 DELETE /blocklist/{id} delete
+DELETE /book/{id} delete
 DELETE /customformat/{id} delete
 DELETE /delayprofile/{id} delete
 DELETE /episodefile/{id} delete
@@ -74,6 +75,7 @@ DELETE /qualityprofile/{id} delete
 DELETE /queue/bulk delete
 DELETE /queue/{id} delete
 DELETE /radarr/ delete
+DELETE /readarr/ delete
 DELETE /series/editor delete
 DELETE /series/{id} delete
 DELETE /sonarr/ delete
@@ -404,7 +406,14 @@ GET /api/v1/users/{id}/sessions admin
 GET /api/v1/watch-services see
 GET /api/v1/wiki/{kind}/{id} see
 GET /artist see
+GET /author see
+GET /author/lookup see
+GET /author/{id} see
 GET /blocklist see
+GET /book see
+GET /book/lookup see
+GET /book/{id} see
+GET /bookfile see
 GET /calendar see
 GET /command see
 GET /command/{id} see
@@ -445,6 +454,8 @@ GET /log see
 GET /login admin
 GET /mcp see
 GET /mediacover/{id}/{file} see
+GET /metadataprofile see
+GET /metadataprofile/{id} see
 GET /metrics admin
 GET /movie see
 GET /movie/lookup see
@@ -468,6 +479,7 @@ GET /queue see
 GET /queue/details see
 GET /queue/status see
 GET /radarr/ see
+GET /readarr/ see
 GET /readyz see
 GET /release see
 GET /rootfolder see
@@ -775,6 +787,7 @@ POST /api/v1/users/{id}/password admin
 POST /api/v1/users/{id}/sessions/end-all admin
 POST /api/v1/users/{id}/sso/unlink admin
 POST /api/v1/users/{id}/two-factor/reset admin
+POST /book add
 POST /command control
 POST /customformat settings
 POST /delayprofile settings
@@ -792,6 +805,7 @@ POST /oauth/register admin
 POST /oauth/token admin
 POST /qualityprofile settings
 POST /radarr/ add
+POST /readarr/ add
 POST /release add
 POST /seasonpass add
 POST /series add
@@ -911,6 +925,8 @@ PUT /api/v1/titles/{id}/watched add
 PUT /api/v1/users/new-people admin
 PUT /api/v1/users/{id} admin
 PUT /api/v1/users/{id}/media-link admin
+PUT /book add
+PUT /book/{id} add
 PUT /config/mediamanagement settings
 PUT /config/mediamanagement/{id} settings
 PUT /config/naming settings
@@ -930,6 +946,7 @@ PUT /qualitydefinition/update settings
 PUT /qualitydefinition/{id} settings
 PUT /qualityprofile/{id} settings
 PUT /radarr/ add
+PUT /readarr/ add
 PUT /series add
 PUT /series/editor add
 PUT /series/{id} add
