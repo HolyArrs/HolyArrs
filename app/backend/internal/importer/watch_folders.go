@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -84,7 +85,8 @@ var watchSeen = struct {
 // WatchPass imports the files in the watched folders that match a wanted
 // Slot with no file yet, moving them into the Library. Anything unsure
 // (no match, a weak match, a sample, a trailer or other bonus video, a file without sound, a Slot that already has a file) stays
-// where it is for Import files by hand.
+// where it is for Import files by hand. Of several files for one Slot the best
+// goes in, see bestCopies.
 func (im *Importer) WatchPass(ctx context.Context) error {
 	folders, err := ReadWatchFolders(ctx, im.Store.Read())
 	if err != nil || len(folders) == 0 {
@@ -98,13 +100,18 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 	}
 	fakes := im.refuseFakes(ctx, im.Store.Read())
 	dl := ByHandPlaces{Downloads: append(append([]string{}, places.Downloaders...), places.Downloads...)}
-	now := time.Now()
+	var found []watchFound
+	taken := map[string]bool{} // one watched folder may be inside another
+	copying := map[string]map[string]bool{}
 	for _, root := range folders {
 		if _, err := os.Stat(root); err != nil {
 			continue // not there (yet): nothing to do
 		}
+		copying[root] = map[string]bool{}
 		scan, err := im.scanByHand(ctx, root, func(p string, fi os.FileInfo) bool {
-			if now.Sub(fi.ModTime()) < watchSettle {
+			if age := time.Since(fi.ModTime()); age < watchSettle {
+				// A date far in the future is no sign of a copy going on.
+				copying[root][p] = age > -watchSettle
 				return true
 			}
 			mark := watchMark(fi)
@@ -117,10 +124,9 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 			log.Printf("watched folder %s: %v", root, err)
 			continue
 		}
-		var items []ByHandItem
 		for _, f := range scan.Files {
 			fi, err := os.Stat(f.Path)
-			if err != nil || now.Sub(fi.ModTime()) < watchSettle {
+			if err != nil || time.Since(fi.ModTime()) < watchSettle || taken[f.Path] {
 				continue
 			}
 			mark := watchMark(fi)
@@ -171,26 +177,39 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 			if dl.within(filepath.Clean(f.Path)) != "" {
 				mode = "copy"
 			}
-			items = append(items, ByHandItem{Path: f.Path, SlotID: g.SlotID, Mode: mode})
+			taken[f.Path] = true
+			found = append(found, watchFound{item: ByHandItem{Path: f.Path, SlotID: g.SlotID, Mode: mode}, sure: g.Confidence, size: fi.Size(), moreEpisodes: f.moreEpisodes})
 		}
-		if len(items) == 0 {
+	}
+	if len(found) == 0 {
+		return nil
+	}
+	arriving := map[int64]bool{}
+	for root, files := range copying {
+		slots, err := im.slotsArriving(ctx, root, files)
+		if err != nil {
+			log.Printf("watched folder %s: %v", root, err)
+		}
+		maps.Copy(arriving, slots)
+	}
+	items := im.bestCopies(ctx, found, arriving)
+	if len(items) == 0 {
+		return nil
+	}
+	res, err := im.ImportByHand(ctx, items, domain.System)
+	if err != nil {
+		return err
+	}
+	for _, r := range res {
+		if r.Outcome == "placed" {
+			log.Printf("watched folder: imported %s", r.Path)
 			continue
 		}
-		res, err := im.ImportByHand(ctx, items, domain.System)
-		if err != nil {
-			return err
-		}
-		for _, r := range res {
-			if r.Outcome == "placed" {
-				log.Printf("watched folder: imported %s", r.Path)
-				continue
-			}
-			log.Printf("watched folder: left %s: %s", r.Path, r.Error)
-			if fi, err := os.Stat(r.Path); err == nil {
-				watchSeen.Lock()
-				watchSeen.m[r.Path] = watchMark(fi)
-				watchSeen.Unlock()
-			}
+		log.Printf("watched folder: left %s: %s", r.Path, r.Error)
+		if fi, err := os.Stat(r.Path); err == nil {
+			watchSeen.Lock()
+			watchSeen.m[r.Path] = watchMark(fi)
+			watchSeen.Unlock()
 		}
 	}
 	return nil

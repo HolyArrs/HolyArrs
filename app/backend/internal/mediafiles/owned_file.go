@@ -106,6 +106,22 @@ func CopyCut(relative string, info map[string]any) string {
 	return strings.Join(known, " ")
 }
 
+// Refused reports whether a search by the rules would turn the file down for
+// what it is, whatever its step: see Judge's never, blocked group, must have and
+// fewest points.
+func (c Current) Refused(rules PickRulesBody) bool {
+	if c.parse == nil {
+		return false
+	}
+	return slices.ContainsFunc(rules.Never, func(tr string) bool {
+		has, _ := traitMatches(tr, *c.parse)
+		return has && !safetyTraits[tr]
+	}) || slices.ContainsFunc(rules.MustHave, func(tr string) bool {
+		has, _ := traitMatches(tr, *c.parse)
+		return !has
+	}) || GroupBlocked(rules.BlockedGroups, c.parse.Group.Value) || c.Points < rules.MinPoints
+}
+
 // ScoreOwnedFile is ScoreTitleFile for File f.
 func ScoreOwnedFile(f File, name string, v Version, t Title, rules PickRulesBody) FilePoints {
 	return filePoints(CurrentOfOwnedFile(f, name, v, t, rules), rules)
